@@ -1,0 +1,32 @@
+{
+  "guildhallVersion": "0.1.14",
+  "agentTemplatesVersion": "0.1.3",
+  "questType": "web-app",
+  "installedGuilds": [
+    "architecture",
+    "security",
+    "code-style",
+    "testing-qa",
+    "ops-infra",
+    "data",
+    "monitoring",
+    "ai-agents",
+    "ux-frontend",
+    "documentation",
+    "product-ideation"
+  ],
+  "installedAgents": [
+    "herald",
+    "loremaster",
+    "artificer",
+    "sentinel",
+    "warden",
+    "quartermaster",
+    "scribe"
+  ],
+  "installedSkills": [
+    "quest-embark",
+    "quest-forge",
+    "quest-ship"
+  ]
+}

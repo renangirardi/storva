@@ -1,0 +1,21 @@
+# Process gaps
+
+Log a real finding an agent concluded was not its scope to act on
+or escalate as a guild-proposals.md entry right now. See
+guilds/ai-agents.md, "Logging a `process-gaps.md` entry," for when
+to use this file instead of (or alongside) guild-proposals.md.
+
+No severity tag (e.g. incident vs. note) yet — left open until the
+mechanism has seen real use.
+
+Entry format:
+
+    ## Entry: <short title>
+    - **Logged by**: <agent, step>
+    - **What was observed**: <the finding>
+    - **Why it wasn't escalated as a Guild proposal**: <the agent's
+      reasoning for not logging this as a rule proposal>
+    - **Suggested next step**: <what the agent recommends, if it has
+      an opinion — fix now, spin off a maintenance Quest, escalate as
+      a formal incident, etc.>
+    - **Status**: logged, not yet reviewed.
