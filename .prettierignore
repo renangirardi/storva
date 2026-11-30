@@ -1,0 +1,16 @@
+.next/
+node_modules/
+coverage/
+public/sw.js
+public/sw.js.map
+package-lock.json
+next-env.d.ts
+# Installed and versioned by guildhall, not authored in this repository.
+guilds/
+.claude/
+.guildhall-lock.json
+.quest-progress.json
+# Prose documents (Quest Brief, architecture, ADRs, proposal logs) are
+# reviewed and approved at Checkpoints as written; formatting them
+# automatically would rewrite approved text.
+*.md

@@ -1,0 +1,35 @@
+# Ops/Infra Guild, "CI/CD pipeline", step 11: Lighthouse CI against the Vercel
+# Preview deployment. The threshold (Accessibility >= 90) is owned by the
+# UX/Frontend Guild and lives in lighthouserc.cjs.
+name: Accessibility
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse accessibility
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Preview'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Run Lighthouse CI
+        env:
+          PREVIEW_URL: ${{ github.event.deployment_status.environment_url }}
+          # Only needed when Vercel Deployment Protection is on for previews.
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: npx --yes @lhci/cli@0.16.1 autorun --collect.url="$PREVIEW_URL"
+      - name: Keep the Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/

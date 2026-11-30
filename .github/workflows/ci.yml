@@ -1,0 +1,117 @@
+# Ops/Infra Guild, "CI/CD pipeline", steps 1-10. Step 11 (Lighthouse CI
+# accessibility audit) runs in accessibility.yml, triggered once Vercel's
+# Preview deployment for the commit succeeds.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "24"
+
+jobs:
+  # Steps 1-2: PR hygiene. These check git/PR metadata, not the code.
+  branch-name:
+    name: Branch name
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name (Code Style Guild)
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          # Dependabot cannot be configured to use the Guild's branch prefixes.
+          if [[ "$BRANCH" == dependabot/* ]]; then
+            echo "Dependabot branch: exempt from the naming pattern."
+            exit 0
+          fi
+          if [[ ! "$BRANCH" =~ ^(feat|fix|chore|test|docs|refactor)/[a-z0-9-]+$ ]]; then
+            echo "::error::Branch '$BRANCH' does not match type/short-kebab-description."
+            exit 1
+          fi
+
+  commit-messages:
+    name: Commit messages
+    if: github.event_name == 'pull_request'
+    needs: branch-name
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Check commits (Conventional Commits)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npx commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+
+  # Steps 3-9: independent checks, run in parallel once hygiene passes (or is
+  # skipped, on pushes to main).
+  checks:
+    name: ${{ matrix.name }}
+    needs: [branch-name, commit-messages]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            command: npm run lint
+          - name: Format check
+            command: npm run format:check
+          - name: Type check
+            command: npm run typecheck
+          - name: Unit tests with coverage
+            command: npm run test:coverage
+          - name: Dependency audit
+            command: npm audit --audit-level=high
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: ${{ matrix.command }}
+
+  secret-scan:
+    name: Secret scan
+    needs: [branch-name, commit-messages]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Step 10: only after every check above passes.
+  build:
+    name: Build
+    needs: [checks, secret-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build

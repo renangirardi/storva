@@ -1,13 +1,14 @@
 {
   "version": "3.0",
-  "questType": null,
+  "questType": "web-app",
   "updatedAt": "2026-11-30T00:00:00Z",
   "foundation": {
-    "status": "in-progress",
+    "status": "done",
+    "completedAt": "2026-11-30T00:00:00Z",
     "steps": {
-      "herald": { "status": "pending", "checkpoint": "pending" },
-      "loremaster": { "status": "pending", "checkpoint": "pending" },
-      "artificer": { "status": "pending", "checkpoint": "pending" }
+      "herald": { "status": "done", "checkpoint": "approved" },
+      "loremaster": { "status": "done", "checkpoint": "approved" },
+      "artificer": { "status": "done", "checkpoint": "approved" }
     }
   },
   "features": [],
