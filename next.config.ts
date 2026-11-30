@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import packageJson from "./package.json";
 
 // connect-src 'self' is the mechanical guard for acceptance criterion 8 (no
 // request to any other origin). script-src is deliberately left open: a strict
@@ -16,6 +17,13 @@ const CONTENT_SECURITY_POLICY = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Shown on /settings so the running build is identifiable after an update.
+  // VERCEL_GIT_COMMIT_SHA is a Vercel system variable set during the build;
+  // it is not a secret, and is empty for local builds.
+  env: {
+    NEXT_PUBLIC_APP_VERSION: packageJson.version,
+    NEXT_PUBLIC_COMMIT_SHA: process.env.VERCEL_GIT_COMMIT_SHA ?? "",
+  },
   async headers() {
     return [
       {

@@ -1,0 +1,151 @@
+/**
+ * Plain IndexedDB helpers that bypass Dexie, for tests that need a database
+ * Dexie did not create (for example one written by a newer schema version)
+ * and need to inspect it afterwards without changing it.
+ */
+
+export interface RawIndexSeed {
+  name: string;
+  keyPath: string;
+  multiEntry?: boolean;
+}
+
+export interface RawStoreSeed {
+  name: string;
+  keyPath: string;
+  indexes?: RawIndexSeed[];
+  records?: Record<string, unknown>[];
+}
+
+export interface RawDatabaseSnapshot {
+  version: number;
+  stores: Record<string, unknown[]>;
+  indexes: Record<string, string[]>;
+}
+
+function requestToPromise<T>(request: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Opens `name` at native `version`, creating any missing stores and adding
+ * the seed records during the upgrade, then closes the connection.
+ */
+export function upgradeRawDatabase(
+  name: string,
+  version: number,
+  stores: RawStoreSeed[] = [],
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name, version);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      const transaction = request.transaction!;
+      for (const seed of stores) {
+        const store = db.objectStoreNames.contains(seed.name)
+          ? transaction.objectStore(seed.name)
+          : db.createObjectStore(seed.name, { keyPath: seed.keyPath });
+        for (const index of seed.indexes ?? []) {
+          if (!store.indexNames.contains(index.name)) {
+            store.createIndex(index.name, index.keyPath, {
+              multiEntry: index.multiEntry ?? false,
+            });
+          }
+        }
+        for (const record of seed.records ?? []) {
+          store.put(record);
+        }
+      }
+    };
+    request.onsuccess = () => {
+      request.result.close();
+      resolve();
+    };
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error(`Upgrade of ${name} blocked`));
+  });
+}
+
+/** Reads every store at the installed version, without upgrading anything. */
+export async function readRawDatabase(
+  name: string,
+): Promise<RawDatabaseSnapshot> {
+  const db = await requestToPromise(indexedDB.open(name));
+  try {
+    const stores: Record<string, unknown[]> = {};
+    const indexes: Record<string, string[]> = {};
+    const names = [...db.objectStoreNames].sort();
+    for (const storeName of names) {
+      const store = db
+        .transaction(storeName, "readonly")
+        .objectStore(storeName);
+      indexes[storeName] = [...store.indexNames].sort();
+      stores[storeName] = await requestToPromise(store.getAll());
+    }
+    return { version: db.version, stores, indexes };
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Writes a record at the installed version, outside Dexie, the way a record
+ * seeded through DevTools would be written. Dexie's live queries do not see it.
+ */
+export async function putRawRecord(
+  name: string,
+  storeName: string,
+  record: Record<string, unknown>,
+): Promise<void> {
+  const db = await requestToPromise(indexedDB.open(name));
+  try {
+    const transaction = db.transaction(storeName, "readwrite");
+    transaction.objectStore(storeName).put(record);
+    await new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+export async function databaseExists(name: string): Promise<boolean> {
+  const databases = await indexedDB.databases();
+  return databases.some((info) => info.name === name);
+}
+
+export function deleteRawDatabase(name: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.deleteDatabase(name);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/** The stores a `version(2)` storva schema might have: v1's plus one more. */
+export const NEWER_SCHEMA_STORES: RawStoreSeed[] = [
+  {
+    name: "exercises",
+    keyPath: "id",
+    records: [{ id: "bench", name: "Bench press" }],
+  },
+  { name: "workouts", keyPath: "id" },
+  {
+    name: "workout_sessions",
+    keyPath: "id",
+    indexes: [
+      { name: "startedAt", keyPath: "startedAt" },
+      { name: "exerciseIds", keyPath: "exerciseIds", multiEntry: true },
+    ],
+    records: [{ id: "s1", status: "completed" }],
+  },
+  { name: "meta", keyPath: "key" },
+  { name: "body_measurements", keyPath: "id", records: [{ id: "m1" }] },
+];
+
+/** Dexie `version(2)` is native IndexedDB version 20. */
+export const NEWER_NATIVE_VERSION = 20;

@@ -15,7 +15,7 @@ Each entry: one to two sentences, tagged with a status.
 
 ## Entries
 
-- **pwa-offline-shell** — `planned`
+- **pwa-offline-shell** — `done`
   Make the app an installable PWA, served from Vercel, that runs fully
   offline in Chrome on Android and requests persistent storage so its
   data is not evicted. Every other feature depends on this foundation.

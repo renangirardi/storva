@@ -6,11 +6,46 @@
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
     "steps": {
-      "herald": { "status": "done", "checkpoint": "approved" },
-      "loremaster": { "status": "done", "checkpoint": "approved" },
-      "artificer": { "status": "done", "checkpoint": "approved" }
+      "herald": {
+        "status": "done",
+        "checkpoint": "approved"
+      },
+      "loremaster": {
+        "status": "done",
+        "checkpoint": "approved"
+      },
+      "artificer": {
+        "status": "done",
+        "checkpoint": "approved"
+      }
     }
   },
-  "features": [],
+  "features": [
+    {
+      "slug": "pwa-offline-shell",
+      "brief": "docs/features/pwa-offline-shell.md",
+      "status": "done",
+      "forgedAt": "2026-11-30T00:00:00Z",
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden pass 1: developer chose to fix finding 2 (UpdateBanner boundary relies only on low-contrast border). Finding 1 (ADR 0003/0004 status text) fixed by orchestrator. Finding 3 (branch/commit): developer accepted as-is; commit directly to main with a Conventional Commit message once the feature is done."
+    }
+  ],
   "deploys": []
 }

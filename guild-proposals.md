@@ -181,3 +181,153 @@ if section 6 prescribes a different shape. -->
   the page on reconnect). A headless-Chrome probe with the server killed
   confirmed client-side and hard navigation across static routes, including
   a query-string route, work offline.
+
+## Proposal: Product/Ideation Guild still says a Feature Brief has no Checkpoint
+- **Guild**: Product/Ideation ("Purpose", "Herald's authority"), cross-guild
+  sync with AI/Agents ("Per-agent Checkpoints")
+- **Logged by**: Herald, `/quest-forge pwa-offline-shell` (storva)
+- **Gap**: The Product/Ideation Guild says "A Feature Brief has no
+  Checkpoint of its own". But the AI/Agents Guild's "Per-agent
+  Checkpoints" and the `/quest-forge` skill now pause for a human
+  Checkpoint right after Herald. The Guild's "ask before drafting when
+  ambiguous" rule for Feature Brief Mode was written for a flow with no
+  human review before implementation. Herald therefore has no rule for
+  the common case where the architecture left several small product
+  calls open (tagged `[REVISIT: <feature>]`). Is that "ambiguous, ask
+  first", or "draft with defaults for the Checkpoint"?
+- **Proposed rule**:
+  - Fix the stale sentence.
+  - In Feature Brief Mode, when each open product call has a small,
+    bounded set of alternatives, Herald drafts with an explicit proposed
+    default and lists each one under "Open questions / assumptions" for
+    its own Checkpoint.
+  - "Ask before drafting" stays reserved for features where two
+    fundamentally different Briefs could be written.
+- **Evidence**: storva `docs/features/pwa-offline-shell.md`, Open
+  questions 1-8. The caller explicitly asked for this approach, because
+  the Guild text gave no answer.
+- **Generalization test**: Yes. Every Quest forging a feature with
+  `[REVISIT]` items in its architecture hits the same question.
+
+## Proposal: Feature Briefs state ownership of surfaces shared with other backlog features
+- **Guild**: Product/Ideation ("Feature Brief format", "Explicit 'out of
+  scope' in either brief")
+- **Logged by**: Herald, `/quest-forge pwa-offline-shell` (storva)
+- **Gap**: The Feature Brief format scopes a Brief to one feature, but
+  says nothing about pieces that two backlog features both touch. Here,
+  the persistence warning, the export reminder and the Settings screen
+  are touched by both `pwa-offline-shell` and `data-export-import`. If
+  the first Brief does not say who owns what, the second feature's
+  Herald and Artificer have to guess, or they duplicate work.
+- **Proposed rule**: When a feature touches a UI surface or a piece of
+  data that another backlog entry also touches, its "Out of scope" section
+  names that entry by slug and states which part each one owns. Scope
+  states any data contract the later feature will rely on (for example a
+  stored key and its shape).
+- **Evidence**: storva `docs/features/pwa-offline-shell.md`, Out of scope
+  (the `data-export-import` boundary) and Scope item 6 (the
+  `storagePersistence` meta contract).
+- **Generalization test**: Yes. Any Quest whose backlog has two features
+  sharing a screen or a stored value.
+
+## Addendum to "Offline-capable web-app (PWA) structure on the default stack"
+- **Logged by**: Artificer, `/quest-forge pwa-offline-shell` (storva)
+- **Evidence from implementation**: The scaffold's offline probe passed,
+  but its client-side navigations were really silent hard reloads. Serwist's
+  configurator mode precaches prerendered HTML only, not the RSC payloads the
+  App Router fetches on client-side navigation. Offline, those fetches failed,
+  Next.js logged `Failed to fetch RSC payload ... Falling back to browser
+  navigation.`, and the precached HTML then served a full page load. The fix
+  (storva `app/sw.ts`, ADR 0003) is to precache each page's full RSC payload at
+  install (`<route>?_rsc=` with `RSC: 1`) in a per-build cache, answer RSC
+  navigation requests from it cache-first, send prefetch requests to the
+  network, and return `204` when the network fails. It also adds a precached
+  not-found fallback for unknown paths. An offline check should assert "no
+  console errors and no failed requests", not only "the page renders".
+- **Generalization test**: Yes. Every offline-capable Next.js App Router
+  Quest hits this.
+
+## Addendum to "On-device persistence standard for offline / no-backend web-apps"
+- **Logged by**: Artificer, `/quest-forge pwa-offline-shell` (storva)
+- **Evidence from implementation**: The proposal's "handle DB newer than
+  code" point cannot rely on Dexie's `VersionError`. Dexie 4 catches it,
+  reopens the database at its installed version, and may bump the version to
+  patch in missing schema parts. The rule should require an explicit
+  installed-version check (`indexedDB.databases()` before open, and
+  `backendDB().version` after open) and closing with
+  `close({ disableAutoOpen: true })`. See storva
+  `lib/db/openStorvaDatabase.ts` and ADR 0004.
+- **Generalization test**: Yes, for every Quest that adopts the proposed
+  client-side persistence default.
+
+## Location of shared test helpers and fakes
+- **Logged by**: Sentinel, `/quest-forge pwa-offline-shell` (storva)
+- **Guild**: Testing/QA, "File organization"
+- **Gap**: The Guild bans a `/tests` mirror tree but says nothing about
+  reusable fakes. Placing them under `/lib` counts against `/lib` coverage
+  and trips the "every `/lib` file has a `.test.ts`" rule.
+- **Proposed rule**: Shared helpers and fakes live in one root `testing/`
+  folder, excluded from coverage, never containing tests themselves.
+- **Evidence**: storva `testing/` (fake service worker, raw IndexedDB helper,
+  app shell context wrapper).
+- **Generalization test**: Yes. Any Quest with fakes shared by several suites.
+
+## Browser side effects injected as dependencies
+- **Logged by**: Sentinel, `/quest-forge pwa-offline-shell` (storva)
+- **Guild**: Testing/QA, "Test types by layer"; possibly Architecture
+- **Gap**: jsdom cannot stub `location.reload` and has no
+  `navigator.serviceWorker` or `navigator.storage`.
+- **Proposed rule**: Platform adapters take browser effects (reload, clock,
+  browser API objects) as parameters, so tests use fakes and the untestable
+  top-level wiring stays a few lines.
+- **Evidence**: `createServiceWorkerUpdater(container, { reload })` was fully
+  testable; the hook's direct `new Date()` and `AppShell`'s `reloadPage` were not.
+- **Generalization test**: Yes. Every web-app Quest using browser APIs.
+
+## Second addendum to "On-device persistence standard for offline / no-backend web-apps"
+- **Logged by**: Sentinel, `/quest-forge pwa-offline-shell` (storva)
+- **Evidence from tests**: The rule should require closing with
+  `disableAutoOpen` on every non-open return path, including the check
+  before opening (otherwise the Dexie instance auto-reopens on the next query
+  and writes into the newer database). It should also state that the
+  after-open check cannot prevent Dexie's schema-patch write when
+  `indexedDB.databases()` is unavailable.
+- **Generalization test**: Yes, for every Quest that adopts the proposed
+  client-side persistence default.
+
+## Language check: allow English typographic punctuation
+- **Logged by**: Warden, `/quest-forge pwa-offline-shell` (storva)
+- **Guild**: Code Style, "Language" rule enforcement
+- **Gap**: "Flag non-ASCII characters" also flags common English typography
+  (em dash, arrows, ellipsis, curly quotes), so the scan is noisy in any
+  Quest with polished UI copy or docs.
+- **Proposed rule**: Limit the mechanical flag to Latin letters with
+  diacritics (U+00C0 to U+017F) plus the stopword list; typographic
+  punctuation is allowed.
+- **Evidence**: storva `pwa-offline-shell`: all 5 non-ASCII hits were false
+  positives.
+- **Generalization test**: Yes. Any Quest with English prose.
+
+## ADR status before and after the Checkpoint that confirms it
+- **Logged by**: Warden, `/quest-forge pwa-offline-shell` (storva)
+- **Guild**: Documentation, ADR format
+- **Gap**: The Guild doesn't say which status an agent-authored ADR carries
+  before its Checkpoint confirms it. storva ADRs 0003 and 0004 ended up with
+  "Accepted" plus an "Awaiting the developer's review" line.
+- **Proposed rule**: An ADR written mid-feature starts as `Proposed`. The
+  orchestrator, at the Checkpoint that approves it, flips it to `Accepted` and
+  replaces the awaiting line with "Confirmed by the developer at ...".
+- **Generalization test**: Yes. Any Quest whose agents write ADRs mid-feature.
+
+## Default high-contrast border role in the design tokens
+- **Logged by**: Artificer, `/quest-forge pwa-offline-shell` (storva)
+- **Guild**: UX/Frontend, design tokens / accessibility baseline
+- **Gap**: The Guild only says to "adjust locally" when the default `border`
+  token falls short of 3:1. On the default palette `border` fails 3:1 against
+  both `surface` and `background`, so any card, input or floating surface hits
+  this.
+- **Proposed rule**: The default token set includes a `borderStrong` role
+  that clears 3:1 against both `surface` and `background`.
+- **Evidence**: storva `components/UpdateBanner.tsx` borrowed `textMuted` as
+  its edge colour (5.81:1 / 6.91:1) because no such role exists.
+- **Generalization test**: Yes. Any Quest using the default palette.

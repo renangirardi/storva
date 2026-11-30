@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SerwistProvider } from "@serwist/next/react";
 import type { ReactNode } from "react";
+import AppShell from "@/components/AppShell";
 import { colors, spacing, typography } from "@/styles/tokens";
 
 export const metadata: Metadata = {
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           disable={process.env.NODE_ENV === "development"}
           reloadOnOnline={false}
         >
-          {children}
+          <AppShell>{children}</AppShell>
         </SerwistProvider>
       </body>
     </html>
