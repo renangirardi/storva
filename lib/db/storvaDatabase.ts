@@ -1,4 +1,5 @@
 import Dexie, { type Table } from "dexie";
+import type { Exercise } from "@/lib/domain/exercise";
 
 export const DATABASE_NAME = "storva";
 
@@ -18,6 +19,16 @@ export interface MetaEntry {
   key: string;
   value: unknown;
 }
+
+/**
+ * What a write passes in: the timestamp hooks below fill `createdAt` and
+ * `updatedAt` when they are absent.
+ */
+export type Insertable<T extends StoredRecord> = Omit<
+  T,
+  "createdAt" | "updatedAt"
+> &
+  Partial<Pick<T, "createdAt" | "updatedAt">>;
 
 export type Clock = () => Date;
 
@@ -40,8 +51,8 @@ function declareVersions(db: Dexie): void {
   });
 }
 
-function installTimestampHooks(
-  table: Table<StoredRecord, string>,
+function installTimestampHooks<T extends StoredRecord>(
+  table: Table<T, string, Insertable<T>>,
   clock: Clock,
 ): void {
   table.hook("creating", (_primaryKey, record) => {
@@ -55,9 +66,13 @@ function installTimestampHooks(
 }
 
 export class StorvaDatabase extends Dexie {
-  readonly exercises: Table<StoredRecord, string>;
-  readonly workouts: Table<StoredRecord, string>;
-  readonly workoutSessions: Table<StoredRecord, string>;
+  readonly exercises: Table<Exercise, string, Insertable<Exercise>>;
+  readonly workouts: Table<StoredRecord, string, Insertable<StoredRecord>>;
+  readonly workoutSessions: Table<
+    StoredRecord,
+    string,
+    Insertable<StoredRecord>
+  >;
   readonly meta: Table<MetaEntry, string>;
 
   constructor({
@@ -72,8 +87,8 @@ export class StorvaDatabase extends Dexie {
     this.workoutSessions = this.table("workout_sessions");
     this.meta = this.table("meta");
 
-    for (const table of [this.exercises, this.workouts, this.workoutSessions]) {
-      installTimestampHooks(table, clock);
-    }
+    installTimestampHooks(this.exercises, clock);
+    installTimestampHooks(this.workouts, clock);
+    installTimestampHooks(this.workoutSessions, clock);
   }
 }

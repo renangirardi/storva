@@ -1,0 +1,53 @@
+import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { withAppShell } from "@/testing/appShellContext";
+import { testDatabaseFactory } from "@/testing/exerciseFixtures";
+import { resetNavigation } from "@/testing/nextNavigation";
+import NewExercisePage, { metadata } from "./page";
+
+vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
+
+const databases = testDatabaseFactory("storva-new-exercise-page-test");
+
+afterEach(async () => {
+  resetNavigation();
+  await databases.dispose();
+});
+
+function renderPage() {
+  return render(withAppShell(<NewExercisePage />, { db: databases.open() }));
+}
+
+describe("NewExercisePage", () => {
+  it("is titled New exercise", () => {
+    renderPage();
+
+    expect(
+      screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+    ).toEqual(["New exercise"]);
+    expect(metadata.title).toBe("New exercise | storva");
+  });
+
+  it.each([
+    ["Home", "/"],
+    ["Back to exercises", "/exercises"],
+  ])("links to %s (criterion 1)", (name, href) => {
+    renderPage();
+
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+  });
+
+  it("shows the create form", async () => {
+    renderPage();
+
+    expect(await screen.findByRole("button", { name: "Save" })).toBeTruthy();
+  });
+
+  it("has no detectable accessibility violations (criterion 21)", async () => {
+    const { container } = renderPage();
+    await screen.findByRole("button", { name: "Save" });
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

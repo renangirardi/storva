@@ -19,7 +19,7 @@ Each entry: one to two sentences, tagged with a status.
   Make the app an installable PWA, served from Vercel, that runs fully
   offline in Chrome on Android and requests persistent storage so its
   data is not evicted. Every other feature depends on this foundation.
-- **exercise-management** — `planned`
+- **exercise-management** — `done`
   Create, edit, delete and list exercises. Each is either load-based
   (kg + reps) or duration-based (time), with global defaults (rest time
   plus load/reps or duration) that pre-fill every session using it.

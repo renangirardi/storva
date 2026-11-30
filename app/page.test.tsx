@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import {
@@ -24,6 +24,26 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("link", { name: "Settings" }).getAttribute("href"),
     ).toBe("/settings");
+  });
+
+  it("links to Exercises (exercise-management criterion 1)", () => {
+    render(<HomePage />);
+
+    expect(
+      screen.getByRole("link", { name: "Exercises" }).getAttribute("href"),
+    ).toBe("/exercises");
+  });
+
+  it("lists Exercises before Settings in the Main navigation (exercise-management criterion 1)", () => {
+    render(<HomePage />);
+
+    const nav = screen.getByRole("navigation", { name: "Main" });
+
+    expect(
+      within(nav)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["Exercises", "Settings"]);
   });
 
   describe("persistence banner (criterion 17)", () => {

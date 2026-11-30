@@ -331,3 +331,170 @@ if section 6 prescribes a different shape. -->
 - **Evidence**: storva `components/UpdateBanner.tsx` borrowed `textMuted` as
   its edge colour (5.81:1 / 6.91:1) because no such role exists.
 - **Generalization test**: Yes. Any Quest using the default palette.
+
+## Addendum to "Feature Briefs state ownership of surfaces shared with other backlog features"
+- **Logged by**: Herald, `/quest-forge exercise-management` (storva)
+- **Gap**: The proposal covers shared UI surfaces and stored keys, but not
+  validation ranges. Here, `workout-session` (default write-back) and
+  `data-export-import` (import) both write `exercises` records that
+  `exercise-management` defines. If the ranges live only in the owning
+  feature's form, a later writer can store values the form would reject.
+- **Proposed rule**: The Feature Brief that owns a record type states its
+  value ranges as part of the domain schema (not only the form), and names
+  every later backlog feature that writes that record as bound by them.
+- **Evidence**: storva `docs/features/exercise-management.md`, Scope items
+  1 and 5, Acceptance criterion 14.
+- **Generalization test**: Yes. Any Quest where more than one feature
+  writes the same kind of record.
+
+## Proposal: Deletion policy for referenced records is decided in the owning Feature Brief
+- **Guild**: Product/Ideation ("Feature Brief format", "Edge cases"),
+  possibly Data ("Modeling")
+- **Logged by**: Herald, `/quest-forge exercise-management` (storva)
+- **Gap**: No Guild says who decides what happens when a user deletes a
+  record that other records still reference (block, cascade, or
+  soft-delete), or that history-like records should snapshot what they
+  display. storva's architecture had to leave it as a `[REVISIT]` item, and
+  Herald picked a default by judgment.
+- **Proposed rule**: The Feature Brief of the feature that owns a
+  deletable record states its deletion policy explicitly, choosing among
+  block, cascade (with confirmation) and soft-delete, and lists which
+  referencing records block it. Default when nothing argues otherwise:
+  block while live records reference it; historical records snapshot what
+  they show and never block.
+- **Evidence**: storva `docs/features/exercise-management.md`, Scope item 7
+  and Open question 1; `docs/architecture.md` section 10.
+- **Generalization test**: Yes. Any Quest with a library of items that
+  other records reference (products in orders, tags on notes, exercises in
+  workouts).
+
+## Proposal: Numeric inputs accept the device's decimal separator
+- **Guild**: UX/Frontend (forms), cross-reference Security
+  ("input validation")
+- **Logged by**: Herald, `/quest-forge exercise-management` (storva)
+- **Gap**: The Code Style Guild requires English UI text, but a phone's
+  numeric keyboard follows the device locale and may type `,` as the
+  decimal separator. No Guild says whether an English-UI app must accept
+  it, so the input-validation rule would reject correct values typed on a
+  comma-locale phone.
+- **Proposed rule**: Decimal inputs accept both `.` and `,` as the decimal
+  separator (exactly one), use `inputMode="decimal"`, and display values
+  with the UI language's separator.
+- **Evidence**: storva `docs/features/exercise-management.md`, Scope item
+  5, Acceptance criterion 8, Edge cases ("Decimal comma").
+- **Generalization test**: Yes. Any web-app Quest with decimal input used
+  on phones outside English-decimal locales.
+
+## Default `danger` token is unreadable as text on the default background
+- **Logged by**: Artificer, `/quest-forge exercise-management` (storva)
+- **Guild**: UX/Frontend, design tokens / accessibility baseline
+- **Gap**: The default `danger` (`#991b1b`) on `background` (`#18181b`) is
+  about 2.1:1, under the 4.5:1 text floor, so a validation or error message
+  cannot simply be coloured `danger`. The Guild flags the `border` pair but
+  not this one.
+- **Proposed rule**: Record the `danger`/`background` pair as a known gap
+  next to the `border` one, and either add a `dangerText` role that clears
+  4.5:1 on `background` and `surface`, or state that error text sits on a
+  `danger` surface with `text` (about 7.6:1).
+- **Evidence**: storva `styles/controls.ts` (`alertBoxStyle`) puts
+  validation and delete messages on a `danger` surface for this reason.
+- **Generalization test**: Yes. Any Quest using the default palette that
+  shows an error message.
+
+## Shared control styles derived from the tokens
+- **Logged by**: Artificer, `/quest-forge exercise-management` (storva)
+- **Guild**: UX/Frontend, design tokens
+- **Gap**: The Guild makes `tokens.ts` the single source of values but says
+  nothing about composite styles (a primary button, an input, a nav link).
+  Without a shared place, every component re-assembles the same token
+  combinations, and they drift (storva's first feature already had three
+  hand-built button styles).
+- **Proposed rule**: Allow one `styles/controls.ts` (or equivalent) that
+  exports composite styles built only from `tokens.ts` values. The
+  hardcoded-literal scan covers it like `/components`.
+- **Evidence**: storva `styles/controls.ts`, used by every
+  exercise-management component.
+- **Generalization test**: Yes. Any web-app Quest with more than a couple
+  of forms or buttons and no styling library.
+
+## Native `<dialog>` as the default modal pattern
+- **Logged by**: Artificer, `/quest-forge exercise-management` (storva)
+- **Guild**: UX/Frontend, accessibility baseline
+- **Gap**: The Guild requires a spot check for any new modal but gives no
+  default implementation, so each Quest picks a focus-trap approach (or a
+  library) by judgment.
+- **Proposed rule**: Modals use the native `<dialog>` with `showModal()`,
+  which makes the rest of the page inert (focus trap) and fires `cancel` on
+  Escape. Initial focus goes to the safe action for destructive dialogs,
+  and focus returns to the opener on close. Note for tests: jsdom has no
+  `showModal()`, so components need a small fallback or tests need a stub.
+- **Evidence**: storva `components/ConfirmDialog.tsx`.
+- **Generalization test**: Yes. Any web-app Quest with a confirmation or
+  modal dialog.
+
+## Addendum to "Offline-capable web-app (PWA) structure on the default stack": what "hard reload" means in the offline check
+- **Logged by**: Artificer, `/quest-forge exercise-management` (storva)
+- **Gap**: The airplane-mode verification step says "hard reload". A
+  force reload (Shift+Reload, or CDP `Page.reload` with `ignoreCache:
+  true`) bypasses the service worker by design (Service Worker spec), so it
+  fails offline on every route, including ones that work.
+- **Proposed rule**: The offline check uses a normal reload (what a phone's
+  reload control does) and states that a force reload is expected to fail
+  offline.
+- **Evidence**: storva exercise-management offline check: a normal reload
+  of every route passed. A force reload of the pre-existing `/settings`
+  failed the same way as the new routes.
+- **Generalization test**: Yes. Any PWA Quest with an offline acceptance
+  criterion.
+
+## Shared fake for `next/navigation` in component tests
+- **Logged by**: Sentinel, `/quest-forge exercise-management` (storva)
+- **Guild**: Testing/QA, Default framework
+- **Gap**: Components that call `useRouter` or `useSearchParams` throw
+  outside the App Router. The Guild sets up Vitest for web-app Quests but
+  says nothing about this, so each test file writes its own hoisted mock.
+- **Proposed rule**: Web-app Quests keep one fake module for
+  `next/navigation` (a `push` spy, settable search params, and a reset) in
+  the shared test-helper folder, loaded with
+  `vi.mock("next/navigation", () => import("<helper>"))` and reset in
+  `afterEach`.
+- **Evidence**: storva `testing/nextNavigation.ts`, used by 4 test files.
+  Also further evidence for "Location of shared test helpers and fakes"
+  above (`testing/exerciseFixtures.ts`), and for the native `<dialog>` entry
+  (`components/ConfirmDialog.test.tsx` uses a `cancel` event and a
+  prototype stub for `showModal` in jsdom).
+- **Generalization test**: Yes. Any default-stack web-app Quest whose
+  components navigate or read the query string.
+
+## Lighthouse and PR-only gates when a Quest commits directly to main
+- **Logged by**: Warden, `/quest-forge exercise-management` (storva)
+- **Guild**: Ops/Infra, "What blocks a deploy" / CI step 11
+- **Gap**: When a Quest accepts committing directly to `main`, no Preview
+  deployment exists, so the Lighthouse gate (and the PR-only branch-name and
+  commit-message jobs) never run, and nothing says so.
+- **Proposed rule**: In a Quest without PRs, run Lighthouse on Production
+  `deployment_status` too, or require a local `lhci autorun` against
+  `next start` at the pre-ship Checkpoint. Any blocking item whose job can't
+  trigger is marked "manually verified" or "unverified" at the Checkpoint.
+- **Evidence**: storva `accessibility.yml`; `docs/accessibility.md` never
+  audited across two features.
+- **Generalization test**: Yes. Any solo Quest working directly on main.
+
+## Addendum to "Language check: allow English typographic punctuation"
+- **Logged by**: Warden, `/quest-forge exercise-management` (storva)
+- **Gap**: The proposed U+00C0 to U+017F letter flag fires on deliberate
+  accented test data (all 7 hits here were `Café` accent-folding fixtures).
+- **Proposed rule**: Accented letters inside string literals in `*.test.*`
+  files, and in quoted examples in docs, are allowed once the Reviewer
+  confirms they are deliberate.
+- **Generalization test**: Yes. Any Quest with search, name normalisation or
+  proper nouns.
+
+## Third addendum to "On-device persistence standard for offline / no-backend web-apps"
+- **Logged by**: Warden, `/quest-forge exercise-management` (storva)
+- **Gap**: The database guard handles `versionchange` but not Dexie's
+  `close` event (a browser-initiated close, e.g. site data cleared), so live
+  queries wait silently and screens stay on "Loading...".
+- **Proposed rule**: The guard also subscribes to `db.on("close")` and moves
+  to a blocked or failed state with a log line.
+- **Generalization test**: Yes. Any offline Dexie Quest.

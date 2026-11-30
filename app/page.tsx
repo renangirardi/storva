@@ -1,8 +1,14 @@
 import Link from "next/link";
 import PersistenceWarning from "@/components/PersistenceWarning";
-import { colors, sizing, spacing, typography } from "@/styles/tokens";
+import { navLinkStyle } from "@/styles/controls";
+import { colors, spacing, typography } from "@/styles/tokens";
 
 const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
+
+const NAV_LINKS = [
+  { href: "/exercises", label: "Exercises" },
+  { href: "/settings", label: "Settings" },
+] as const;
 
 export default function HomePage() {
   return (
@@ -22,17 +28,23 @@ export default function HomePage() {
       </p>
       <PersistenceWarning linkToSettings />
       <nav aria-label="Main" style={{ marginTop: spacing.md }}>
-        <Link
-          href="/settings"
+        <ul
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            minHeight: sizing.touchTarget,
-            color: colors.text,
+            display: "flex",
+            flexDirection: "column",
+            margin: 0,
+            padding: 0,
+            listStyle: "none",
           }}
         >
-          Settings
-        </Link>
+          {NAV_LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} style={navLinkStyle}>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
     </main>
   );

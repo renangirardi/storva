@@ -113,6 +113,28 @@ export async function putRawRecord(
   }
 }
 
+/**
+ * Deletes a record outside Dexie, like another storva window whose change
+ * notification has not reached this one yet: live queries keep showing it.
+ */
+export async function deleteRawRecord(
+  name: string,
+  storeName: string,
+  key: string,
+): Promise<void> {
+  const db = await requestToPromise(indexedDB.open(name));
+  try {
+    const transaction = db.transaction(storeName, "readwrite");
+    transaction.objectStore(storeName).delete(key);
+    await new Promise<void>((resolve, reject) => {
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
 export async function databaseExists(name: string): Promise<boolean> {
   const databases = await indexedDB.databases();
   return databases.some((info) => info.name === name);

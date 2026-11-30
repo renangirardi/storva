@@ -45,6 +45,31 @@
         }
       },
       "note": "Warden pass 1: developer chose to fix finding 2 (UpdateBanner boundary relies only on low-contrast border). Finding 1 (ADR 0003/0004 status text) fixed by orchestrator. Finding 3 (branch/commit): developer accepted as-is; commit directly to main with a Conventional Commit message once the feature is done."
+    },
+    {
+      "slug": "exercise-management",
+      "brief": "docs/features/exercise-management.md",
+      "status": "done",
+      "forgedAt": "2026-11-30T00:00:00Z",
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden pass 1: developer chose to fix findings 3, 4, 5 and info 7, 8. Findings 1 (screen-reader spot check) and 2 (manual Lighthouse) accepted as pending pre-ship verifications for /quest-ship. Finding 6 (-0 normalisation) deferred to workout-session / data-export-import. Commit directly to main."
     }
   ],
   "deploys": []

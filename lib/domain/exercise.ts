@@ -1,0 +1,124 @@
+import { z } from "zod";
+
+// Ranges from the exercise-management Feature Brief (scope item 5). They live
+// in the schema, not only in the form, so a default write-back or an import
+// can never store a value the form would refuse.
+export const EXERCISE_NAME_MAX_LENGTH = 60;
+export const LOAD_MIN_KG = 0;
+export const LOAD_MAX_KG = 500;
+export const LOAD_STEP_KG = 0.25;
+export const REPS_MIN = 1;
+export const REPS_MAX = 100;
+export const DURATION_MIN_SEC = 1;
+export const DURATION_MAX_SEC = 4 * 60 * 60;
+export const REST_MIN_SEC = 0;
+export const REST_MAX_SEC = 30 * 60;
+
+export const EXERCISE_MESSAGES = {
+  nameRequired: "Enter a name.",
+  nameTooLong: `Name must be ${EXERCISE_NAME_MAX_LENGTH} characters or fewer.`,
+  nameTaken: "An exercise with this name already exists.",
+  loadRequired: "Enter a load in kg.",
+  loadNotANumber: "Load must be a number.",
+  loadRange: `Load must be between ${LOAD_MIN_KG} and ${LOAD_MAX_KG} kg.`,
+  loadStep: `Load must be in steps of ${LOAD_STEP_KG} kg.`,
+  repsRequired: "Enter the number of reps.",
+  repsRange: `Reps must be a whole number from ${REPS_MIN} to ${REPS_MAX}.`,
+  durationRequired: "Enter a duration.",
+  durationRange: "Duration must be between 0:01 and 4:00:00.",
+  restRequired: "Enter a rest time in seconds.",
+  restNotWhole: "Rest must be a whole number of seconds.",
+  restRange: `Rest must be between ${REST_MIN_SEC} and ${REST_MAX_SEC} seconds.`,
+  // Duration only: rest is a single seconds field.
+  wholeMinutesSeconds: "Minutes and seconds must be whole numbers.",
+  secondsRange: "Seconds must be from 0 to 59.",
+} as const;
+
+/**
+ * Trims and collapses internal whitespace runs to one space. Every stored
+ * name has gone through this, so the length and uniqueness rules see the
+ * same text the list shows.
+ */
+export function normalizeExerciseName(name: string): string {
+  return name.trim().replace(/\s+/g, " ");
+}
+
+/** Counted in code points, so an emoji is one character, not two. */
+function characterCount(text: string): number {
+  return Array.from(text).length;
+}
+
+// Multiples of 0.25 are exact in binary floating point, so this has no
+// rounding false negatives for valid input (12.25, 0.75).
+function isLoadStep(kg: number): boolean {
+  return Number.isInteger(kg / LOAD_STEP_KG);
+}
+
+export const exerciseNameSchema = z
+  .string()
+  .transform(normalizeExerciseName)
+  .pipe(
+    z
+      .string()
+      .min(1, { error: EXERCISE_MESSAGES.nameRequired })
+      .refine((name) => characterCount(name) <= EXERCISE_NAME_MAX_LENGTH, {
+        error: EXERCISE_MESSAGES.nameTooLong,
+      }),
+  );
+
+export const loadMeasurementSchema = z.object({
+  kind: z.literal("load"),
+  defaultLoadKg: z
+    .number({ error: EXERCISE_MESSAGES.loadNotANumber })
+    .min(LOAD_MIN_KG, { error: EXERCISE_MESSAGES.loadRange })
+    .max(LOAD_MAX_KG, { error: EXERCISE_MESSAGES.loadRange })
+    .refine(isLoadStep, { error: EXERCISE_MESSAGES.loadStep }),
+  defaultReps: z
+    .number({ error: EXERCISE_MESSAGES.repsRange })
+    .int({ error: EXERCISE_MESSAGES.repsRange })
+    .min(REPS_MIN, { error: EXERCISE_MESSAGES.repsRange })
+    .max(REPS_MAX, { error: EXERCISE_MESSAGES.repsRange }),
+});
+
+export const durationMeasurementSchema = z.object({
+  kind: z.literal("duration"),
+  defaultDurationSec: z
+    .number({ error: EXERCISE_MESSAGES.durationRange })
+    .int({ error: EXERCISE_MESSAGES.wholeMinutesSeconds })
+    .min(DURATION_MIN_SEC, { error: EXERCISE_MESSAGES.durationRange })
+    .max(DURATION_MAX_SEC, { error: EXERCISE_MESSAGES.durationRange }),
+});
+
+export const measurementSchema = z.discriminatedUnion("kind", [
+  loadMeasurementSchema,
+  durationMeasurementSchema,
+]);
+
+export const defaultRestSecSchema = z
+  .number({ error: EXERCISE_MESSAGES.restNotWhole })
+  .int({ error: EXERCISE_MESSAGES.restNotWhole })
+  .min(REST_MIN_SEC, { error: EXERCISE_MESSAGES.restRange })
+  .max(REST_MAX_SEC, { error: EXERCISE_MESSAGES.restRange });
+
+/** The fields a user (or a write-back, or an import) supplies. */
+export const exerciseInputSchema = z.object({
+  name: exerciseNameSchema,
+  measurement: measurementSchema,
+  defaultRestSec: defaultRestSecSchema,
+});
+
+/**
+ * A stored exercise (architecture 4.3). Name uniqueness is not expressible
+ * here: it depends on the other records, so the repository checks it inside
+ * the write transaction.
+ */
+export const exerciseSchema = exerciseInputSchema.extend({
+  id: z.uuid(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});
+
+export type Exercise = z.infer<typeof exerciseSchema>;
+export type ExerciseInput = z.infer<typeof exerciseInputSchema>;
+export type Measurement = z.infer<typeof measurementSchema>;
+export type MeasurementKind = Measurement["kind"];
