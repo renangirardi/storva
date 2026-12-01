@@ -6,6 +6,7 @@ import { colors, spacing, typography } from "@/styles/tokens";
 const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
 
 const NAV_LINKS = [
+  { href: "/workouts", label: "Workouts" },
   { href: "/exercises", label: "Exercises" },
   { href: "/settings", label: "Settings" },
 ] as const;

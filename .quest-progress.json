@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-11-30T00:00:00Z",
+  "updatedAt": "2026-12-01T00:00:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -70,6 +70,31 @@
         }
       },
       "note": "Warden pass 1: developer chose to fix findings 3, 4, 5 and info 7, 8. Findings 1 (screen-reader spot check) and 2 (manual Lighthouse) accepted as pending pre-ship verifications for /quest-ship. Finding 6 (-0 normalisation) deferred to workout-session / data-export-import. Commit directly to main."
+    },
+    {
+      "slug": "workout-management",
+      "brief": "docs/features/workout-management.md",
+      "status": "done",
+      "forgedAt": "2026-11-30T00:00:00Z",
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden pass 1: developer chose to fix 1 (Move button accessible name keeps visible label first, WCAG 2.5.3; Brief criterion 7 wording updated by Herald), 3 (shared digits pattern), 4 (controls.ts comment), 5 (in-picker limit hint). Accepted as-is: 2 (helper-module file naming, logged as Guild proposal), 6 (duplicate names for multiple Missing exercise rows), 7 (delete sections rely on parent unmount; harmless)."
     }
   ],
   "deploys": []

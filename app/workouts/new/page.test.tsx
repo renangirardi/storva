@@ -1,0 +1,46 @@
+import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { withAppShell } from "@/testing/appShellContext";
+import { loadExercise, testDatabaseFactory } from "@/testing/exerciseFixtures";
+import { resetNavigation } from "@/testing/nextNavigation";
+import NewWorkoutPage, { metadata } from "./page";
+
+vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
+
+const databases = testDatabaseFactory("storva-new-workout-page-test");
+
+afterEach(async () => {
+  resetNavigation();
+  await databases.dispose();
+});
+
+describe("NewWorkoutPage", () => {
+  it("is titled New workout", () => {
+    render(withAppShell(<NewWorkoutPage />, { db: databases.open() }));
+
+    expect(
+      screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent),
+    ).toEqual(["New workout"]);
+    expect(metadata.title).toBe("New workout | storva");
+  });
+
+  it.each([
+    ["Home", "/"],
+    ["Back to workouts", "/workouts"],
+  ])("links to %s (criterion 1)", (name, href) => {
+    render(withAppShell(<NewWorkoutPage />, { db: databases.open() }));
+
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(href);
+  });
+
+  it("has no detectable accessibility violations (criterion 23)", async () => {
+    const db = databases.open();
+    await db.exercises.add(loadExercise("Bench press"));
+
+    const { container } = render(withAppShell(<NewWorkoutPage />, { db }));
+    await screen.findByRole("textbox", { name: "Name" });
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

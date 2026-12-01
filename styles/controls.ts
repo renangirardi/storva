@@ -1,8 +1,11 @@
 import type { CSSProperties } from "react";
 import { colors, radius, sizing, spacing, typography } from "./tokens";
 
-// Shared control styles, built only from tokens.ts values, so the exercise
-// screens and later features render buttons, links and inputs the same way.
+// Shared control styles, so the exercise screens and later features render
+// buttons, links and inputs the same way. Every colour, spacing, size, radius
+// and font value comes from tokens.ts. The one exception is
+// `visuallyHiddenStyle`: its 1px / -1px / 0 / clip values are the standard
+// screen-reader-only technique, not design values, so they have no token.
 
 const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
 const [smallFontSize, smallLineHeight] = typography.scale.sm;
@@ -103,4 +106,36 @@ export const alertBoxStyle: CSSProperties = {
   borderRadius: radius.control,
   backgroundColor: colors.danger,
   color: colors.text,
+};
+
+/**
+ * Text read by screen readers but not shown, e.g. the exercise name inside
+ * `Move <name> up` where the visible label is just `Move up`.
+ */
+export const visuallyHiddenStyle: CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  padding: 0,
+  margin: -1,
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+};
+
+/**
+ * Added on top of a button style when the button is `aria-disabled`: it stays
+ * focusable (so focus is not lost when it becomes unavailable under the
+ * finger or keyboard) but looks inactive.
+ */
+export const unavailableButtonStyle: CSSProperties = {
+  borderColor: colors.border,
+  color: colors.textMuted,
+  cursor: "not-allowed",
+};
+
+/** Long user-entered names wrap instead of overflowing a phone screen. */
+export const wrapTextStyle: CSSProperties = {
+  overflowWrap: "anywhere",
 };

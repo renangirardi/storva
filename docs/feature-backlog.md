@@ -23,7 +23,7 @@ Each entry: one to two sentences, tagged with a status.
   Create, edit, delete and list exercises. Each is either load-based
   (kg + reps) or duration-based (time), with global defaults (rest time
   plus load/reps or duration) that pre-fill every session using it.
-- **workout-management** — `planned`
+- **workout-management** — `done`
   Create, edit, delete and list workouts, each built from exercises in
   the exercise library.
 - **workout-session** — `planned`

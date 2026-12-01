@@ -273,6 +273,20 @@ describe("EditExerciseScreen", () => {
       expect(await db.exercises.get(bench.id)).toBeUndefined();
       expect(screen.queryByText("Exercise not found.")).toBeNull();
     });
+
+    it("leaves no Delete to tap again once the exercise is deleted", async () => {
+      // DeleteExerciseSection keeps its dialog open after a delete; the
+      // screen leaving is what stops a later tap from deleting twice.
+      const { user } = await renderEditing(loadExercise("Bench press"));
+      await user.click(screen.getByRole("button", { name: "Delete exercise" }));
+      await screen.findByRole("dialog");
+
+      await user.click(screen.getByRole("button", { name: "Delete" }));
+
+      await waitFor(() => expect(routerPush).toHaveBeenCalledTimes(1));
+      expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
   });
 
   describe("accessibility (criterion 21)", () => {

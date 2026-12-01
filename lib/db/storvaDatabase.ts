@@ -1,5 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { Exercise } from "@/lib/domain/exercise";
+import type { Workout } from "@/lib/domain/workout";
 
 export const DATABASE_NAME = "storva";
 
@@ -67,7 +68,7 @@ function installTimestampHooks<T extends StoredRecord>(
 
 export class StorvaDatabase extends Dexie {
   readonly exercises: Table<Exercise, string, Insertable<Exercise>>;
-  readonly workouts: Table<StoredRecord, string, Insertable<StoredRecord>>;
+  readonly workouts: Table<Workout, string, Insertable<Workout>>;
   readonly workoutSessions: Table<
     StoredRecord,
     string,

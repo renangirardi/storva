@@ -34,7 +34,15 @@ describe("HomePage", () => {
     ).toBe("/exercises");
   });
 
-  it("lists Exercises before Settings in the Main navigation (exercise-management criterion 1)", () => {
+  it("links to Workouts (workout-management criterion 1)", () => {
+    render(<HomePage />);
+
+    expect(
+      screen.getByRole("link", { name: "Workouts" }).getAttribute("href"),
+    ).toBe("/workouts");
+  });
+
+  it("lists Workouts, then Exercises, then Settings in the Main navigation (workout-management criterion 1)", () => {
     render(<HomePage />);
 
     const nav = screen.getByRole("navigation", { name: "Main" });
@@ -43,7 +51,7 @@ describe("HomePage", () => {
       within(nav)
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(["Exercises", "Settings"]);
+    ).toEqual(["Workouts", "Exercises", "Settings"]);
   });
 
   describe("persistence banner (criterion 17)", () => {

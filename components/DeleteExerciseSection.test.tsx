@@ -106,14 +106,19 @@ describe("DeleteExerciseSection", () => {
     });
 
     it("deletes once for a double tap on Delete", async () => {
-      const { user, onDeleted } = await renderSection();
+      const { user, db, bench, onDeleted } = await renderSection();
       await user.click(deleteButton());
       await screen.findByRole("dialog");
+      const confirm = screen.getByRole("button", { name: "Delete" });
 
-      await user.dblClick(screen.getByRole("button", { name: "Delete" }));
+      // Both taps land before the delete can finish, as in a real double tap.
+      // (user.dblClick let the first delete finish in between under load.)
+      fireEvent.click(confirm);
+      fireEvent.click(confirm);
 
       await waitFor(() => expect(onDeleted).toHaveBeenCalled());
       expect(onDeleted).toHaveBeenCalledTimes(1);
+      expect(await db.exercises.get(bench.id)).toBeUndefined();
     });
 
     it("starts no second check when Delete exercise is pressed while the confirmed delete runs", async () => {

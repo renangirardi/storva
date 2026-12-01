@@ -11,3 +11,4 @@ candidate features this directory expands on one at a time.
 Feature Briefs so far:
 - `pwa-offline-shell.md`
 - `exercise-management.md`
+- `workout-management.md`

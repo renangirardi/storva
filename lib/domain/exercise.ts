@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { createNameSchema } from "./createNameSchema";
+import { normalizeName } from "./normalizeName";
 
 // Ranges from the exercise-management Feature Brief (scope item 5). They live
 // in the schema, not only in the form, so a default write-back or an import
@@ -34,19 +36,8 @@ export const EXERCISE_MESSAGES = {
   secondsRange: "Seconds must be from 0 to 59.",
 } as const;
 
-/**
- * Trims and collapses internal whitespace runs to one space. Every stored
- * name has gone through this, so the length and uniqueness rules see the
- * same text the list shows.
- */
-export function normalizeExerciseName(name: string): string {
-  return name.trim().replace(/\s+/g, " ");
-}
-
-/** Counted in code points, so an emoji is one character, not two. */
-function characterCount(text: string): number {
-  return Array.from(text).length;
-}
+/** The same normalisation workout names use. */
+export const normalizeExerciseName = normalizeName;
 
 // Multiples of 0.25 are exact in binary floating point, so this has no
 // rounding false negatives for valid input (12.25, 0.75).
@@ -54,17 +45,11 @@ function isLoadStep(kg: number): boolean {
   return Number.isInteger(kg / LOAD_STEP_KG);
 }
 
-export const exerciseNameSchema = z
-  .string()
-  .transform(normalizeExerciseName)
-  .pipe(
-    z
-      .string()
-      .min(1, { error: EXERCISE_MESSAGES.nameRequired })
-      .refine((name) => characterCount(name) <= EXERCISE_NAME_MAX_LENGTH, {
-        error: EXERCISE_MESSAGES.nameTooLong,
-      }),
-  );
+export const exerciseNameSchema = createNameSchema({
+  maxLength: EXERCISE_NAME_MAX_LENGTH,
+  requiredMessage: EXERCISE_MESSAGES.nameRequired,
+  tooLongMessage: EXERCISE_MESSAGES.nameTooLong,
+});
 
 export const loadMeasurementSchema = z.object({
   kind: z.literal("load"),

@@ -1,0 +1,86 @@
+"use client";
+
+import Link from "next/link";
+import { useAppShell } from "@/hooks/useAppShell";
+import { useExerciseList } from "@/hooks/useExerciseList";
+import { useWorkoutList } from "@/hooks/useWorkoutList";
+import { formatWorkoutSummary } from "@/lib/domain/formatWorkoutSummary";
+import { indexExercisesById } from "@/lib/domain/resolveWorkoutItems";
+import { hintTextStyle, wrapTextStyle } from "@/styles/controls";
+import { colors, radius, sizing, spacing } from "@/styles/tokens";
+
+export function workoutEditHref(id: string): string {
+  return `/workouts/edit?id=${encodeURIComponent(id)}`;
+}
+
+/**
+ * The workouts, A-Z. Updates live, including when an exercise a workout uses
+ * is renamed.
+ */
+export default function WorkoutList() {
+  const { db } = useAppShell();
+  const workouts = useWorkoutList(db);
+  const exercises = useExerciseList(db);
+
+  if (workouts.status === "failed" || exercises.status === "failed") {
+    return (
+      <p role="alert" style={{ margin: 0 }}>
+        {"Couldn't load your workouts. Reload storva to try again."}
+      </p>
+    );
+  }
+  if (workouts.status === "loading" || exercises.status === "loading") {
+    return (
+      <p role="status" style={{ margin: 0, color: colors.textMuted }}>
+        Loading...
+      </p>
+    );
+  }
+  if (workouts.value.length === 0) {
+    return <p style={{ margin: 0 }}>No workouts yet.</p>;
+  }
+
+  const exercisesById = indexExercisesById(exercises.value);
+
+  return (
+    <ul
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: spacing.sm,
+        margin: 0,
+        padding: 0,
+        listStyle: "none",
+      }}
+    >
+      {workouts.value.map((workout) => (
+        <li key={workout.id}>
+          <Link
+            href={workoutEditHref(workout.id)}
+            style={{
+              display: "block",
+              minHeight: sizing.touchTarget,
+              padding: spacing.sm,
+              boxSizing: "border-box",
+              borderRadius: radius.surface,
+              backgroundColor: colors.surface,
+              color: colors.text,
+              textDecoration: "none",
+            }}
+          >
+            <span
+              style={{ ...wrapTextStyle, display: "block", fontWeight: 600 }}
+            >
+              {workout.name}
+            </span>
+            <span
+              style={{ ...hintTextStyle, ...wrapTextStyle, display: "block" }}
+            >
+              {formatWorkoutSummary(workout.items, exercisesById)}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

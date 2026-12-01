@@ -1,0 +1,175 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
+import { withAppShell } from "@/testing/appShellContext";
+import {
+  durationExercise,
+  loadExercise,
+  testDatabaseFactory,
+} from "@/testing/exerciseFixtures";
+import { storedWorkout } from "@/testing/workoutFixtures";
+import WorkoutList from "./WorkoutList";
+
+const databases = testDatabaseFactory("storva-workout-list-test");
+
+afterEach(async () => {
+  vi.restoreAllMocks();
+  await databases.dispose();
+});
+
+async function seeded() {
+  const db = databases.open();
+  const bench = loadExercise("Bench press");
+  const squat = loadExercise("Squat");
+  const running = durationExercise("Running");
+  await db.exercises.bulkAdd([bench, squat, running]);
+  return { db, bench, squat, running };
+}
+
+async function rows() {
+  const list = await screen.findByRole("list");
+  return within(list)
+    .getAllByRole("link")
+    .map((link) => [
+      link.querySelectorAll("span")[0].textContent,
+      link.querySelectorAll("span")[1].textContent,
+    ]);
+}
+
+describe("WorkoutList", () => {
+  it("says No workouts yet. with no workouts (criterion 2)", async () => {
+    const { db } = await seeded();
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    expect(await screen.findByText("No workouts yet.")).toBeTruthy();
+  });
+
+  it("sorts A-Z and summarises each workout in order (criterion 3)", async () => {
+    const { db, bench, squat, running } = await seeded();
+    await db.workouts.bulkAdd([
+      storedWorkout("push day", [bench.id, squat.id, running.id]),
+      storedWorkout("Legs", [squat.id]),
+      storedWorkout("Full body", [running.id, bench.id], {
+        plannedSets: [7, 9],
+      }),
+    ]);
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    expect(await rows()).toEqual([
+      ["Full body", "2 exercises · Running, Bench press"],
+      ["Legs", "1 exercise · Squat"],
+      ["push day", "3 exercises · Bench press, Squat, Running"],
+    ]);
+  });
+
+  it("links each row to its edit screen (criterion 3)", async () => {
+    const { db, bench } = await seeded();
+    const legs = storedWorkout("Legs", [bench.id]);
+    await db.workouts.add(legs);
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    expect(
+      (await screen.findByRole("link", { name: /^Legs/ })).getAttribute("href"),
+    ).toBe(`/workouts/edit?id=${legs.id}`);
+  });
+
+  it("follows an exercise rename with no reload (criterion 4)", async () => {
+    const { db, bench, squat } = await seeded();
+    await db.workouts.add(storedWorkout("Legs", [squat.id, bench.id]));
+    render(withAppShell(<WorkoutList />, { db }));
+    await screen.findByText("2 exercises · Squat, Bench press");
+
+    await db.exercises.update(squat.id, { name: "Back squat" });
+
+    expect(
+      await screen.findByText("2 exercises · Back squat, Bench press"),
+    ).toBeTruthy();
+  });
+
+  it("shows Missing exercise for a deleted exercise (criterion 20)", async () => {
+    const { db, bench } = await seeded();
+    await db.workouts.add(
+      storedWorkout("Legs", [bench.id, "00000000-0000-4000-8000-0000000000ff"]),
+    );
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    expect(
+      await screen.findByText("2 exercises · Bench press, Missing exercise"),
+    ).toBeTruthy();
+  });
+
+  it("drops a row deleted elsewhere", async () => {
+    const { db, bench } = await seeded();
+    const legs = storedWorkout("Legs", [bench.id]);
+    await db.workouts.add(legs);
+    render(withAppShell(<WorkoutList />, { db }));
+    await screen.findByRole("link", { name: /^Legs/ });
+
+    await db.workouts.delete(legs.id);
+
+    expect(await screen.findByText("No workouts yet.")).toBeTruthy();
+  });
+
+  it("shows a workout renamed elsewhere, re-sorted", async () => {
+    const { db, bench } = await seeded();
+    const legs = storedWorkout("Legs", [bench.id]);
+    await db.workouts.bulkAdd([legs, storedWorkout("Push day", [bench.id])]);
+    render(withAppShell(<WorkoutList />, { db }));
+    await screen.findByRole("link", { name: /^Legs/ });
+
+    await db.workouts.update(legs.id, { name: "Upper body" });
+
+    await waitFor(async () =>
+      expect((await rows()).map(([name]) => name)).toEqual([
+        "Push day",
+        "Upper body",
+      ]),
+    );
+  });
+
+  it("shows a workout name with markup as plain text", async () => {
+    const { db, bench } = await seeded();
+    await db.workouts.add(storedWorkout("<b>Legs</b>", [bench.id]));
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    const link = await screen.findByRole("link", { name: /Legs/ });
+    expect(link.querySelector("b")).toBeNull();
+    expect(link.textContent).toContain("<b>Legs</b>");
+  });
+
+  it("says Loading... before the database is open", () => {
+    render(withAppShell(<WorkoutList />));
+
+    expect(screen.getByRole("status").textContent).toBe("Loading...");
+  });
+
+  it("shows the load failure message when the query fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const db = databases.open();
+    // Storage failing underneath (IndexedDB is the external boundary here).
+    vi.spyOn(db.workouts, "toArray").mockRejectedValue(
+      new Error("Read failed"),
+    );
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Couldn't load your workouts. Reload storva to try again.",
+    );
+  });
+
+  it("has no detectable accessibility violations (criterion 23)", async () => {
+    const { db, bench } = await seeded();
+    await db.workouts.add(storedWorkout("Legs", [bench.id]));
+
+    const { container } = render(withAppShell(<WorkoutList />, { db }));
+    await screen.findByRole("list");
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

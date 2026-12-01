@@ -490,6 +490,23 @@ if section 6 prescribes a different shape. -->
 - **Generalization test**: Yes. Any Quest with search, name normalisation or
   proper nouns.
 
+## Proposal: Default accessible pattern for reordering a list on touch devices
+- **Guild**: UX/Frontend (accessibility baseline, forms)
+- **Logged by**: Herald, `/quest-forge workout-management` (storva)
+- **Gap**: No Guild says how a user reorders items in a list. Drag and drop
+  is the common default, but it needs a library or custom touch handling and
+  a separate keyboard/screen-reader fallback, so each Quest decides by
+  judgment.
+- **Proposed rule**: Reordering defaults to per-row `Move up` / `Move down`
+  native buttons (accessible names include the item, touch-target sized,
+  disabled at the ends). Focus stays on the moved item's button, and a
+  polite live region announces the new position. Drag and drop is an
+  optional enhancement, never the only way.
+- **Evidence**: storva `docs/features/workout-management.md`, Scope item 4,
+  Acceptance criterion 7, Open question 4.
+- **Generalization test**: Yes. Any Quest with a user-ordered list
+  (playlists, steps, priorities, exercises in a workout).
+
 ## Third addendum to "On-device persistence standard for offline / no-backend web-apps"
 - **Logged by**: Warden, `/quest-forge exercise-management` (storva)
 - **Gap**: The database guard handles `versionchange` but not Dexie's
@@ -498,3 +515,94 @@ if section 6 prescribes a different shape. -->
 - **Proposed rule**: The guard also subscribes to `db.on("close")` and moves
   to a blocked or failed state with a log line.
 - **Generalization test**: Yes. Any offline Dexie Quest.
+
+## Addendum to "Default accessible pattern for reordering a list on touch devices": controls that become unavailable while focused
+- **Logged by**: Artificer, `/quest-forge workout-management` (storva)
+- **Guild**: UX/Frontend, accessibility baseline
+- **Gap**: The proposal says the move buttons are "disabled at the ends",
+  and focus "stays on the moved item's button". With the native `disabled`
+  attribute those two conflict: the tap that takes a row to the top
+  disables the focused `Move up`, and the browser drops focus to `<body>`.
+  The same happens to a `−` / `+` stepper reaching its bound, a picker row
+  that becomes `Added`, and an `Add` button that hits a limit while a
+  dialog returns focus to it.
+- **Proposed rule**: A control that can become unavailable as a result of
+  its own activation (or while focus is returning to it) uses
+  `aria-disabled="true"` plus a guard in its handler and a muted style,
+  not `disabled`. It stays focusable and is announced as unavailable.
+  Native `disabled` stays the default for everything else (for example a
+  `Save` button while a write runs).
+- **Evidence**: storva `components/WorkoutItemRow.tsx`,
+  `components/SetsStepper.tsx`, `components/ExercisePicker.tsx`,
+  `components/WorkoutForm.tsx` (`Add exercise`), `styles/controls.ts`
+  (`unavailableButtonStyle`).
+- **Generalization test**: Yes. Any Quest with reorder buttons, steppers,
+  multi-select pickers or capped lists.
+
+## Waiting before asserting that something is absent
+- **Logged by**: Sentinel, `/quest-forge workout-management` (storva)
+- **Guild**: Testing/QA, "What makes a test good enough"
+- **Gap**: The Guild requires deterministic tests but says nothing about
+  asserting that something is absent after an async update. A fixed sleep
+  followed by "not shown" passes whether or not the update ever ran.
+- **Proposed rule**: Wait for a positive signal that the async work finished
+  before asserting absence (seed data before mount and wait for the ready
+  state, or assert at the hook/function level). Never use a fixed sleep.
+- **Evidence**: storva `components/EditWorkoutScreen.test.tsx` ("shows no
+  note for an in-progress session of another workout", 50 ms sleep) versus
+  `hooks/useWorkoutInProgress.test.ts`.
+- **Generalization test**: Yes. Any Quest whose UI renders asynchronous state.
+
+## Testing controls that use `aria-disabled` to keep focus
+- **Logged by**: Sentinel, `/quest-forge workout-management` (storva)
+- **Guild**: UX/Frontend, with Testing/QA
+- **Gap**: Controls that use `aria-disabled` instead of `disabled` (to keep
+  focus) have a two-part contract nothing requires testing.
+- **Proposed rule**: For each such control, a test asserts that focus stays
+  on it when it becomes unavailable, and that activating it while
+  unavailable does nothing.
+- **Evidence**: storva `components/WorkoutForm.test.tsx` focus/limit tests.
+- **Generalization test**: Probably. Any web-app Quest with steppers,
+  reordering or capped lists.
+
+## Focusable unavailable control pattern (`aria-disabled`)
+- **Logged by**: Warden, `/quest-forge workout-management` (storva)
+- **Guild**: UX/Frontend, accessibility baseline
+- **Gap**: The baseline says nothing on `disabled` vs `aria-disabled`.
+- **Proposed rule**: A control that can become unavailable while focused
+  (steppers, reorder buttons, multi-add pickers) uses `aria-disabled` with a
+  no-op handler, a shared "unavailable" style, `aria-describedby` when the
+  reason isn't obvious, and a test for both the no-op and focus retention.
+  Everything else keeps native `disabled`.
+- **Evidence**: storva `workout-management`, used in 4 places.
+- **Generalization test**: Yes. Any Quest with steppers or reorderable lists.
+
+## Context-extended accessible names keep the visible label together
+- **Logged by**: Warden, `/quest-forge workout-management` (storva)
+- **Guild**: UX/Frontend, accessibility baseline (WCAG 2.5.3 Label in Name)
+- **Proposed rule**: When hidden text adds context to a button's name, put it
+  after the visible label (`Move up, Bench press`), never in the middle.
+  Feature Briefs give names in that form.
+- **Evidence**: storva `components/WorkoutItemRow.tsx` (`Move Bench press up`
+  vs visible `Move up`).
+- **Generalization test**: Yes. Any list with per-row actions.
+
+## Naming a module of related helpers
+- **Logged by**: Warden, `/quest-forge workout-management` (storva)
+- **Guild**: Code Style, Naming
+- **Gap**: "Match the primary export" doesn't fit files that group helpers on
+  one theme (storva `exerciseDeleteBlockers.ts`, `workoutDeleteBlockers.ts`,
+  `workoutFormItems.ts`).
+- **Proposed rule**: Either one export per file, or allow a named theme file
+  whose name says what it holds. Pick one.
+- **Generalization test**: Yes.
+
+## Addendum to "Context-extended accessible names keep the visible label together"
+- **Logged by**: Warden, `/quest-forge workout-management` re-review (storva)
+- **Evidence**: A visually hidden span (`position: absolute`) is treated as a
+  block-level child in accessible-name computation, which inserts a word
+  boundary. Hidden text that starts with punctuation then yields names like
+  `Move up , A`. Hidden text starting with a space is unaffected.
+- **Proposed rule**: Hidden context text never starts with punctuation; use
+  `aria-label` (starting with the visible text) when the context needs a
+  separator such as a comma.

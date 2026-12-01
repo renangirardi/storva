@@ -1,5 +1,5 @@
 import type { Exercise } from "./exercise";
-import { exerciseNameKey } from "./exerciseNameKey";
+import { isNameTaken } from "./isNameTaken";
 
 /**
  * `excludeId` is the exercise being edited, so renaming `Bench press` to
@@ -10,9 +10,5 @@ export function isExerciseNameTaken(
   name: string,
   excludeId?: string,
 ): boolean {
-  const key = exerciseNameKey(name);
-  return exercises.some(
-    (exercise) =>
-      exercise.id !== excludeId && exerciseNameKey(exercise.name) === key,
-  );
+  return isNameTaken(exercises, name, excludeId);
 }
