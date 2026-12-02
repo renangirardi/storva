@@ -239,10 +239,10 @@ of truth for what a valid record is.
 
 - `id`, `name`, `createdAt`, `updatedAt`
 - `items`: an **ordered array embedded in the workout record**. Each item
-  is `{ id, exerciseId }`.
+  is `{ id, exerciseId, plannedSets }` (`plannedSets` added by
+  `workout-management`).
 - Items have their own `id`, so per-item data can be added later without
-  restructuring. Examples: a target set count, a note, or allowing the
-  same exercise twice.
+  restructuring. Examples: a note, or allowing the same exercise twice.
 - Embedding keeps a workout edit atomic and keeps the export shape
   simple. Workouts are small, so a separate join store would add nothing.
 
@@ -254,19 +254,25 @@ of truth for what a valid record is.
   the deletion of its workout.
 - `workoutName` is a **snapshot** taken when the session starts.
 - `exercises`: an ordered array. Each entry is
-  `{ exerciseId, exerciseName (snapshot), measurementKind (snapshot), restSec, done, sets[] }`.
-- Each set is a discriminated union matching the exercise kind:
-  - `{ kind: "load", loadKg, reps, done }`
-  - `{ kind: "duration", durationSec, done }`
+  `{ exerciseId, exerciseName (snapshot), measurementKind (snapshot), restSec, plannedSets (snapshot), done, sets[] }`.
+- Each set is a discriminated union matching the exercise kind, with its
+  own UUID, so an edit still lands on the right set after another window
+  added or removed sets:
+  - `{ id, kind: "load", loadKg, reps, done }`
+  - `{ id, kind: "duration", durationSec, done }`
 - Index: `exerciseIds` (multiEntry) and `startedAt`. Cheap now, and they
   let per-exercise history queries ("last time I did bench press", or
   charts later) avoid scanning every session.
 - **Snapshots are deliberate.** History shows "what was actually done"
   (Brief, Review) even if the exercise or workout is later renamed,
   edited or deleted.
-- **The in-progress session is persisted on every change**, not held only
+- **The in-progress session is persisted as it is edited**, not held only
   in memory. Android Chrome can discard a backgrounded tab mid-workout,
-  and losing a half-finished session would break the core loop.
+  and losing a half-finished session would break the core loop. Actions
+  (done marks, adding and removing sets) are written at once. A typed
+  value is written when its field loses focus, before any action, on
+  `Finish`, when the app goes to the background and when the screen is
+  left, not on each keystroke (`workout-session` scope item 7).
 
 **`meta`** (key-value, device-local)
 
@@ -281,8 +287,9 @@ history and defaults out of sync:
 
 1. Mark the session `finished`.
 2. Compute the new defaults with a pure function
-   `computeUpdatedDefaults(exercise, sessionExerciseEntries)` in
-   `/lib/domain`.
+   `computeUpdatedDefaults(exercise, entry)` in `/lib/domain`, once per
+   session entry. An exercise appears at most once in a workout, and so in
+   a session.
 3. Write the new defaults to the exercises.
 
 ### 4.4 Persistent storage (`navigator.storage.persist()`)
@@ -382,7 +389,7 @@ Brief.
 - Both adapters live in `/lib/platform`, behind small interfaces, so the
   timer logic can be tested with fakes.
 
-**[REVISIT: rest-timer / workout-session]** Two open questions:
+**[REVISIT: rest-timer]** Two open questions:
 
 - Whether a running timer should survive an app reload or tab discard.
   Persisting `endsAt` on the in-progress session would allow it, and the
@@ -496,17 +503,18 @@ None are written now, because nothing has been confirmed yet.
 |---|---|---|
 | Static routes + precached RSC payloads (section 2.1) | **pwa-offline-shell** | Offline App Router client navigation is the riskiest assumption. Fallback: single-route shell (only `/app` changes) |
 | Serwist + its Next.js build integration (section 2.1) | **pwa-offline-shell** | Depends on the Next.js major version at scaffold. May force `next build --webpack` |
-| No automatic `skipWaiting`, update prompt hidden during sessions (section 2.1) | **pwa-offline-shell**, **workout-session** | The exact update UX is a product call |
 | Measurement as a two-variant discriminated union (section 4.3) | **exercise-management** | A forged Brief may want mixed measurements (for example weighted carries: load + duration) or reps-only. The union is extensible, but a *combined* kind would need a new variant plus a migration |
-| Workout items embedded, `{ id, exerciseId }` only, no set count (section 4.3) | **workout-management**, **workout-session** | The Brief never says how many sets a session starts with. Target set count is likely to become a per-item field (an additive change) |
-| Same exercise twice in a workout (allowed by the model) | **workout-management**, **workout-session** | If allowed, default write-back must aggregate across occurrences. `computeUpdatedDefaults` takes all entries for an exercise to keep that open |
-| Deleting an exercise that workouts still reference (behaviour open) | **exercise-management**, **workout-management** | Block deletion, remove it from workouts, or soft-delete. History is unaffected either way (snapshots). Soft-delete would add an `archivedAt` field |
-| Default write-back rule (section 4.3) | **workout-session** | Brief Open question 1 (independent highest reps vs reps of the heaviest set), and whether sets not marked done count. Isolated in one pure function so either answer stays local |
-| Single in-progress session, persisted on every change (section 4.3) | **workout-session** | Whether more than one concurrent session or "resume vs discard" flows are needed |
 | Timer state not persisted across reload (section 5) | **rest-timer** | Persisting `endsAt` is an additive optional field if wanted |
 | Export includes the in-progress session; reminder thresholds 14/3 days (sections 4.4, 4.5) | **data-export-import** | Product details |
 | History stored as embedded sets inside sessions, with an `exerciseIds` index (section 4.3) | **workout-history** (and the out-of-v1 charts) | Embedded sets are right for display and atomic writes. Heavy cross-session analytics might later want a derived per-set store, which can be built from existing data without changing the source shape |
 | No Vercel Analytics (D4) | Any later need for usage metrics | Would need an offline-safe, same-origin-only design first |
+
+Resolved and removed from this table: the update UX (`pwa-offline-shell`);
+the set count per workout item, and one occurrence of an exercise per workout
+(`workout-management`); deleting a referenced exercise, which is blocked
+(`exercise-management`, `workout-management`); the default write-back rule,
+and one session in progress with resume, discard and expiry
+(`workout-session`).
 
 When a `/quest-forge` invocation hits one of these tensions, it routes the
 change back through the same Checkpoint channel as any other architecture

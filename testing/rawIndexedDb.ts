@@ -1,3 +1,5 @@
+import { vi } from "vitest";
+
 /**
  * Plain IndexedDB helpers that bypass Dexie, for tests that need a database
  * Dexie did not create (for example one written by a newer schema version)
@@ -171,3 +173,79 @@ export const NEWER_SCHEMA_STORES: RawStoreSeed[] = [
 
 /** Dexie `version(2)` is native IndexedDB version 20. */
 export const NEWER_NATIVE_VERSION = 20;
+
+const heldStores = new Set<() => Promise<void>>();
+
+/** Call in `afterEach`: a test that failed before `release` would hang. */
+export async function releaseHeldStores(): Promise<void> {
+  await Promise.all([...heldStores].map((release) => release()));
+}
+
+/**
+ * Holds a readwrite transaction on one store, like another window in the
+ * middle of a long write: every later transaction on it waits for `release`.
+ */
+export async function holdStore(
+  name: string,
+  storeName: string,
+): Promise<{ release: () => Promise<void> }> {
+  const db = await requestToPromise(indexedDB.open(name));
+  const transaction = db.transaction(storeName, "readwrite");
+  const store = transaction.objectStore(storeName);
+  let held = true;
+  const done = new Promise<void>((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+  });
+  // A transaction stays open while it has requests.
+  function keepOpen() {
+    if (held) {
+      store.count().onsuccess = keepOpen;
+    }
+  }
+  await new Promise<void>((resolve) => {
+    store.count().onsuccess = () => {
+      resolve();
+      keepOpen();
+    };
+  });
+  async function release() {
+    heldStores.delete(release);
+    held = false;
+    await done;
+    db.close();
+  }
+  heldStores.add(release);
+  return { release };
+}
+
+type StoreMethod = "put" | "delete" | "get" | "openCursor";
+
+/**
+ * Makes one `IDBObjectStore` method of one store throw while `fails` says so,
+ * and counts the calls and failures. Undo with `vi.restoreAllMocks()`.
+ */
+export function spyOnStore(
+  storeName: string,
+  method: StoreMethod,
+  fails: (value: never) => boolean = () => false,
+): { calls: number; failures: number } {
+  const counts = { calls: 0, failures: 0 };
+  const original = IDBObjectStore.prototype[method] as (
+    ...args: unknown[]
+  ) => unknown;
+  function replacement(this: IDBObjectStore, ...args: unknown[]): unknown {
+    if (this.name === storeName) {
+      counts.calls += 1;
+      if (fails(args[0] as never)) {
+        counts.failures += 1;
+        throw new DOMException("Injected failure", "QuotaExceededError");
+      }
+    }
+    return original.apply(this, args);
+  }
+  vi.spyOn(IDBObjectStore.prototype, method).mockImplementation(
+    replacement as never,
+  );
+  return counts;
+}

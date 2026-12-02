@@ -12,3 +12,4 @@ Feature Briefs so far:
 - `pwa-offline-shell.md`
 - `exercise-management.md`
 - `workout-management.md`
+- `workout-session.md`

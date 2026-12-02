@@ -359,8 +359,11 @@ rather than on the device.
 - **Editing during a workout in progress.** Editing an exercise that the
   in-progress session uses is allowed. The session keeps its own copied
   values and name snapshot. When that workout is finished, write-back
-  overwrites the edited defaults (load, reps or duration, and rest),
-  which is the Quest Brief's rule; the edited name is kept.
+  compares with the edited (current) defaults: load, reps and duration
+  follow `workout-session`'s up-only rule, rest takes the value used, and
+  the edited name is kept. *(Amended during `/quest-forge workout-session`,
+  at Sentinel's Checkpoint, by the developer's decision. It previously said
+  write-back overwrites the edited defaults.)*
 - **Two storva windows.** An exercise deleted in one window disappears from
   the other window's list. If the other window has its edit form open,
   `Save` there writes nothing and shows `Exercise not found.` A duplicate

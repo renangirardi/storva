@@ -26,11 +26,11 @@ Each entry: one to two sentences, tagged with a status.
 - **workout-management** — `done`
   Create, edit, delete and list workouts, each built from exercises in
   the exercise library.
-- **workout-session** — `planned`
+- **workout-session** — `done`
   Start a workout and work through it set by set, adjusting load/reps or
   duration per set and rest time per exercise. On finishing, each
-  exercise's defaults become the session's highest load and reps, or
-  its longest duration, plus the rest time used.
+  exercise's defaults move up (never down) to the heaviest done set with
+  its reps, or the longest done duration, and take the rest time used.
 - **rest-timer** — `planned`
   A countdown for rest intervals, pre-filled from the exercise's rest
   time, that beeps (no vibration) when it ends and keeps the screen awake
@@ -42,3 +42,5 @@ Each entry: one to two sentences, tagged with a status.
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data
   survives a wipe or a move to a new device.
+  Note (deferred from `workout-session`): a malformed exercise record
+  blocks finishing or expiring a session that uses it; handle it here.

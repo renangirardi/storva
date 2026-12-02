@@ -3,9 +3,16 @@ import userEvent from "@testing-library/user-event";
 import { useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { dangerButtonStyle, primaryButtonStyle } from "@/styles/controls";
 import ConfirmDialog from "./ConfirmDialog";
 
 const MESSAGE = 'Delete "Squat"? This can\'t be undone.';
+
+/** `#2563eb` as the `rgb(...)` text the DOM reports for an inline style. */
+function toRgb(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${r}, ${g}, ${b})`;
+}
 
 /** A trigger button plus the dialog, wired the way a screen uses it. */
 function Harness({
@@ -138,6 +145,35 @@ describe("ConfirmDialog", () => {
     await openDialog();
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  describe("confirmTone (workout-session: Finish destroys nothing)", () => {
+    function confirmColour(tone?: "danger" | "primary"): string {
+      render(
+        <ConfirmDialog
+          open
+          message="Finish this workout?"
+          confirmLabel="Finish"
+          confirmTone={tone}
+          onConfirm={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+      return screen.getByRole("button", { name: "Finish" }).style
+        .backgroundColor;
+    }
+
+    it("uses the danger colour by default", () => {
+      expect(confirmColour()).toBe(
+        toRgb(String(dangerButtonStyle.backgroundColor)),
+      );
+    });
+
+    it("uses the primary colour for a primary confirmation", () => {
+      expect(confirmColour("primary")).toBe(
+        toRgb(String(primaryButtonStyle.backgroundColor)),
+      );
+    });
   });
 
   describe("in a browser with native modal dialogs", () => {

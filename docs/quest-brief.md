@@ -41,12 +41,22 @@ the whole loop of a gym session:
   changed during the session. A rest timer beeps when the interval ends
   and keeps the screen awake while it runs.
 - **Learn from the last session.** When a workout is finished, each
-  exercise's defaults are updated from what was actually done in that
-  session:
-  - **load-based exercises**: the highest load and the highest reps
-    across the sets;
-  - **duration-based exercises**: the longest duration across the sets;
+  exercise's defaults are updated from the sets marked done in that
+  session. Load, reps and duration only ever go up:
+  - **load-based exercises**: the session result is the heaviest done
+    set, with its own reps (if several done sets share that load, the
+    highest reps among them). A heavier load than the current default
+    replaces both load and reps. An equal load keeps the load and takes
+    the higher of the two reps values. A lighter load changes nothing;
+  - **duration-based exercises**: the longer of the current default and
+    the longest done duration;
   - **rest time**: the value used in the session.
+
+  *Amended at the `workout-session` Herald Checkpoint (`/quest-forge
+  workout-session`) by the developer's decision. This replaces "the highest
+  load and the highest reps across the sets" and "the longest duration
+  across the sets". See `docs/features/workout-session.md`, Open questions
+  1 and 2.*
 - **Review.** Every finished session is saved to a history that shows
   what was actually done, set by set: load and reps, or duration.
 - **Keep.** All data stays on the device. The app asks the browser for
@@ -122,10 +132,15 @@ Brief.
    6. start a new session with the same workout and check that it opens
       pre-filled with:
       - 12 kg as the load-based exercise's default load;
-      - the highest reps from step 3 as its default reps;
-      - the longest duration from step 3 as the duration-based
-        exercise's default;
+      - the reps done in the 12 kg set from step 3 as its default reps;
+      - the longer of the duration-based exercise's previous default and
+        the longest duration from step 3 as its default;
       - the rest time changed in step 3;
+
+      *(Step 6 was amended at the `workout-session` Herald Checkpoint by
+      the developer's decision. It previously expected "the highest reps
+      from step 3" and "the longest duration from step 3". This assumes
+      every set in step 3 is marked done.)*
    7. export all data to a JSON file.
 3. Data survives restarts. Exercises, workouts and history entered in
    criterion 2 are still present after the app is closed and the phone is
@@ -161,8 +176,11 @@ Settled at Herald's Checkpoint and reflected above:
   are tracked per set.
 - Exercises are either load-based or duration-based.
 - Defaults live on the exercise globally and are updated when a workout
-  is finished: highest load, highest reps, longest duration, and the
-  rest time used.
+  is finished, from the sets marked done. Load and reps come from the
+  heaviest done set, duration from the longest, and they only ever go up.
+  Rest takes the value used. (Amended at the `workout-session` Herald
+  Checkpoint; originally "highest load, highest reps, longest duration,
+  and the rest time used".)
 - Import replaces all data after confirmation.
 - Load is in kilograms only.
 - The rest timer only has to work in the foreground.
@@ -174,9 +192,10 @@ Settled at Herald's Checkpoint and reflected above:
    10 kg x 10 reps, 10 kg x 10 reps and 12 kg x 8 reps, the new defaults
    become 12 kg and 10 reps, a combination never actually performed.
    The alternative is to take the reps from the heaviest set
-   (12 kg x 8). Criterion 2, step 6 assumes independent highest; the
-   `workout-session` Feature Brief should confirm or change this with
-   the developer.
+   (12 kg x 8). **Resolved** at the `workout-session` Herald Checkpoint:
+   the developer chose reps from the heaviest done set (12 kg x 8), with
+   defaults that only go up. Scope and criterion 2, step 6 were amended to
+   match.
 2. **Persistence grant (for Loremaster).** Chrome decides whether to
    grant persistent storage, and usually grants it to installed PWAs.
    Criterion 5 assumes it does on the developer's device. If Chrome

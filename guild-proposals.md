@@ -597,6 +597,59 @@ if section 6 prescribes a different shape. -->
   whose name says what it holds. Pick one.
 - **Generalization test**: Yes.
 
+## Proposal: Validation for auto-saved (no Save button) forms
+- **Guild**: Security ("input validation"), with UX/Frontend (forms)
+- **Logged by**: Herald, `/quest-forge workout-session` (storva)
+- **Gap**: The input-validation rule assumes a form that is submitted:
+  invalid input is rejected with a visible message instead of being saved.
+  It says nothing about forms that write every change as it is made, where
+  there is no submit to reject. Without a rule, an auto-saving screen either
+  stores invalid intermediate values (an empty field mid-typing) or silently
+  drops edits.
+- **Proposed rule**: On auto-saved forms, each field is validated on change
+  with the same schema a submit would use. An invalid value is shown with its
+  inline message but never persisted, so the stored record always holds the
+  last valid value (which is what a reload shows). Any "commit" action
+  (finish, publish, close) is refused while a field is invalid, and focus
+  moves to the first invalid field.
+- **Evidence**: storva `docs/features/workout-session.md`, Scope item 7,
+  Acceptance criteria 6 and 11, Open question 6.
+- **Generalization test**: Yes. Any Quest with an auto-saving editor (an
+  in-progress session, a draft, a settings screen without a Save button).
+
+## Fourth addendum to "On-device persistence standard for offline / no-backend web-apps"
+- **Logged by**: Herald, `/quest-forge workout-session` (storva)
+- **Gap**: The proposal validates data on write and import, but does not say
+  what to do when a stored record fails its schema on read. Throwing makes
+  one bad record block a whole screen with no way out.
+- **Proposed rule**: Distinguish a failed read from a record that fails its
+  schema. Never delete or repair such a record automatically. Show it
+  explicitly, offer a confirmed user-initiated discard by stored key, do not
+  let it hide valid records, and log it once per app run without its values.
+- **Evidence**: storva `docs/features/workout-session.md`, scope item 9a.
+- **Generalization test**: Yes. Any app that keeps user data on the device.
+
+## Proposal: Amending an approved Quest Brief from a Feature Brief Checkpoint
+- **Guild**: Product/Ideation ("Out of scope", real gap: amending a Quest
+  Brief after its Checkpoint approval), possibly Documentation (ADRs)
+- **Logged by**: Herald, `/quest-forge workout-session` (storva)
+- **Gap**: The Guild names this as an open gap to log "once a real Quest
+  hits it". storva hit it. At the `workout-session` Herald Checkpoint the
+  developer changed a vision-level rule (how defaults are written back) that
+  the approved Quest Brief states in Scope and in acceptance criterion 2,
+  step 6.
+- **Proposed rule**: A Quest Brief may be amended in place when the
+  developer decides the change at a human Checkpoint of a `/quest-forge`
+  run. The amended text carries an inline note naming that Checkpoint and
+  quoting the replaced wording. The resolved "Open questions" entry says
+  so. The backlog entry is updated in the same change. No ADR is needed
+  unless the change is architectural.
+- **Evidence**: storva `docs/quest-brief.md` (Scope, "Learn from the last
+  session"; criterion 2, step 6; Open questions), and
+  `docs/features/workout-session.md`, Open questions 1 and 2.
+- **Generalization test**: Yes. Any Quest where forging a feature
+  refines a rule the Quest Brief stated up front.
+
 ## Addendum to "Context-extended accessible names keep the visible label together"
 - **Logged by**: Warden, `/quest-forge workout-management` re-review (storva)
 - **Evidence**: A visually hidden span (`position: absolute`) is treated as a
@@ -606,3 +659,78 @@ if section 6 prescribes a different shape. -->
 - **Proposed rule**: Hidden context text never starts with punctuation; use
   `aria-label` (starting with the visible text) when the context needs a
   separator such as a comma.
+
+## Testing code that reads the clock or the local calendar
+- **Logged by**: Sentinel, `/quest-forge workout-session` (storva)
+- **Guild**: Testing/QA, "What makes a test good enough" (Deterministic)
+- **Gap**: The Guild bans real time but doesn't say how to control it.
+  Faking all timers breaks Testing Library, user-event and fake-indexeddb,
+  and tests that build instants from UTC strings silently depend on the
+  machine's time zone whenever the code reasons in local dates.
+- **Proposed rule**: Pure code takes `now` as a parameter. For code that
+  reads the clock itself, tests fake only `Date`
+  (`vi.useFakeTimers({ toFake: ["Date"] })`) and restore it in `afterEach`.
+  Local-calendar logic is tested with instants built from local components
+  and with `process.env.TZ` set per test (then restored) for time-zone and
+  DST cases.
+- **Evidence**: storva `testing/sessionFixtures.ts` (`setDeviceClock`,
+  `localTime`), `lib/domain/isSessionExpired.test.ts`.
+- **Generalization test**: Yes. Any Quest with "today", expiry, scheduling
+  or date display logic.
+
+## Second addendum to "Offline-capable web-app (PWA) structure on the default stack"
+- **Logged by**: Artificer, `/quest-forge workout-session` (storva)
+- **Evidence**: An offline check that only emulated offline on the page left
+  the server reachable by the service worker's own fetches, so it passed
+  without proving offline use. With the server stopped, a failed
+  `/manifest.webmanifest` request appeared.
+- **Proposed rule**: An offline check stops the server; page-level network
+  emulation alone does not count.
+- **Generalization test**: Yes. Any Quest with a service worker.
+
+## Simulating storage failures
+- **Logged by**: Sentinel, `/quest-forge workout-session` (storva)
+- **Guild**: Testing/QA, mocking boundaries
+- **Gap**: The Guild says to mock only true external boundaries, but not
+  where that boundary lies for a database wrapper.
+- **Proposed rule**: Fail the platform API (for example an `IDBObjectStore`
+  method), not the wrapper's method. Assert the stub was called, then read
+  the stored data after restoring it.
+- **Evidence**: storva `components/UnreadableSessionSections.test.tsx`
+  (criteria 24b and 24d).
+- **Generalization test**: Yes. Any Quest with a storage wrapper.
+
+## Addendum to the auto-saved-forms proposal: failed saves and record changes
+- **Logged by**: Warden, `/quest-forge workout-session` (storva)
+- **Guild**: UX/Frontend; Testing/QA
+- **Proposed rule**: A draft whose save failed survives blur and blocks
+  commit actions. Screen state is keyed by record id. The Feature Brief
+  states a policy for transiently valid values while typing. A write-failure
+  test also exercises blur and the commit action, not just the alert.
+- **Evidence**: storva `components/SessionScreen.tsx`: after a failed save,
+  blur dropped the typed value and Finish stored the old one; the tests
+  checked only the alert.
+- **Generalization test**: Yes. Any auto-saving screen.
+
+## Known defects and held resources in tests
+- **Logged by**: Sentinel, `/quest-forge workout-session` (storva)
+- **Guild**: Testing/QA
+- **Gap**: No rule for a defect found by QA and not yet fixed, or for tests
+  that hold a shared resource.
+- **Proposed rule**: Commit the defect as `it.fails` with a "known defect"
+  comment, after confirming it fails on the intended assertion. Release any
+  held lock or transaction in `afterEach`.
+- **Evidence**: storva `lib/db/createSessionEditor.test.ts` and
+  `testing/rawIndexedDb.ts`.
+- **Generalization test**: Yes. Any Quest with concurrent storage or async
+  queues.
+
+## Addendum to "Known defects and held resources in tests"
+- **Logged by**: Warden, `/quest-forge workout-session` (storva)
+- **Guild**: Testing/QA
+- **Proposed rule**: An `it.fails` test is committed only after the developer
+  explicitly accepts the defect, recorded outside the test. It asserts one
+  thing after a setup check, and no fixed timeout is its success condition.
+- **Evidence**: storva D1-D3 in `lib/db/createSessionEditor.test.ts` and
+  `components/SessionScreen.saving.test.tsx`.
+- **Generalization test**: Yes. Any Quest with known, unfixed defects.

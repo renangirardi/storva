@@ -73,7 +73,9 @@ describe("TextField", () => {
 
   it("marks the input invalid and links it to the error shown below it", () => {
     render(<ControlledField error="Enter a name." />);
-    const input = screen.getByRole("textbox", { name: "Name" });
+    const input = screen.getByRole<HTMLInputElement>("textbox", {
+      name: "Name",
+    });
 
     expect(input.getAttribute("aria-invalid")).toBe("true");
     const describedBy = input.getAttribute("aria-describedby") ?? "";
@@ -87,5 +89,25 @@ describe("TextField", () => {
     const { container } = render(<ControlledField error="Enter a name." />);
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("adds screen-reader context after the visible label (workout-session scope item 4)", () => {
+    render(<ControlledField label="Reps" labelContext="for set 2 of Squat" />);
+
+    const input = screen.getByRole<HTMLInputElement>("textbox", {
+      name: "Reps for set 2 of Squat",
+    });
+    expect(input.labels?.[0]?.firstChild?.textContent).toBe("Reps");
+  });
+
+  it("reports when the field loses focus", async () => {
+    const user = userEvent.setup();
+    const onBlur = vi.fn();
+    render(<ControlledField onBlur={onBlur} />);
+    await user.click(screen.getByRole("textbox"));
+
+    await user.tab();
+
+    expect(onBlur).toHaveBeenCalledTimes(1);
   });
 });

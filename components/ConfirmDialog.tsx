@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, type RefObject } from "react";
-import { dangerButtonStyle, secondaryButtonStyle } from "@/styles/controls";
+import {
+  dangerButtonStyle,
+  primaryButtonStyle,
+  secondaryButtonStyle,
+} from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
 
 export interface ConfirmDialogProps {
@@ -14,6 +18,8 @@ export interface ConfirmDialogProps {
   busy?: boolean;
   /** Focused again whenever the dialog closes. */
   returnFocusRef?: RefObject<HTMLElement | null>;
+  /** `primary` for a confirmation that destroys nothing (`Finish`). */
+  confirmTone?: "danger" | "primary";
 }
 
 /**
@@ -29,6 +35,7 @@ export default function ConfirmDialog({
   onCancel,
   busy = false,
   returnFocusRef,
+  confirmTone = "danger",
 }: ConfirmDialogProps) {
   const messageId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -97,7 +104,9 @@ export default function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={busy}
-          style={dangerButtonStyle}
+          style={
+            confirmTone === "primary" ? primaryButtonStyle : dangerButtonStyle
+          }
         >
           {confirmLabel}
         </button>

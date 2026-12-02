@@ -5,6 +5,7 @@ import { AppShellContext, type AppShellValue } from "@/hooks/useAppShell";
 import { useDatabaseGuard } from "@/hooks/useDatabaseGuard";
 import { useServiceWorkerUpdate } from "@/hooks/useServiceWorkerUpdate";
 import { useSessionActivity } from "@/hooks/useSessionActivity";
+import { useSessionExpiryCheck } from "@/hooks/useSessionExpiryCheck";
 import { useStoragePersistence } from "@/hooks/useStoragePersistence";
 import { spacing } from "@/styles/tokens";
 import DatabaseBlockedMessage from "./DatabaseBlockedMessage";
@@ -26,6 +27,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const { state: database, retry } = useDatabaseGuard();
   const db = database.status === "open" ? database.db : null;
   const storagePersistence = useStoragePersistence(db);
+  // Launch and each return to the foreground: a session from an earlier day
+  // must not keep holding the update banner or the delete blocks.
+  useSessionExpiryCheck(db, { recheckOnVisible: true });
   const session = useSessionActivity(database);
   const update = useServiceWorkerUpdate({
     sessionActivity: session.activity,

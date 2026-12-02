@@ -109,7 +109,7 @@ export function exerciseToFormValues(exercise: Exercise): ExerciseFormValues {
   };
 }
 
-type Parsed<T> =
+export type Parsed<T> =
   { ok: true; value: T } | { ok: false; error: ExerciseFieldError };
 
 // `.` or `,` as the decimal separator, at most one of them, optional sign.
@@ -135,7 +135,7 @@ function checkWith<T>(
   };
 }
 
-function parseLoad(text: string): Parsed<number> {
+export function parseLoad(text: string): Parsed<number> {
   const trimmed = text.trim();
   if (trimmed === "") {
     return { ok: false, error: { message: EXERCISE_MESSAGES.loadRequired } };
@@ -148,7 +148,7 @@ function parseLoad(text: string): Parsed<number> {
   return checkWith(loadMeasurementSchema.shape.defaultLoadKg, kg);
 }
 
-function parseReps(text: string): Parsed<number> {
+export function parseReps(text: string): Parsed<number> {
   const trimmed = text.trim();
   if (trimmed === "") {
     return { ok: false, error: { message: EXERCISE_MESSAGES.repsRequired } };
@@ -163,7 +163,7 @@ function parseReps(text: string): Parsed<number> {
  * Whole seconds only. `1:30`, `1.5` or `90s` are refused rather than
  * converted, so the stored value is always exactly what was typed.
  */
-function parseRest(text: string): Parsed<number> {
+export function parseRest(text: string): Parsed<number> {
   const trimmed = text.trim();
   if (trimmed === "") {
     return { ok: false, error: { message: EXERCISE_MESSAGES.restRequired } };
@@ -217,6 +217,25 @@ function parseMinutesSeconds(
   return { ok: true, value: minuteCount * 60 + secondCount + 0 };
 }
 
+/** Minutes and seconds text to a valid duration in whole seconds. */
+export function parseDuration(
+  minutesText: string,
+  secondsText: string,
+): Parsed<number> {
+  const total = parseMinutesSeconds(
+    minutesText,
+    secondsText,
+    EXERCISE_MESSAGES.durationRequired,
+  );
+  return total.ok
+    ? checkWith(
+        durationMeasurementSchema.shape.defaultDurationSec,
+        total.value,
+        BOTH_PARTS,
+      )
+    : total;
+}
+
 function parseName(
   text: string,
   { existing, currentId }: ExerciseFormContext,
@@ -262,18 +281,10 @@ export function validateExerciseForm(
       };
     }
   } else {
-    const total = parseMinutesSeconds(
+    const duration = parseDuration(
       values.durationMinutes,
       values.durationSeconds,
-      EXERCISE_MESSAGES.durationRequired,
     );
-    const duration = total.ok
-      ? checkWith(
-          durationMeasurementSchema.shape.defaultDurationSec,
-          total.value,
-          BOTH_PARTS,
-        )
-      : total;
     if (duration.ok) {
       measurement = { kind: "duration", defaultDurationSec: duration.value };
     } else {

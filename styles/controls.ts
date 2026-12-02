@@ -8,6 +8,7 @@ import { colors, radius, sizing, spacing, typography } from "./tokens";
 // screen-reader-only technique, not design values, so they have no token.
 
 const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
+const [sectionFontSize, sectionLineHeight] = typography.scale.xl;
 const [smallFontSize, smallLineHeight] = typography.scale.sm;
 
 export const pageTitleStyle: CSSProperties = {
@@ -15,6 +16,15 @@ export const pageTitleStyle: CSSProperties = {
   marginBottom: spacing.md,
   fontSize: titleFontSize,
   lineHeight: `${titleLineHeight}px`,
+};
+
+/** An `h2` heading a section of a screen. */
+export const sectionTitleStyle: CSSProperties = {
+  margin: 0,
+  marginBottom: spacing.sm,
+  fontSize: sectionFontSize,
+  lineHeight: `${sectionLineHeight}px`,
+  overflowWrap: "anywhere",
 };
 
 export const navLinkStyle: CSSProperties = {

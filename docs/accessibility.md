@@ -28,4 +28,13 @@ checked for this Quest.
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
 |---|---|---|---|
-| - | - | - | No new interactive pattern shipped yet. |
+| - | Update banner (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
+| - | Blocking message (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
+| - | Confirmation dialog (`exercise-management`) | - | PENDING: no manual check done yet. |
+| - | Exercise picker (`workout-management`) | - | PENDING: no manual check done yet. |
+| - | Move-button reordering (`workout-management`) | - | PENDING: no manual check done yet. |
+| - | `Sets` stepper (`workout-management`) | - | PENDING: no manual check done yet. |
+| - | Set row: fields plus `Done` (`workout-session`) | - | PENDING: no manual check done yet. |
+| - | `Add set` / `Remove last set` (`workout-session`) | - | PENDING: no manual check done yet. |
+| - | Home in-progress section, and focus after `Discard` (`workout-session`) | - | PENDING: no manual check done yet. |
+| - | Section for a workout in progress that can't be read, and its dialog (`workout-session`, criterion 24l) | - | PENDING: no manual check done yet. |

@@ -217,3 +217,32 @@ describe("exerciseSchema", () => {
     ).toBe(false);
   });
 });
+
+describe("-0 normalisation in the schema itself (workout-session criterion 21)", () => {
+  it.each([
+    ["load", loadInput(-0)],
+    ["rest", loadInput(10, 10, -0)],
+    ["duration rest", durationInput(60, -0)],
+  ])("turns -0 %s into 0", (_label, input) => {
+    const parsed = exerciseInputSchema.parse(input);
+    const values = [
+      parsed.defaultRestSec,
+      parsed.measurement.kind === "load"
+        ? parsed.measurement.defaultLoadKg
+        : parsed.measurement.defaultDurationSec,
+    ];
+
+    for (const value of values) {
+      expect(Object.is(value, -0)).toBe(false);
+    }
+  });
+
+  it("still rejects -0 reps and a -0 duration as out of range", () => {
+    expect(exerciseInputSchema.safeParse(loadInput(10, -0)).success).toBe(
+      false,
+    );
+    expect(exerciseInputSchema.safeParse(durationInput(-0)).success).toBe(
+      false,
+    );
+  });
+});

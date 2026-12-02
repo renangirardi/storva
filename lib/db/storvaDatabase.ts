@@ -1,6 +1,7 @@
 import Dexie, { type Table } from "dexie";
 import type { Exercise } from "@/lib/domain/exercise";
 import type { Workout } from "@/lib/domain/workout";
+import type { WorkoutSession } from "@/lib/domain/workoutSession";
 
 export const DATABASE_NAME = "storva";
 
@@ -70,9 +71,9 @@ export class StorvaDatabase extends Dexie {
   readonly exercises: Table<Exercise, string, Insertable<Exercise>>;
   readonly workouts: Table<Workout, string, Insertable<Workout>>;
   readonly workoutSessions: Table<
-    StoredRecord,
+    WorkoutSession,
     string,
-    Insertable<StoredRecord>
+    Insertable<WorkoutSession>
   >;
   readonly meta: Table<MetaEntry, string>;
 

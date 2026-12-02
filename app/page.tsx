@@ -1,5 +1,7 @@
 import Link from "next/link";
+import HomeSessionSection from "@/components/HomeSessionSection";
 import PersistenceWarning from "@/components/PersistenceWarning";
+import SessionExpiryNoticeMessage from "@/components/SessionExpiryNoticeMessage";
 import { navLinkStyle } from "@/styles/controls";
 import { colors, spacing, typography } from "@/styles/tokens";
 
@@ -28,6 +30,8 @@ export default function HomePage() {
         Your personal, offline workout tracker.
       </p>
       <PersistenceWarning linkToSettings />
+      <SessionExpiryNoticeMessage />
+      <HomeSessionSection />
       <nav aria-label="Main" style={{ marginTop: spacing.md }}>
         <ul
           style={{

@@ -2,7 +2,12 @@ import type {
   ExerciseFieldError,
   TimePart,
 } from "@/lib/domain/validateExerciseForm";
-import { fieldStyle, inputStyle, labelStyle } from "@/styles/controls";
+import {
+  fieldStyle,
+  inputStyle,
+  labelStyle,
+  visuallyHiddenStyle,
+} from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import FieldError from "./FieldError";
 
@@ -15,6 +20,13 @@ export interface MinutesSecondsFieldProps {
   onMinutesChange: (value: string) => void;
   onSecondsChange: (value: string) => void;
   error?: ExerciseFieldError;
+  /**
+   * Read after each visible label by screen readers only, e.g.
+   * `for set 2 of Running` gives `Minutes for set 2 of Running`.
+   */
+  labelContext?: string;
+  /** Called when focus leaves both inputs, not when it moves between them. */
+  onBlur?: () => void;
 }
 
 export function minutesSecondsInputId(id: string, part: TimePart): string {
@@ -30,6 +42,8 @@ export default function MinutesSecondsField({
   onMinutesChange,
   onSecondsChange,
   error,
+  labelContext,
+  onBlur,
 }: MinutesSecondsFieldProps) {
   const errorId = `${id}-error`;
   const parts: [TimePart, string, string, (value: string) => void][] = [
@@ -50,6 +64,9 @@ export default function MinutesSecondsField({
             <div key={part} style={{ flex: 1 }}>
               <label htmlFor={inputId} style={labelStyle}>
                 {label}
+                {labelContext && (
+                  <span style={visuallyHiddenStyle}> {labelContext}</span>
+                )}
               </label>
               <input
                 id={inputId}
@@ -58,6 +75,12 @@ export default function MinutesSecondsField({
                 autoComplete="off"
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
+                onBlur={(event) => {
+                  const group = event.currentTarget.closest("fieldset");
+                  if (!group?.contains(event.relatedTarget)) {
+                    onBlur?.();
+                  }
+                }}
                 aria-invalid={invalid ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
                 style={inputStyle}

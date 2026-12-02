@@ -2,7 +2,15 @@ import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Dexie from "dexie";
 import type { ReactNode } from "react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { axe } from "vitest-axe";
 import NotFoundPage from "@/app/not-found";
 import HomePage from "@/app/page";
@@ -22,7 +30,21 @@ import {
   readRawDatabase,
   upgradeRawDatabase,
 } from "@/testing/rawIndexedDb";
+import {
+  addRawSessions,
+  loadSet,
+  NEXT_DAY,
+  pushDay,
+  SAME_DAY,
+  seedPushDaySession,
+  sessionOf,
+  setDeviceClock,
+  unreadableRecord,
+  withEntry,
+} from "@/testing/sessionFixtures";
 import AppShell from "./AppShell";
+
+vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
 const NEWER_VERSION_MESSAGE =
   "Your data was saved by a newer version of storva. Connect to the internet and reopen storva to update.";
@@ -52,6 +74,8 @@ afterEach(async () => {
     serviceWorker.registration.dispatchEvent(new Event("updatefound"));
   });
   delete (navigator as { storage?: unknown }).storage;
+  // Back to jsdom's own value.
+  delete (document as { visibilityState?: unknown }).visibilityState;
   vi.restoreAllMocks();
   await deleteRawDatabase(DATABASE_NAME);
 });
@@ -76,14 +100,30 @@ async function seedNewerDatabase(): Promise<void> {
   );
 }
 
-async function writeSession(status: string): Promise<void> {
+/** Runs `action` on its own connection, as another storva window would. */
+async function inOtherWindow(
+  action: (db: StorvaDatabase) => Promise<unknown>,
+): Promise<void> {
   const db = new StorvaDatabase();
   try {
-    await db.workoutSessions.put({ id: "s1", status } as never);
+    await action(db);
   } finally {
     db.close();
   }
 }
+
+// The banner reads only `status`, so it must treat every in-progress record
+// alike: a session storva can read and one it can't.
+const IN_PROGRESS_RECORDS: [string, () => Record<string, unknown>][] = [
+  [
+    "a readable session",
+    () => {
+      const { workout, bench, running } = pushDay();
+      return { ...sessionOf(workout, [bench, running]) };
+    },
+  ],
+  ["an unreadable record", () => unreadableRecord()],
+];
 
 describe("AppShell", () => {
   describe("while the database opens", () => {
@@ -260,35 +300,47 @@ describe("AppShell", () => {
       expect(screen.getByText("Screen content")).toBeTruthy();
     });
 
-    it("is suppressed during a session and appears without a restart when it ends (criterion 12)", async () => {
-      await writeSession("in-progress");
-      renderShell();
-      await screen.findByText("Screen content");
-      deployUpdate();
-      await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
-      expect(screen.queryByText(UPDATE_BANNER_TEXT)).toBeNull();
-
-      await act(() => writeSession("completed"));
-
-      expect(await screen.findByText(UPDATE_BANNER_TEXT)).toBeTruthy();
-    });
-
-    it("does not reload and hides when a session started after the banner appeared (criterion 13)", async () => {
-      renderShell();
-      await screen.findByText("Screen content");
-      const waiting = deployUpdate();
-      await screen.findByText(UPDATE_BANNER_TEXT);
-      await putRawRecord(DATABASE_NAME, "workout_sessions", {
-        id: "s1",
-        status: "in-progress",
+    describe.each(IN_PROGRESS_RECORDS)("with %s", (_label, build) => {
+      beforeEach(() => {
+        // The start day, so the launch check does not expire the session.
+        setDeviceClock(SAME_DAY);
+        vi.spyOn(console, "warn").mockImplementation(() => {});
       });
 
-      await userEvent.click(screen.getByRole("button", { name: "Reload" }));
+      afterEach(() => {
+        vi.useRealTimers();
+      });
 
-      await waitFor(() =>
-        expect(screen.queryByText(UPDATE_BANNER_TEXT)).toBeNull(),
-      );
-      expect(waiting.postMessage).not.toHaveBeenCalled();
+      it("is suppressed and appears without a restart when it ends (criterion 12, workout-session criterion 24k)", async () => {
+        const record = build();
+        await inOtherWindow((db) => addRawSessions(db, record));
+        renderShell(<HomePage />);
+        // Home has read the record, so the shell's own query has answered.
+        await screen.findByRole("heading", { name: "Workout in progress" });
+        deployUpdate();
+        expect(screen.queryByText(UPDATE_BANNER_TEXT)).toBeNull();
+
+        await act(() =>
+          inOtherWindow((db) => db.workoutSessions.delete(record.id as string)),
+        );
+
+        expect(await screen.findByText(UPDATE_BANNER_TEXT)).toBeTruthy();
+      });
+
+      it("does not reload and hides when it started after the banner appeared (criterion 13)", async () => {
+        renderShell();
+        await screen.findByText("Screen content");
+        const waiting = deployUpdate();
+        await screen.findByText(UPDATE_BANNER_TEXT);
+        await putRawRecord(DATABASE_NAME, "workout_sessions", build());
+
+        await userEvent.click(screen.getByRole("button", { name: "Reload" }));
+
+        await waitFor(() =>
+          expect(screen.queryByText(UPDATE_BANNER_TEXT)).toBeNull(),
+        );
+        expect(waiting.postMessage).not.toHaveBeenCalled();
+      });
     });
 
     it("hides on Later and leaves the waiting worker alone (criteria 11 and 14)", async () => {
@@ -353,6 +405,67 @@ describe("AppShell", () => {
 
       expect(await screen.findByText("Granted")).toBeTruthy();
       expect(screen.queryByText(PERSISTENCE_WARNING_TEXT)).toBeNull();
+    });
+  });
+
+  describe("workout session expiry (workout-session criteria 19b and 19e)", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    async function seedSessionWithDoneSet(): Promise<string> {
+      const db = new StorvaDatabase();
+      try {
+        const { session } = await seedPushDaySession(db);
+        await db.workoutSessions.put(
+          withEntry(session, 0, { sets: [loadSet(12, 8)] }),
+        );
+        return session.id;
+      } finally {
+        db.close();
+      }
+    }
+
+    async function statusOf(sessionId: string): Promise<unknown> {
+      const { workout_sessions } = (await readRawDatabase(DATABASE_NAME))
+        .stores;
+      return (
+        workout_sessions.find(
+          (record) => (record as { id: string }).id === sessionId,
+        ) as { status?: string } | undefined
+      )?.status;
+    }
+
+    it("expires a session from an earlier day at launch, on any screen", async () => {
+      const sessionId = await seedSessionWithDoneSet();
+      setDeviceClock(NEXT_DAY);
+
+      renderShell(<SettingsPage />);
+
+      await waitFor(async () =>
+        expect(await statusOf(sessionId)).toBe("finished"),
+      );
+    });
+
+    it("expires it when the app returns to the foreground on a later date, and the update banner then appears with no restart", async () => {
+      const sessionId = await seedSessionWithDoneSet();
+      setDeviceClock(SAME_DAY);
+      renderShell();
+      await screen.findByText("Screen content");
+      deployUpdate();
+      expect(await statusOf(sessionId)).toBe("in-progress");
+
+      vi.setSystemTime(NEXT_DAY);
+      Object.defineProperty(document, "visibilityState", {
+        value: "visible",
+        configurable: true,
+      });
+      act(() => {
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+
+      expect(await screen.findByText(UPDATE_BANNER_TEXT)).toBeTruthy();
+      expect(await statusOf(sessionId)).toBe("finished");
     });
   });
 });

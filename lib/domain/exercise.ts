@@ -45,6 +45,13 @@ function isLoadStep(kg: number): boolean {
   return Number.isInteger(kg / LOAD_STEP_KG);
 }
 
+// `-0` passes every range check but would be stored as negative zero. The
+// form is no longer the only writer (a session write-back and an import go
+// straight through these schemas), so the schemas themselves turn it into 0.
+function withoutNegativeZero(value: number): number {
+  return value + 0;
+}
+
 export const exerciseNameSchema = createNameSchema({
   maxLength: EXERCISE_NAME_MAX_LENGTH,
   requiredMessage: EXERCISE_MESSAGES.nameRequired,
@@ -57,12 +64,14 @@ export const loadMeasurementSchema = z.object({
     .number({ error: EXERCISE_MESSAGES.loadNotANumber })
     .min(LOAD_MIN_KG, { error: EXERCISE_MESSAGES.loadRange })
     .max(LOAD_MAX_KG, { error: EXERCISE_MESSAGES.loadRange })
-    .refine(isLoadStep, { error: EXERCISE_MESSAGES.loadStep }),
+    .refine(isLoadStep, { error: EXERCISE_MESSAGES.loadStep })
+    .overwrite(withoutNegativeZero),
   defaultReps: z
     .number({ error: EXERCISE_MESSAGES.repsRange })
     .int({ error: EXERCISE_MESSAGES.repsRange })
     .min(REPS_MIN, { error: EXERCISE_MESSAGES.repsRange })
-    .max(REPS_MAX, { error: EXERCISE_MESSAGES.repsRange }),
+    .max(REPS_MAX, { error: EXERCISE_MESSAGES.repsRange })
+    .overwrite(withoutNegativeZero),
 });
 
 export const durationMeasurementSchema = z.object({
@@ -71,7 +80,8 @@ export const durationMeasurementSchema = z.object({
     .number({ error: EXERCISE_MESSAGES.durationRange })
     .int({ error: EXERCISE_MESSAGES.wholeMinutesSeconds })
     .min(DURATION_MIN_SEC, { error: EXERCISE_MESSAGES.durationRange })
-    .max(DURATION_MAX_SEC, { error: EXERCISE_MESSAGES.durationRange }),
+    .max(DURATION_MAX_SEC, { error: EXERCISE_MESSAGES.durationRange })
+    .overwrite(withoutNegativeZero),
 });
 
 export const measurementSchema = z.discriminatedUnion("kind", [
@@ -83,7 +93,8 @@ export const defaultRestSecSchema = z
   .number({ error: EXERCISE_MESSAGES.restNotWhole })
   .int({ error: EXERCISE_MESSAGES.restNotWhole })
   .min(REST_MIN_SEC, { error: EXERCISE_MESSAGES.restRange })
-  .max(REST_MAX_SEC, { error: EXERCISE_MESSAGES.restRange });
+  .max(REST_MAX_SEC, { error: EXERCISE_MESSAGES.restRange })
+  .overwrite(withoutNegativeZero);
 
 /** The fields a user (or a write-back, or an import) supplies. */
 export const exerciseInputSchema = z.object({

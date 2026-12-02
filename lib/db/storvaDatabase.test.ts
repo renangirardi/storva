@@ -108,7 +108,7 @@ describe("StorvaDatabase", () => {
       updatedAt: "2025-06-06T06:06:06.000Z",
     };
 
-    await db.workoutSessions.bulkAdd([imported]);
+    await db.workoutSessions.bulkAdd([imported as never]);
 
     expect(await db.workoutSessions.get("a")).toEqual(imported);
   });

@@ -98,4 +98,53 @@ describe("MinutesSecondsField", () => {
 
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  describe("labelContext and onBlur (workout-session scope item 4)", () => {
+    function renderWithContext(onBlur = vi.fn()) {
+      render(
+        <>
+          <MinutesSecondsField
+            id="duration"
+            legend="Duration"
+            minutes="1"
+            seconds="30"
+            onMinutesChange={vi.fn()}
+            onSecondsChange={vi.fn()}
+            labelContext="for set 2 of Running"
+            onBlur={onBlur}
+          />
+          <button type="button">After</button>
+        </>,
+      );
+      return onBlur;
+    }
+
+    it("adds the context after each visible label", () => {
+      renderWithContext();
+
+      expect(
+        screen.getByRole("textbox", { name: "Minutes for set 2 of Running" }),
+      ).toBeTruthy();
+      expect(
+        screen.getByRole("textbox", { name: "Seconds for set 2 of Running" }),
+      ).toBeTruthy();
+    });
+
+    it("reports a blur only once focus leaves both inputs", async () => {
+      const user = userEvent.setup();
+      const onBlur = renderWithContext();
+      await user.click(
+        screen.getByRole("textbox", { name: "Minutes for set 2 of Running" }),
+      );
+
+      await user.tab();
+      expect(onBlur).not.toHaveBeenCalled();
+      await user.tab();
+
+      expect(onBlur).toHaveBeenCalledTimes(1);
+      expect(document.activeElement).toBe(
+        screen.getByRole("button", { name: "After" }),
+      );
+    });
+  });
 });
