@@ -19,3 +19,14 @@ Entry format:
       an opinion — fix now, spin off a maintenance Quest, escalate as
       a formal incident, etc.>
     - **Status**: logged, not yet reviewed.
+
+## Entry: The suite fails from a lowercase drive letter on Windows
+- **Logged by**: Loremaster, `/quest-adopt` upgrade (measured by the skill)
+- **What was observed**: Run from `f:\Repos\storva`, all 150 test files fail in
+  `vitest.setup.ts` ("vitest is imported directly"). From `F:\Repos\storva`
+  they pass.
+- **Why it wasn't escalated as a Guild proposal**: an environment problem, seen
+  on one machine; its cause was not investigated.
+- **Suggested next step**: Artificer documents it in the README, or finds the
+  cause.
+- **Status**: logged, not yet reviewed.

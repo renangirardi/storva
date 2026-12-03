@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-01T00:00:00Z",
+  "updatedAt": "2026-12-03T16:58:14.960Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -122,5 +122,33 @@
       "note": "Herald checkpoint approved with developer changes: reps from heaviest done set; defaults only go up; session expires on local calendar date change. Quest Brief criterion 2 step 6 amended. Assumptions 18 (rest takes value used), 19 (expiry auto-finish/discard), 20 (notice in meta) to be confirmed at Artificer checkpoint. Assumptions 18-20 confirmed by the developer at Artificer checkpoint. Sentinel checkpoint: developer chose to fix finding 1 (malformed in-progress record jams session features) before Warden; Herald amends Brief, then Artificer, then Sentinel. Findings 2-4 left for Warden to classify. Developer resolved the OQ2/OQ10 contradiction: defaults only go up, also against defaults edited mid-session; rest always takes the value used. Code already does this; Herald fixes Brief text, Sentinel renames the criterion 23 test. Artificer fix done (unreadable record, OQ21 to confirm). Artificer corrected its earlier offline claim: first run did not stop the server; with it stopped, /manifest.webmanifest fails offline (pending developer decision). Developer confirmed OQ21 and chose to fix the manifest offline failure now (Artificer), before Sentinel. Criterion 25 \"no failed requests\" applies to the page only; the service worker own swallowed fetches are excluded (developer, manifest-fix Checkpoint). Criterion 24l manual spot check deferred to the pre-ship list (developer, Sentinel Checkpoint). Warden Checkpoint approved with corrigir: fix F1-F5, F7, docs. Decisions: 1a save fields on blur, on Done, on Finish and when the app is backgrounded (not per keystroke); 2a /session keeps showing an undismissed expiry notice. Herald amends the Brief first (with its own Checkpoint), then Artificer, Sentinel, Warden. F8 moves to data-export-import. Open question 24 a-j confirmed (developer, amended-Brief Checkpoint). Artificer uncovered decisions 1-9 and ADR 0005 accepted (developer, F1-F7 fix Checkpoint). Developer approved Sentinel's re-test with D1-D3 known and unfixed (it.fails in the suite), over the recommendation to fix first; Warden classifies them. Final Warden Checkpoint: developer accepted D1-D3, R1-R5, the value flash and summary overlap; recorded in the Brief's Known limitations."
     }
   ],
-  "deploys": []
+  "deploys": [],
+  "upgrades": [
+    {
+      "startedAt": "2026-12-03T16:51:13.345Z",
+      "from": {
+        "guildhallVersion": "0.1.14",
+        "agentTemplatesVersion": "0.1.3"
+      },
+      "to": {
+        "guildhallVersion": "0.1.33",
+        "agentTemplatesVersion": "0.1.12"
+      },
+      "status": "in-progress",
+      "steps": {
+        "loremaster": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
+    }
+  ]
 }
