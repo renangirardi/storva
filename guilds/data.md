@@ -6,6 +6,8 @@
 > the standard for *when* a Quest needs a database, it does not mandate
 > that every Quest have one (the MVP calculator, for example, needed
 > none). Also not applicable to CLI/script Quests.
+> Scope: the rules in this file are for server-side databases. Data kept
+> only on the user's device follows annex `client-side-persistence.md`.
 > Status: active
 
 ## Purpose
@@ -15,10 +17,19 @@ storage. This Guild also closes two items explicitly deferred here by
 other Guilds: the Ops/Infra Guild's "Database migrations" (Out of scope)
 and the Monitoring Guild's "Dependency-aware healthchecks" (Out of
 scope) — both are now real rules below, not placeholders. Consulted by
-the Architect agent during architecture design (development flow step 3)
+the Architect agent during architecture design (`/quest-embark`)
 whenever the Quest Brief calls for persistence.
 
 ## Rules
+
+### Annexes
+Rules needed only in specific situations live in `guilds/data/`; read an
+annex when its trigger applies.
+
+- **`client-side-persistence.md`** — the Quest Brief rules out a backend,
+  or says user data stays on the device. Lists which rules below it
+  replaces.
+- **`changelog.md`** — this Guild's version history.
 
 ### Default database
 - Vercel Postgres (built on Neon) is the standard choice when a Quest
@@ -70,6 +81,9 @@ whenever the Quest Brief calls for persistence.
   maintained by the database itself (`DEFAULT now()`, an update trigger
   or Prisma's `@updatedAt`) — not by application code, so they stay
   accurate even for a write that bypasses the app.
+- What happens when a referenced record is deleted is decided in the
+  owning Feature Brief (Product/Ideation Guild, "Data and surfaces shared
+  between features").
 > Enforcement: automated (custom) — a schema lint script checks every
 > Prisma model for an `id`, `created_at`, `updated_at` field and
 > `snake_case` mapping (`@@map`/`@map`).
@@ -98,7 +112,7 @@ Closes the Ops/Infra Guild's "Database migrations" item.
   at a schema it doesn't match.
 - Preview deployments run migrations against an isolated preview branch
   database (not production), so a schema change can be reviewed at the
-  pre-deploy Checkpoint (development flow step 9) without touching real
+  pre-deploy Checkpoint (`/quest-ship`'s scope Checkpoint) without touching real
   data.
 > Enforcement: automated — the migration job is part of the CI/CD
 > pipeline defined by the Ops/Infra Guild; its failure blocks merge and
@@ -150,7 +164,8 @@ to validate against.
 - **Data warehousing / analytics pipelines** (dbt, ETL) — no Quest has
   needed one yet.
 - **Multi-region replication** — not needed at the current scale.
-- **A second supported database type** — Postgres is the only default;
+- **A second supported database type** — Postgres is the only
+  server-side default (the device has its own, see "Annexes");
   anything else is a per-Quest justified exception, not a second
   Guild-blessed standard.
 - **Compliance-driven retention or deletion workflows** (GDPR-style
@@ -177,3 +192,6 @@ specific migration actually changes, which stays a real judgment call.
 
 ## Proposal log
 See the master spec, section 6.
+
+## Changelog
+See `guilds/data/changelog.md`.

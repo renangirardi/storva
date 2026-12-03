@@ -33,7 +33,7 @@ rather than restating them:
   own commenting philosophy — it explicitly builds on this Guild's
   comment-the-WHY-never-the-WHAT rule below, adding only the narrower
   question of when a `/lib` doc-comment is warranted.
-- The AI/Agents Guild's Reviewer role (step 8) is defined as "Security +
+- The AI/Agents Guild's Reviewer role (Warden) is defined as "Security +
   Code Style checklist, **including the language check**" — that's the
   Language rule below. Its "Logging a `guild-proposals.md` entry" rule
   also points here directly: a Quest-specific decision gets documented
@@ -45,11 +45,23 @@ rather than restating them:
   points at.
 
 Consulted by the Builder agent during scaffold and implementation
-(development flow steps 5-6, alongside the Ops/Infra and Security
+(the `/quest-embark` scaffold and `/quest-forge`, alongside the Ops/Infra and Security
 Guilds) and by the Reviewer agent as part of its code-review checklist
-(step 8), per the AI/Agents Guild's role definitions.
+(Warden, `/quest-forge`), per the AI/Agents Guild's role definitions.
 
 ## Rules
+
+### Annexes
+Rules needed only in specific situations live in `guilds/code-style/`; read
+an annex when its trigger applies. A reference to a section of this
+Guild by name resolves to the file below.
+
+- **`lint-config.md`** — scaffolding a Quest or changing its lint config.
+  Sections: "ESLint", "dependency-cruiser".
+- **`violation-baseline.md`** — `/quest-adopt`, or a Quest with a recorded
+  baseline of existing violations.
+- **`scope-and-maturity.md`** — proposing a change to this Guild.
+  Sections: "Out of scope", "Enforcement maturity".
 
 ### Tooling
 - ESLint (`eslint-config-next`, the Next.js default) + `eslint-config-prettier`
@@ -57,6 +69,10 @@ Guilds) and by the Reviewer agent as part of its code-review checklist
 - Prettier for formatting, with an explicit config committed to the repo
   rather than relying on undocumented defaults:
   `{ "semi": true, "singleQuote": false, "trailingComma": "all", "printWidth": 80 }`
+- The scaffold ships a `.prettierignore` listing `guilds/`, `.claude/`,
+  `.guildhall-lock.json`, `.quest-progress.json`, `*.md` and generated
+  files: formatting would rewrite Guild files and approved documents.
+  It never lists a source folder or file.
 - **Why an explicit Prettier config, not defaults**: Prettier's own
   defaults have changed across major versions before; pinning the values
   in this Guild means every Quest scaffolded at any point in time
@@ -77,6 +93,32 @@ Guilds) and by the Reviewer agent as part of its code-review checklist
   service.
 > Enforcement: automated — `eslint` + `prettier --check` in CI (Ops/Infra
 > Guild's pipeline, steps 4-5); both are in that Guild's blocking list.
+
+### File size, function size and module boundaries
+- A source file has at most **300 lines** and a function at most **50
+  lines**, blank lines and comments not counted. Test files are exempt
+  from the function limit (a `describe` block is a function), not from
+  the file limit. Generated files (e.g. the Prisma client) are ignored.
+- Module boundaries are checked with `dependency-cruiser`: no circular
+  imports, `/lib` never imports from `/components`, `/app` or `/hooks`,
+  and `/hooks` never from `/components` or `/app` (Architecture Guild).
+- Exact ESLint and dependency-cruiser config: annex `lint-config.md`.
+  Artificer adds both at the scaffold; they are never loosened to make
+  a change pass — a file over the limit is split by responsibility
+  (Architecture Guild, "Codebase map and module granularity"). Only
+  exception: annex `violation-baseline.md`.
+- **Why these numbers**: an agent reads a whole file to change it; a
+  300-line file fits in a read with room left for its callers, and a
+  50-line function can be reviewed at once. They match the markdown
+  limits' intent (AI/Agents Guild, "Size limits for agent-read
+  markdown"): keep every unit an agent reads small enough to read whole.
+- For a Quest not on the default stack, the same limits apply through
+  that stack's linter; the exact config is undefined until such a Quest
+  exists (see "Out of scope").
+> Enforcement: automated — ESLint `max-lines` / `max-lines-per-function`
+> run inside the existing blocking `eslint` CI step; `depcruise` as its
+> own blocking CI step (Ops/Infra Guild). Evidence: guildhall,
+> 2026-12-01 — no rule capped code size; developer decision (ADR 0008).
 
 ### Naming conventions
 - **Components**: PascalCase (`Calculator.tsx`), one component per file.
@@ -100,6 +142,9 @@ Guilds) and by the Reviewer agent as part of its code-review checklist
   own file-organization example already assumes (`calculate.ts` →
   `calculate.test.ts`) — this rule makes that assumption explicit rather
   than leaving it implied by example only.
+- **Theme files**: when no export is primary and all share one theme, the
+  file is named after the theme (e.g. `workoutFormItems.ts`). Generic
+  names (`utils`, `helpers`, `common`) are not allowed.
 - Files under `/app` follow the Next.js App Router's own fixed naming
   (`page.tsx`, `layout.tsx`, `route.ts`) — the framework decides those
   names, not this Guild.
@@ -136,7 +181,8 @@ Conventional Commits above (e.g. `feat/session-history`,
   remember.
 > Enforcement: automated (custom) — a CI check (or pre-push hook)
 > validating the branch name against
-> `^(feat|fix|chore|test|docs|refactor)\/[a-z0-9-]+$`.
+> `^(feat|fix|chore|test|docs|refactor)\/[a-z0-9-]+$`. Dependabot's PRs
+> skip this and the commit check (Ops/Infra, `pipeline-cases.md`).
 
 ### Language
 - Every artifact in the repository must be written in English: code,
@@ -160,17 +206,16 @@ Conventional Commits above (e.g. `feat/session-history`,
   with no exception carved out for a guild document just because its own
   authoring discussion wasn't.
 - The Reviewer agent checks for leaked Portuguese in code, comments, and
-  docs as an explicit line item of its code-review checklist (development
-  flow step 8) — named directly in the AI/Agents Guild's role definition
-  for Reviewer ("Security + Code Style checklist, including the language
-  check") and in the master spec (section 5, step 8).
-> Enforcement: automated (custom) — a CI script flags non-ASCII
-> characters (catching accented Portuguese letters like `ã`, `ç`, `õ`) and
-> a short list of common Portuguese stopwords (`não`, `que`, `para`, `é`)
-> as a secondary heuristic, since not every leaked word carries an
-> accent. This is a best-effort net, not a guarantee — a word that's
-> valid in both languages, or a proper noun, won't trip it — so final
-> judgment on an actual leak is agent-reviewed by the Reviewer agent.
+  docs as an explicit line item of its code-review checklist (Warden,
+  `/quest-forge`) — named directly in the AI/Agents Guild's role
+  definition for Reviewer ("Security + Code Style checklist, including the language
+  check") and in the master spec (section 5).
+> Enforcement: agent-reviewed — Warden scans for letters with diacritics
+> (U+00C0 to U+017F, except `×` and `÷`) and Portuguese stopwords
+> (`não`, `que`, `para`, `é`), then judges each hit. Typographic
+> punctuation is allowed. Accented letters in test string literals and
+> quoted examples in docs are allowed once confirmed deliberate. No CI
+> step runs this scan (see "Enforcement maturity").
 
 ### Comments and dead code
 - **Comment the WHY, never the WHAT.** A comment is warranted only when
@@ -196,68 +241,6 @@ Conventional Commits above (e.g. `feat/session-history`,
 > Enforcement: agent-reviewed. "No dead code" is a plausible future
 > automated (custom) candidate (see "Enforcement maturity"); whether a
 > given comment actually earns its place stays a judgment call.
-
-## Out of scope
-
-**Real gap, not a conscious decision:** the manifest lists this Guild as
-applying to every Quest, but "Tooling" and the "Components" naming rule
-only cover a web-app Quest on the default Next.js stack:
-- **ESLint config and component naming for cli/script Quests** — no
-  equivalent tooling setup or naming standard has been defined for a
-  cli/script Quest. This traces back to the same root gap the
-  Architecture Guild already flagged in its own "Out of scope": that
-  Guild hasn't defined a default stack for a cli/script Quest yet, so
-  this Guild has nothing concrete to configure tooling against. Worth a
-  `guild-proposals.md` entry once the Architecture Guild's cli/script
-  default stack gap closes and a real cli/script Quest is attempted —
-  not guessed at now with no Quest to validate against.
-
-**Conscious minimum-scope decisions**, by contrast — deliberately not yet
-covered:
-- **Import conventions** (ordering, absolute vs. relative paths, a
-  mandated `@/*` path alias) — not standardized. No Quest has surfaced
-  real friction from inconsistent import style; the MVP calculator
-  (master spec, section 9) was small enough that it never came up, and
-  `eslint-config-next` doesn't enforce an import order out of the box.
-  Revisit once a Quest large enough to make inconsistent imports an
-  actual reviewing cost is built.
-- **A linting rule set stricter than `eslint-config-next` + Prettier**
-  (e.g. banning `any`, enforcing exhaustive `useEffect` dependencies
-  beyond the defaults) — the Architecture Guild's `strict: true`
-  TypeScript requirement already covers the highest-value part of this;
-  a stricter lint layer on top is not yet justified by a real Quest
-  hitting a gap it would have caught.
-
-These are candidates for a future revision of this Guild once real
-Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md` — the same generalization discipline the
-Architecture and Security Guilds' own "Out of scope" sections apply to
-their deferred items.
-
-## Enforcement maturity
-"Branch naming" and "Commits" are the strongest `automated (custom)`
-candidates and were implemented directly as such above rather than left
-as future work — a name or message matching a fixed pattern is exactly
-the kind of mechanical, script-able check the Data Guild's
-point-in-time-recovery flag and the AI/Agents Guild's cross-guild
-forward-reference scan both used the same reasoning for. Of the rules
-still `agent-reviewed`, "one component per file" in "Naming conventions"
-is the next-best candidate: detecting more than one top-level exported
-component in a single `.tsx` file is a narrow, mechanical check, the
-same shape as the "component has a test file" rule that already matured
-in the Testing/QA Guild. "No dead code" is a plausible but weaker
-candidate — a heuristic (consecutive comment-prefixed lines that parse
-as valid syntax) can flag likely dead code, but distinguishing that from
-an intentionally-commented example or snippet still needs a human look.
-The Language rule's split is already about as automated as it can get:
-the non-ASCII/stopword scan is `automated (custom)` today, but telling a
-genuine leaked word from a proper noun or an English word that happens
-to trigger the heuristic is the same kind of judgment call the Security
-Guild's `NEXT_PUBLIC_` name heuristic runs into — likely to stay a
-flag-for-review check indefinitely, not a hard block. "Comment the WHY,
-never the WHAT," by contrast, is not a maturity candidate at all: whether
-a specific comment earns its place depends on reading intent, the same
-way the Documentation Guild's own ADR-worthiness test does.
 
 ## Proposal log
 See the master spec, section 6.

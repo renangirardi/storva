@@ -5,27 +5,45 @@
 
 ## Purpose
 Defines how a Quest is tested: framework, file organization, minimum
-coverage, and what counts as a good enough test. Consulted by the QA agent
-when generating tests (development flow step 7) and by the Reviewer agent
-during code review (step 8), ahead of the pre-deploy Checkpoint (step 9).
+coverage, what counts as a good enough test, and how regressions are
+prevented. Consulted by Sentinel when writing tests and by Warden when
+reviewing, both inside each `/quest-forge` run, and by `/quest-ship`
+before it deploys.
 
 ## Rules
+
+### Annexes
+Rules needed only in specific situations live in `guilds/testing-qa/`;
+read an annex when its trigger applies.
+
+- **`regression.md`** — running `/quest-forge` or `/quest-ship`, writing
+  tests, or reviewing. Sections: "Recording the baseline", "Classifying
+  a failure", "Reporting at the Checkpoint", "Acceptance criteria to
+  tests", "Known defects", "Escaped regressions".
+- **`test-techniques.md`** — tests involving the clock or local dates,
+  async absence, browser APIs, storage failures, `next/navigation`, or
+  axe matchers.
+- **`changelog.md`** — this Guild's version history.
 
 ### Default framework
 - Vitest is the standard test runner and assertion library for all Quests.
 - For Quests with a UI layer, add `@testing-library/react` and
   `@testing-library/user-event` for component tests — no other component
   testing library is used unless the Quest Brief states a specific reason.
-- For web-app Quests, the generated `vitest.config.mts` must include the
-  `vite-tsconfig-paths` plugin so Vitest resolves the `@/*` path alias
-  already defined in `tsconfig.json` — never re-declare those paths by
+- For web-app Quests, the generated `vitest.config.mts` must make Vitest
+  resolve the `@/*` path alias already defined in `tsconfig.json`: native
+  `resolve.tsconfigPaths: true` where Vite supports it, the
+  `vite-tsconfig-paths` plugin otherwise — never re-declare those paths by
   hand inside `vitest.config.mts`; a hand-copied `paths` map silently
   drifts from `tsconfig.json` the moment either one changes.
 - For web-app Quests, the generated `vitest.setup.ts` must import
   `cleanup` from `@testing-library/react` and call it in an explicit
   `afterEach(() => cleanup())` — without it, DOM nodes rendered by one
   test leak into the next test in the same file.
-- **Why this is a rule now, not a suggestion:** both gaps surfaced as the
+- For web-app Quests, `vitest.setup.ts` also makes the axe matcher
+  (`toHaveNoViolations`) work and type-check (UX/Frontend Guild,
+  "Accessibility baseline"). Annex `test-techniques.md` has a recipe.
+- **Why alias and cleanup are rules, not suggestions:** both gaps surfaced as the
   same failure in the same Quest — the scaffolded Vitest setup for a
   web-app Quest didn't resolve `@/*` imports, breaking every component
   test that imports through the alias on its very first run, and never
@@ -33,8 +51,8 @@ during code review (step 8), ahead of the pre-deploy Checkpoint (step 9).
   same file. Evidence: calculator-quest, step 7 (Sentinel).
 > Enforcement: automated (custom) — a setup script checks `vitest` (and
 > `@testing-library/react` for web-app Quests) are present in
-> `package.json` after scaffold, and that `vitest.config.mts` includes
-> `vite-tsconfig-paths` and `vitest.setup.ts` calls `cleanup()` inside an
+> `package.json` after scaffold, and that `vitest.config.mts` sets
+> `tsconfigPaths` or uses `vite-tsconfig-paths`, and `vitest.setup.ts` calls `cleanup()` inside an
 > `afterEach` for web-app Quests.
 
 ### File organization
@@ -44,8 +62,13 @@ during code review (step 8), ahead of the pre-deploy Checkpoint (step 9).
 - No separate top-level `/tests` or `__tests__` mirror tree — co-location
   keeps a test next to the code it exercises and makes an untested file
   visually obvious.
+- Helpers and fakes shared by several suites live in one root `testing/`
+  folder: excluded from coverage, holding no tests, never imported by
+  production code. It is not `mocks/` (Architecture Guild, "External
+  dependencies"), which stands in for unbuilt services.
 > Enforcement: automated (custom) — a script checks that every non-trivial
 > file under `/lib` has a matching `.test.ts` file in the same directory.
+> That only tests import from `testing/` is agent-reviewed (Warden).
 
 ### Minimum coverage
 - `/lib` (pure business logic) must maintain at least **80% line
@@ -61,6 +84,8 @@ during code review (step 8), ahead of the pre-deploy Checkpoint (step 9).
   is little excuse for it to be undertested. 100% is not required because
   it tends to reward testing trivial branches (e.g. simple getters) at the
   same cost as testing the branches that actually carry risk.
+- The 80% is a floor: the committed threshold ratchets up as coverage
+  rises and never goes back down (Ops/Infra Guild, "Regression gates").
 > Enforcement: automated — `vitest --coverage` as a CI job, failing the
 > build if `/lib` drops below threshold.
 
@@ -86,7 +111,8 @@ Whether a test *exists* and whether that test is *good* are checked
 separately:
 - **Existence** — every component under `/components` with state or an
   event handler must have a matching `.test.tsx` file, same principle as
-  the `/lib` check above.
+  the `/lib` check above. So must a hook under `/hooks` with logic of
+  its own (`.test.ts` or `.test.tsx`; agent-reviewed).
   > Enforcement: automated (custom) — a script checks that every
   > `/components` file using `useState`/`useReducer` or an `on*` handler
   > prop has a matching `.test.tsx` file in the same directory.
@@ -95,7 +121,7 @@ separately:
   guidance above.
   > Enforcement: agent-reviewed — the QA agent applies this per file when
   > generating tests; the Reviewer agent checks for gaps during code
-  > review (step 8).
+  > review (Warden, `/quest-forge`).
 
 ### Error and edge cases are required, not optional
 Every test suite for a function, component, or handler must include at
@@ -105,7 +131,7 @@ right. This is the testing-side enforcement of the Security Guild's input
 validation rule: if input must be validated, there must be a test proving
 the validation actually rejects bad input.
 > Enforcement: agent-reviewed — checked by the QA agent at test-generation
-> time and by the Reviewer agent during code review (step 8).
+> time and by the Reviewer agent during code review (Warden, `/quest-forge`).
 
 ### What makes a test good enough
 A test is good enough when it satisfies all of the following:
@@ -121,6 +147,43 @@ A test is good enough when it satisfies all of the following:
   say what broke without needing to open the source file.
 > Enforcement: agent-reviewed.
 
+### Regression prevention
+Every feature must leave every earlier feature working. Procedure,
+report format and examples: annex `regression.md`.
+1. **Full suite before every Checkpoint that closes work** — the whole
+   suite, not just the new feature's tests, runs before each
+   `/quest-forge` Checkpoint from Artificer on, and before `/quest-ship`
+   deploys. Any failure blocks the Checkpoint from being approved.
+2. **Baseline at the start of `/quest-forge`** — before Herald runs, the
+   skill records the suite's result in `.quest-progress.json`
+   (`features[].baseline`). A test that existed and passed at baseline
+   and fails now is a **regression**, reported apart from new tests.
+3. **Existing tests are not edited to pass** — Artificer never changes
+   or deletes an existing test to make it pass. When a Feature Brief
+   genuinely changes expected behavior, the test change is listed at
+   the Checkpoint with the Brief line that justifies it. Turning an
+   `it.fails` into `it` once its defect is fixed is not such an edit.
+4. **Bug fixes start with a failing test** — one that reproduces the bug
+   and fails before the fix, and stays in the suite after it.
+5. **Impact analysis before implementing** — Artificer lists the modules
+   it will touch and the modules that depend on them, from
+   `docs/codemap.md` (Architecture Guild). Warden reviews that whole
+   list, not only the new code.
+6. **Acceptance criteria become permanent tests** — each criterion of a
+   delivered Feature Brief maps to at least one test that stays in the
+   suite; Sentinel names the test for each criterion.
+7. **Escaped regressions are logged** — a regression found after a
+   feature was marked `done` gets a `process-gaps.md` entry (AI/Agents
+   Guild, "Logging a `process-gaps.md` entry") plus a test per rule 4.
+- Automated gates outside the skills (pre-push hook, CI, coverage that
+  may not drop, contract tests against mocks) belong to the Ops/Infra
+  Guild, "Regression gates".
+> Enforcement: agent-reviewed (Warden at every `/quest-forge` review;
+> the skills block the Checkpoint on a red suite). CI makes rule 1
+> automated for anything pushed (Ops/Infra Guild). Evidence: guildhall,
+> 2026-12-01 — no Guild or template mentioned regressions; developer
+> decision accepting all rules (ADR 0008).
+
 ## Out of scope
 
 **Real gap, not a conscious decision:**
@@ -128,7 +191,8 @@ A test is good enough when it satisfies all of the following:
   Quest (e.g. Playwright/Cypress). "Test types by layer" above defines a
   strategy per layer (`/lib`, UI, API/route, CLI) but never addresses a
   flow spanning several of them together, and nothing here explains why
-  — it simply hasn't been decided yet.
+  — it simply hasn't been decided yet. Until then, offline Quests use the
+  manual "offline check" (Architecture Guild, annex `offline-pwa.md`).
 - **Flaky test policy** — what to do with a test that fails
   non-deterministically (quarantine, retry, delete). No stated reason
   this was left out, unlike e.g. the Ops/Infra Guild's scale-contingent
@@ -167,9 +231,4 @@ test, not just detecting its existence — ever does.
 See the master spec, section 6.
 
 ## Changelog
-- **0.1.1** (2026-08-25) — Added the `vite-tsconfig-paths` plugin and the
-  explicit `afterEach(() => cleanup())` requirement to "Default
-  framework" for web-app Quests. Evidence: calculator-quest, step 7
-  (Sentinel). Tracked under the shared `guilds/manifest.json` version —
-  see the root `CHANGELOG.md` and the README's "Adding or editing a
-  guild" section for the versioning convention.
+See `guilds/testing-qa/changelog.md`.
