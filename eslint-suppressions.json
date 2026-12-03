@@ -1,0 +1,203 @@
+{
+  "components/AppShell.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/ConfirmDialog.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ConfirmedDiscardButton.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/DatabaseBlockedMessage.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/DeleteExerciseSection.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/DeleteWorkoutSection.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/EditExerciseScreen.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/EditWorkoutScreen.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/EditWorkoutScreen.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ExerciseForm.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/ExerciseForm.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ExerciseList.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/ExercisePicker.tsx": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "components/HomeSessionSection.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/MinutesSecondsField.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/NewWorkoutScreen.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/SessionEditorView.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/SessionExerciseSection.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/SessionScreen.saving.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/SessionScreen.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/SessionScreen.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/SessionSetRow.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/SetsStepper.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/StartWorkoutSection.tsx": {
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "components/UnreadableSessionSections.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/WorkoutForm.test.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "components/WorkoutForm.tsx": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "components/WorkoutItemRow.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "components/WorkoutList.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "hooks/useServiceWorkerUpdate.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "hooks/useServiceWorkerUpdate.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "lib/db/createSessionEditor.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "lib/db/createSessionEditor.ts": {
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "lib/db/finishWorkoutSession.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "lib/domain/applySessionEdit.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "lib/domain/parseSessionField.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "lib/domain/validateExerciseForm.test.ts": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "lib/domain/validateExerciseForm.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "lib/platform/createServiceWorkerUpdater.ts": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  }
+}
