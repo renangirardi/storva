@@ -5,6 +5,8 @@ public/sw.js
 public/sw.js.map
 package-lock.json
 next-env.d.ts
+# Violation baseline, written by ESLint (Code Style Guild).
+eslint-suppressions.json
 # Installed and versioned by guildhall, not authored in this repository.
 guilds/
 .claude/

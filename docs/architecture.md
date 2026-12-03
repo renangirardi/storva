@@ -46,7 +46,7 @@ criteria 8 and 9).
 | Validation | Zod, for form input, import files, and as the source of persisted record types | Security Guild default, followed |
 | State management | No library. React state plus Dexie live queries; session drafts live outside React state (ADR 0005) | Architecture Guild leaves this open; no library is needed |
 | Tests | Vitest + Testing Library + `vitest-axe`; `fake-indexeddb` (dev only) for `/lib/db` tests | Testing/QA Guild default, plus one dev dependency (see section 7) |
-| Lint / format | `eslint-config-next` + `eslint-config-prettier`, Guild Prettier config | Code Style Guild default, followed |
+| Lint / format | `eslint-config-next` + `eslint-config-prettier`, Guild Prettier config, `dependency-cruiser` (see section 7) | Code Style Guild default, followed |
 | Analytics / Speed Insights | **Not installed** | Monitoring Guild, "Metrics" exception (see section 8) |
 
 **Why the default stack still fits.** Nothing in the Brief rules out
@@ -152,8 +152,8 @@ Structural notes:
   `/lib`.** The Architecture Guild allows this ("Folder structure"). Both are tested at the true external
   boundary: `fake-indexeddb` stands in for IndexedDB, and stubbed
   `navigator.wakeLock`, `AudioContext` and `navigator.storage` stand in
-  for the browser APIs. They count toward the 80% `/lib` coverage
-  threshold.
+  for the browser APIs. They count toward the `/lib` coverage
+  threshold (section 7).
 - **`/lib` is larger than usual.** Almost all behaviour (default
   write-back, set editing, validation, import/export, migrations, timer
   arithmetic) is pure logic. `/app` and `/components` should be wiring
@@ -424,11 +424,14 @@ Both are product decisions.
 
 ## 7. Testing, CI and deploy
 
-- **Testing/QA Guild defaults apply unchanged:**
+- **Testing/QA Guild defaults apply:**
   - Vitest, Testing Library and `user-event`.
-  - `vite-tsconfig-paths` and an explicit `afterEach(cleanup)`.
+  - `resolve.tsconfigPaths` (Vite) and an explicit `afterEach(cleanup)`.
   - Co-located tests.
-  - 80% line coverage on `/lib`, with error and edge cases required.
+  - Line coverage on `/lib`: the Guild's floor is 80%, the committed
+    threshold is 99, with error and edge cases required. `autoUpdate` is a
+    function that rounds down to whole points, a developer-approved
+    difference from the Ops/Infra Guild's `autoUpdate: true`.
   - `vitest-axe` assertions in component tests (UX/Frontend Guild).
 - **Tests specific to this Quest, all within the Guild's layer rules:**
   - Dexie upgrade tests and repository tests against `fake-indexeddb`.
@@ -443,12 +446,29 @@ Both are product decisions.
   depend on a real Android device and are verified **manually on the
   device**, per the Brief's own acceptance wording. No Playwright is
   added.
-- **CI:** the Ops/Infra Guild pipeline runs unchanged (branch/commit
-  checks, install, lint, format, `tsc --noEmit`, `vitest --coverage`,
-  gitleaks, `npm audit`, build, Lighthouse CI Accessibility ≥ 90 against
-  the Preview URL).
+- **CI:** `.github/workflows/ci.yml` runs on pull requests and on pushes to
+  `main`, in the Ops/Infra Guild's order:
+  - On pull requests not authored by Dependabot: branch name, then commit
+    messages.
+  - In parallel: ESLint, `lint:deps`, markdown size (`guildhall check`),
+    format check, `tsc --noEmit`, `vitest --coverage`,
+    `npm audit --audit-level=high`, gitleaks.
+  - Build, only after all of those pass.
+  - `accessibility.yml` runs Lighthouse CI (Accessibility ≥ 90) when a
+    Vercel Preview deployment succeeds. No Preview was audited yet.
   - The Build step is `next build` then `serwist build` (section 2.1).
   - There is no `prisma migrate deploy` job.
+- **Size and boundaries:** ESLint limits files to 300 lines and functions to
+  50 (not in tests). Violations that predate the rule are in
+  `eslint-suppressions.json`. `.dependency-cruiser.cjs` forbids circular
+  imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks`
+  importing `/components` or `/app`; it has no baseline.
+- **Pre-push hook** (`.husky/pre-push`): the branch name, except on `main`,
+  then the full suite.
+- **Pull requests:** earlier features were committed directly to `main`
+  (notes in `.quest-progress.json`). From 2026-12-03 changes go through pull
+  requests, by the developer's decision: the default of the Ops/Infra Guild's
+  "Committing directly to `main`" (annex `pipeline-cases.md`).
 - **Deploy:** Vercel, preview per PR, `main` goes to production, and
   rollback by promotion, all per the Ops/Infra Guild. Two notes:
   - Production deploys reach the phone only after the service-worker

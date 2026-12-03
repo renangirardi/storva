@@ -1,8 +1,10 @@
 branch="$(git rev-parse --abbrev-ref HEAD)"
-if [ "$branch" = "main" ]; then
-  exit 0
-fi
-if ! printf '%s' "$branch" | grep -Eq '^(feat|fix|chore|test|docs|refactor)/[a-z0-9-]+$'; then
+if [ "$branch" != "main" ] &&
+  ! printf '%s' "$branch" | grep -Eq '^(feat|fix|chore|test|docs|refactor)/[a-z0-9-]+$'; then
   echo "Branch name '$branch' does not match type/short-kebab-description (Code Style Guild)." >&2
   exit 1
 fi
+
+# Ops/Infra Guild, "Regression gates": the full suite runs before every push,
+# on main too.
+npm test

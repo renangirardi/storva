@@ -33,6 +33,22 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   { files: ["**/*.{jsx,tsx}"], rules: A11Y_RULES_AS_ERRORS },
+  {
+    rules: {
+      "max-lines": [
+        "error",
+        { max: 300, skipBlankLines: true, skipComments: true },
+      ],
+      "max-lines-per-function": [
+        "error",
+        { max: 50, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
+  {
+    files: ["**/*.test.*", "**/*.spec.*"],
+    rules: { "max-lines-per-function": "off" },
+  },
   prettier,
   globalIgnores([
     ".next/**",
