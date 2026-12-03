@@ -7,23 +7,56 @@
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Adapts browser APIs behind small interfaces | `lib/domain/` |
+| `lib/platform/` | Adapts browser APIs (storage, service worker, log) thinly | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
 | `styles/` | Defines design tokens plus shared control styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
 | `components/` | Renders the UI | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
-| `testing/` | Shares test helpers | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
+| `testing/` | Shares test fixtures, fakes | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
+
+## Features
+Main files only, in the flat folders `components/` (37 source files), `lib/domain/` (48) and
+`lib/db/` (32).
+- `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
+  `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
+  `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
+  `lib/domain/storagePersistenceState.ts`, `lib/db/openStorvaDatabase.ts`,
+  `lib/db/classifyDatabaseOpenError.ts`, `lib/db/saveStoragePersistence.ts`
+- `exercise-management` — `components/ExerciseList.tsx`, `components/ExerciseForm.tsx`,
+  `components/NewExerciseScreen.tsx`, `components/EditExerciseScreen.tsx`,
+  `components/DeleteExerciseSection.tsx`, `lib/domain/exercise.ts`,
+  `lib/domain/validateExerciseForm.ts`, `lib/domain/exerciseDeleteBlockers.ts`,
+  `lib/db/createExercise.ts`, `lib/db/updateExercise.ts`, `lib/db/deleteExercise.ts`,
+  `lib/db/listExercises.ts`
+- `workout-management` — `components/WorkoutList.tsx`, `components/WorkoutForm.tsx`,
+  `components/WorkoutItemRow.tsx`, `components/ExercisePicker.tsx`,
+  `components/NewWorkoutScreen.tsx`, `components/EditWorkoutScreen.tsx`,
+  `components/DeleteWorkoutSection.tsx`, `lib/domain/workout.ts`,
+  `lib/domain/validateWorkoutForm.ts`, `lib/domain/workoutFormItems.ts`,
+  `lib/db/createWorkout.ts`, `lib/db/updateWorkout.ts`, `lib/db/deleteWorkout.ts`,
+  `lib/db/listWorkouts.ts`
+- `workout-session` — `components/HomeSessionSection.tsx`, `components/StartWorkoutSection.tsx`,
+  `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
+  `components/SessionSetRow.tsx`, `components/UnreadableSessionSections.tsx`,
+  `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
+  `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
+  `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`,
+  `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`
+- (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
+  `components/FieldError.tsx`, `components/ScreenNav.tsx`, `components/MinutesSecondsField.tsx`,
+  `lib/domain/normalizeName.ts`, `lib/domain/isNameTaken.ts`,
+  `lib/domain/resolveWorkoutItems.ts`, `lib/db/storvaDatabase.ts`
 
 ## Entry points
 - `app/layout.tsx` — root layout; mounts `components/AppShell.tsx` around every route
-- `app/page.tsx` — `/`, home
+- `app/page.tsx` — `/`, home: start or resume a workout, storage warning
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, storage status
 - `app/not-found.tsx` — any unknown path
-- `app/manifest.ts` — `/manifest.webmanifest`
+- `app/manifest.ts` — `/manifest.webmanifest`: standalone display, icons, colors from tokens
 - `app/api/health/route.ts` — `/api/health`, for the uptime monitor
 - `app/sw.ts` — service worker source, built by `serwist.config.mjs` into `public/sw.js`
 

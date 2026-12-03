@@ -56,10 +56,6 @@ Each entry: one to two sentences, tagged with a status.
 - **session-timestamps-from-hooks** — `planned` (low priority)
   Let the database hooks set a new session's timestamps from the injected
   clock, as ADR 0001 and the `workout-session` Brief say.
-- **split-modules-by-feature** — `planned` (blocked)
-  Split `components/`, `lib/domain/` and `lib/db/` by feature so the
-  codemap can name features. Blocked on the Guild proposal about codemap
-  versus flat folders.
 - **border-strong-token** — `planned`
   Add the `borderStrong` design token and use it for component boundaries
   in place of `textMuted`.
