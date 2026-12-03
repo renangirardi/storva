@@ -38,9 +38,43 @@ Each entry: one to two sentences, tagged with a status.
 - **workout-history** — `planned`
   Save each finished session and list past sessions with what was
   actually done, set by set: load and reps, or duration.
+- **malformed-record-handling** — `planned`
+  Show an exercise or workout record that fails its schema as unreadable
+  instead of letting it break a screen. Do this before
+  `data-export-import`: checking imports does not cover stored records.
+  Note (deferred from `workout-session`; moved here from
+  `data-export-import` at the /quest-adopt upgrade, 2026-12-03): a
+  malformed exercise record blocks finishing or expiring a session that
+  uses it; handle it here.
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data
   survives a wipe or a move to a new device.
-  Note (deferred from `workout-session`): a malformed exercise record
-  blocks finishing or expiring a session that uses it; handle it here.
+- **database-close-handling** — `planned`
+  Detect when the browser closes the database, for example when site data
+  is cleared, so screens stop waiting on "Loading..." and say what to do.
+- **session-timestamps-from-hooks** — `planned` (low priority)
+  Let the database hooks set a new session's timestamps from the injected
+  clock, as ADR 0001 and the `workout-session` Brief say.
+- **split-modules-by-feature** — `planned` (blocked)
+  Split `components/`, `lib/domain/` and `lib/db/` by feature so the
+  codemap can name features. Blocked on the Guild proposal about codemap
+  versus flat folders.
+- **border-strong-token** — `planned`
+  Add the `borderStrong` design token and use it for component boundaries
+  in place of `textMuted`.
+- **pre-push-drive-letter** — `planned`
+  Find why the suite sometimes fails from Git Bash on a lowercase drive
+  letter, so the pre-push hook works from every shell.
+- **lighthouse-preview-check** — `planned`
+  Confirm on the first pull request that the Lighthouse gate audits the
+  Vercel Preview and blocks a failing one.
+- **hardcoded-value-scan** — `planned`
+  Add a check that finds hardcoded style values that should use design
+  tokens.
+- **focus-on-unavailable-controls** — `planned`
+  Keep focus when `Save` or a Delete button becomes unavailable while
+  focused, with a Brief first because existing tests assert `disabled`.
+- **platform-level-failure-tests** — `planned` (low priority)
+  Simulate storage failures through the platform API instead of Dexie
+  methods, and reset the navigation fake in the `AppShell` tests.

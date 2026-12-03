@@ -14,7 +14,7 @@ Resolved entries: `guild-proposals-archive.md`.
 - **Guild**: AI/Agents, "Size limits for agent-read markdown"
 - **Logged by**: Loremaster, `/quest-adopt` upgrade (storva)
 - **Gap**: The table has no row for `docs/architecture.md`, which agents read.
-  storva's has 524 lines, 35 of them over 100 characters.
+  storva's has 544 lines, 35 of them over 100 characters.
 - **Proposed rule**: Add a row with a limit; confirmed deviations and resolved
   decisions move to ADRs.
 - **Evidence**: storva `docs/architecture.md`.
@@ -53,3 +53,25 @@ Resolved entries: `guild-proposals-archive.md`.
 - **Proposed rule**: `autoUpdate` may be a function that rounds down.
 - **Evidence**: storva `vitest.config.mts`; a CI difference was not observed.
 - **Generalization test**: Yes. Any Quest with the ratchet.
+
+## Proposal: Module boundaries and type-only imports
+- **Guild**: Code Style, annex `lint-config.md`, "dependency-cruiser"
+- **Logged by**: Warden, `/quest-adopt` upgrade (storva)
+- **Gap**: Without `tsPreCompilationDeps`, `lint:deps` does not check type-only
+  imports, so one that crosses a boundary passes.
+- **Proposed rule**: Set `tsPreCompilationDeps: true` in the config, or state that
+  type-only imports are exempt.
+- **Evidence**: storva: `lint:deps` sees 1260 dependencies; with
+  `--ts-pre-compilation-deps`, 1346 (same 322 modules), and no violation found.
+- **Generalization test**: Yes. Any TypeScript Quest on that config.
+
+## Proposal: CI-only secrets in `.env.example`
+- **Guild**: Ops/Infra, "Environment variables and secrets in production"
+- **Logged by**: Warden, `/quest-adopt` upgrade (storva)
+- **Gap**: The rule makes `.env.example` the contract for what must be configured in
+  Vercel. It does not say whether CI-only repository secrets belong in it.
+- **Proposed rule**: Say whether they are listed there, and how they are told apart
+  from the app's variables.
+- **Evidence**: storva's `VERCEL_AUTOMATION_BYPASS_SECRET` is a GitHub secret, read by
+  `lighthouserc.cjs`; `docs/conformance.md`, row 20.
+- **Generalization test**: Yes. Any Quest using the Lighthouse recipe.

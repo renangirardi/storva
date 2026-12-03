@@ -14,7 +14,8 @@ environment problem.
 
 ## Deviations
 Rows 1-7 decided by the developer, Loremaster Checkpoint, 2026-12-03. Rows 8-17
-decided by the developer, Artificer Checkpoint, 2026-12-03.
+decided by the developer, Artificer Checkpoint, 2026-12-03. Rows 18-20 decided by
+the developer, Warden Checkpoint, 2026-12-03.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
@@ -35,16 +36,20 @@ decided by the developer, Artificer Checkpoint, 2026-12-03.
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | backlog |
 | 16 | Documentation (README, architecture) | note 16 | Artificer | fix now (done) |
 | 17 | Ops, "Regression gates" (`autoUpdate`) | note 17 | Artificer | accept |
+| 18 | UX, "Controls that become unavailable" | note 18 | Warden | backlog |
+| 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
+| 20 | Ops, "Environment variables" (`.env.example`) | note 20 | Warden | fix now (done) |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` but not `close`;
    `hooks/useDatabaseGuard.ts` has no state for it. No test either.
 2. `lib/db/listExercises.ts`, `getExercise.ts`, `listWorkouts.ts` and
    `getWorkout.ts` return stored records unchecked. A malformed one is never
    shown as such, and can break a whole screen: `formatExerciseSummary.ts` reads
-   `measurement.kind` while `ExerciseList.tsx` renders. Already recorded, so not
-   part of this row: malformed sessions, and a malformed exercise blocking
-   finish or expiry. Decision: its own backlog entry, done before
-   `data-export-import` (checking imports does not cover stored records).
+   `measurement.kind` while `ExerciseList.tsx` renders. A malformed exercise blocking
+   finish or expiry is the same cause, so it is part of this row. Already
+   recorded, so not part of it: malformed sessions. Decision: its own backlog
+   entry (`malformed-record-handling`), done before `data-export-import`
+   (checking imports does not cover stored records).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt`, with
    the time from `components/StartWorkoutSection.tsx`, not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.
@@ -86,3 +91,13 @@ decided by the developer, Artificer Checkpoint, 2026-12-03.
 17. `vitest.config.mts`: `autoUpdate` rounds down, where the Guild says `true`.
     Decision: accept, no ADR, until the Guild proposal "Round the coverage ratchet
     down" (`guild-proposals.md`) is decided.
+18. `ExerciseForm.tsx` (235) and `WorkoutForm.tsx` (350) set native `disabled` on the focused
+    `Save`; a failed write does not move focus. The delete buttons in
+    `DeleteExerciseSection.tsx` (108) and `DeleteWorkoutSection.tsx` (106) do the same while
+    checking. Found by reading the code; not seen in a browser. Existing tests assert `disabled`,
+    so the fix needs a Brief line first.
+19. About 21 places in 14 test files fail a Dexie method, not the platform API
+    (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
+    `resetNavigation()`. Low priority: change them when a feature touches those tests.
+20. Done: `.env.example` names `VERCEL_AUTOMATION_BYPASS_SECRET`, in a comment, as an optional
+    CI-only GitHub secret, and no longer says there are no secrets. No value is committed.
