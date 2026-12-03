@@ -10,12 +10,30 @@
 Defines the CI/CD pipeline, deploy platform, environment strategy, and
 secrets handling in production. This is where the CI jobs that the Code
 Style Guild (lint, format, branch naming, commit format) and Testing/QA
-Guild (tests, coverage) assume exist are actually specified — what runs,
-in what order, on what trigger, and what it means for a job to block a
-deploy. Consulted by the Builder agent during scaffold (development flow
-step 5) and by the Ops agent at deploy time (step 10).
+Guild (tests, coverage, regression gates) assume exist are actually
+specified — what runs, in what order, on what trigger, and what it means
+for a job to block a deploy. Consulted by Artificer when scaffolding
+(`/quest-embark`) and by Quartermaster when deploying (`/quest-ship`).
 
 ## Rules
+
+### Annexes
+Rules needed only in specific situations live in `guilds/ops-infra/`; read
+an annex when its trigger applies. A reference to a section of this
+Guild by name resolves to the file below.
+
+- **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
+  "Framework Preset: vercel.json and first-deploy verification".
+- **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, Lighthouse on
+  a Preview, or committing directly to `main`. Sections: "Dependabot
+  pull requests", "Lighthouse on the Preview deployment", "Committing
+  directly to `main`".
+- **`rationale.md`** — questioning why the pipeline is shaped as it is.
+  Sections: "Where the branch-naming and commit-format checks run",
+  "Why PR hygiene is a separate tier".
+- **`scope-and-maturity.md`** — proposing a change to this Guild.
+  Sections: "Out of scope", "Enforcement maturity".
+- **`changelog.md`** — this Guild's version history.
 
 ### CI/CD pipeline
 - CI runs on GitHub Actions (or equivalent), triggered on every push to a
@@ -26,7 +44,11 @@ step 5) and by the Ops agent at deploy time (step 10).
   2. Commit message check — every commit in the PR matches the Code Style
      Guild's Conventional Commits pattern (`commitlint` or equivalent).
   3. Install dependencies (cached).
-  4. Lint — `eslint` (Code Style Guild).
+  4. Lint — `eslint` and `npm run lint:deps` (dependency-cruiser), plus
+     the markdown size check (AI/Agents Guild): `npx --yes
+     github:renangirardi/guildhall#v<cliVersion> check .`, with
+     `<cliVersion>` from `.guildhall-lock.json` (`init`/`update` print
+     the exact line). Pinned so CI checks the same rules the Quest has.
   5. Format check — `prettier --check` (Code Style Guild).
   6. Type check — `tsc --noEmit`. This Guild only defines *where* this
      check runs in the pipeline; the rule itself — that types must be
@@ -34,7 +56,8 @@ step 5) and by the Ops agent at deploy time (step 10).
      owned by the Architecture Guild's "Type checking" rule, since type
      strictness is what makes that Guild's own layering guarantees
      enforceable at compile time rather than just a convention.
-  7. Unit tests with coverage — `vitest --coverage` (Testing/QA Guild).
+  7. Unit tests with coverage — `vitest --coverage`, contract tests
+     included (Testing/QA Guild; see "Regression gates").
   8. Secret scan — `gitleaks` (Security Guild).
   9. Dependency audit — `npm audit` (Security Guild).
   10. Build — `next build` (or equivalent), verifying the production
@@ -59,29 +82,41 @@ step 5) and by the Ops agent at deploy time (step 10).
   so they run first, ahead of even "Install dependencies." Steps 4-9 may
   run as parallel jobs once dependencies are installed, since none of
   them depend on each other; Build (10) only runs after all of them pass.
-- **Where the Code Style Guild's branch-naming and commit-format checks
-  actually run**: that Guild states their enforcement ambiguously by
-  design — "a CI check (or pre-push hook)" for branch naming, "commit-msg
-  hook or CI check" for commits — and leaves resolving that to whichever
-  Guild owns the pipeline, the same way it leaves *where* lint and format
-  run to this Guild rather than claiming a pipeline position itself.
-  Resolution: both, the same split lint and format already use. A local
-  `commit-msg` hook (`commitlint` via `husky`, installed at scaffold time)
-  gives fast feedback on the developer's own machine, mirroring how
-  ESLint/Prettier already run locally through editor integration before
-  CI ever sees them. But the actual gate is the CI job above: a local
-  hook can be skipped (`--no-verify`) or simply never installed on a
-  fresh clone or CI runner, so nothing this Guild calls "blocking" can
-  depend on a local hook alone.
+- Branch-name and commit-format checks run both as local hooks (fast
+  feedback) and as CI steps 1-2 (the gate) — why: annex `rationale.md`.
+  Dependabot's PRs skip 1-2: annex `pipeline-cases.md`.
 > Enforcement: automated — the full sequence runs as CI jobs on every push
 > and PR; a failure in any job fails the pipeline.
+
+### Regression gates
+The automated half of the Testing/QA Guild's "Regression prevention";
+the skills enforce the rest at each Checkpoint.
+- **Pre-push hook** — `husky` runs the full test suite before every
+  push, installed at scaffold next to the `commit-msg` hook. Fast
+  feedback only: like that hook it can be skipped, so CI step 7 stays
+  the gate.
+- **`/lib` coverage never drops** — `vitest.config.mts` sets
+  `coverage.thresholds.autoUpdate: true`, so each run that raises `/lib`
+  coverage rewrites its thresholds upward (the UI layer has none to
+  ratchet, per the Testing/QA Guild) and that change is committed
+  with the feature. CI fails when coverage falls below the committed
+  numbers; lowering them by hand needs a justification at the
+  Checkpoint, same as editing an existing test.
+- **Contract tests** — when `docs/integration-contract.md` exists, each
+  contract entry has a test (written by Sentinel, run in CI step 7)
+  that validates its `mocks/` fixture against the type or schema the
+  code consumes, so mock, contract and code can't drift apart
+  (Architecture Guild, "External dependencies").
+> Enforcement: automated — CI steps 4 and 7, both deploy-safety blocking.
+> Evidence: guildhall, 2026-12-01 — no regression gates existed;
+> developer decision (ADR 0008).
 
 ### Deploy platform
 - Vercel is the standard deploy platform for web-app and api Quests
   (validated in the MVP), connected directly to the Quest's GitHub repo.
 - Required configuration per Quest, done at scaffold time:
   - Framework preset pinned explicitly via a committed `vercel.json` —
-    see "Framework Preset: vercel.json and step-10 verification" below
+    see "Framework Preset: vercel.json and first-deploy verification" below
     for why this isn't left to Vercel's auto-detection.
   - Production environment variables entered in the Vercel project
     dashboard (see "Environment variables and secrets in production").
@@ -90,48 +125,6 @@ step 5) and by the Ops agent at deploy time (step 10).
 > Enforcement: automated (custom) — a scaffold-time script checks the
 > Vercel project exists and is linked to the repo; the environment
 > variable content itself is agent-reviewed.
-
-### Framework Preset: vercel.json and step-10 verification
-Vercel auto-detects a project's Framework Preset from whatever code sits
-on `main` at the moment the Vercel project is first connected to the
-repo. If that connection happens before any real Next.js code exists —
-a Vercel project linked ahead of the Quest's first real commit, against
-an empty or pre-scaffold `main` — it auto-detects "no framework" and
-pins the preset to `Other`. That state does not self-correct once real
-code lands, and nothing in "CI/CD pipeline" or "What blocks a deploy"
-below is positioned to catch it: lint, type-check, tests, and
-`next build` all still pass, since none of them talk to Vercel's
-platform configuration. The project builds green through every CI job
-and still fails at Vercel's own deploy step, with "No Output Directory
-named 'public' found" — a platform-configuration failure, not a
-code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
-- **Fix, going forward** — the scaffold (development flow steps 5-6)
-  includes a committed `vercel.json` at the Quest root with
-  `{"framework": "nextjs"}` by default. This makes the Framework Preset
-  explicit in version control instead of inferred from auto-detection
-  timing, so it no longer matters whether the Vercel project was
-  connected before or after real application code exists.
-  > Enforcement: automated (custom) — a scaffold-time script checks
-  > `vercel.json` exists with `"framework": "nextjs"` at the Quest root.
-- **Check, for what the fix above can't retroactively cover** —
-  `vercel.json` only protects a Quest scaffolded after this rule
-  existed; it does nothing for a Vercel project that was already
-  connected and mis-detected earlier, or one where the preset was
-  changed by hand in the dashboard after connection. The Ops agent
-  (Quartermaster) closes that gap: the first time development flow
-  step 10 runs against a Quest that already has real application code in
-  `main` — not merely that the Vercel project exists and is linked,
-  which "Deploy platform"'s enforcement above already checks —
-  Quartermaster runs `vercel project inspect <name>` (read-only; it does
-  not modify the project) and confirms the reported Framework Preset is
-  `Next.js`. A mismatch is reported to the developer before the deploy
-  proceeds, instead of surfacing only when the deploy itself fails. This
-  is a one-time check per Quest, not something to repeat on every later
-  step-10 run — once confirmed (or corrected), `vercel.json` keeps it
-  pinned for every deploy after.
-  > Enforcement: agent-reviewed — a read-only inspection an agent
-  > performs and reports on, not a CI script; Vercel exposes no
-  > pre-deploy hook for this today.
 
 ### Environment variables and secrets in production
 - The Security Guild bans committing any `.env*` file. In production,
@@ -158,7 +151,7 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
 - **Preview** — every pull request gets an automatic preview deployment
   via Vercel's GitHub integration, with its own URL, at no extra
   configuration. This is the artifact used for the pre-deploy Checkpoint
-  (development flow step 9) — review the actual preview URL, not just the
+  (`/quest-ship`'s scope Checkpoint) — review the actual preview URL, not just the
   diff.
 - There is no separate persistent staging environment — preview-per-PR
   already covers that need at this project's scale (see "Out of scope").
@@ -173,7 +166,10 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   - Prettier check failures
   - Type errors (`tsc`)
   - Failing unit tests
-  - `/lib` coverage below the Testing/QA Guild's 80% threshold
+  - `/lib` coverage below the Testing/QA Guild's 80% threshold, or below
+    the ratcheted threshold committed in `vitest.config.mts`
+  - A dependency-cruiser violation, or a markdown file over its size
+    limit (`guildhall check`)
   - Any secret detected by `gitleaks`
   - Build failure
   - `npm audit` reporting a `high` or `critical` severity vulnerability
@@ -187,20 +183,7 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   before merge, but kept in a separate tier on purpose):
   - Branch name not matching the Code Style Guild's pattern
   - A commit in the PR not matching Conventional Commits
-  - **Why a separate tier, not folded into "deploy safety" above**:
-    these two checks say nothing about the code that ends up in
-    production — a PR with a perfectly safe, well-tested diff can fail
-    only because of how the branch was named or a commit message was
-    phrased. That distinction stops being academic the moment the PR
-    merges: a deploy-safety failure would have meant something is now
-    live and broken, while a hygiene failure means nothing about
-    production at all — a branch name and a commit message don't outlive
-    the merge in any way that touches the running app. They still gate
-    merge, and on this pipeline merge and deploy are the same event, so
-    mechanically they still block *this* deploy — but they're a
-    process gate on how the change was made, not a judgment on whether
-    the change itself is safe to run, which is why they're listed
-    separately instead of alongside the checks that are.
+  - Why a separate tier: annex `rationale.md`.
 - **Warning only** (surfaced, does not block):
   - `npm audit` findings below `high` severity
   - Coverage changes outside `/lib`, since no blanket threshold applies
@@ -209,7 +192,8 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   jobs — both tiers — to pass before merge is allowed. Preview
   deployments for a PR still build even while CI is red — the point of a
   preview is to let a human look at it — but that PR cannot merge until
-  it's green.
+  it's green. A Quest without PRs: annex `pipeline-cases.md`,
+  "Committing directly to `main`".
 > Enforcement: automated — branch protection rules on `main` require the
 > blocking CI jobs listed above, both tiers.
 
@@ -222,8 +206,8 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
 - The Ops agent can detect the problem and recommend a rollback, but
   cannot execute it unilaterally: rolling back production is a
   developer-facing action that requires explicit confirmation before it
-  runs, the same way the flow's Checkpoints (spec section 5, steps 4 and
-  9) gate other production-impacting decisions. The agent proposes which
+  runs, the same way the skills' Checkpoints (spec section 5) gate other
+  production-impacting decisions. The agent proposes which
   deployment to promote and why; the developer confirms before it
   happens.
 - A promoted rollback can silently reintroduce a dependency
@@ -244,59 +228,8 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
 > `npm audit`/`gitleaks` re-check is automated once the rollback is
 > confirmed and executed.
 
-## Out of scope
-
-**Real gap, not a conscious decision:** none — every item previously
-listed in this section carries an explicit reason tied to this project's
-current scale or an already-chosen substitute, not silence born of never
-having gotten there (see below).
-
-**Conscious minimum-scope decisions:**
-- **Infrastructure as code** (Terraform or equivalent) — Vercel's own
-  dashboard/CLI configuration is the standard for now.
-- **A persistent staging environment** — preview-per-PR fills that role
-  at the current scale, per "Environment strategy" above, which already
-  states this directly as a Rule rather than leaving it only as a
-  deferral here.
-- **Multi-region deploys, CDN/caching strategy, blue-green or canary
-  releases** — not a need any Quest has surfaced yet.
-- **Alerting on production incidents** — owned by the Monitoring/
-  Observability Guild; this Guild stops at "the deploy succeeded." Unlike
-  the three items above, this one is a permanent ownership boundary, not
-  a temporary deferral — it isn't expected to ever move back into this
-  Guild's scope.
-
-The first three are candidates for a future revision of this Guild once
-real Quests surface a concrete need, not something to re-propose from
-scratch via `guild-proposals.md`. The fourth already has a home — the
-Monitoring/Observability Guild — so there's nothing left to revisit here.
-
-## Enforcement maturity
-The most likely `agent-reviewed` candidate to mature into `automated`
-(per the master spec, section 10) is the environment-variable placement
-judgment in "Environment variables and secrets in production" — deciding
-whether a given variable belongs in Production, Preview, or both. Most
-Quests will draw that line the same mechanical way (e.g. anything named
-or tagged as a test/sandbox key defaults to Preview-only, everything else
-goes to both), which is exactly the kind of narrow, repeatable judgment
-that matured into a script for the "component has a test file" check in
-the Testing/QA Guild. The rollback confirmation gate, by contrast, is not
-a maturity candidate — it stays a human checkpoint by design, not by
-current tooling limitation.
-
 ## Proposal log
 See the master spec, section 6.
 
 ## Changelog
-- **0.1.5** (2026-08-25) — Added "Framework Preset: vercel.json and
-  step-10 verification": the scaffold now includes a committed
-  `vercel.json` (`{"framework": "nextjs"}`) by default so the Framework
-  Preset no longer depends on Vercel's auto-detection timing relative to
-  when real Next.js code lands in `main`, and the Ops agent
-  (Quartermaster) now runs a read-only `vercel project inspect <name>`
-  the first time step 10 runs against a Quest with real application
-  code already present, to catch a project mis-detected before this fix
-  existed. Evidence: calculator-quest, step 10 (Quartermaster). Tracked
-  under the shared `guilds/manifest.json` version — see the root
-  `CHANGELOG.md` and the README's "Adding or editing a guild" section for
-  the versioning convention.
+See `guilds/ops-infra/changelog.md`.

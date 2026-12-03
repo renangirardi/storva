@@ -26,10 +26,18 @@ Then open http://localhost:3000. No environment variables are required (see
 | `npm run build` | Production build (`next build`), then the service worker (`serwist build`) |
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
+| `npm run lint:deps` | Module boundaries and circular imports (dependency-cruiser) |
 | `npm run format` / `npm run format:check` | Prettier write / check |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest, single run |
-| `npm run test:coverage` | Vitest with coverage (80% line threshold on `/lib`) |
+| `npm run test:coverage` | Vitest with coverage (line threshold on `/lib`, which only goes up) |
+
+A pre-push hook runs the full suite (about 3 minutes).
+
+On Windows, the suite fails if Node sees the project on a lowercase drive letter
+(every file: "vitest is imported directly"). `node -p "process.cwd()"` shows
+which case it sees. If it is lowercase, use PowerShell and go to the project by
+its uppercase path. Git Bash has shown both cases; the cause is unknown.
 
 ## Deployment
 Deployed on Vercel. Production URL: not yet deployed. Every pull request gets

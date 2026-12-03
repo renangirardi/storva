@@ -4,14 +4,15 @@ Written by Loremaster (Architect) during `/quest-embark`, after Herald's
 Checkpoint approved `docs/quest-brief.md`. The output location follows the
 AI/Agents Guild, "Standard agent output locations" (Loremaster row).
 
-This design comes before any Feature Brief exists. Only the loose entries
-in `docs/feature-backlog.md` are known. Following the Architecture Guild's
-"Extensibility over premature optimization at `/quest-embark`", every
+This design came before any Feature Brief existed. Stale parts were updated on
+2026-12-03 (`/quest-adopt` upgrade to Guilds 0.1.33): Guild statuses, and what
+ADRs 0003 to 0005 settled. The modules as built are in `docs/codemap.md`.
+Following the Architecture Guild's "Extensibility over premature optimization at `/quest-embark`", every
 decision that may need another look once a backlog entry is forged is
 marked **[REVISIT: <backlog entry>]** and listed again in section 10.
 
-Deviations from Guild defaults are marked **[DEVIATION — for the
-Checkpoint]** and listed again in section 9.
+Choices that deviated from Guild defaults when they were made are listed in
+section 9, with their status today.
 
 ---
 
@@ -40,13 +41,13 @@ criteria 8 and 9).
 |---|---|---|
 | Framework | Next.js (App Router) + TypeScript, `strict: true` | Architecture Guild default, followed |
 | Deploy | Vercel, committed `vercel.json` with `{"framework": "nextjs"}` | Ops/Infra Guild default, followed |
-| Offline / installability | Service worker built with **Serwist** (`@serwist/next` + `serwist`); web app manifest via Next's `app/manifest.ts` | Not covered by any Guild (see 2.1) |
-| Local persistence | **IndexedDB via Dexie** | **[DEVIATION — for the Checkpoint]** from the Data Guild (see section 4) |
+| Offline / installability | Service worker built with **Serwist** (`@serwist/next` + `serwist`); web app manifest via Next's `app/manifest.ts` | Architecture Guild, annex `offline-pwa.md`, followed (see 2.1) |
+| Local persistence | **IndexedDB via Dexie** | Data Guild, annex `client-side-persistence.md` (see section 4; open points in `docs/conformance.md`) |
 | Validation | Zod, for form input, import files, and as the source of persisted record types | Security Guild default, followed |
-| State management | No library. React state plus Dexie live queries | Architecture Guild leaves this open; no library is needed |
+| State management | No library. React state plus Dexie live queries; session drafts live outside React state (ADR 0005) | Architecture Guild leaves this open; no library is needed |
 | Tests | Vitest + Testing Library + `vitest-axe`; `fake-indexeddb` (dev only) for `/lib/db` tests | Testing/QA Guild default, plus one dev dependency (see section 7) |
-| Lint / format | `eslint-config-next` + `eslint-config-prettier`, Guild Prettier config | Code Style Guild default, followed |
-| Analytics / Speed Insights | **Not installed** | **[DEVIATION — for the Checkpoint]** from the Monitoring Guild (see section 8) |
+| Lint / format | `eslint-config-next` + `eslint-config-prettier`, Guild Prettier config, `dependency-cruiser` (see section 7) | Code Style Guild default, followed |
+| Analytics / Speed Insights | **Not installed** | Monitoring Guild, "Metrics" exception (see section 8) |
 
 **Why the default stack still fits.** Nothing in the Brief rules out
 Next.js. It needs installability, offline use and an HTTPS host, and
@@ -57,8 +58,9 @@ Guild default stands: **no stack deviation**.
 
 ### 2.1 How Next.js is used in an offline, client-only app
 
-These are structural rules inside the default stack. They follow from the
-offline requirement, not from Guild text.
+These are structural rules inside the default stack. They came from the
+offline requirement; rules 1 and 3 are now also Guild rules (annex
+`offline-pwa.md`).
 
 1. **Every route is static.** No dynamic route segments (`[id]`) for user
    data, because the IDs are created on the device and the server never
@@ -76,7 +78,8 @@ offline requirement, not from Guild text.
    case".
 3. **Service worker.** Serwist precaches the build output plus every
    route's prerendered HTML and RSC payload. Client-side navigation and
-   hard reloads both work offline. `/api/*` is excluded from all caching.
+   normal reloads both work offline (a force reload bypasses the service
+   worker by design). `/api/*` is excluded from all caching.
    - **Update strategy:** a new service worker installs in the background
      when the phone is online. It does **not** call `skipWaiting()`
      automatically. The app shows an "Update ready, reload" prompt, and
@@ -87,69 +90,70 @@ offline requirement, not from Guild text.
 4. **Network guard for criterion 8.** A response header
    `Content-Security-Policy: connect-src 'self'` (set in `next.config`
    headers) makes the browser block any fetch, XHR or beacon to another
-   origin. It limits `connect-src` only, because a strict `script-src`
+   origin. `next.config.ts` also sets other restrictive directives and
+   security headers. `script-src` stays open, because a strict one
    would need per-request nonces, which forces dynamic rendering and
    breaks offline prerendering. The Security Guild lists CSP as out of
    scope, so this is a Quest-specific judgment call, not a Guild rule.
 
-**[REVISIT: pwa-offline-shell]** Precaching App Router RSC payloads for
-offline client navigation is the riskiest technical assumption in this
-design. Acceptance criterion 2 (full airplane-mode pass) is the test. If
-static routes cannot be made reliable offline, the fallback is to
-collapse the app into a **single static route** (`/`) with client-side
-view switching. Only `/app` would change. `/lib`, `/components` and the
-data model would not. Serwist's integration with the Next.js major
-version installed at scaffold time (webpack vs Turbopack build) must also
-be checked during scaffold. If only the webpack integration works, use
-`next build --webpack`.
+**Settled by `pwa-offline-shell`.** RSC payloads are precached by the
+service worker itself (ADR 0003), and Serwist runs in configurator mode
+(`serwist build` after `next build`), so the default Turbopack build works.
+If a Next.js upgrade breaks offline navigation, the fallback is to collapse
+the app into a **single static route** (`/`) with client-side view
+switching. Only `/app` would change. `/lib`, `/components` and the data
+model would not. The offline check (annex `offline-pwa.md`) runs again
+after any Next.js or Serwist upgrade.
 
 ## 3. Folder structure
 
-The Architecture Guild default (`/app`, `/components`, `/lib`, co-located
-tests) plus the UX/Frontend Guild's `/styles/tokens.ts`, with two
-additions marked below.
+The Architecture Guild default (`/app`, `/components`, `/lib`, `/hooks`,
+`/testing`, co-located tests) plus the UX/Frontend Guild's
+`/styles/tokens.ts`. Entries marked "not built yet" belong to planned
+features.
 
 ```
 /app                      Routes (App Router). All static.
   layout.tsx              Root layout (Server Component)
-  page.tsx                Home: start a workout, recent sessions, storage/backup warnings
+  page.tsx                Home: start or resume a workout, storage warning
+                          (recent sessions, backup reminder: not built yet)
+  not-found.tsx           Unknown paths
   manifest.ts             Web app manifest (standalone display, icons, theme colors from tokens)
   sw.ts                   Service worker source (Serwist)
   exercises/              list, new/, edit/?id=
   workouts/               list, new/, edit/?id=
-  session/                the active workout session (sets, done marks, rest timer)
-  history/                list, entry/?id=
-  settings/               storage status, export, import
+  session/                the active workout session (sets, done marks; rest timer not built yet)
+  history/                list, entry/?id= (not built yet)
+  settings/               storage status (export, import: not built yet)
   api/health/route.ts     Monitoring Guild healthcheck (never cached by the SW)
 /components               Reusable UI components (one per file, PascalCase)
-/hooks                    ADDITION: React hooks bridging /lib to the UI
+/hooks                    React hooks bridging /lib to the UI
 /lib                      Pure logic + data access. No React imports.
   domain/                 Zod schemas, inferred types, pure rules (e.g. default write-back)
   db/                     Dexie database, version history (migrations), repositories
-  backup/                 Export envelope, import parsing/validation, export-format migrations
-  platform/               ADDITION (inside /lib): thin adapters over browser APIs
-                          (storage persistence, wake lock, beep)
-/styles/tokens.ts         UX/Frontend Guild design tokens (default values)
+  backup/                 Export envelope, import parsing/validation, export-format migrations (not built yet)
+  platform/               Thin adapters over browser APIs (storage persistence, service
+                          worker, log; wake lock and beep not built yet)
+/styles                   tokens.ts (UX/Frontend Guild design tokens), controls.ts (shared styles)
+/testing                  Fixtures and fakes shared by test suites
 /public                   Icons (incl. maskable), static assets
 /docs                     quest-brief, feature-backlog, architecture, features/, accessibility.md, adr/
 ```
 
 Structural notes:
 
-- **`/hooks` (addition).** Hooks such as `useLiveQuery` wrappers,
+- **`/hooks`.** Hooks such as `useLiveQuery` wrappers,
   `useRestTimer` and `useWakeLock` import React, so the Architecture Guild
   forbids them in `/lib`. They are not components either, and the Code
   Style Guild's one-component-per-file rule makes `/components` a poor
-  fit. Hooks stay thin: they call `/lib` and hold no business rules. This
-  is an extension of the Guild layout, not a deviation from it, because
-  nothing in the Guild forbids a top-level directory.
+  fit. Hooks stay thin: they call `/lib` and hold no business rules, as
+  the Guild's "Folder structure" now says.
 - **`/lib/db` and `/lib/platform` are data-access/adapter code inside
-  `/lib`.** The Architecture Guild already allows this ("a thin
-  data-access wrapper in `/lib`"). Both are tested at the true external
+  `/lib`.** The Architecture Guild allows this ("Folder structure"). Both are tested at the true external
   boundary: `fake-indexeddb` stands in for IndexedDB, and stubbed
   `navigator.wakeLock`, `AudioContext` and `navigator.storage` stand in
-  for the browser APIs. They count toward the 80% `/lib` coverage
-  threshold.
+  for the browser APIs. They count toward the `/lib` coverage
+  threshold (section 7).
 - **`/lib` is larger than usual.** Almost all behaviour (default
   write-back, set editing, validation, import/export, migrations, timer
   arithmetic) is pure logic. `/app` and `/components` should be wiring
@@ -165,12 +169,13 @@ Structural notes:
 
 storva **does need persistence**: exercises, workouts, defaults and
 history must survive restarts (criterion 3). The Data Guild applies
-because the Brief declares a persistent-storage need. But its defaults do
-not fit, for reasons the Brief itself states.
+because the Brief declares a persistent-storage need. Its server-side
+defaults do not fit, for reasons the Brief itself states, so its annex
+`client-side-persistence.md` applies (the annex did not exist when this was
+decided; see ADR 0001).
 
-**[DEVIATION — for the Checkpoint] IndexedDB on the device, accessed
-through Dexie, instead of Vercel Postgres + Prisma.** Stated reasons from
-the Brief:
+**IndexedDB on the device, accessed through Dexie, instead of Vercel
+Postgres + Prisma.** Stated reasons from the Brief:
 
 - "No cloud sync or server-side storage. There is no backend."
 - "All data stays on the device."
@@ -193,19 +198,21 @@ A server database cannot satisfy any of these.
   declared, versioned schema upgrades (`db.version(n).stores(...).upgrade(...)`),
   atomic multi-store transactions and live queries over IndexedDB with
   little code, which covers the Brief's migration and atomic-import needs
-  directly. `dexie-react-hooks` (`useLiveQuery`) may be added under the
-  same justification, or replaced by a small hook over Dexie's own
-  `liveQuery`; Artificer picks one at scaffold time.
+  directly. `hooks/useLiveQuery.ts` wraps Dexie's own `liveQuery`;
+  `dexie-react-hooks` is not used.
 
 ### 4.2 How each Data Guild rule maps
+
+"Deviation" below is against the server-side core rules; the annex
+`client-side-persistence.md` now defines these on-device equivalents.
 
 | Data Guild rule | Treatment here |
 |---|---|
 | Default database (Vercel Postgres) | **Deviation**: IndexedDB (above) |
 | ORM and migrations (Prisma, committed migrations, forward-only) | **Deviation in tool, spirit kept**: Dexie's version history in `/lib/db` *is* the committed migration history. Versions are append-only and forward-only, and an existing `version(n)` block is never edited after it ships. Each upgrade has a test that seeds data at version *n*, opens at *n+1* and checks the result. |
-| Expand/contract (rollback safety) | **Analogue kept**: a Vercel rollback can serve older code to a device whose DB is already at a newer version, and Dexie then throws `VersionError`. The app must catch this and show a clear blocking message ("your data was written by a newer version of storva, reconnect to update"). It must never crash, write to the DB or try to downgrade. Schema changes prefer additive changes (new optional fields, new stores) so older code keeps working where possible. |
+| Expand/contract (rollback safety) | **Analogue kept**: a Vercel rollback can serve older code to a device whose DB is already at a newer version. Dexie 4 does not surface `VersionError`, so the app compares versions itself before and after opening (ADR 0004) and must show a clear blocking message ("your data was written by a newer version of storva, reconnect to update"). It must never crash, write to the DB or try to downgrade. Schema changes prefer additive changes (new optional fields, new stores) so older code keeps working where possible. |
 | Modeling: plural `snake_case` table names | **Followed**: object stores are `exercises`, `workouts`, `workout_sessions`, `meta`. |
-| Modeling: `snake_case` column names | **[DEVIATION — for the Checkpoint]**: record fields are **camelCase**. The Guild's split relies on Prisma's `@map` layer. Here, stored objects *are* the TypeScript objects, so snake_case would either leak into all TS code (against the Code Style Guild's camelCase rule) or need a hand-written mapper per entity with no type-safety benefit. |
+| Modeling: `snake_case` column names | **Deviation** (the annex's rule today): record fields are **camelCase**. The Guild's split relies on Prisma's `@map` layer. Here, stored objects *are* the TypeScript objects, so snake_case would either leak into all TS code (against the Code Style Guild's camelCase rule) or need a hand-written mapper per entity with no type-safety benefit. |
 | Modeling: UUID `id` | **Followed**: `crypto.randomUUID()` (available in secure contexts; the app is HTTPS-only). |
 | Modeling: `created_at`/`updated_at` set by the DB | **Partially followed**: every record has `createdAt`/`updatedAt` (ISO 8601 strings). IndexedDB has no defaults or triggers, so they are set centrally by Dexie `creating`/`updating` hooks in `/lib/db`, never at call sites. That is the closest available equivalent. |
 | Backup and retention (provider PITR) | **Replaced**: there is no provider. JSON export/import (section 4.5) plus `navigator.storage.persist()` (section 4.4) are the backup strategy, as the Brief defines. |
@@ -410,18 +417,21 @@ Both are product decisions.
 - **The `connect-src 'self'` CSP** (section 2.1) mechanically enforces
   criterion 8.
 - **New dependencies**, each with its one-sentence justification in
-  sections 2 and 4.1: `dexie`, optionally `dexie-react-hooks`,
-  `@serwist/next` + `serwist`, `zod`, and `fake-indexeddb` (dev). Testing
+  sections 2 and 4.1: `dexie`, `@serwist/next` + `serwist`, `zod`, and
+  `fake-indexeddb` (dev). Testing
   and Code Style Guild defaults are already justified by those Guilds.
   Dependabot is enabled per the Security Guild.
 
 ## 7. Testing, CI and deploy
 
-- **Testing/QA Guild defaults apply unchanged:**
+- **Testing/QA Guild defaults apply:**
   - Vitest, Testing Library and `user-event`.
-  - `vite-tsconfig-paths` and an explicit `afterEach(cleanup)`.
+  - `resolve.tsconfigPaths` (Vite) and an explicit `afterEach(cleanup)`.
   - Co-located tests.
-  - 80% line coverage on `/lib`, with error and edge cases required.
+  - Line coverage on `/lib`: the Guild's floor is 80%, the committed
+    threshold is 99, with error and edge cases required. `autoUpdate` is a
+    function that rounds down to whole points, a developer-approved
+    difference from the Ops/Infra Guild's `autoUpdate: true`.
   - `vitest-axe` assertions in component tests (UX/Frontend Guild).
 - **Tests specific to this Quest, all within the Guild's layer rules:**
   - Dexie upgrade tests and repository tests against `fake-indexeddb`.
@@ -436,19 +446,35 @@ Both are product decisions.
   depend on a real Android device and are verified **manually on the
   device**, per the Brief's own acceptance wording. No Playwright is
   added.
-- **CI:** the Ops/Infra Guild pipeline runs unchanged (branch/commit
-  checks, install, lint, format, `tsc --noEmit`, `vitest --coverage`,
-  gitleaks, `npm audit`, build, Lighthouse CI Accessibility ≥ 90 against
-  the Preview URL).
-  - If Serwist needs the webpack build, the Build step uses
-    `next build --webpack` (section 2.1).
+- **CI:** `.github/workflows/ci.yml` runs on pull requests and on pushes to
+  `main`, in the Ops/Infra Guild's order:
+  - On pull requests not authored by Dependabot: branch name, then commit
+    messages.
+  - In parallel: ESLint, `lint:deps`, markdown size (`guildhall check`),
+    format check, `tsc --noEmit`, `vitest --coverage`,
+    `npm audit --audit-level=high`, gitleaks.
+  - Build, only after all of those pass.
+  - `accessibility.yml` runs Lighthouse CI (Accessibility ≥ 90) when a
+    Vercel Preview deployment succeeds. No Preview was audited yet.
+  - The Build step is `next build` then `serwist build` (section 2.1).
   - There is no `prisma migrate deploy` job.
+- **Size and boundaries:** ESLint limits files to 300 lines and functions to
+  50 (not in tests). Violations that predate the rule are in
+  `eslint-suppressions.json`. `.dependency-cruiser.cjs` forbids circular
+  imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks`
+  importing `/components` or `/app`; it has no baseline.
+- **Pre-push hook** (`.husky/pre-push`): the branch name, except on `main`,
+  then the full suite.
+- **Pull requests:** earlier features were committed directly to `main`
+  (notes in `.quest-progress.json`). From 2026-12-03 changes go through pull
+  requests, by the developer's decision: the default of the Ops/Infra Guild's
+  "Committing directly to `main`" (annex `pipeline-cases.md`).
 - **Deploy:** Vercel, preview per PR, `main` goes to production, and
   rollback by promotion, all per the Ops/Infra Guild. Two notes:
   - Production deploys reach the phone only after the service-worker
     update cycle (section 2.1).
-  - A rollback is subject to the DB `VersionError` handling in
-    section 4.2.
+  - A rollback is subject to the newer-database handling in
+    section 4.2 (ADR 0004).
 
 ## 8. Monitoring
 
@@ -456,9 +482,10 @@ Both are product decisions.
   `{ status: "ok" }`. It is excluded from the service worker. The uptime
   monitor (a one-time developer signup) polls it. That traffic comes from
   the monitor, not from the app, so criterion 8 is unaffected.
-- **[DEVIATION — for the Checkpoint] `@vercel/analytics` and
-  `@vercel/speed-insights` are not installed**, and `<Analytics />` /
-  `<SpeedInsights />` are not rendered. Stated reasons from the Brief:
+- **`@vercel/analytics` and `@vercel/speed-insights` are not
+  installed**, and `<Analytics />` / `<SpeedInsights />` are not rendered.
+  This uses the Monitoring Guild's "Metrics" exception (ADR 0002 predates
+  it). Stated reasons from the Brief:
   - Criterion 8: "makes none [network requests] at all while offline".
     Both components send beacons at runtime, including attempts while
     offline.
@@ -473,7 +500,13 @@ Both are product decisions.
   JSON shape, for remote-debugging sessions only. Nothing is shipped
   anywhere.
 
-## 9. Deviations from Guild defaults (for the Checkpoint)
+## 9. Deviations from Guild defaults
+
+Confirmed by the developer at `/quest-embark` (D1-D3: ADR 0001; D4: ADR
+0002). Under Guilds 0.1.33 none is still a deviation: D1-D3 match the Data
+Guild's annex `client-side-persistence.md`, and D4 is the Monitoring Guild's
+"Metrics" exception. D1-D4 here are not the D1-D3 of `workout-session`'s
+"Known limitations". Open deviations are in `docs/conformance.md`.
 
 | # | Guild | Default | This Quest | Stated reason |
 |---|---|---|---|---|
@@ -482,34 +515,24 @@ Both are product decisions.
 | D3 | Data, Modeling conventions | `created_at`/`updated_at` maintained by the database | `createdAt`/`updatedAt` set centrally by Dexie hooks in `/lib/db` | IndexedDB has no defaults or triggers. Hooks are the closest equivalent |
 | D4 | Monitoring, Metrics | Install and render Vercel Analytics + Speed Insights at scaffold | Not installed | Criterion 8 (no requests while offline) and the no-data-exchange non-goal |
 
-Not deviations, but **additions** for the Checkpoint to see: the `/hooks`
-directory (section 3), `/lib/platform` and `/lib/backup` sub-structure,
-the `connect-src 'self'` CSP header, Serwist for the service worker, and
-static-routes-only routing (section 2.1).
+Not deviations, but **additions** no Guild covers: the `/lib/backup`
+sub-structure (not built yet) and the `connect-src 'self'` CSP header.
 
-**ADRs.** The Documentation Guild's ADR test, point 2, requires an ADR for
-each deviation *once it is confirmed at a Checkpoint*. If the developer
-confirms D1-D4, Artificer writes them during scaffold under `/docs/adr/`.
-Suggested grouping:
-
-- `0001` covers D1-D3 (on-device storage).
-- `0002` covers D4 (no Vercel Analytics/Speed Insights).
-
-None are written now, because nothing has been confirmed yet.
+**ADRs** are in `/docs/adr/`.
 
 ## 10. Decisions that may need revisiting (extensibility risks)
 
 | Decision | Could be forced to change by | Why it is uncertain |
 |---|---|---|
-| Static routes + precached RSC payloads (section 2.1) | **pwa-offline-shell** | Offline App Router client navigation is the riskiest assumption. Fallback: single-route shell (only `/app` changes) |
-| Serwist + its Next.js build integration (section 2.1) | **pwa-offline-shell** | Depends on the Next.js major version at scaffold. May force `next build --webpack` |
+| Static routes + precached RSC payloads (section 2.1) | A Next.js or Serwist upgrade | Works today (ADR 0003), but depends on Next.js's RSC request conventions. Fallback: single-route shell (only `/app` changes) |
 | Measurement as a two-variant discriminated union (section 4.3) | **exercise-management** | A forged Brief may want mixed measurements (for example weighted carries: load + duration) or reps-only. The union is extensible, but a *combined* kind would need a new variant plus a migration |
 | Timer state not persisted across reload (section 5) | **rest-timer** | Persisting `endsAt` is an additive optional field if wanted |
 | Export includes the in-progress session; reminder thresholds 14/3 days (sections 4.4, 4.5) | **data-export-import** | Product details |
 | History stored as embedded sets inside sessions, with an `exerciseIds` index (section 4.3) | **workout-history** (and the out-of-v1 charts) | Embedded sets are right for display and atomic writes. Heavy cross-session analytics might later want a derived per-set store, which can be built from existing data without changing the source shape |
 | No Vercel Analytics (D4) | Any later need for usage metrics | Would need an offline-safe, same-origin-only design first |
 
-Resolved and removed from this table: the update UX (`pwa-offline-shell`);
+Resolved and removed from this table: the update UX and Serwist's build
+integration (`pwa-offline-shell`);
 the set count per workout item, and one occurrence of an exercise per workout
 (`workout-management`); deleting a referenced exercise, which is blocked
 (`exercise-management`, `workout-management`); the default write-back rule,

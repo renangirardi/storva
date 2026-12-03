@@ -11,7 +11,7 @@ what triggers an alert, and how an agent is allowed to react to an
 incident. This is where the Ops/Infra Guild's "Out of scope" line — it
 stops at "the deploy succeeded" — gets picked up: this Guild covers
 everything from that point on, while the Quest is actually running.
-Consulted by the Ops agent post-deploy (development flow step 11).
+Consulted by the Ops agent post-deploy (`/quest-ship`).
 
 ## Rules
 
@@ -42,7 +42,7 @@ Consulted by the Ops agent post-deploy (development flow step 11).
   invocation/error/duration metrics (dashboard, no setup) plus Vercel Web
   Analytics and Speed Insights for response time and traffic.
 - **Scaffold-time integration, not a dashboard toggle.** The scaffold
-  (development flow steps 5-6) installs `@vercel/analytics` and
+  (the `/quest-embark` scaffold and `/quest-forge`) installs `@vercel/analytics` and
   `@vercel/speed-insights` as dependencies and adds `<Analytics />`
   (from `@vercel/analytics/next`) and `<SpeedInsights />` (from
   `@vercel/speed-insights/next`) to the root layout. This is code the
@@ -52,6 +52,11 @@ Consulted by the Ops agent post-deploy (development flow step 11).
   toggle at scaffold time," but the actual scaffold never installed the
   packages or wrote the components, so the toggle alone had no data to
   show. Evidence: calculator-quest, step 11 (Quartermaster).
+- **Exception**: both packages are skipped when the Quest Brief forbids
+  runtime telemetry or requires no network traffic while offline. State
+  the reason in `docs/architecture.md`; it is not a deviation and needs
+  no ADR. `/api/health` plus the uptime monitor stay the minimum.
+  Evidence: storva, `/quest-embark`, 2026-11.
 - If Vercel itself ever requires a one-time manual enablement in the
   project dashboard before this data appears, that follows the same
   pattern this Guild's own "Alerts" rule already uses for the uptime
@@ -64,7 +69,8 @@ Consulted by the Ops agent post-deploy (development flow step 11).
 > Enforcement: automated (custom) — a scaffold-time script checks
 > `@vercel/analytics` and `@vercel/speed-insights` are present in
 > `package.json` and that the root layout imports and renders both
-> components, the same check style as the healthcheck route below;
+> components (or that `docs/architecture.md` states the exception), the
+> same check style as the healthcheck route below;
 > agent-reviewed for whether a given Quest needs more than that, and for
 > whether any Vercel-side manual enablement was actually necessary and
 > reported.
@@ -132,7 +138,7 @@ Consulted by the Ops agent post-deploy (development flow step 11).
   Guild's "Post-incident documentation" rule — timeline, root cause,
   impact, and follow-up. The Ops agent writes it immediately after
   resolution, the same agent that diagnosed and responded to the
-  incident, not deferred to the Docs agent's step-12 pass in the
+  incident, not deferred to the Docs agent's (Scribe) pass at `/quest-ship` in the
   development flow.
 > Enforcement: agent-reviewed for the diagnosis; agent-recommended,
 > human-confirmed for proposing and taking any corrective action.
@@ -181,8 +187,12 @@ tooling to automate it is missing.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.8** (2026-12-03) — "Metrics": analytics packages are skipped when
+  the Quest Brief forbids telemetry. From storva.
+- **0.1.7** (2026-12-01) — Wording only: references to the retired
+  numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.6** (2026-08-25) — "Metrics" now specifies that the scaffold
-  (steps 5-6, Artificer) installs `@vercel/analytics` and
+  (Artificer's scaffold) installs `@vercel/analytics` and
   `@vercel/speed-insights` and renders `<Analytics />`/`<SpeedInsights />`
   in the root layout, replacing the previous "one toggle at scaffold
   time" description that had no actual package install or code

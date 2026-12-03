@@ -1,9 +1,9 @@
 import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [tsconfigPaths(), react()],
+  resolve: { tsconfigPaths: true },
+  plugins: [react()],
   test: {
     environment: "jsdom",
     globals: true,
@@ -14,9 +14,12 @@ export default defineConfig({
       provider: "v8",
       include: ["lib/**", "app/**", "components/**", "hooks/**"],
       exclude: ["**/*.test.{ts,tsx}", "app/sw.ts"],
-      // Testing/QA Guild: the 80% line threshold applies to /lib only.
+      // Testing/QA Guild: the 80% line threshold applies to /lib only. It
+      // ratchets upward (Ops/Infra Guild, "Regression gates"), in whole points:
+      // the exact figure may differ between Node versions.
       thresholds: {
-        "lib/**": { lines: 80 },
+        autoUpdate: (newThreshold) => Math.floor(newThreshold),
+        "lib/**": { lines: 99 },
       },
     },
   },

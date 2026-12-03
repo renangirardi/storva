@@ -32,8 +32,8 @@ restating it:
   really enforced, just stated.
 
 Consulted by the Builder agent during scaffold and implementation
-(development flow steps 5-6) and by the Reviewer agent as part of its
-security checklist during code review (step 8), per the AI/Agents Guild's
+(the `/quest-embark` scaffold and `/quest-forge`) and by the Reviewer agent as part of its
+security checklist during code review (Warden, `/quest-forge`), per the AI/Agents Guild's
 role definitions.
 
 ## Rules
@@ -118,6 +118,8 @@ form submission, a CLI argument, not only literal keyboard input.
   structurally can't reach (e.g. classic server-side template injection
   in a stack with no server-side templating) would be dead weight, not
   rigor.
+- Decimal inputs and auto-saved forms: UX/Frontend Guild, annex
+  `interaction-patterns.md` (web-app).
 > Enforcement: agent-reviewed, spot-checked by unit tests in `/lib` (the
 > Testing/QA Guild's error/edge-case requirement is exactly this check).
 > The SQL/XSS defaults above are a good automated (custom) candidate — see
@@ -148,7 +150,8 @@ implementation.
   or newly-vulnerable dependencies. A routine version-bump PR is
   maintenance, not a new dependency decision, and doesn't need a fresh
   one-sentence justification; it goes through the same CI pipeline and
-  Reviewer checklist as any other change, no special-casing. A dependency
+  Reviewer checklist as any other change; only the PR-hygiene checks skip
+  it (Ops/Infra Guild, annex `pipeline-cases.md`). A dependency
   that `npm audit` flags at `high`/`critical` is already forced current by
   the blocking threshold above — Dependabot's role is catching the
   quieter case of a dependency that's simply stale, before it becomes a

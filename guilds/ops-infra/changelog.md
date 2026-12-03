@@ -1,0 +1,34 @@
+# Ops/Infra Guild — Changelog
+
+> Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
+> tracing why a rule changed. Not part of the rules; newest first.
+> A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
+> another annex; its "Annexes" index says where.
+
+- **0.1.10** (2026-12-03) — New annex `pipeline-cases.md`: Dependabot PRs
+  skip PR hygiene, Lighthouse on a Preview, and what replaces the gates
+  when committing directly to `main`. From storva.
+- **0.1.9** (2026-12-01) — Wording only: references to the retired
+  numbered flow ("development flow step N") now name the skill or agent.
+- **0.1.8** (2026-12-01) — CI step 4 runs the markdown size check as
+  `npx github:renangirardi/guildhall#v<cliVersion> check .`, pinned to
+  the version in `.guildhall-lock.json`.
+- **0.1.7** (2026-12-01) — Added "Regression gates" (pre-push test
+  hook, ratcheting `/lib` coverage, contract tests); CI step 4 adds
+  `lint:deps` and `guildhall check`; blocking list updated. Two rationale
+  paragraphs moved to annex `rationale.md`. Evidence: ADR 0008.
+- **0.1.6** (2026-12-01) — Split into a core file plus annexes in
+  `guilds/ops-infra/`, listed in the core file's new "Annexes" section. No
+  rule changed. Evidence: the file was over the 250-line limit.
+- **0.1.5** (2026-08-25) — Added "Framework Preset: vercel.json and
+  step-10 verification": the scaffold now includes a committed
+  `vercel.json` (`{"framework": "nextjs"}`) by default so the Framework
+  Preset no longer depends on Vercel's auto-detection timing relative to
+  when real Next.js code lands in `main`, and the Ops agent
+  (Quartermaster) now runs a read-only `vercel project inspect <name>`
+  the first time step 10 runs against a Quest with real application
+  code already present, to catch a project mis-detected before this fix
+  existed. Evidence: calculator-quest, step 10 (Quartermaster). Tracked
+  under the shared `guilds/manifest.json` version — see the root
+  `CHANGELOG.md` and the README's "Adding or editing a guild" section for
+  the versioning convention.
