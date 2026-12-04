@@ -59,15 +59,6 @@ Each entry: one to two sentences, tagged with a status.
 - **border-strong-token** — `planned`
   Add the `borderStrong` design token and use it for component boundaries
   in place of `textMuted`.
-- **pre-push-drive-letter** — `planned`
-  Find why the suite sometimes fails from Git Bash on a lowercase drive
-  letter, so the pre-push hook works from every shell.
-- **lighthouse-preview-check** — `planned`
-  Confirm on the first pull request that the Lighthouse gate audits the
-  Vercel Preview and blocks a failing one.
-- **hardcoded-value-scan** — `planned`
-  Add a check that finds hardcoded style values that should use design
-  tokens.
 - **focus-on-unavailable-controls** — `planned`
   Keep focus when `Save` or a Delete button becomes unavailable while
   focused, with a Brief first because existing tests assert `disabled`.

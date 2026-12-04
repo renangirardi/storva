@@ -13,7 +13,8 @@ Run the suite from `F:\Repos\storva` (uppercase drive letter): see row 11.
 ## Deviations
 Row numbers continue from the 0.1.33 run. Open rows of that run are kept unchanged; its rows
 already done (4, 5, 7, 12, 13, 16 and 20) are in git at f1c184c. Rows 6 and 21 decided by the
-developer, Loremaster Checkpoint, 2026-12-03. "Proposed" is not decided yet.
+developer at the Loremaster Checkpoint, and 11, 14, 15, 17, 22 and 23 at the Artificer
+Checkpoint, 2026-12-03.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
@@ -24,13 +25,15 @@ developer, Loremaster Checkpoint, 2026-12-03. "Proposed" is not decided yet.
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
 | 9 | Code Style, "Function size" | 30 in 27 files | Artificer | baseline |
 | 10 | UX, "Design tokens" (`borderStrong`) | note 10 | Artificer | backlog |
-| 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | backlog; proposed: tooling |
-| 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | backlog; proposed: tooling |
-| 15 | UX, "Design tokens" (scan) | note 15 | Artificer | backlog; proposed: tooling |
-| 17 | Ops, "Regression gates" (`autoUpdate`) | note 17 | Artificer | accept; proposed: closed |
+| 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
+| 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
+| 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
+| 17 | Ops, "Regression gates" (`autoUpdate`) | note 17 | Artificer | closed |
 | 18 | UX, "Controls that become unavailable" | note 18 | Warden | backlog |
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
 | 21 | Architecture, annex `codemap.md` (size) | note 21 | Loremaster | fix now (done) |
+| 22 | Ops, "A Quest not linked to Vercel yet" | note 22 | Artificer | fix now (done) |
+| 23 | Ops, "What blocks a deploy" (protection) | note 23 | Artificer | tooling |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` but not `close`;
    `hooks/useDatabaseGuard.ts` has no state for it. No test either.
@@ -62,10 +65,19 @@ developer, Loremaster Checkpoint, 2026-12-03. "Proposed" is not decided yet.
     another session a single test file passed in Git Bash from the same path, where
     Node saw `F:` (uppercase); the full suite and the hook were not run there. So it
     depends on the drive-letter case Node sees (`process-gaps.md`); why is unknown.
-14. No Preview was ever audited (`docs/accessibility.md`), so it is not known that
-    the gate blocks. Check on the first pull request; it needs a live run.
+    To do: find why the suite sometimes fails from Git Bash on a lowercase drive letter, so the
+    pre-push hook works from every shell.
+14. No Preview was ever audited (`docs/accessibility.md`), so it is not known that the Lighthouse
+    gate audits the Vercel Preview and blocks a failing one. It needs a live run. GitHub showed no
+    deployments on 2026-12-03. To do: before linking Vercel, run `lhci autorun` against
+    `next start` on `main`; on the first pull request after linking, confirm that the gate
+    audits the Preview and blocks, and record it in `docs/accessibility.md`. Also check that the
+    report artifact is kept (`accessibility.yml`). Before uploading `.lighthouseci/`
+    (`include-hidden-files`), check that the report does not contain the bypass secret sent as an
+    extra header: suspected, not verified. The upload is not changed now.
 15. No script scans for hardcoded values. A manual search of `app`, `components`
-    and `styles/controls.ts` found only `1px` border widths.
+    and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
+    hardcoded style values that should use design tokens.
 17. `vitest.config.mts`: `autoUpdate` rounds down. Ops/Infra 0.1.11 now asks for that.
 18. `ExerciseForm.tsx` (235) and `WorkoutForm.tsx` (350) set native `disabled` on the focused
     `Save`; a failed write does not move focus. The delete buttons in
@@ -79,3 +91,9 @@ developer, Loremaster Checkpoint, 2026-12-03. "Proposed" is not decided yet.
     the codemap, and the existing ADRs 0001 and 0002. The first pass dropped reasons and caveats;
     they were restored after a comparison with the old text. Left out on purpose: stale
     statements (`.env.example`, `autoUpdate`), status labels and a code snippet.
+22. `README.md`, "Deployment", said the app is deployed on Vercel and that every pull request gets
+    a preview. Done: it says the app is not deployed yet and that previews start once Vercel is
+    linked. Not linked is inferred (no GitHub deployments, no `.vercel`); dashboard not seen.
+23. The branch protection and rulesets APIs both answer 403 on this private repository, so nothing
+    forces CI to pass before a merge. To do: the developer chooses GitHub Pro, a public repository
+    or accepting it. Until it is decided, merge only with CI green.
