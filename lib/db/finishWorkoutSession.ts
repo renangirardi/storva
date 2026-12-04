@@ -24,7 +24,7 @@ export async function finishWorkoutSession(
       return { status: "not-in-progress" } as const;
     }
     const session = inProgressSessionSchema.parse(record);
-    const outcomes = await finishSessionRecord(db, session, now);
+    const outcomes = await finishSessionRecord(db, session, now, "finish");
     return { status: "finished", outcomes } as const;
   });
 }

@@ -17,8 +17,12 @@ describe("WorkoutSavedSummary (criterion 18)", () => {
     expect(document.activeElement).toBe(saved);
   });
 
-  it("lists one line per exercise in order, as plain text, then a Home link", () => {
-    const { container } = render(<WorkoutSavedSummary lines={LINES} />);
+  // Changed by the workout-history Feature Brief criterion 23: `View in
+  // history`, then `Home`.
+  it("lists one line per exercise in order, as plain text, then View in history and Home links", () => {
+    const { container } = render(
+      <WorkoutSavedSummary lines={LINES} sessionId="s 1" />,
+    );
 
     expect(
       within(screen.getByRole("list"))
@@ -27,8 +31,13 @@ describe("WorkoutSavedSummary (criterion 18)", () => {
     ).toEqual(LINES);
     expect(container.querySelector("b")).toBeNull();
     expect(
-      screen.getByRole("link", { name: "Home" }).getAttribute("href"),
-    ).toBe("/");
+      screen
+        .getAllByRole("link")
+        .map((link) => [link.textContent, link.getAttribute("href")]),
+    ).toEqual([
+      ["View in history", "/history/entry?id=s%201"],
+      ["Home", "/"],
+    ]);
   });
 
   it("has no detectable accessibility violations", async () => {

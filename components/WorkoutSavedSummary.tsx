@@ -1,14 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { SESSION_MESSAGES } from "@/lib/domain/workoutSession";
-import { navLinkStyle, wrapTextStyle } from "@/styles/controls";
+import { wrapTextStyle } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
+import WorkoutSavedLinks from "./WorkoutSavedLinks";
 
 export interface WorkoutSavedSummaryProps {
   /** One line per exercise, in session order. */
   lines: readonly string[];
+  /** The finished session, for `View in history` (workout-history scope 7). */
+  sessionId?: string;
 }
 
 /**
@@ -17,6 +19,7 @@ export interface WorkoutSavedSummaryProps {
  */
 export default function WorkoutSavedSummary({
   lines,
+  sessionId,
 }: WorkoutSavedSummaryProps) {
   const statusRef = useRef<HTMLParagraphElement>(null);
 
@@ -56,9 +59,7 @@ export default function WorkoutSavedSummary({
           </li>
         ))}
       </ul>
-      <Link href="/" style={navLinkStyle}>
-        Home
-      </Link>
+      <WorkoutSavedLinks sessionId={sessionId} />
     </div>
   );
 }

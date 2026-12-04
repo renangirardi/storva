@@ -23,7 +23,8 @@ describe("finishSessionRecord", () => {
     const outcomes = await db.transaction(
       "rw",
       [db.workoutSessions, db.exercises],
-      () => finishSessionRecord(db, session, SAME_DAY),
+      // workout-history criterion 24: finishedBy is now required.
+      () => finishSessionRecord(db, session, SAME_DAY, "finish"),
     );
 
     expect(outcomes.map((o) => o.status)).toEqual(["updated", "no-done-sets"]);
@@ -41,7 +42,8 @@ describe("finishSessionRecord", () => {
 
     await expect(
       db.transaction("rw", [db.workoutSessions, db.exercises], () =>
-        finishSessionRecord(db, session, SAME_DAY),
+        // workout-history criterion 24: finishedBy is now required.
+        finishSessionRecord(db, session, SAME_DAY, "finish"),
       ),
     ).rejects.toBeInstanceOf(ZodError);
     expect(await db.exercises.get(bench.id)).toEqual(bench);
@@ -49,4 +51,28 @@ describe("finishSessionRecord", () => {
       "in-progress",
     );
   });
+});
+
+describe("finishSessionRecord finishedBy (workout-history criterion 24)", () => {
+  it.each(["finish", "expiry"] as const)(
+    "writes finishedBy %s with status and finishedAt",
+    async (finishedBy) => {
+      const db = databases.open();
+      const { session: started } = await seedPushDaySession(db);
+      const session = withEntry(started, 0, { sets: [loadSet(15, 5)] });
+      await db.workoutSessions.put(session);
+
+      await db.transaction("rw", [db.workoutSessions, db.exercises], () =>
+        finishSessionRecord(db, session, SAME_DAY, finishedBy),
+      );
+
+      expect(await db.workoutSessions.get(session.id)).toEqual({
+        ...session,
+        status: "finished",
+        finishedAt: SAME_DAY.toISOString(),
+        finishedBy,
+        updatedAt: expect.any(String),
+      });
+    },
+  );
 });

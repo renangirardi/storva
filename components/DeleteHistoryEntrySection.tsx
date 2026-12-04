@@ -1,0 +1,55 @@
+"use client";
+
+import { useRef } from "react";
+import {
+  useHistoryEntryDelete,
+  type HistoryEntryDeleteCallbacks,
+} from "@/hooks/useHistoryEntryDelete";
+import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
+import { HISTORY_MESSAGES } from "@/lib/domain/formatHistoryEntry";
+import { alertBoxStyle, dangerButtonStyle } from "@/styles/controls";
+import { spacing } from "@/styles/tokens";
+import ConfirmDialog from "./ConfirmDialog";
+
+export interface DeleteHistoryEntrySectionProps extends HistoryEntryDeleteCallbacks {
+  db: StorvaDatabase;
+  id: string;
+}
+
+/** `Delete from history` and its confirmation (workout-history scope 9). */
+export default function DeleteHistoryEntrySection({
+  db,
+  id,
+  ...callbacks
+}: DeleteHistoryEntrySectionProps) {
+  const deletion = useHistoryEntryDelete(db, id, callbacks);
+  const deleteButtonRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <section aria-label="Delete" style={{ marginTop: spacing.xl }}>
+      {deletion.failed && (
+        <p role="alert" style={{ ...alertBoxStyle, marginBottom: spacing.md }}>
+          {HISTORY_MESSAGES.deleteFailed}
+        </p>
+      )}
+      <button
+        ref={deleteButtonRef}
+        type="button"
+        onClick={deletion.ask}
+        disabled={deletion.busy}
+        style={dangerButtonStyle}
+      >
+        Delete from history
+      </button>
+      <ConfirmDialog
+        open={deletion.confirming}
+        message={HISTORY_MESSAGES.deleteConfirmation}
+        confirmLabel="Delete"
+        onConfirm={() => void deletion.confirm()}
+        onCancel={deletion.cancel}
+        busy={deletion.busy}
+        returnFocusRef={deleteButtonRef}
+      />
+    </section>
+  );
+}

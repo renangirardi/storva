@@ -35,7 +35,7 @@ Each entry: one to two sentences, tagged with a status.
   A countdown for rest intervals, pre-filled from the exercise's rest
   time, that beeps (no vibration) when it ends and keeps the screen awake
   while it runs.
-- **workout-history** — `planned`
+- **workout-history** — `done`
   Save each finished session and list past sessions with what was
   actually done, set by set: load and reps, or duration.
 - **malformed-record-handling** — `planned`
@@ -45,11 +45,16 @@ Each entry: one to two sentences, tagged with a status.
   Note (deferred from `workout-session`; moved here from
   `data-export-import` at the /quest-adopt upgrade, 2026-12-03): a
   malformed exercise record blocks finishing or expiring a session that
-  uses it; handle it here.
+  uses it; handle it here. Also covers `workout_sessions` records
+  (extended at the `workout-history` Herald Checkpoint): repairing an
+  unreadable finished one, and any record whose `status` is neither
+  `in-progress` nor `finished`, which no screen shows today.
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data
-  survives a wipe or a move to a new device.
+  survives a wipe or a move to a new device. Stored timestamps are UTC
+  `Z` only: an import converts offset timestamps to `Z` or rejects the
+  file (from `workout-history`, Sentinel D1).
 - **database-close-handling** — `planned`
   Detect when the browser closes the database, for example when site data
   is cleared, so screens stop waiting on "Loading..." and say what to do.
@@ -77,3 +82,7 @@ Each entry: one to two sentences, tagged with a status.
   installed app in Chrome on Android, where data survived manual tests
   (2026-12-04). Chrome grants persistence on its own heuristics, so the cause
   may be the grant, not the check.
+- **test-timezone-restore** — `planned` (low priority)
+  Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
+  before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and
+  teardown only; no assertion changes.

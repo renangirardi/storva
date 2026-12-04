@@ -24,7 +24,8 @@ const isoDateTimeSchema = z.iso
   .datetime({ offset: true, local: true })
   .refine((text) => !Number.isNaN(Date.parse(text)));
 
-function safeDetails(record: object): UnreadableSessionDetails {
+/** The safe details of any session record, whatever it holds (scope item 9a). */
+export function safeSessionDetails(record: object): UnreadableSessionDetails {
   const name = workoutNameSchema.safeParse(
     "workoutName" in record ? record.workoutName : undefined,
   );
@@ -50,7 +51,7 @@ export function classifyInProgressRecord(
   }
   return {
     readable: false,
-    details: safeDetails(record),
+    details: safeSessionDetails(record),
     issuePaths: [
       ...new Set(
         parsed.error.issues.map((issue) => issue.path.map(String).join(".")),

@@ -42,6 +42,7 @@ export default function SessionScreen() {
   const shown = useSessionEditor(db, current);
 
   const [summary, setSummary] = useState<{
+    sessionId: string;
     workoutName: string;
     lines: string[];
   } | null>(null);
@@ -56,8 +57,16 @@ export default function SessionScreen() {
     router.push(HOME_PATH);
   }
 
-  function handleFinished(workoutName: string, outcomes: EntryFinishOutcome[]) {
-    setSummary({ workoutName, lines: outcomes.map(formatFinishSummaryLine) });
+  function handleFinished(
+    sessionId: string,
+    workoutName: string,
+    outcomes: EntryFinishOutcome[],
+  ) {
+    setSummary({
+      sessionId,
+      workoutName,
+      lines: outcomes.map(formatFinishSummaryLine),
+    });
   }
 
   if (summary) {
@@ -66,7 +75,10 @@ export default function SessionScreen() {
         <h1 style={{ ...pageTitleStyle, ...wrapTextStyle }}>
           {summary.workoutName}
         </h1>
-        <WorkoutSavedSummary lines={summary.lines} />
+        <WorkoutSavedSummary
+          lines={summary.lines}
+          sessionId={summary.sessionId}
+        />
       </>
     );
   }
@@ -102,7 +114,9 @@ export default function SessionScreen() {
         editor={shown.editor}
         snapshot={shown.snapshot}
         session={current ?? shown.snapshot.session}
-        onFinished={handleFinished}
+        onFinished={(workoutName, outcomes) =>
+          handleFinished(shown.editor.sessionId, workoutName, outcomes)
+        }
         onDiscarded={leaveToHome}
       />
     );

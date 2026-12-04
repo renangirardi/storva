@@ -54,3 +54,28 @@ describe("logUnreadableSession (criterion 24f)", () => {
     expect(console.warn).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("logUnreadableSession for finished records (workout-history scope 6)", () => {
+  it("says the finished workout can't be read, with schema paths only", async () => {
+    const log = await newAppRun();
+
+    log("SECRET-ID", ["exercises"], "finished");
+
+    const line = String(vi.mocked(console.warn).mock.calls[0][0]);
+    expect(JSON.parse(line)).toMatchObject({
+      level: "warn",
+      message: "Finished workout can't be read",
+      context: { issuePaths: ["exercises"] },
+    });
+    expect(line).not.toContain("SECRET");
+  });
+
+  it("logs a finished record once per run", async () => {
+    const log = await newAppRun();
+
+    log("s1", ["exercises"], "finished");
+    log("s1", ["startedAt"], "finished");
+
+    expect(console.warn).toHaveBeenCalledTimes(1);
+  });
+});

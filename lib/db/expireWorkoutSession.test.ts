@@ -201,3 +201,16 @@ describe("expireWorkoutSession", () => {
     });
   });
 });
+
+describe("finishedBy (workout-history criterion 24)", () => {
+  it("stores finishedBy expiry on a session finished by expiry", async () => {
+    const { db, session } = await seededWithDoneSet();
+
+    await expireWorkoutSession(db, NEXT_DAY);
+
+    expect(await db.workoutSessions.get(session.id)).toMatchObject({
+      status: "finished",
+      finishedBy: "expiry",
+    });
+  });
+});

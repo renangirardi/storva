@@ -33,7 +33,7 @@ export async function expireWorkoutSession(
       }
       const outcome = sessionExpiryOutcome(session);
       if (outcome === "finished") {
-        await finishSessionRecord(db, session, now);
+        await finishSessionRecord(db, session, now, "expiry");
       } else {
         await db.workoutSessions.delete(session.id);
       }
