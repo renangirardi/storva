@@ -8,6 +8,7 @@ import {
   withEntry,
 } from "@/testing/sessionFixtures";
 import {
+  finishedSessionSchema,
   inProgressSessionSchema,
   workoutSessionSchema,
   type InProgressSession,
@@ -249,5 +250,52 @@ describe("inProgressSessionSchema", () => {
         exerciseIds: [...session.exerciseIds].reverse(),
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("finishedBy (workout-history criteria 24 and 25)", () => {
+  it.each(["finish", "expiry"] as const)(
+    "accepts a finished session finished by %s",
+    (finishedBy) => {
+      expect(accepts({ ...finished(), finishedBy })).toBe(true);
+      expect(
+        finishedSessionSchema.safeParse({ ...finished(), finishedBy }).success,
+      ).toBe(true);
+    },
+  );
+
+  it("accepts a finished session without it, as written before", () => {
+    expect(accepts(finished())).toBe(true);
+    expect(finishedSessionSchema.safeParse(finished()).success).toBe(true);
+  });
+
+  it("refuses any other value", () => {
+    expect(accepts({ ...finished(), finishedBy: "timer" })).toBe(false);
+  });
+
+  it.each(["finish", "expiry"])(
+    "refuses an in-progress session with finishedBy %s",
+    (finishedBy) => {
+      expect(accepts({ ...started(), finishedBy })).toBe(false);
+      expect(
+        inProgressSessionSchema.safeParse({ ...started(), finishedBy }).success,
+      ).toBe(false);
+    },
+  );
+
+  it("refuses an in-progress record through the finished-only schema", () => {
+    expect(finishedSessionSchema.safeParse(started()).success).toBe(false);
+  });
+
+  // Rollback safety (workout-history scope item 1): a schema that does not
+  // list a field drops it on parse rather than refusing the record. That is
+  // how a build from before finishedBy reads a record that has it.
+  it("drops a field it does not list instead of refusing the record", () => {
+    const parsed = workoutSessionSchema.safeParse({
+      ...finished(),
+      fieldFromALaterBuild: "x",
+    });
+    expect(parsed.success).toBe(true);
+    expect(parsed.data && "fieldFromALaterBuild" in parsed.data).toBe(false);
   });
 });

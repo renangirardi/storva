@@ -23,6 +23,10 @@ export const SESSION_MAX_EXERCISES = WORKOUT_MAX_ITEMS;
 export const SESSION_IN_PROGRESS = "in-progress";
 export const SESSION_FINISHED = "finished";
 
+/** How a session was finished (workout-history scope item 1). */
+export const FINISHED_BY = ["finish", "expiry"] as const;
+export type FinishedBy = (typeof FINISHED_BY)[number];
+
 export const loadSetSchema = z.object({
   id: z.uuid(),
   kind: z.literal("load"),
@@ -90,6 +94,8 @@ const inProgressSessionObject = z.object({
   // Present-but-undefined is allowed so a spread of a finished record with
   // `finishedAt: undefined` is not a special case; any value is refused.
   finishedAt: z.undefined().optional(),
+  // Only a finished record says how it ended (workout-history scope item 1).
+  finishedBy: z.undefined().optional(),
 });
 
 const finishedSessionObject = z.object({
@@ -98,6 +104,9 @@ const finishedSessionObject = z.object({
   // Not compared with `startedAt`: a device clock change must never make a
   // session unsaveable (Feature Brief scope item 1).
   finishedAt: z.iso.datetime(),
+  // Optional: records finished before workout-history have none, and then no
+  // duration is shown (workout-history scope items 1 and 4a).
+  finishedBy: z.enum(FINISHED_BY).optional(),
 });
 
 // `exerciseIds` feeds the multiEntry index that `exercise-management`'s delete
@@ -133,6 +142,12 @@ export const workoutSessionSchema = z
 
 /** The in-progress branch alone, for writers that must not finish a session. */
 export const inProgressSessionSchema = inProgressSessionObject.refine(
+  exerciseIdsMatchEntries,
+  EXERCISE_IDS_ISSUE,
+);
+
+/** The finished branch alone: a readable history entry (workout-history). */
+export const finishedSessionSchema = finishedSessionObject.refine(
   exerciseIdsMatchEntries,
   EXERCISE_IDS_ISSUE,
 );

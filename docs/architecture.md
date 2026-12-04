@@ -85,10 +85,10 @@ modules: `/public` holds icons (incl. maskable) and static assets; `/docs` holds
 backlog, this file, the codemap, conformance, Feature Briefs (`features/`), `accessibility.md`
 and ADRs (`adr/`).
 
-**Not built yet:** `history/` (list, `entry/?id=`); export/import on `settings/`; the rest
-timer on `session/`; recent sessions and the backup reminder on Home; `/lib/backup` (export
-envelope, import parsing and validation, export-format migrations); wake lock and beep
-adapters in `/lib/platform` and `useRestTimer`/`useWakeLock` in `/hooks` (section 5).
+**Not built yet:** export/import on `settings/`; the rest timer on `session/`; recent
+sessions and the backup reminder on Home; `/lib/backup` (export envelope, import parsing and
+validation, export-format migrations); wake lock and beep adapters in `/lib/platform` and
+`useRestTimer`/`useWakeLock` in `/hooks` (section 5).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (Code Style: one component per file, PascalCase). They stay thin: they

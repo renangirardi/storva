@@ -4,6 +4,7 @@ import type { EntryFinishOutcome } from "@/lib/domain/formatFinishSummaryLine";
 import {
   SESSION_FINISHED,
   workoutSessionSchema,
+  type FinishedBy,
   type InProgressSession,
 } from "@/lib/domain/workoutSession";
 import type { StorvaDatabase } from "./storvaDatabase";
@@ -19,6 +20,8 @@ export async function finishSessionRecord(
   db: StorvaDatabase,
   session: InProgressSession,
   now: Date,
+  // Written with status and finishedAt (workout-history scope item 1).
+  finishedBy: FinishedBy,
 ): Promise<EntryFinishOutcome[]> {
   const outcomes: EntryFinishOutcome[] = [];
   for (const entry of session.exercises) {
@@ -54,10 +57,12 @@ export async function finishSessionRecord(
     ...session,
     status: SESSION_FINISHED,
     finishedAt: now.toISOString(),
+    finishedBy,
   });
   await db.workoutSessions.update(session.id, {
     status: finished.status,
     finishedAt: finished.finishedAt,
+    finishedBy: finished.finishedBy,
   });
   return outcomes;
 }

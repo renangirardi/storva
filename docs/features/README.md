@@ -13,3 +13,4 @@ Feature Briefs so far:
 - `exercise-management.md`
 - `workout-management.md`
 - `workout-session.md`
+- `workout-history.md`

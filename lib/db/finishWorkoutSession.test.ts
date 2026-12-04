@@ -57,6 +57,9 @@ describe("finishWorkoutSession", () => {
       ...session,
       status: "finished",
       finishedAt: FINISHED_AT.toISOString(),
+      // workout-history Feature Brief criterion 24: a manual Finish now
+      // stores it.
+      finishedBy: "finish",
       updatedAt: CLOCK_NOW.toISOString(),
     });
     expect(await db.exercises.get(bench.id)).toEqual({

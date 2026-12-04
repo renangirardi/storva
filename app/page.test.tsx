@@ -42,7 +42,8 @@ describe("HomePage", () => {
     ).toBe("/workouts");
   });
 
-  it("lists Workouts, then Exercises, then Settings in the Main navigation (workout-management criterion 1)", () => {
+  // Order changed by the workout-history Feature Brief criterion 1.
+  it("lists Workouts, then Exercises, then History, then Settings in the Main navigation (workout-management criterion 1)", () => {
     render(<HomePage />);
 
     const nav = screen.getByRole("navigation", { name: "Main" });
@@ -51,7 +52,10 @@ describe("HomePage", () => {
       within(nav)
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(["Workouts", "Exercises", "Settings"]);
+    ).toEqual(["Workouts", "Exercises", "History", "Settings"]);
+    expect(
+      within(nav).getByRole("link", { name: "History" }).getAttribute("href"),
+    ).toBe("/history");
   });
 
   describe("persistence banner (criterion 17)", () => {

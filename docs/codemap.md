@@ -16,8 +16,8 @@
 | `testing/` | Shares test fixtures, fakes | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (37 source files), `lib/domain/` (48) and
-`lib/db/` (32).
+Main files only, in the flat folders `components/` (47 source files), `lib/domain/` (50) and
+`lib/db/` (35).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
   `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
@@ -42,7 +42,17 @@ Main files only, in the flat folders `components/` (37 source files), `lib/domai
   `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
   `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
   `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`,
-  `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`
+  `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`,
+  `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`)
+- `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
+  `components/HistoryEntryScreen.tsx`, `components/HistorySessionDetail.tsx`,
+  `components/DeleteHistoryEntrySection.tsx`, `hooks/useHistoryEntries.ts`,
+  `hooks/useHistoryEntry.ts`, `hooks/useHistoryEntryDelete.ts`,
+  `hooks/useHistoryDeletedNotice.ts`, `lib/domain/historyEntry.ts`,
+  `lib/domain/formatHistoryEntry.ts`, `lib/db/listHistoryEntries.ts`,
+  `lib/db/getHistoryEntry.ts`, `lib/db/deleteHistoryEntry.ts`; reads finished
+  `workout_sessions` records through `finishedSessionSchema` in `lib/domain/workoutSession.ts`;
+  `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx`, `components/MinutesSecondsField.tsx`,
   `lib/domain/normalizeName.ts`, `lib/domain/isNameTaken.ts`,
@@ -53,6 +63,7 @@ Main files only, in the flat folders `components/` (37 source files), `lib/domai
 - `app/page.tsx` — `/`, home: start or resume a workout, storage warning
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
+- `app/history/page.tsx` — `/history`, finished workouts; also `entry/page.tsx` (`?id=`)
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, storage status
 - `app/not-found.tsx` — any unknown path
