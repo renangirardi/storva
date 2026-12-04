@@ -23,8 +23,8 @@ storva is a static, client-only, offline-first Progressive Web App:
 - **All data lives on the device** in the browser's IndexedDB, under the app's own origin.
 - **The service worker** precaches the whole app shell. After the first online visit, every
   route works in airplane mode.
-- **The only server-side code** is the Monitoring Guild's `/api/health` route. An external
-  uptime monitor polls it; the app never calls it and the service worker never caches it.
+- **The only server-side code** is `/api/health` (Monitoring Guild), for an external uptime
+  monitor (not set up yet); the app never calls it and the service worker never caches it.
 
 No backend, database server, authentication or third-party traffic (Quest Brief, Scope / Out of
 scope; criteria 8 and 9).
@@ -252,14 +252,14 @@ when a set is marked done. Both are product decisions.
 - **Pull requests** from 2026-12-03, by the developer's decision: the default in Ops/Infra's
   "Committing directly to `main`" (annex `pipeline-cases.md`). Earlier features were committed
   directly to `main` (notes in `.quest-progress.json`).
-- **Deploy:** Vercel, a preview per PR, `main` to production, rollback by promotion. A deploy
-  reaches the phone only after the service-worker update cycle (2.1), and a rollback is
-  subject to the newer-database handling (4.2, ADR 0004).
+- **Deploy:** Vercel, a preview per PR, `main` to production, rollback by promotion, with
+  `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`). A deploy reaches the phone
+  after the service-worker update cycle (2.1); a rollback meets the newer-database handling (4.2).
 
 ## 8. Monitoring
 
-- **`/api/health`** returns `{ status: "ok" }`, is excluded from the service worker, and is polled
-  by the uptime monitor (a one-time developer signup), not the app: criterion 8 is unaffected.
+- **`/api/health`** returns `{ status: "ok" }`, is excluded from the service worker, and is for
+  the uptime monitor (developer signup, not set up yet), not the app: criterion 8 is unaffected.
 - **`@vercel/analytics` and `@vercel/speed-insights` are not installed** and not rendered: the
   Monitoring Guild's "Metrics" exception (ADR 0002 predates it). Reasons (criterion 8, the
   no-data-exchange non-goal, "all data stays on the device"): ADR 0002. Vercel's dashboard

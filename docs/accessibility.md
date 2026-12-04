@@ -10,16 +10,23 @@ checked for this Quest.
 - **Component tests**: `vitest-axe` assertions (`toHaveNoViolations`) in
   component test files. jsdom cannot compute colour contrast, so contrast is
   covered by the token pairs below and by Lighthouse.
-- **Lighthouse CI**: Accessibility category, minimum score 90, against each
-  pull request's Vercel preview, starting once the project is linked to Vercel
-  (`.github/workflows/accessibility.yml`, threshold in `lighthouserc.cjs`).
-  Keeping each run's report as the `lighthouse-report` workflow artifact is
-  configured but not verified.
+- **Lighthouse CI**: Accessibility category, minimum score 90, on each
+  successful Vercel Preview deployment (`deployment_status` events,
+  `.github/workflows/accessibility.yml`, threshold in `lighthouserc.cjs`). It
+  audits only the preview's home page (`/`), in one automated run; no other
+  route is audited by CI. Each run's report is kept as the `lighthouse-report`
+  workflow artifact, with the Vercel bypass secret redacted; the artifact was
+  present for the runs on PR #6 and PR #7.
 
 ## Lighthouse Accessibility score history
 | Date | Pull request / commit | Score | Notes |
 |---|---|---|---|
-| - | - | - | No preview deployment audited yet. |
+| 2026-12-04 | PR #6 / `5f446a1` | 100 | Home page only, automated. |
+| 2026-12-04 | PR #7 (`workout-history`) / `97a1125` | 100 | Home page only, automated (`https://storva-kd2vx32ju-renan-7e40.vercel.app/`). First production deploy (`4abe9e4`) followed this merge. |
+
+Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
+`/session`, `/history`, `/history/entry`, `/settings`), the installed app on a
+device, and the manual checks below.
 
 ## Token contrast notes
 - `colors.border` on `colors.background` is about 1.7:1, below the 3:1
@@ -39,3 +46,6 @@ checked for this Quest.
 | - | `Add set` / `Remove last set` (`workout-session`) | - | PENDING: no manual check done yet. |
 | - | Home in-progress section, and focus after `Discard` (`workout-session`) | - | PENDING: no manual check done yet. |
 | - | Section for a workout in progress that can't be read, and its dialog (`workout-session`, criterion 24l) | - | PENDING: no manual check done yet. |
+| - | History list (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
+| - | History entry detail (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
+| - | Delete-entry dialog, focus after cancel, after success and after failure (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
