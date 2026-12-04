@@ -65,3 +65,15 @@ Each entry: one to two sentences, tagged with a status.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
+- **service-worker-in-next-build** — `planned`
+  Generate the service worker inside `next build` so the deploy works with
+  Vercel's Next.js build adapter, then remove the `NEXT_ENABLE_ADAPTER=0`
+  project variable that turns it off. Today `serwist build` runs after
+  `next build`, but the adapter moves prerendered pages to
+  `.next/server/route-cache/` and copies `public/` before `sw.js` exists
+  (2026-12-04).
+- **storage-persistence-investigation** — `planned`
+  Find out why `/settings` keeps showing "Storage not persistent" on the
+  installed app in Chrome on Android, where data survived manual tests
+  (2026-12-04). Chrome grants persistence on its own heuristics, so the cause
+  may be the grant, not the check.
