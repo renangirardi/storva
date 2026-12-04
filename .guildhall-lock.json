@@ -1,6 +1,6 @@
 {
-  "guildhallVersion": "0.1.33",
-  "agentTemplatesVersion": "0.1.12",
+  "guildhallVersion": "0.1.35",
+  "agentTemplatesVersion": "0.1.14",
   "questType": "web-app",
   "installedGuilds": [
     "architecture",
@@ -30,5 +30,5 @@
     "quest-forge",
     "quest-ship"
   ],
-  "cliVersion": "0.7.0"
+  "cliVersion": "0.8.0"
 }

@@ -40,8 +40,8 @@ which case it sees. If it is lowercase, use PowerShell and go to the project by
 its uppercase path. Git Bash has shown both cases; the cause is unknown.
 
 ## Deployment
-Deployed on Vercel. Production URL: not yet deployed. Every pull request gets
-its own Vercel preview deployment.
+Not deployed yet: the Vercel project is not linked. Once it is linked, every pull
+request gets its own Vercel preview deployment.
 
 ## Architecture notes
 See [`docs/architecture.md`](docs/architecture.md) and the decision records in
