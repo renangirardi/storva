@@ -99,9 +99,9 @@ accepted there are about records, not design, so by the developer's decision the
 19. About 21 places in 14 test files fail a Dexie method, not the platform API
     (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
     `resetNavigation()`. Low priority: change them when a feature touches those tests.
-21. `docs/architecture.md` had 544 lines (limit 300); now within it. Content moved to ADRs 0006-0010,
-    the codemap, and the existing ADRs 0001 and 0002. The first pass dropped reasons and caveats;
-    they were restored after a comparison with the old text. Left out on purpose: stale
+21. `docs/architecture.md` had 544 lines (limit 300); now within it. Content moved to ADRs
+    0006-0010, the codemap, and the existing ADRs 0001 and 0002. The first pass dropped reasons and
+    caveats; they were restored after a comparison with the old text. Left out on purpose: stale
     statements (`.env.example`, `autoUpdate`), status labels and a code snippet.
 22. `README.md`, "Deployment", said the app is deployed on Vercel and that every pull request gets
     a preview. Done: it says the app is not deployed yet and that previews start once Vercel is
