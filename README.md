@@ -2,6 +2,23 @@
 
 A personal, offline-first gym workout tracker, installed as a PWA on Android.
 
+As of the latest deploy, it can:
+
+- install from Chrome on Android and run fully offline once opened online,
+  with a banner when a new version is ready and a warning when the browser has
+  not granted persistent storage (`/settings` shows the storage status);
+- manage an exercise library: each exercise is load-based (kg and reps) or
+  duration-based, with defaults that pre-fill every session using it;
+- build workouts from those exercises, in order, with a number of sets each;
+- run a workout set by set, adjusting each set and the rest time, and resume
+  one left in progress; on `Finish`, each exercise's defaults move up to the
+  best done set;
+- list finished workouts in `History`, open one to see every set as actually
+  done and how long it took, and delete an entry.
+
+Everything is stored on the device. Features still planned are in the
+backlog linked below.
+
 ## Quest Brief
 See [`docs/quest-brief.md`](docs/quest-brief.md). Planned features are listed
 in [`docs/feature-backlog.md`](docs/feature-backlog.md).
@@ -40,12 +57,23 @@ which case it sees. If it is lowercase, use PowerShell and go to the project by
 its uppercase path. Git Bash has shown both cases; the cause is unknown.
 
 ## Deployment
-Not deployed yet: the Vercel project is not linked. Once it is linked, every pull
-request gets its own Vercel preview deployment.
+Production: https://storva-jet.vercel.app
+
+Vercel deploys through its Git integration: `main` goes to production, every
+pull request gets its own preview deployment, and a rollback is done by
+promoting an earlier deployment in Vercel. A deploy or a rollback reaches an
+installed phone only after the service worker's update cycle
+([`docs/architecture.md`](docs/architecture.md), section 2.1).
+
+- The Vercel project sets `NEXT_ENABLE_ADAPTER=0` as a stopgap until the
+  service worker is generated inside `next build` (backlog entry
+  `service-worker-in-next-build`).
+- `/api/health` exists for an uptime monitor, but no monitor polls it yet.
 
 ## Architecture notes
-See [`docs/architecture.md`](docs/architecture.md) and the decision records in
-[`docs/adr/`](docs/adr/).
+See [`docs/architecture.md`](docs/architecture.md), the decision records in
+[`docs/adr/`](docs/adr/), and [`docs/codemap.md`](docs/codemap.md) for where
+each module and feature lives.
 
 ## Accessibility
 See [`docs/accessibility.md`](docs/accessibility.md).

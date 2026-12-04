@@ -74,3 +74,57 @@ Resolved entries: `guild-proposals-archive.md`.
   changed.
 - **Evidence**: storva `lib/domain/isSessionExpired.test.ts:9-16`; Warden finding 7.
 - **Generalization test**: Yes. Any Quest with a test suite.
+
+## Proposal: An empty runtime log is not proof of no errors
+- **Guild**: Monitoring, post-deploy checks
+- **Logged by**: Quartermaster, `/quest-ship` (storva)
+- **Gap**: `vercel logs` returned 0 records for production, even right after a known
+  request to a dynamic route, so "no errors" could not be told apart from "no logs".
+- **Proposed rule**: An empty runtime-log query counts as "no errors" only if a known
+  request made during the check appears in it; otherwise report it as
+  `manually verified`, not green.
+- **Evidence**: storva first `/quest-ship`, 2026-12-04; `/api/health` (`force-dynamic`)
+  called before the query.
+- **Generalization test**: Yes. Any Quest that reads platform logs after a deploy.
+
+## Proposal: Pull logs at once on short-retention plans
+- **Guild**: Monitoring, incident response
+- **Logged by**: Quartermaster, `/quest-ship` (storva)
+- **Gap**: The Vercel Hobby plan keeps runtime logs for about 30 minutes
+  (`--since 1h` is rejected), so a diagnosis started later finds nothing.
+- **Proposed rule**: On a plan with short log retention, the incident steps save the
+  relevant logs first, before any diagnosis, and the Quest records the retention.
+- **Evidence**: storva first `/quest-ship`, 2026-12-04, `vercel logs --since 1h`.
+- **Generalization test**: Yes. Any Quest on a hosted plan with short log retention.
+
+## Proposal: Pin the Node major in `engines` on Vercel
+- **Guild**: Ops/Infra, annex `vercel-preset.md`
+- **Logged by**: Quartermaster, `/quest-ship` (storva)
+- **Gap**: `"engines": { "node": ">=24" }` overrides the project's Node 24.x setting:
+  Vercel built with Node 26 and will move to each new major on its own, while CI pins
+  24.
+- **Proposed rule**: Pin the major (`"24.x"`) in `engines`, matching CI and the
+  Vercel project setting.
+- **Evidence**: storva production build log for 4abe9e4 (engines warning, Node 26.x).
+- **Generalization test**: Yes. Any Quest deployed on Vercel with an open-ended
+  `engines.node`.
+
+## Proposal: A README section for what the app does now
+- **Guild**: Documentation, README rules
+- **Logged by**: Scribe, `/quest-ship` (storva)
+- **Gap**: The README allows only a one-line description, so a Quest that ships
+  repeatedly has no place to say what the app does as of the latest deploy.
+- **Proposed rule**: Allow a short "What it does" list under the title, updated by
+  Scribe at each `/quest-ship` for the features that shipped.
+- **Evidence**: storva `README.md`, first `/quest-ship`, 2026-12-04.
+- **Generalization test**: Yes. Any Quest that ships more than once.
+
+## Proposal: Say which routes an automated accessibility audit covers
+- **Guild**: UX/Frontend, accessibility documentation
+- **Logged by**: Scribe, `/quest-ship` (storva)
+- **Gap**: The score history rule does not ask which URLs were scored. Lighthouse CI
+  audits only the home page, so a score of 100 can read as the whole app passing.
+- **Proposed rule**: Every recorded score names the routes it covers, and the
+  accessibility doc lists the routes not audited yet.
+- **Evidence**: storva `docs/accessibility.md`, `lighthouserc.cjs` (one URL).
+- **Generalization test**: Yes. Any multi-route `web-app` with an automated audit.
