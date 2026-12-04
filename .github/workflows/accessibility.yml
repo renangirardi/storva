@@ -27,9 +27,27 @@ jobs:
           # Only needed when Vercel Deployment Protection is on for previews.
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: npx --yes @lhci/cli@0.16.1 autorun --collect.url="$PREVIEW_URL"
-      - name: Keep the Lighthouse report
+      # The report records the extra request headers, so it holds the bypass
+      # secret. GitHub masks secrets in logs, not in artifacts, and anyone can
+      # download the artifacts of a public repository. Without a clean report,
+      # nothing is uploaded.
+      - name: Remove the bypass secret from the report
+        id: redact
         if: always()
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          [ -d .lighthouseci ] || exit 0
+          [ -n "$VERCEL_AUTOMATION_BYPASS_SECRET" ] || exit 0
+          grep -rlF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" .lighthouseci \
+            | xargs -r perl -pi -e 's/\Q$ENV{VERCEL_AUTOMATION_BYPASS_SECRET}\E/[redacted]/g'
+          ! grep -rqF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" .lighthouseci
+      - name: Keep the Lighthouse report
+        if: always() && steps.redact.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-report
           path: .lighthouseci/
+          # The report directory starts with a dot, which upload-artifact
+          # skips by default.
+          include-hidden-files: true
