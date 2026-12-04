@@ -9,6 +9,9 @@ here when that file was cut to 300 lines (`/quest-adopt` upgrade to Guilds 0.1.3
 2026-12-03). The request and the warning are built (`pwa-offline-shell`); the export reminder
 belongs to `data-export-import`.
 
+Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
+at /quest-embark).
+
 ## Context
 All data lives in the browser's IndexedDB with no server copy (ADR 0001). The browser may
 clear storage that is not persistent. The only protections are `navigator.storage.persist()`

@@ -172,8 +172,8 @@ input and imported files: the single source of truth for a valid record. The rea
   typed value on blur, before any action, on `Finish`, when the app goes to the background
   and when the screen is left (`workout-session` scope item 7).
 
-**`meta`** (key-value): device state (`lastExportAt`, reminder dismissal, last persistence
-result). **Not exported, and not overwritten by import.**
+**`meta`** (device-local key-value): last persistence result, undismissed session expiry notice;
+not built yet: `lastExportAt`, reminder dismissal. **Not exported, and not overwritten by import.**
 
 **Finishing a workout** is **one Dexie transaction** across `workout_sessions` and
 `exercises`: mark the session `finished`; compute the new defaults with the pure
@@ -186,10 +186,9 @@ Full decision: ADR 0007. On every start the app calls `navigator.storage.persist
 and Home a banner. An export reminder (not built yet; proposed: after **14 days**, or **3 days**
 if not persisted) appears on Home when finished sessions are newer than the last export.
 
-**[REVISIT: data-export-import]** Thresholds, wording, and whether the reminder can be
-disabled are that Brief's. The structural commitment: `meta` holds `lastExportAt` and the
-persistence state, and the reminder is a pure `/lib` function of (now, lastExportAt, latest
-finished session, persisted).
+**[REVISIT: data-export-import]** Thresholds, wording, and whether the reminder can be disabled are
+that Brief's. The structural commitment: `meta` holds `lastExportAt` and the persistence state, and
+the reminder is a pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
 
 **[REVISIT: pwa-offline-shell]** If Chrome does not grant persistence to the installed PWA on
 the developer's device, criterion 5 fails although the warning works as designed: a product
@@ -208,10 +207,11 @@ and the exact size limit are that Brief's.
 
 ## 5. Browser capabilities (rest timer)
 Structural only, not built yet (`rest-timer`); full decision: ADR 0009. The countdown stores
-`endsAt` and computes `endsAt - now` in `/lib`; the beep is a Web Audio oscillator started in
-the user gesture, with no Vibration API call anywhere (criterion 6); the Screen Wake Lock is
-held while the timer runs and re-acquired on `visibilitychange`, with a visible notice if
-unsupported. Both adapters live in `/lib/platform` behind small interfaces.
+`endsAt` and computes `endsAt - now` in `/lib`; the beep when it ends is a Web Audio oscillator, its
+`AudioContext` created/resumed in the user gesture that starts the timer; no Vibration API call
+anywhere (criterion 6); the Screen Wake Lock is held while the timer runs and re-acquired on
+`visibilitychange`, with a visible notice if unsupported. Both adapters live in `/lib/platform`
+behind small interfaces.
 
 **[REVISIT: rest-timer]** Whether a running timer survives a reload or tab discard (an
 optional `endsAt` on the in-progress session would allow it), and whether the timer starts
@@ -269,12 +269,12 @@ when a set is marked done. Both are product decisions.
 
 ## 9. Deviations from Guild defaults
 
-Confirmed by the developer at `/quest-embark`: **D1** IndexedDB via Dexie instead of Vercel
-Postgres + Prisma, **D2** camelCase record fields, **D3** timestamps from Dexie hooks (all ADR
-0001), **D4** no Vercel Analytics or Speed Insights (ADR 0002). Under Guilds 0.1.35 none is
-still a deviation: D1-D3 match the Data annex `client-side-persistence.md`, and D4 is the
-Monitoring Guild's "Metrics" exception. They are not the D1-D3 of `workout-session`'s "Known
-limitations". Deviations deferred to later work are in `docs/feature-backlog.md`.
+Confirmed by the developer at `/quest-embark`: **D1** IndexedDB via Dexie instead of Vercel Postgres
+and Prisma, **D2** camelCase record fields, **D3** timestamps from Dexie hooks (all ADR 0001),
+**D4** no Vercel Analytics or Speed Insights (ADR 0002). Under Guilds 0.1.35 none is still a
+deviation: D1-D3 match the Data annex `client-side-persistence.md`, and D4 is the Monitoring Guild's
+"Metrics" exception. They are not the D1-D3 of `workout-session`'s "Known limitations". Deviations
+deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs/conformance.md`.
 
 **Additions no Guild covers:** `/lib/backup` (not built yet) and the `connect-src 'self'` CSP.
 

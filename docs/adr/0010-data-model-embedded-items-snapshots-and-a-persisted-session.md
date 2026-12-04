@@ -9,6 +9,9 @@ timing were added by the `workout-management` and `workout-session` Briefs. The 
 here when that file was cut to 300 lines (`/quest-adopt` upgrade to Guilds 0.1.35,
 2026-12-03). The fields themselves stay in `docs/architecture.md`, section 4.3.
 
+Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
+at /quest-embark).
+
 ## Context
 All data lives in IndexedDB on the device (ADR 0001), with no joins and no server. History
 must show what was actually done even after exercises and workouts change, a workout must

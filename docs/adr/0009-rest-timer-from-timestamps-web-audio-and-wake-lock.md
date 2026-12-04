@@ -7,6 +7,9 @@ Decided by Loremaster at `/quest-embark` in `docs/architecture.md`, section 5; t
 approved it at the Loremaster Checkpoint. Moved here when that file was cut to 300 lines
 (`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). Not built yet: `rest-timer`.
 
+Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
+at /quest-embark).
+
 ## Context
 The rest timer must count down reliably on an Android phone, beep when it ends with no
 vibration (criterion 6), keep the screen awake while it runs, and work offline. A render loop

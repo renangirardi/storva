@@ -7,6 +7,9 @@ Moved from `docs/architecture.md` (sections 2 and 2.1), designed by Loremaster a
 `/quest-embark` (Checkpoint approved) and updated since, for example by `pwa-offline-shell`,
 when that file was cut to 300 lines (`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03).
 
+Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
+at /quest-embark).
+
 ## Context
 The Brief needs installability, offline use and an HTTPS host, with no backend: all data is
 created and stored on the device (record IDs included), every route must work in airplane
@@ -45,8 +48,8 @@ Keep the Guild default stack (**no stack deviation**) and use it as a static, cl
    `next.config.ts` also sets other restrictive directives and security headers. `script-src`
    stays open (see the alternatives). The Security Guild lists CSP as out of scope, so this is
    a Quest-specific judgment call, not a Guild rule.
-5. **Fallback.** If a Next.js upgrade breaks offline navigation, collapse the app into a
-   single static route (`/`) with client-side view switching. Only `/app` would change.
+5. **Fallback.** If a Next.js or Serwist upgrade breaks offline navigation, collapse the app
+   into a single static route (`/`) with client-side view switching. Only `/app` would change.
 
 ## Consequences
 - Easier: the default stack, its Guild rules and its tooling apply unchanged.

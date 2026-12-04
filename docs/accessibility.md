@@ -11,9 +11,10 @@ checked for this Quest.
   component test files. jsdom cannot compute colour contrast, so contrast is
   covered by the token pairs below and by Lighthouse.
 - **Lighthouse CI**: Accessibility category, minimum score 90, against each
-  pull request's Vercel preview (`.github/workflows/accessibility.yml`,
-  threshold in `lighthouserc.cjs`). Each run's report is kept as the
-  `lighthouse-report` workflow artifact.
+  pull request's Vercel preview, starting once the project is linked to Vercel
+  (`.github/workflows/accessibility.yml`, threshold in `lighthouserc.cjs`).
+  Keeping each run's report as the `lighthouse-report` workflow artifact is
+  configured but not verified.
 
 ## Lighthouse Accessibility score history
 | Date | Pull request / commit | Score | Notes |

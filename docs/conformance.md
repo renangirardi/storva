@@ -13,8 +13,9 @@ Run the suite from `F:\Repos\storva` (uppercase drive letter): see row 11.
 ## Deviations
 Row numbers continue from the 0.1.33 run. Open rows of that run are kept unchanged; its rows
 already done (4, 5, 7, 12, 13, 16 and 20) are in git at f1c184c. Rows 6 and 21 decided by the
-developer at the Loremaster Checkpoint, and 11, 14, 15, 17, 22 and 23 at the Artificer
-Checkpoint, 2026-12-03.
+developer at the Loremaster Checkpoint, 11, 14, 15, 17, 22 and 23 at the Artificer
+Checkpoint, and 24-31 (and note 14's last part) at the Warden Checkpoint, 2026-12-03. The rows
+accepted there are about records, not design, so by the developer's decision they need no ADR.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
@@ -28,12 +29,20 @@ Checkpoint, 2026-12-03.
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
-| 17 | Ops, "Regression gates" (`autoUpdate`) | note 17 | Artificer | closed |
+| 17 | Ops, "Regression gates" (`autoUpdate`) | note 17 | Artificer | accept (closed) |
 | 18 | UX, "Controls that become unavailable" | note 18 | Warden | backlog |
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
 | 21 | Architecture, annex `codemap.md` (size) | note 21 | Loremaster | fix now (done) |
 | 22 | Ops, "A Quest not linked to Vercel yet" | note 22 | Artificer | fix now (done) |
 | 23 | Ops, "What blocks a deploy" (protection) | note 23 | Artificer | tooling |
+| 24 | Architecture, annex `codemap.md` (beep) | note 24 | Warden | fix now (done) |
+| 25 | Architecture, annex `codemap.md` (`meta`) | note 25 | Warden | fix now (done) |
+| 26 | Documentation, "ADR format" (confirmation) | note 26 | Warden | fix now (done) |
+| 27 | /quest-adopt, "Deciding a deviation" (pointer) | note 27 | Warden | fix now (done) |
+| 28 | Ops, "A Quest not linked to Vercel yet" (docs) | note 28 | Warden | fix now (done) |
+| 29 | Documentation, "ADR format" (ADR 0001) | note 29 | Warden | accept |
+| 30 | Documentation, "ADR format" (ADRs 0006, 0008) | note 30 | Warden | fix now (done) |
+| 31 | /quest-adopt, "Deciding a deviation" (row 17) | note 31 | Warden | accept |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` but not `close`;
    `hooks/useDatabaseGuard.ts` has no state for it. No test either.
@@ -72,13 +81,16 @@ Checkpoint, 2026-12-03.
     deployments on 2026-12-03. To do: before linking Vercel, run `lhci autorun` against
     `next start` on `main`; on the first pull request after linking, confirm that the gate
     audits the Preview and blocks, and record it in `docs/accessibility.md`. Also check that the
-    report artifact is kept (`accessibility.yml`). Before uploading `.lighthouseci/`
-    (`include-hidden-files`), check that the report does not contain the bypass secret sent as an
-    extra header: suspected, not verified. The upload is not changed now.
+    report artifact is kept (`accessibility.yml`). The report would contain the
+    bypass secret: `lighthouserc.cjs` sends it in `extraHeaders`, which Lighthouse writes to the
+    report's settings (confirmed by reading the code, not run). So before uploading
+    `.lighthouseci/` (`include-hidden-files`) or making the repository public (row 23), keep it
+    out of the report. The upload is not changed now.
 15. No script scans for hardcoded values. A manual search of `app`, `components`
     and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
     hardcoded style values that should use design tokens.
-17. `vitest.config.mts`: `autoUpdate` rounds down. Ops/Infra 0.1.11 now asks for that.
+17. `vitest.config.mts`: `autoUpdate` rounds down. Ops/Infra 0.1.11 now asks for that, so the row
+    is closed.
 18. `ExerciseForm.tsx` (235) and `WorkoutForm.tsx` (350) set native `disabled` on the focused
     `Save`; a failed write does not move focus. The delete buttons in
     `DeleteExerciseSection.tsx` (108) and `DeleteWorkoutSection.tsx` (106) do the same while
@@ -87,7 +99,7 @@ Checkpoint, 2026-12-03.
 19. About 21 places in 14 test files fail a Dexie method, not the platform API
     (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
     `resetNavigation()`. Low priority: change them when a feature touches those tests.
-21. `docs/architecture.md` had 544 lines (limit 300); now under it. Content moved to ADRs 0006-0010,
+21. `docs/architecture.md` had 544 lines (limit 300); now within it. Content moved to ADRs 0006-0010,
     the codemap, and the existing ADRs 0001 and 0002. The first pass dropped reasons and caveats;
     they were restored after a comparison with the old text. Left out on purpose: stale
     statements (`.env.example`, `autoUpdate`), status labels and a code snippet.
@@ -97,3 +109,17 @@ Checkpoint, 2026-12-03.
 23. The branch protection and rulesets APIs both answer 403 on this private repository, so nothing
     forces CI to pass before a merge. To do: the developer chooses GitHub Pro, a public repository
     or accepting it. Until it is decided, merge only with CI green.
+24. `docs/architecture.md`, section 5, said the beep's oscillator starts in the user gesture; it is
+    the `AudioContext` that is created or resumed there (ADR 0009).
+25. `docs/architecture.md`, section 4.3: the `meta` list had become closed, without the session
+    expiry notice (`lib/db/expireWorkoutSession.ts`), and did not say what is not built.
+26. ADRs 0006-0010 had no confirmation line. Accepted: 0001-0005 have it, with no date.
+27. `docs/architecture.md`, section 9, sent every deferred deviation to the backlog, but "tooling"
+    rows stay here.
+28. `docs/accessibility.md` described the Preview audit and the kept report as existing. Accepted:
+    `docs/architecture.md`, sections 1 and 7, which state the design.
+29. ADR 0001 says `.env.example` lists no variables; stale since row 20 of the 0.1.33 run. It
+    records what was decided.
+30. ADR 0008 said a changed record shape always needs both migrations; ADR 0006, point 5, named only
+    Next.js as what can break offline navigation.
+31. "Closed" is not one of the decision values; row 17 is written "accept (closed)".

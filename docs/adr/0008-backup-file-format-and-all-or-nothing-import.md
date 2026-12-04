@@ -8,6 +8,9 @@ developer approved it at the Loremaster Checkpoint. Moved here when that file wa
 lines (`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). Not built yet:
 `data-export-import`.
 
+Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
+at /quest-embark).
+
 ## Context
 The Brief's backup is a JSON export of all data, and an import that replaces all data after
 confirmation (criterion 4), so the data survives a wipe or a move to a new device. A file
@@ -46,8 +49,8 @@ in its indexes. A failed import must never leave half-replaced data.
 ## Consequences
 - Easier: DB changes that leave the exported shape alone never break old backup files.
 - Easier: an import either fully applies or leaves the existing data as it was.
-- Harder: a change to an exported record shape needs both a Dexie upgrade and an export-format
-  migration, each with its own test.
+- Harder: a change to an exported record shape may need a Dexie upgrade, an export-format
+  migration, or both, each with its own test.
 - Left to the `data-export-import` Brief: whether an *in-progress* session is included in the
   export (current default: yes, since it is a record in `workout_sessions`) and the exact size
   limit.
