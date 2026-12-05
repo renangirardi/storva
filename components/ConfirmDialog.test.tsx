@@ -4,11 +4,12 @@ import { useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { dangerButtonStyle, primaryButtonStyle } from "@/styles/controls";
+import { colors } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
 
 const MESSAGE = 'Delete "Squat"? This can\'t be undone.';
 
-/** `#2563eb` as the `rgb(...)` text the DOM reports for an inline style. */
+/** A `#rrggbb` hex color as the `rgb(...)` text the DOM reports for an inline style. */
 function toRgb(hex: string): string {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   return `rgb(${r}, ${g}, ${b})`;
@@ -138,6 +139,24 @@ describe("ConfirmDialog", () => {
     for (const name of ["Delete", "Cancel"]) {
       expect(screen.getByRole("button", { name }).tagName).toBe("BUTTON");
     }
+  });
+
+  it("bounds its panel with borderStrong (ui-palette-refresh criterion 3)", async () => {
+    render(<Harness />);
+    await openDialog();
+
+    expect(screen.getByRole("dialog").style.borderColor).toBe(
+      toRgb(colors.borderStrong),
+    );
+  });
+
+  it("bounds its secondary Cancel button with borderStrong (ui-palette-refresh criterion 3)", async () => {
+    render(<Harness />);
+    await openDialog();
+
+    expect(
+      screen.getByRole("button", { name: "Cancel" }).style.borderColor,
+    ).toBe(toRgb(colors.borderStrong));
   });
 
   it("has no detectable accessibility violations while open (criterion 21)", async () => {

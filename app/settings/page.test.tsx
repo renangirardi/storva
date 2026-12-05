@@ -7,8 +7,40 @@ import {
   withAppShell,
 } from "@/testing/appShellContext";
 import SettingsPage from "./page";
+import { pageTitleStyle } from "@/styles/controls";
+import { colors, spacing, typography } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 
 describe("SettingsPage", () => {
+  it("colours its Settings title in the Settings accent (ui-palette-refresh criterion 5)", () => {
+    render(withAppShell(<SettingsPage />));
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("Settings");
+    expect(title.style.color).toBe(toRgb(colors.accentSettings));
+  });
+
+  it("sizes and spaces its Settings title like every other area title (ui-palette-refresh fix F4)", () => {
+    render(withAppShell(<SettingsPage />));
+    const title = screen.getByRole("heading", { level: 1 });
+    const [fontSize, lineHeight] = typography.scale["2xl"];
+
+    expect(title.style.marginTop).toBe("0px");
+    expect(title.style.marginRight).toBe("0px");
+    expect(title.style.marginLeft).toBe("0px");
+    expect(title.style.marginBottom).toBe(`${spacing.md}px`);
+    expect(title.style.fontSize).toBe(`${fontSize}px`);
+    expect(title.style.lineHeight).toBe(`${lineHeight}px`);
+
+    const { container } = render(
+      <h2 style={{ ...pageTitleStyle, color: colors.accentSettings }}>
+        Reference
+      </h2>,
+    );
+    const reference = container.querySelector("h2") as HTMLElement;
+    expect(title.style.cssText).toBe(reference.style.cssText);
+  });
+
   it("renders Settings as the single top-level heading", () => {
     render(withAppShell(<SettingsPage />));
 

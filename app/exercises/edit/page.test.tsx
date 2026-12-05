@@ -5,6 +5,8 @@ import { withAppShell } from "@/testing/appShellContext";
 import { loadExercise, testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation, setSearchParams } from "@/testing/nextNavigation";
 import EditExercisePage, { metadata } from "./page";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -16,6 +18,14 @@ afterEach(async () => {
 });
 
 describe("EditExercisePage", () => {
+  it("colours its Edit exercise title in the Exercises accent (ui-palette-refresh criterion 5)", () => {
+    render(withAppShell(<EditExercisePage />, { db: databases.open() }));
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("Edit exercise");
+    expect(title.style.color).toBe(toRgb(colors.accentExercises));
+  });
+
   it("is titled Edit exercise", () => {
     render(withAppShell(<EditExercisePage />, { db: databases.open() }));
 

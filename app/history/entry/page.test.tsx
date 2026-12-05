@@ -6,6 +6,8 @@ import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { historyPushDay } from "@/testing/historyFixtures";
 import { resetNavigation, setSearchParams } from "@/testing/nextNavigation";
 import HistoryEntryPage, { metadata } from "./page";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -17,6 +19,14 @@ afterEach(async () => {
 });
 
 describe("HistoryEntryPage (workout-history scope item 2)", () => {
+  it("colours its Past workout title in the History accent (ui-palette-refresh criterion 5)", () => {
+    render(withAppShell(<HistoryEntryPage />, { db: databases.open() }));
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("Past workout");
+    expect(title.style.color).toBe(toRgb(colors.accentHistory));
+  });
+
   it("is titled Past workout", () => {
     render(withAppShell(<HistoryEntryPage />, { db: databases.open() }));
 

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import UpdateBanner from "./UpdateBanner";
 
 /** WCAG relative luminance of an `rgb(r, g, b)` or `#rrggbb` colour. */
@@ -96,6 +97,17 @@ describe("UpdateBanner", () => {
       expect(contrastRatio(borderColor, neighbour)).toBeGreaterThanOrEqual(3);
     },
   );
+
+  it("bounds the banner and its Later button with borderStrong (ui-palette-refresh criterion 3)", () => {
+    renderBanner();
+
+    expect(screen.getByRole("status").style.borderColor).toBe(
+      toRgb(colors.borderStrong),
+    );
+    expect(
+      screen.getByRole("button", { name: "Later" }).style.borderColor,
+    ).toBe(toRgb(colors.borderStrong));
+  });
 
   it("has no detectable accessibility violations", async () => {
     const { container } = renderBanner();

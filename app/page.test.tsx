@@ -6,9 +6,76 @@ import {
   persistenceStateFor,
   withAppShell,
 } from "@/testing/appShellContext";
+import { colors, sizing } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import HomePage from "./page";
 
 describe("HomePage", () => {
+  describe("area accents on the Main nav (ui-palette-refresh criterion 4)", () => {
+    it("keeps the four links in order with their hrefs, each named by its label alone", () => {
+      render(<HomePage />);
+
+      const links = within(
+        screen.getByRole("navigation", { name: "Main" }),
+      ).getAllByRole("link");
+
+      expect(
+        links.map((link) => [link.textContent, link.getAttribute("href")]),
+      ).toEqual([
+        ["Workouts", "/workouts"],
+        ["Exercises", "/exercises"],
+        ["History", "/history"],
+        ["Settings", "/settings"],
+      ]);
+      for (const label of ["Workouts", "Exercises", "History", "Settings"]) {
+        expect(screen.getByRole("link", { name: label })).toBeTruthy();
+      }
+    });
+
+    it.each([
+      ["Workouts", colors.accentWorkouts],
+      ["Exercises", colors.accentExercises],
+      ["History", colors.accentHistory],
+      ["Settings", colors.accentSettings],
+    ])(
+      "draws %s as a surface row with its area accent on the left edge",
+      (label, accent) => {
+        render(<HomePage />);
+
+        const { style } = screen.getByRole("link", { name: label });
+
+        expect(style.backgroundColor).toBe(toRgb(colors.surface));
+        expect(style.borderLeftWidth).toBe(`${sizing.accentBar}px`);
+        expect(style.borderLeftStyle).toBe("solid");
+        expect(style.borderLeftColor).toBe(toRgb(accent));
+        expect(style.color).toBe(toRgb(colors.text));
+        expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(
+          sizing.touchTarget,
+        );
+      },
+    );
+
+    it("gives each link a different accent", () => {
+      render(<HomePage />);
+
+      const edges = within(screen.getByRole("navigation", { name: "Main" }))
+        .getAllByRole("link")
+        .map((link) => link.style.borderLeftColor);
+
+      expect(new Set(edges).size).toBe(4);
+    });
+  });
+
+  it("leaves the storva title in neutral text, not an area accent (ui-palette-refresh criterion 5)", () => {
+    render(<HomePage />);
+
+    const title = screen.getByRole("heading", { level: 1 });
+
+    expect(title.textContent).toBe("storva");
+    // No colour of its own: it inherits the body colour, colors.text.
+    expect(title.style.color).toBe("");
+  });
+
   it("renders the app name as the single top-level heading", () => {
     render(<HomePage />);
 

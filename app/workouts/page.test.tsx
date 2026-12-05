@@ -4,12 +4,22 @@ import { axe } from "vitest-axe";
 import { withAppShell } from "@/testing/appShellContext";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import WorkoutsPage, { metadata } from "./page";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 
 const databases = testDatabaseFactory("storva-workouts-page-test");
 
 afterEach(() => databases.dispose());
 
 describe("WorkoutsPage", () => {
+  it("colours its Workouts title in the Workouts accent (ui-palette-refresh criterion 5)", () => {
+    render(withAppShell(<WorkoutsPage />, { db: databases.open() }));
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("Workouts");
+    expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+  });
+
   it("is titled Workouts", () => {
     render(withAppShell(<WorkoutsPage />, { db: databases.open() }));
 

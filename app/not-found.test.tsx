@@ -4,6 +4,13 @@ import { axe } from "vitest-axe";
 import NotFoundPage from "./not-found";
 
 describe("NotFoundPage", () => {
+  it("leaves its title in neutral text, not an area accent (ui-palette-refresh criterion 5)", () => {
+    render(<NotFoundPage />);
+
+    // No colour of its own: it inherits the body colour, colors.text.
+    expect(screen.getByRole("heading", { level: 1 }).style.color).toBe("");
+  });
+
   it("shows the app's own Page not found heading", () => {
     render(<NotFoundPage />);
 

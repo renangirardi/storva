@@ -31,6 +31,8 @@ import {
   withEntry,
   withoutIds,
 } from "@/testing/sessionFixtures";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import SessionScreen from "./SessionScreen";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -147,6 +149,36 @@ function doneSets(count: number): (s: InProgressSession) => InProgressSession {
 }
 
 describe("SessionScreen", () => {
+  describe("title colour (ui-palette-refresh criterion 5)", () => {
+    it("colours the workout name title in the Workouts accent", async () => {
+      await renderScreen();
+
+      const title = screen.getByRole("heading", { level: 1 });
+      expect(title.textContent).toBe("Push day");
+      expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+    });
+
+    it("colours the Workout saved. title in the Workouts accent", async () => {
+      const { user } = await renderScreen(doneSets(1));
+      await user.click(button("Finish workout"));
+      await user.click(await screen.findByRole("button", { name: "Finish" }));
+      await screen.findByText("Workout saved.");
+
+      expect(screen.getByRole("heading", { level: 1 }).style.color).toBe(
+        toRgb(colors.accentWorkouts),
+      );
+    });
+
+    it("colours the Workout title with no session in progress in the Workouts accent", async () => {
+      render(withAppShell(<SessionScreen />, { db: databases.open() }));
+      await screen.findByText("No workout in progress.");
+
+      const title = screen.getByRole("heading", { level: 1 });
+      expect(title.textContent).toBe("Workout");
+      expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+    });
+  });
+
   describe("layout and names (scope item 4)", () => {
     it("shows each exercise with its progress, rest and sets, in order", async () => {
       await renderScreen();

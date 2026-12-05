@@ -5,6 +5,8 @@ import { axe } from "vitest-axe";
 import type { SessionFieldDraft } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
 import type { SessionSet } from "@/lib/domain/workoutSession";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import SessionSetRow from "./SessionSetRow";
 
 const LOAD_SET: SessionSet = {
@@ -57,6 +59,14 @@ function renderRow(
 }
 
 describe("SessionSetRow", () => {
+  it("divides the row from the one above with borderStrong (ui-palette-refresh criterion 3)", () => {
+    renderRow(LOAD_SET);
+
+    expect(screen.getByRole("listitem").style.borderTopColor).toBe(
+      toRgb(colors.borderStrong),
+    );
+  });
+
   it("shows a load set's stored values, labelled with the set and exercise", () => {
     renderRow(LOAD_SET);
 

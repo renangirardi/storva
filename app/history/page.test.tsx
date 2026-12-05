@@ -5,12 +5,22 @@ import { withAppShell } from "@/testing/appShellContext";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { historyPushDay } from "@/testing/historyFixtures";
 import HistoryPage, { metadata } from "./page";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 
 const databases = testDatabaseFactory("storva-history-page-test");
 
 afterEach(() => databases.dispose());
 
 describe("HistoryPage (workout-history scope item 2)", () => {
+  it("colours its History title in the History accent (ui-palette-refresh criterion 5)", () => {
+    render(withAppShell(<HistoryPage />, { db: databases.open() }));
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("History");
+    expect(title.style.color).toBe(toRgb(colors.accentHistory));
+  });
+
   it("is titled History, links Home, and says nothing yet (criterion 2)", async () => {
     const { container } = render(
       withAppShell(<HistoryPage />, { db: databases.open() }),

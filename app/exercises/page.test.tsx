@@ -4,6 +4,8 @@ import { axe } from "vitest-axe";
 import { withAppShell } from "@/testing/appShellContext";
 import { loadExercise, testDatabaseFactory } from "@/testing/exerciseFixtures";
 import ExercisesPage, { metadata } from "./page";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 
 const databases = testDatabaseFactory("storva-exercises-page-test");
 
@@ -18,6 +20,14 @@ async function renderPage(empty = true) {
 }
 
 describe("ExercisesPage", () => {
+  it("colours its Exercises title in the Exercises accent (ui-palette-refresh criterion 5)", async () => {
+    await renderPage();
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("Exercises");
+    expect(title.style.color).toBe(toRgb(colors.accentExercises));
+  });
+
   it("is titled Exercises", async () => {
     await renderPage();
 
