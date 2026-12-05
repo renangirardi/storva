@@ -210,6 +210,36 @@
         }
       },
       "note": "F2 (Warden): per-route bundle table must go in the PR description (criterion 5); no code action."
+    },
+    {
+      "slug": "ui-icons-actions-lists",
+      "brief": "docs/features/ui-icons-actions-lists.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T20:17:05.191Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T20:08:11Z",
+        "passing": 2239,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden: ExerciseList long unbroken names do not wrap (pre-existing) -> backlog exercise-list-long-name-wrap. PR must include the per-route bundle table (criterion 5)."
     }
   ],
   "deploys": [
