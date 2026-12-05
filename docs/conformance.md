@@ -41,7 +41,7 @@ this run's Warden Checkpoint (2026-12-05); 35 (backlog entries over two sentence
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
 | 18 | UX, "Controls that become unavailable" | note 18 | Warden | backlog |
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
-| 23 | Ops, "What blocks a deploy" (protection) | note 23 | Artificer | tooling |
+| 23 | Ops, "What blocks a deploy" (protection) | note 23 | Artificer | fix now (done) |
 | 29 | Documentation, "ADR format" (ADR 0001) | note 29 | Warden | accept |
 | 32 | Testing, "Running the suite" (no console output) | note 32 | Warden | tooling |
 | 33 | Product, "Feature size: one Artificer pass" (slice) | note 33 | Warden | backlog |
@@ -105,11 +105,9 @@ this run's Warden Checkpoint (2026-12-05); 35 (backlog entries over two sentence
 19. About 21 places in 14 test files fail a Dexie method, not the platform API
     (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
     `resetNavigation()`. Low priority: change them when a feature touches those tests.
-23. The branch protection and rulesets APIs both answer 403 on this private repository, so nothing
-    forces CI to pass before a merge. Ops 0.1.12, "When branch protection is unavailable", makes
-    this a tooling row with three choices: GitHub Pro, a public repository, or accept. To do: the
-    developer chooses. Until then, merge only with every blocking job green; Warden lists the
-    PR's checks at its Checkpoint.
+23. Done 2026-12-05: the repository is now public, and branch protection on `main` requires all
+    12 blocking checks, both tiers, including Lighthouse accessibility; it applies to admins
+    and forbids force pushes and deletion. Set through the API, at the developer's request.
 29. ADR 0001 says `.env.example` lists no variables; stale since row 20 of the 0.1.33 run. It
     records what was decided.
 32. With `--reporter=dot --silent`, 75 of 89 output lines are jsdom's "Not implemented:
