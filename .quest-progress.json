@@ -240,6 +240,36 @@
         }
       },
       "note": "Warden: ExerciseList long unbroken names do not wrap (pre-existing) -> backlog exercise-list-long-name-wrap. PR must include the per-route bundle table (criterion 5)."
+    },
+    {
+      "slug": "session-current-exercise-focus",
+      "brief": "docs/features/session-current-exercise-focus.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T21:15:51.737Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T21:07:55Z",
+        "passing": 2334,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden: SessionEditorView.focus.test.tsx at 279/300 counted lines; session-scroll-to-next-exercise tests go in a new file. Manual a11y spot-check row PENDING in docs/accessibility.md."
     }
   ],
   "deploys": [
