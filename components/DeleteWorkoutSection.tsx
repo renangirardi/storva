@@ -13,6 +13,7 @@ import { logEvent } from "@/lib/platform/logEvent";
 import { alertBoxStyle, dangerButtonStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
+import Icon from "./Icon";
 
 export interface DeleteWorkoutSectionProps {
   db: StorvaDatabase;
@@ -106,12 +107,14 @@ export default function DeleteWorkoutSection({
         disabled={busy && !confirming}
         style={dangerButtonStyle}
       >
+        <Icon name="delete" />
         Delete workout
       </button>
       <ConfirmDialog
         open={confirming}
         message={deleteWorkoutConfirmationMessage(workout.name)}
         confirmLabel="Delete"
+        confirmIcon="delete"
         onConfirm={() => void handleConfirm()}
         onCancel={() => setConfirming(false)}
         busy={busy}

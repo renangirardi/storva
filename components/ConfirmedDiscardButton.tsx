@@ -5,6 +5,7 @@ import { SESSION_MESSAGES } from "@/lib/domain/workoutSession";
 import { logEvent } from "@/lib/platform/logEvent";
 import { alertBoxStyle, secondaryButtonStyle } from "@/styles/controls";
 import ConfirmDialog from "./ConfirmDialog";
+import Icon from "./Icon";
 
 export interface ConfirmedDiscardButtonProps {
   confirmation: string;
@@ -67,6 +68,7 @@ export default function ConfirmedDiscardButton({
         onClick={() => setConfirming(true)}
         style={secondaryButtonStyle}
       >
+        <Icon name="discard" />
         Discard workout
       </button>
       {failed && (
@@ -78,6 +80,7 @@ export default function ConfirmedDiscardButton({
         open={confirming}
         message={confirmation}
         confirmLabel="Discard"
+        confirmIcon="discard"
         onConfirm={() => void handleConfirm()}
         onCancel={() => setConfirming(false)}
         busy={busy}

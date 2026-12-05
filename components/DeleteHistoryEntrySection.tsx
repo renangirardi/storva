@@ -10,6 +10,7 @@ import { HISTORY_MESSAGES } from "@/lib/domain/formatHistoryEntry";
 import { alertBoxStyle, dangerButtonStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
+import Icon from "./Icon";
 
 export interface DeleteHistoryEntrySectionProps extends HistoryEntryDeleteCallbacks {
   db: StorvaDatabase;
@@ -39,12 +40,14 @@ export default function DeleteHistoryEntrySection({
         disabled={deletion.busy}
         style={dangerButtonStyle}
       >
+        <Icon name="delete" />
         Delete from history
       </button>
       <ConfirmDialog
         open={deletion.confirming}
         message={HISTORY_MESSAGES.deleteConfirmation}
         confirmLabel="Delete"
+        confirmIcon="delete"
         onConfirm={() => void deletion.confirm()}
         onCancel={deletion.cancel}
         busy={deletion.busy}

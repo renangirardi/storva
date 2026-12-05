@@ -92,10 +92,9 @@ validation, export-format migrations); wake lock and beep adapters in `/lib/plat
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (Code Style: one component per file, PascalCase). They stay thin: they
   call `/lib` and hold no business rules (Guild, "Folder structure").
-- **`/lib/db` and `/lib/platform` are data-access/adapter code inside `/lib`**, as the Guild
-  allows. Both are tested at the true external boundary (`fake-indexeddb`; stubbed
-  `navigator.wakeLock`, `AudioContext`, `navigator.storage`) and count toward the `/lib`
-  coverage threshold (section 7).
+- **`/lib/db` and `/lib/platform` are data-access/adapter code inside `/lib`**, as the Guild allows.
+  Both are tested at the true external boundary (`fake-indexeddb`; stubbed `navigator.wakeLock`,
+  `AudioContext`, `navigator.storage`) and count toward the `/lib` coverage threshold (section 7).
 - **`/lib` is larger than usual.** Almost all behaviour (default write-back, set editing,
   validation, import/export, migrations, timer arithmetic) is pure logic; `/app` and
   `/components` should only wire and render. Every `/lib` function that depends on time takes `now`
@@ -225,9 +224,10 @@ when a set is marked done. Both are product decisions.
 - **New dependencies:** `dexie`, `@serwist/next` + `serwist`, `zod`, `fake-indexeddb` (dev)
   (justified in 2, 4.1 and 7) and `lucide-react` (justified below). The Testing and Code Style
   Guilds justify their own defaults. Dependabot is enabled (Security Guild). `lucide-react` provides
-  tree-shakable SVG icons as React components that render as inline SVG in the HTML; only lucide's
-  small client base (about 1 kB gzip per route, inside the precached JS) ships as JS, with no icon
-  font, no image asset, no network request and no hand-drawn SVG paths to maintain.
+  tree-shakable SVG icons as React components that render as inline SVG in the HTML. Client JS
+  carries lucide's small base and, on routes whose client components render `Icon`, the path data of
+  its 13 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon font, no
+  image asset, no network request and no hand-drawn SVG paths to maintain.
 
 ## 7. Testing, CI and deploy
 

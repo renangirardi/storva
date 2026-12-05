@@ -22,6 +22,7 @@ import {
   primaryButtonStyle,
 } from "@/styles/controls";
 import { colors, sizing, spacing } from "@/styles/tokens";
+import Icon from "./Icon";
 import MinutesSecondsField, {
   minutesSecondsInputId,
 } from "./MinutesSecondsField";
@@ -233,6 +234,7 @@ export default function ExerciseForm({
       )}
 
       <button type="submit" disabled={saving} style={primaryButtonStyle}>
+        <Icon name="save" />
         Save
       </button>
     </form>

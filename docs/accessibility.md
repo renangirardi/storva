@@ -26,6 +26,7 @@ checked for this Quest.
 | 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
 | - | `ui-palette-refresh` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
 | - | `ui-icons-navigation` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
+| - | `ui-icons-actions-lists` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a

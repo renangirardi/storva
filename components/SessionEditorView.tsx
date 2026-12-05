@@ -20,6 +20,7 @@ import {
 import { colors, spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
 import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
+import Icon from "./Icon";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
 import SessionExerciseSection from "./SessionExerciseSection";
 
@@ -131,6 +132,7 @@ export default function SessionEditorView({
           onClick={() => void handleFinishClick()}
           style={primaryButtonStyle}
         >
+          <Icon name="finish" />
           Finish workout
         </button>
         {saveFailed === "finish" && (
@@ -155,6 +157,7 @@ export default function SessionEditorView({
         open={confirmingFinish}
         message={finishConfirmationMessage(session)}
         confirmLabel="Finish"
+        confirmIcon="finish"
         confirmTone="primary"
         onConfirm={() => void handleFinishConfirm()}
         onCancel={() => setConfirmingFinish(false)}

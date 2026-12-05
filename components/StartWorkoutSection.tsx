@@ -24,6 +24,7 @@ import {
   wrapTextStyle,
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
+import Icon from "./Icon";
 
 export const SESSION_PATH = "/session";
 
@@ -116,6 +117,7 @@ export default function StartWorkoutSection({
       <>
         <p style={{ margin: 0, marginBottom: spacing.sm }}>No workouts yet.</p>
         <Link href="/workouts/new" style={primaryLinkButtonStyle}>
+          <Icon name="add" />
           New workout
         </Link>
       </>
@@ -176,6 +178,7 @@ export default function StartWorkoutSection({
                 onClick={() => void handleStart(workout.id)}
                 style={primaryButtonStyle}
               >
+                <Icon name="start" />
                 Start
               </button>
             </div>

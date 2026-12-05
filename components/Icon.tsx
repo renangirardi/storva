@@ -4,10 +4,16 @@ import {
   ArrowLeft,
   ClipboardList,
   Dumbbell,
+  Flag,
   History,
   House,
   Pencil,
+  Play,
+  Plus,
+  Save,
   Settings,
+  Trash2,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { sizing } from "@/styles/tokens";
@@ -15,9 +21,22 @@ import { sizing } from "@/styles/tokens";
 /**
  * The role an icon plays. Later features add names; they must not rename
  * or remap these (docs/features/ui-icons-navigation.md, "Edge cases").
+ * The action names come from docs/features/ui-icons-actions-lists.md.
  */
 export type IconName =
-  "home" | "back" | "workouts" | "exercises" | "history" | "settings" | "edit";
+  | "home"
+  | "back"
+  | "workouts"
+  | "exercises"
+  | "history"
+  | "settings"
+  | "edit"
+  | "add"
+  | "start"
+  | "save"
+  | "finish"
+  | "delete"
+  | "discard";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -27,6 +46,12 @@ const ICONS: Record<IconName, LucideIcon> = {
   history: History,
   settings: Settings,
   edit: Pencil,
+  add: Plus,
+  start: Play,
+  save: Save,
+  finish: Flag,
+  delete: Trash2,
+  discard: X,
 };
 
 export interface IconProps {

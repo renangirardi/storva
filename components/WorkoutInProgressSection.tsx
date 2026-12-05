@@ -12,6 +12,7 @@ import {
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
 import DiscardWorkoutButton from "./DiscardWorkoutButton";
+import Icon from "./Icon";
 import { SESSION_PATH } from "./StartWorkoutSection";
 
 export interface WorkoutInProgressSectionProps {
@@ -59,6 +60,7 @@ export default function WorkoutInProgressSection({
         }}
       >
         <Link href={SESSION_PATH} style={primaryLinkButtonStyle}>
+          <Icon name="start" />
           Resume
         </Link>
         <DiscardWorkoutButton

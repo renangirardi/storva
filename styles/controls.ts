@@ -41,6 +41,17 @@ export const iconNavLinkStyle: CSSProperties = {
 };
 
 /**
+ * A list row's name line with a leading area icon; a long name wraps beside
+ * the icon (docs/features/ui-icons-actions-lists.md, Scope item 4).
+ */
+export const iconNameLineStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: spacing.sm,
+  fontWeight: 600,
+};
+
+/**
  * A Home main-nav entry: a full-width row on `surface` with a left edge in
  * its area's accent colour (`colors.accent*`), and room for a leading icon.
  */
@@ -64,10 +75,13 @@ export function areaTitleStyle(accent: string): CSSProperties {
   return { ...pageTitleStyle, color: accent };
 }
 
+// `gap` spaces a leading `Icon` from the label
+// (docs/features/ui-icons-actions-lists.md, Scope item 2).
 const buttonBase: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
+  gap: spacing.sm,
   minHeight: sizing.touchTarget,
   minWidth: sizing.touchTarget,
   paddingInline: spacing.md,
