@@ -7,6 +7,7 @@ import { historyPushDay } from "@/testing/historyFixtures";
 import HistoryPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 const databases = testDatabaseFactory("storva-history-page-test");
 
@@ -57,5 +58,11 @@ describe("HistoryPage structure (workout-history criterion 40, automated part)",
       screen.getAllByRole("heading").map((heading) => heading.tagName),
     ).toEqual(["H1"]);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<HistoryPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([["Home", "/"]]);
   });
 });

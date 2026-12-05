@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import {
@@ -10,6 +10,7 @@ import SettingsPage from "./page";
 import { pageTitleStyle } from "@/styles/controls";
 import { colors, spacing, typography } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 describe("SettingsPage", () => {
   it("colours its Settings title in the Settings accent (ui-palette-refresh criterion 5)", () => {
@@ -104,5 +105,23 @@ describe("SettingsPage", () => {
     );
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<SettingsPage />));
+
+    expectScreenNavIcons([["Home", "/"]]);
+  });
+
+  it("keeps exactly one Main navigation holding one Home link to / (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<SettingsPage />));
+
+    const navs = screen.getAllByRole("navigation", { name: "Main" });
+
+    expect(navs).toHaveLength(1);
+    const links = within(navs[0]).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0].textContent).toBe("Home");
+    expect(links[0].getAttribute("href")).toBe("/");
   });
 });

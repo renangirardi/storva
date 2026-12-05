@@ -6,6 +6,7 @@ import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import WorkoutsPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 const databases = testDatabaseFactory("storva-workouts-page-test");
 
@@ -53,5 +54,11 @@ describe("WorkoutsPage", () => {
     await screen.findByText("No workouts yet.");
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<WorkoutsPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([["Home", "/"]]);
   });
 });

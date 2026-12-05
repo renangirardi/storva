@@ -8,6 +8,7 @@ import { resetNavigation, setSearchParams } from "@/testing/nextNavigation";
 import HistoryEntryPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -78,5 +79,14 @@ describe("HistoryEntryPage structure (workout-history criterion 40, automated pa
       expect(lists.map((list) => list.tagName)).toEqual(["OL"]);
     }
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home and Back to history in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<HistoryEntryPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([
+      ["Home", "/"],
+      ["Back to history", "/history"],
+    ]);
   });
 });

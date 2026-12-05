@@ -6,6 +6,7 @@ import { loadExercise, testDatabaseFactory } from "@/testing/exerciseFixtures";
 import ExercisesPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 const databases = testDatabaseFactory("storva-exercises-page-test");
 
@@ -66,5 +67,11 @@ describe("ExercisesPage", () => {
     await screen.findByText("Bench press");
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home in the screen nav (ui-icons-navigation criterion 4)", async () => {
+    await renderPage();
+
+    expectScreenNavIcons([["Home", "/"]]);
   });
 });

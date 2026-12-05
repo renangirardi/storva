@@ -3,12 +3,14 @@ import {
   alertBoxStyle,
   areaNavLinkStyle,
   areaTitleStyle,
+  iconNavLinkStyle,
   inputStyle,
+  navLinkStyle,
   pageTitleStyle,
   secondaryButtonStyle,
   unavailableButtonStyle,
 } from "./controls";
-import { colors, radius, sizing } from "./tokens";
+import { colors, radius, sizing, spacing } from "./tokens";
 
 describe("controls (ui-palette-refresh)", () => {
   it("bounds secondary buttons and inputs with borderStrong (criterion 3)", () => {
@@ -43,5 +45,18 @@ describe("controls (ui-palette-refresh)", () => {
       ...pageTitleStyle,
       color: colors.accentExercises,
     });
+  });
+});
+
+describe("controls (ui-icons-navigation)", () => {
+  it("makes a screen-nav link a navLinkStyle link with spacing.sm before its label (criterion 4)", () => {
+    expect(iconNavLinkStyle).toStrictEqual({
+      ...navLinkStyle,
+      gap: spacing.sm,
+    });
+  });
+
+  it("spaces a Home nav row's icon from its label by spacing.sm (criterion 3)", () => {
+    expect(areaNavLinkStyle(colors.accentWorkouts).gap).toBe(spacing.sm);
   });
 });

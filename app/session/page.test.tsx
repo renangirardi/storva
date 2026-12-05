@@ -10,6 +10,7 @@ import {
   setDeviceClock,
 } from "@/testing/sessionFixtures";
 import SessionPage, { metadata } from "./page";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -52,5 +53,11 @@ describe("SessionPage", () => {
     await screen.findByRole("button", { name: "Finish workout" });
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<SessionPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([["Home", "/"]]);
   });
 });

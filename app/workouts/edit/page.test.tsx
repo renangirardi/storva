@@ -8,6 +8,7 @@ import { storedWorkout } from "@/testing/workoutFixtures";
 import EditWorkoutPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -72,5 +73,14 @@ describe("EditWorkoutPage", () => {
     await screen.findByRole("textbox", { name: "Name" });
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home and Back to workouts in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<EditWorkoutPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([
+      ["Home", "/"],
+      ["Back to workouts", "/workouts"],
+    ]);
   });
 });

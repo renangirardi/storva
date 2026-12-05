@@ -7,6 +7,7 @@ import { resetNavigation } from "@/testing/nextNavigation";
 import NewExercisePage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -59,5 +60,14 @@ describe("NewExercisePage", () => {
     await screen.findByRole("button", { name: "Save" });
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home and Back to exercises in the screen nav (ui-icons-navigation criterion 4)", () => {
+    renderPage();
+
+    expectScreenNavIcons([
+      ["Home", "/"],
+      ["Back to exercises", "/exercises"],
+    ]);
   });
 });
