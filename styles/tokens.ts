@@ -1,18 +1,29 @@
-// UX/Frontend Guild, "Default token values". The single source of truth for
+// The Quest Brief's "Look" deviation from the UX/Frontend Guild's default
+// palette: warm greys, a deep orange primary and one accent per area
+// (docs/features/ui-palette-refresh.md). The single source of truth for
 // color, spacing, typography, radius and sizing in /app and /components.
 
 export const colors = {
-  background: "#18181b",
-  surface: "#27272a",
-  text: "#f4f4f5",
-  textMuted: "#a1a1aa",
-  // Below the 3:1 non-text contrast floor against `background` (Guild known
-  // gap): never rely on this border alone to mark a component boundary.
-  border: "#3f3f46",
-  primary: "#2563eb",
+  background: "#1c1917",
+  surface: "#292524",
+  text: "#f5f5f4",
+  // Secondary text only, never a component boundary.
+  textMuted: "#a8a29e",
+  // Below the 3:1 non-text contrast floor: decorative only, kept for inactive
+  // controls. Use `borderStrong` for any boundary that identifies a component.
+  border: "#44403c",
+  // At least 3:1 against `background` and `surface`.
+  borderStrong: "#78716c",
+  // A fill for primary buttons and links, never a text colour.
+  primary: "#c2410c",
   danger: "#991b1b",
   success: "#16a34a",
   warning: "#ca8a04",
+  // One accent per area, on its Home nav entry and its page titles.
+  accentWorkouts: "#fbbf24",
+  accentExercises: "#34d399",
+  accentHistory: "#38bdf8",
+  accentSettings: "#a78bfa",
 } as const;
 
 /** Pixels. */
@@ -50,4 +61,6 @@ export const radius = {
 /** Pixels. */
 export const sizing = {
   touchTarget: 48,
+  /** Width of an area's accent edge. */
+  accentBar: 4,
 } as const;

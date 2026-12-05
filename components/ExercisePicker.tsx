@@ -106,7 +106,7 @@ export default function ExercisePicker({
         boxSizing: "border-box",
         backgroundColor: colors.background,
         color: colors.text,
-        border: `1px solid ${colors.textMuted}`,
+        border: `1px solid ${colors.borderStrong}`,
         borderRadius: radius.sheet,
       }}
     >
@@ -176,7 +176,7 @@ export default function ExercisePicker({
                     minHeight: sizing.touchTarget,
                     padding: spacing.sm,
                     boxSizing: "border-box",
-                    border: `1px solid ${colors.textMuted}`,
+                    border: `1px solid ${colors.borderStrong}`,
                     borderRadius: radius.surface,
                     backgroundColor: colors.surface,
                     color: colors.text,

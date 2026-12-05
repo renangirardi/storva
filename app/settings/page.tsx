@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StorageStatusSection from "@/components/StorageStatusSection";
-import { colors, sizing, spacing, typography } from "@/styles/tokens";
+import { areaTitleStyle } from "@/styles/controls";
+import { colors, sizing } from "@/styles/tokens";
 
 export const metadata: Metadata = {
   title: "Settings | storva",
 };
-
-const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
 
 export default function SettingsPage() {
   return (
@@ -25,16 +24,7 @@ export default function SettingsPage() {
           Home
         </Link>
       </nav>
-      <h1
-        style={{
-          margin: 0,
-          marginBottom: spacing.md,
-          fontSize: titleFontSize,
-          lineHeight: `${titleLineHeight}px`,
-        }}
-      >
-        Settings
-      </h1>
+      <h1 style={areaTitleStyle(colors.accentSettings)}>Settings</h1>
       <StorageStatusSection />
     </main>
   );

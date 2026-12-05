@@ -13,11 +13,11 @@ import {
 } from "@/lib/domain/workoutSession";
 import {
   alertBoxStyle,
-  pageTitleStyle,
+  areaTitleStyle,
   primaryButtonStyle,
   wrapTextStyle,
 } from "@/styles/controls";
-import { spacing } from "@/styles/tokens";
+import { colors, spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
 import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
@@ -102,7 +102,9 @@ export default function SessionEditorView({
 
   return (
     <>
-      <h1 style={{ ...pageTitleStyle, ...wrapTextStyle }}>
+      <h1
+        style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
+      >
         {session.workoutName}
       </h1>
       {saveFailed === "screen" && (

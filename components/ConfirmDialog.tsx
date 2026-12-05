@@ -92,7 +92,7 @@ export default function ConfirmDialog({
         boxSizing: "border-box",
         backgroundColor: colors.surface,
         color: colors.text,
-        border: `1px solid ${colors.textMuted}`,
+        border: `1px solid ${colors.borderStrong}`,
         borderRadius: radius.sheet,
       }}
     >

@@ -24,15 +24,20 @@ checked for this Quest.
 | 2026-12-04 | PR #6 / `5f446a1` | 100 | Home page only, automated. |
 | 2026-12-04 | PR #7 (`workout-history`) / `97a1125` | 100 | Home page only, automated (`https://storva-kd2vx32ju-renan-7e40.vercel.app/`). First production deploy (`4abe9e4`) followed this merge. |
 | 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
+| - | `ui-palette-refresh` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a
 device, and the manual checks below.
 
 ## Token contrast notes
-- `colors.border` on `colors.background` is about 1.7:1, below the 3:1
-  non-text floor (Guild known gap). Do not rely on a border alone to mark a
-  component boundary.
+- `colors.border` on `colors.background` is about 1.7:1 (1.5:1 on `surface`), below the 3:1
+  non-text floor. It is decorative only, and kept for inactive controls. Any
+  boundary that identifies a component uses `colors.borderStrong` (about
+  3.6:1 on `background`, 3.2:1 on `surface`; `ui-palette-refresh`).
+- `colors.primary` is a fill under `text` (about 4.7:1), never a text colour.
+  As a fill on `surface` it is about 2.9:1, which is fine because a filled
+  button is identified by its label text (`ui-palette-refresh`).
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |

@@ -34,6 +34,29 @@ export const navLinkStyle: CSSProperties = {
   color: colors.text,
 };
 
+/**
+ * A Home main-nav entry: a full-width row on `surface` with a left edge in
+ * its area's accent colour (`colors.accent*`).
+ */
+export function areaNavLinkStyle(accent: string): CSSProperties {
+  return {
+    display: "flex",
+    alignItems: "center",
+    minHeight: sizing.touchTarget,
+    paddingInline: spacing.md,
+    boxSizing: "border-box",
+    backgroundColor: colors.surface,
+    borderRadius: radius.surface,
+    borderLeft: `${sizing.accentBar}px solid ${accent}`,
+    color: colors.text,
+  };
+}
+
+/** A page `h1` in its area's accent colour (`colors.accent*`). */
+export function areaTitleStyle(accent: string): CSSProperties {
+  return { ...pageTitleStyle, color: accent };
+}
+
 const buttonBase: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
@@ -63,8 +86,8 @@ export const primaryLinkButtonStyle: CSSProperties = {
 export const secondaryButtonStyle: CSSProperties = {
   ...buttonBase,
   // `colors.border` is under the 3:1 non-text floor (tokens.ts), so the
-  // outline uses `textMuted` instead.
-  border: `1px solid ${colors.textMuted}`,
+  // outline uses `borderStrong` instead.
+  border: `1px solid ${colors.borderStrong}`,
   backgroundColor: "transparent",
   color: colors.text,
 };
@@ -82,7 +105,7 @@ export const inputStyle: CSSProperties = {
   minHeight: sizing.touchTarget,
   paddingInline: spacing.sm,
   boxSizing: "border-box",
-  border: `1px solid ${colors.textMuted}`,
+  border: `1px solid ${colors.borderStrong}`,
   borderRadius: radius.control,
   backgroundColor: colors.surface,
   color: colors.text,

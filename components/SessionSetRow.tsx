@@ -123,7 +123,7 @@ export default function SessionSetRow({
     <li
       style={{
         paddingBlock: spacing.sm,
-        borderTop: `1px solid ${colors.textMuted}`,
+        borderTop: `1px solid ${colors.borderStrong}`,
       }}
     >
       <p style={{ margin: 0, marginBottom: spacing.xs, fontWeight: 600 }}>
