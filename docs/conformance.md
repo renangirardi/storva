@@ -89,11 +89,11 @@ this run's Warden Checkpoint (2026-12-05); 35 (backlog entries over two sentence
 14. Audited on PR #6 and PR #7 (`docs/accessibility.md`, score 100, home page only); the
     redacted report artifact was kept. Ops 0.1.12: the report now goes to `lighthouse-report/`
     (`upload.outputDir` in `lighthouserc.cjs`), is redacted there and uploaded without
-    `include-hidden-files`; `.lighthouseci/` is never uploaded. Not yet seen running. Still
-    open: no Preview has failed, so it is not seen that the gate goes red on a failing one, nor
-    that its check is not green before the audit ends. To do: on the next PR, confirm the
-    artifact is still kept and holds no secret; when a Preview fails, record that it blocked
-    and whether `lhci autorun` still uploaded the report after the failed assertion.
+    `include-hidden-files`; `.lighthouseci/` is never uploaded. Seen running on PR #10 (score
+    100, artifact kept, bypass header `[redacted]`). Still open: no Preview has failed, so it
+    is not seen that the gate goes red on a failing one, nor that its check is not green before
+    the audit ends. To do: when a Preview fails, record that it blocked and whether
+    `lhci autorun` still uploaded the report after the failed assertion.
 15. No script scans for hardcoded values. A manual search of `app`, `components`
     and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
     hardcoded style values that should use design tokens.

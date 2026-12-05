@@ -16,13 +16,14 @@ checked for this Quest.
   audits only the preview's home page (`/`), in one automated run; no other
   route is audited by CI. Each run's report is kept as the `lighthouse-report`
   workflow artifact, with the Vercel bypass secret redacted; the artifact was
-  present for the runs on PR #6 and PR #7.
+  present for the runs on PR #6, PR #7 and PR #10.
 
 ## Lighthouse Accessibility score history
 | Date | Pull request / commit | Score | Notes |
 |---|---|---|---|
 | 2026-12-04 | PR #6 / `5f446a1` | 100 | Home page only, automated. |
 | 2026-12-04 | PR #7 (`workout-history`) / `97a1125` | 100 | Home page only, automated (`https://storva-kd2vx32ju-renan-7e40.vercel.app/`). First production deploy (`4abe9e4`) followed this merge. |
+| 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a
