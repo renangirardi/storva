@@ -70,9 +70,9 @@ what every Checkpoint turn-end must contain.
 ## Step-by-step orchestration
 
 **Baseline.** For a feature with no entry yet, run the full suite once
-before Herald and store the result as the entry's `baseline` when you
-create it (`recordedAt`, `passing`, `failing` ids —
-`guilds/testing-qa/regression.md`). Never rewrite it in the same run,
+before Herald, without coverage, and store it as the entry's `baseline`
+(`recordedAt`, `passing`, `failing` ids — `guilds/testing-qa/regression.md`,
+"Running the suite"). Never rewrite it in the same run,
 except after characterization tests are approved (same annex).
 
 **Suite gate (every Checkpoint from Artificer's on).** Each Checkpoint
@@ -89,8 +89,8 @@ explicitly it is running in **Feature Brief Mode** for the one resolved
 feature (Product/Ideation Guild, "Herald's two modes"). It produces a
 complete, detailed Feature Brief at `docs/features/<slug>.md` — Title,
 Context, Scope, Out of scope, Acceptance criteria, Edge cases, Open
-questions/assumptions ("Feature Brief format — Feature Brief Mode's
-output") — covering *only* this feature, nothing else in the backlog.
+questions/assumptions — covering *only* this feature; or a split
+proposal (rule 4 of the feature-argument reference).
 If the feature was new (not previously in the backlog), Herald adds it
 there now, `status: in-progress`. If it already existed as `planned`,
 update its status to `in-progress` in `docs/feature-backlog.md`. If this
@@ -127,9 +127,9 @@ Checkpoint unresolved.
 **Artificer — implementation.** Delegate to `artificer`, only after
 Herald's Checkpoint above is `approved`, pointed at the Feature Brief
 just written, `docs/architecture.md`, `docs/codemap.md` and
-`docs/quest-brief.md`, in **implementation mode**. Its template covers
-the impact list, lib-first, size limits, codemap updates and the full
-suite run. On completion, set this feature's
+`docs/quest-brief.md`, in **implementation mode** — or, when the entry
+has `fixFindings`, in **fix mode**, pointed at those findings only (same
+rule for Sentinel). On completion, set this feature's
 `steps.artificer.status` to `done`, write the progress file, and proceed
 to Artificer's own Checkpoint below.
 
@@ -141,9 +141,9 @@ set that field to `approved` and proceed to Sentinel in the same reply;
 if they ask for changes, route back to Artificer and leave the
 Checkpoint unresolved.
 
-**Sentinel — tests.** Delegate to `sentinel`, only after Artificer's
-Checkpoint above is `approved`, pointed at this feature's code, its
-Feature Brief, and Artificer's impact list. On completion, set
+**Sentinel — tests.** Delegate to `sentinel` after Artificer's Checkpoint
+is `approved`, pointed at this feature's code, Feature Brief and impact
+list (fix mode: `fixFindings`, files changed). On completion, set
 `steps.sentinel.status` to `done`, write the progress file, and proceed
 to Sentinel's own Checkpoint below.
 

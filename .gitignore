@@ -14,6 +14,7 @@ next-env.d.ts
 # testing
 /coverage
 /.lighthouseci
+/lighthouse-report
 
 # env files: never commit real values (Security Guild); .env.example is the contract
 .env

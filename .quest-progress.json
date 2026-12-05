@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-04T15:28:50.268Z",
+  "updatedAt": "2026-12-05T11:23:18.114Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -231,6 +231,33 @@
         }
       },
       "completedAt": "2026-12-04T00:22:31.996Z"
+    },
+    {
+      "startedAt": "2026-12-05T10:37:52.369Z",
+      "from": {
+        "guildhallVersion": "0.1.35",
+        "agentTemplatesVersion": "0.1.14"
+      },
+      "to": {
+        "guildhallVersion": "0.1.40",
+        "agentTemplatesVersion": "0.1.19"
+      },
+      "status": "done",
+      "steps": {
+        "loremaster": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "completedAt": "2026-12-05T11:23:18.114Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-03 by Loremaster.
+> of truth. Updated 2026-12-05 by Loremaster.
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -46,7 +46,9 @@ Main files only, in the flat folders `components/` (47 source files), `lib/domai
   `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`)
 - `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
   `components/HistoryEntryScreen.tsx`, `components/HistorySessionDetail.tsx`,
-  `components/DeleteHistoryEntrySection.tsx`, `hooks/useHistoryEntries.ts`,
+  `components/HistoryExerciseSection.tsx`, `components/HistoryDeletedNotice.tsx`,
+  `components/DeleteHistoryEntrySection.tsx`, `components/UnreadableHistoryItem.tsx`,
+  `components/UnreadableHistoryDetail.tsx`, `hooks/useHistoryEntries.ts`,
   `hooks/useHistoryEntry.ts`, `hooks/useHistoryEntryDelete.ts`,
   `hooks/useHistoryDeletedNotice.ts`, `lib/domain/historyEntry.ts`,
   `lib/domain/formatHistoryEntry.ts`, `lib/db/listHistoryEntries.ts`,
