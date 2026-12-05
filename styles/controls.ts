@@ -34,14 +34,21 @@ export const navLinkStyle: CSSProperties = {
   color: colors.text,
 };
 
+/** A screen-nav link with a leading icon (`components/ScreenNav.tsx`). */
+export const iconNavLinkStyle: CSSProperties = {
+  ...navLinkStyle,
+  gap: spacing.sm,
+};
+
 /**
  * A Home main-nav entry: a full-width row on `surface` with a left edge in
- * its area's accent colour (`colors.accent*`).
+ * its area's accent colour (`colors.accent*`), and room for a leading icon.
  */
 export function areaNavLinkStyle(accent: string): CSSProperties {
   return {
     display: "flex",
     alignItems: "center",
+    gap: spacing.sm,
     minHeight: sizing.touchTarget,
     paddingInline: spacing.md,
     boxSizing: "border-box",

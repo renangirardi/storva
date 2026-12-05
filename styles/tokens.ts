@@ -63,4 +63,6 @@ export const sizing = {
   touchTarget: 48,
   /** Width of an area's accent edge. */
   accentBar: 4,
+  /** Width and height of a decorative icon (`components/Icon.tsx`). */
+  icon: 20,
 } as const;

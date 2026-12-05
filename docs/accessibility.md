@@ -25,6 +25,7 @@ checked for this Quest.
 | 2026-12-04 | PR #7 (`workout-history`) / `97a1125` | 100 | Home page only, automated (`https://storva-kd2vx32ju-renan-7e40.vercel.app/`). First production deploy (`4abe9e4`) followed this merge. |
 | 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
 | - | `ui-palette-refresh` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
+| - | `ui-icons-navigation` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a

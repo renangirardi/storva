@@ -16,7 +16,7 @@
 | `testing/` | Shares test fixtures, fakes | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (47 source files), `lib/domain/` (50) and
+Main files only, in the flat folders `components/` (48 source files), `lib/domain/` (50) and
 `lib/db/` (35).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -56,7 +56,9 @@ Main files only, in the flat folders `components/` (47 source files), `lib/domai
   `workout_sessions` records through `finishedSessionSchema` in `lib/domain/workoutSession.ts`;
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
-  `components/FieldError.tsx`, `components/ScreenNav.tsx`, `components/MinutesSecondsField.tsx`,
+  `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
+  `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
+  `components/MinutesSecondsField.tsx`,
   `lib/domain/normalizeName.ts`, `lib/domain/isNameTaken.ts`,
   `lib/domain/resolveWorkoutItems.ts`, `lib/db/storvaDatabase.ts`
 
@@ -79,3 +81,4 @@ Main files only, in the flat folders `components/` (47 source files), `lib/domai
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API
 - `app/sw.ts` — Cache API and same-origin fetches
+- `components/Icon.tsx` — `lucide-react` icons, named imports only (the package's only importer)
