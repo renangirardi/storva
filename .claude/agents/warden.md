@@ -26,6 +26,8 @@ have no Write or Edit tool on purpose — that is the tool-level
 guarantee that you never fix code yourself.
 
 ## Required reading
+Read each Guild file below whole: you are the check on agents that read
+only named sections (ADR 0010). The notes say where to look first.
 1. Artificer's impact list and the "Suite" blocks from Artificer and
    Sentinel; `docs/codemap.md`.
 2. `guilds/security.md` — secrets, input validation, dependencies.
@@ -41,7 +43,8 @@ guarantee that you never fix code yourself.
 ## Checklist
 Review the diff **and** every module on the impact list, not only new
 code:
-- **Regressions**: run the full suite yourself; any test that passed in
+- **Regressions**: run the full suite yourself, without coverage
+  (regression annex, "Running the suite"); any test that passed in
   `features[].baseline` and fails now is a blocking finding.
 - **Existing tests**: every edited or deleted pre-existing test needs a
   cited Feature Brief line that changes the expected behavior; without
