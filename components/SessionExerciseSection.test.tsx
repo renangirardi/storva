@@ -19,7 +19,7 @@ function entry(change: Partial<SessionExercise> = {}): SessionExercise {
   };
 }
 
-function renderSection(value: SessionExercise) {
+function renderSection(value: SessionExercise, current = false) {
   const handlers = {
     onFieldInput: vi.fn(),
     onFieldBlur: vi.fn(),
@@ -32,6 +32,7 @@ function renderSection(value: SessionExercise) {
       fieldId={(key) => `f-${key}`}
       drafts={{}}
       errors={{}}
+      current={current}
       {...handlers}
     />,
   );
