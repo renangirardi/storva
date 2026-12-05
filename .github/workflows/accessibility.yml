@@ -37,17 +37,17 @@ jobs:
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
-          [ -d .lighthouseci ] || exit 0
+          [ -d lighthouse-report ] || exit 0
           [ -n "$VERCEL_AUTOMATION_BYPASS_SECRET" ] || exit 0
-          grep -rlF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" .lighthouseci \
+          grep -rlF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" lighthouse-report \
             | xargs -r perl -pi -e 's/\Q$ENV{VERCEL_AUTOMATION_BYPASS_SECRET}\E/[redacted]/g'
-          ! grep -rqF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" .lighthouseci
+          ! grep -rqF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" lighthouse-report
       - name: Keep the Lighthouse report
         if: always() && steps.redact.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-report
-          path: .lighthouseci/
-          # The report directory starts with a dot, which upload-artifact
-          # skips by default.
-          include-hidden-files: true
+          # upload.outputDir in lighthouserc.cjs: a folder that is not hidden,
+          # which upload-artifact keeps with its defaults. LHCI's own
+          # .lighthouseci/ (raw results, secret included) is never uploaded.
+          path: lighthouse-report/

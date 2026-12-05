@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-05T10:48:17.283Z",
+  "updatedAt": "2026-12-05T11:00:16.007Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -249,11 +249,11 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "in-progress",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "in-progress",
           "checkpoint": "pending"
         }
       }

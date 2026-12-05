@@ -11,6 +11,12 @@ Build (`next build` and `serwist build`): pass. ESLint: pass. `prettier --check`
 
 Run the suite from `F:\Repos\storva` (uppercase drive letter): see row 11.
 
+## After
+Artificer, after its tooling change (Ops 0.1.12, row 14): suite 2096 passed, 3 expected fail,
+2099 total, 164 files, run as `vitest run --reporter=dot --silent` (Testing 0.1.8). Type check,
+ESLint, `prettier --check`, `lint:deps` (358 modules, 1547 dependencies) and build: pass.
+Violation baseline unchanged (rows 8 and 9).
+
 ## Deviations
 Row numbers continue from the 0.1.33 and 0.1.35 runs; open rows are carried with their notes.
 Rows done or closed by 0.1.35 (6, 17, 21, 22, 24-28, 30, 31) are in git at c329254; those of
@@ -75,16 +81,13 @@ lacks a decision; rows 1-3 are carried with their backlog entries named.
     depends on the drive-letter case Node sees (`process-gaps.md`); why is unknown.
     To do: find why the suite sometimes fails from Git Bash on a lowercase drive letter, so the
     pre-push hook works from every shell.
-14. No Preview was ever audited (`docs/accessibility.md`), so it is not known that the Lighthouse
-    gate audits the Vercel Preview and blocks a failing one. It needs a live run. GitHub showed no
-    deployments on 2026-12-03. To do: before linking Vercel, run `lhci autorun` against
-    `next start` on `main`; on the first pull request after linking, confirm that the gate
-    audits the Preview and blocks, and record it in `docs/accessibility.md`. Also check that the
-    report artifact is kept (`accessibility.yml`). The report would contain the
-    bypass secret: `lighthouserc.cjs` sends it in `extraHeaders`, which Lighthouse writes to the
-    report's settings (confirmed by reading the code, not run). So before uploading
-    `.lighthouseci/` (`include-hidden-files`) or making the repository public (row 23), keep it
-    out of the report. The upload is not changed now.
+14. Audited on PR #6 and PR #7 (`docs/accessibility.md`, score 100, home page only); the
+    redacted report artifact was kept. Ops 0.1.12: the report now goes to `lighthouse-report/`
+    (`upload.outputDir` in `lighthouserc.cjs`), is redacted there and uploaded without
+    `include-hidden-files`; `.lighthouseci/` is never uploaded. Not yet seen running. Still
+    open: no Preview has failed, so it is not seen that the gate goes red on a failing one, nor
+    that its check is not green before the audit ends. To do: on the next PR, confirm the
+    artifact is still kept and holds no secret; when a Preview fails, record that it blocked.
 15. No script scans for hardcoded values. A manual search of `app`, `components`
     and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
     hardcoded style values that should use design tokens.
@@ -97,7 +100,9 @@ lacks a decision; rows 1-3 are carried with their backlog entries named.
     (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
     `resetNavigation()`. Low priority: change them when a feature touches those tests.
 23. The branch protection and rulesets APIs both answer 403 on this private repository, so nothing
-    forces CI to pass before a merge. To do: the developer chooses GitHub Pro, a public repository
-    or accepting it. Until it is decided, merge only with CI green.
+    forces CI to pass before a merge. Ops 0.1.12, "When branch protection is unavailable", makes
+    this a tooling row with three choices: GitHub Pro, a public repository, or accept. To do: the
+    developer chooses. Until then, merge only with every blocking job green; Warden lists the
+    PR's checks at its Checkpoint.
 29. ADR 0001 says `.env.example` lists no variables; stale since row 20 of the 0.1.33 run. It
     records what was decided.

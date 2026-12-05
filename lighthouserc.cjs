@@ -18,10 +18,12 @@ module.exports = {
         "categories:accessibility": ["error", { minScore: 0.9 }],
       },
     },
-    // Reports stay in the workflow artifact rather than public storage.
+    // Reports stay in the workflow artifact rather than public storage, in a
+    // folder that is not hidden: upload-artifact skips hidden files by
+    // default (Ops/Infra Guild, pipeline-cases.md).
     upload: {
       target: "filesystem",
-      outputDir: ".lighthouseci",
+      outputDir: "lighthouse-report",
     },
   },
 };
