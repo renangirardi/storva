@@ -151,6 +151,35 @@
       },
       "note": "Herald Checkpoint: developer asked for changes. OQ10 changed: deleting a history entry is in scope. OQ6 changed: show workout duration for sessions finished with Finish, not for expired ones. OQ2, OQ3, OQ11, OQ14 and all other defaults confirmed; OQ14 extends malformed-record-handling to session records. Herald amends the Brief, then a new Herald Checkpoint. Herald amended the Brief (41 criteria; finishedBy field, no Dexie version bump; delete from detail page). Developer approved the amended Brief with new open questions 18-27 at their recommended defaults. Artificer Checkpoint approved (2049 tests, 0 regressions; 3 existing tests changed citing Brief criteria 1, 23, 24; rollback safety of finishedBy confirmed by test). Open: docs/architecture.md still lists history/ as not built; criteria 38-39 and the accessibility spot check are manual, pre-ship. Sentinel Checkpoint: D1 (criterion 27 example uses offset timestamps the schema refuses; storva writes Z only). Developer chose option b: Herald rewrites criterion 27 with Z instants and requires data-export-import to normalize or reject offsets; Sentinel then updates the test; Sentinel Checkpoint re-presented. Guild proposal (criterion examples must be data the stored schema accepts) logged. Sentinel re-test after D1 (b): 2096 passing, 0 failing, 0 regressions. Sentinel Checkpoint approved. TZ-restore Guild proposal logged. Warden: no blocking findings; developer chose to fix should-fix 1-3 (architecture.md Not built yet lists history/; finishSessionRecord finishedBy default; stale Brief line citations in 3 tests). Notes 4-6, 8 accepted as notes; note 7 (TZ restore in isSessionExpired.test.ts) moved to backlog entry test-timezone-restore. Fix cycle re-entered at Artificer. Fix pass: Artificer fixed should-fix 1-3 (2096 passing, 0 regressions); Artificer Checkpoint approved. Fix pass: Sentinel re-test (2096 passing, 0 regressions, no tests added) approved. Warden re-review clean; Warden Checkpoint approved. Feature done. Pre-ship: CI on the PR (coverage, commitlint, secret scan, Lighthouse); manual criteria 38-39 and the criterion 40 spot checks on Android.",
       "completedAt": "2026-12-04T14:57:40.530Z"
+    },
+    {
+      "slug": "ui-palette-refresh",
+      "brief": "docs/features/ui-palette-refresh.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T15:03:58.348Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T11:46:17Z",
+        "passing": 2096,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      }
     }
   ],
   "deploys": [

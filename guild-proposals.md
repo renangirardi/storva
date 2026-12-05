@@ -47,6 +47,9 @@ Resolved entries: `guild-proposals-archive.md`.
   `test:` commit with no Brief citation, when Warden confirms that no assertion
   changed.
 - **Evidence**: storva `lib/domain/isSessionExpired.test.ts:9-16`; Warden finding 7.
+  Second case (`/quest-forge ui-palette-refresh`, Warden F3): moving a local test
+  helper into a shared `testing/` module, with no assertion changed, is the same
+  kind of edit, and the rule should cover it too.
 - **Generalization test**: Yes. Any Quest with a test suite.
 
 ## Proposal: An empty runtime log is not proof of no errors
@@ -140,3 +143,26 @@ Resolved entries: `guild-proposals-archive.md`.
 - **Evidence**: storva `docs/features/unreadable-exercise-at-finish.md`;
   `docs/conformance.md`, row 34.
 - **Generalization test**: Yes. Any Quest whose upgrade interrupts a forge.
+
+## Proposal: Unit-test every design-token contrast pair
+- **Guild**: UX/Frontend, annex `default-tokens.md`; Testing/QA
+- **Logged by**: Sentinel, `/quest-forge ui-palette-refresh` (storva)
+- **Gap**: axe under jsdom cannot compute colour contrast, so the contrast a Quest's
+  tokens commit to is checked only by hand or by Lighthouse on a Preview.
+- **Proposed rule**: Every token contrast pair a Quest commits to is a named row in a
+  unit test on the token module, using one shared WCAG helper. Accent-like pairs are
+  derived from the token keys, so a new token is checked automatically.
+- **Evidence**: storva `styles/tokens.test.ts`, `testing/colors.ts`.
+- **Generalization test**: Yes. Any UI Quest with custom design tokens.
+
+## Proposal: Run every blocking CI command before a build or test Checkpoint
+- **Guild**: Testing/QA, annex `regression.md` ("Suite" block); Ops/Infra, "What
+  blocks a deploy"
+- **Logged by**: Warden, `/quest-forge ui-palette-refresh` (storva)
+- **Gap**: Artificer's and Sentinel's "Suite" blocks cover only tests, so a doc line
+  over the markdown limit (`guildhall check .`) reached Warden and would have turned
+  CI red.
+- **Proposed rule**: Before their Checkpoints, Artificer and Sentinel run every
+  blocking CI command, including `guildhall check .`, and report it in the Suite block.
+- **Evidence**: storva `docs/conformance.md` line 38 (101 chars); Warden F1.
+- **Generalization test**: Yes. Any Quest whose CI has non-test blocking checks.
