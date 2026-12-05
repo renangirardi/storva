@@ -38,17 +38,31 @@ Each entry: one to two sentences, tagged with a status.
 - **workout-history** — `done`
   Save each finished session and list past sessions with what was
   actually done, set by set: load and reps, or duration.
-- **malformed-record-handling** — `planned`
-  Show an exercise or workout record that fails its schema as unreadable
-  instead of letting it break a screen. Do this before
-  `data-export-import`: checking imports does not cover stored records.
-  Note (deferred from `workout-session`; moved here from
-  `data-export-import` at the /quest-adopt upgrade, 2026-12-03): a
-  malformed exercise record blocks finishing or expiring a session that
-  uses it; handle it here. Also covers `workout_sessions` records
-  (extended at the `workout-history` Herald Checkpoint): repairing an
-  unreadable finished one, and any record whose `status` is neither
-  `in-progress` nor `finished`, which no screen shows today.
+
+The next four entries are slices of `malformed-record-handling`, split at its
+`/quest-forge` size check (2026-12-05). All four come before
+`data-export-import`: checking imports does not cover stored records. Repair
+means delete only in this iteration; editing a damaged record is a later
+feature.
+
+- **unreadable-exercise-at-finish** — `planned`
+  Finish and expiry save the session even when an exercise record fails its
+  schema, skipping only that exercise's defaults. Note (deferred from
+  `workout-session`; moved via `data-export-import` at the /quest-adopt
+  upgrade, 2026-12-03): a malformed exercise record blocks finishing or
+  expiring a session that uses it.
+- **unreadable-exercise-records** — `planned`
+  Every exercise read checks each record on its own: `/exercises` lists a
+  failing one as unreadable with Delete, and no screen or write path crashes.
+- **unreadable-workout-records** — `planned`
+  The same for `workouts`: `/workouts` and Home's Start list show an
+  unreadable workout with Delete, its edit route shows an unreadable state,
+  and Start refuses it.
+- **unreadable-session-records** — `planned`
+  Extended at the `workout-history` Herald Checkpoint: a `workout_sessions`
+  record whose `status` is neither `in-progress` nor `finished` shows in
+  history as `Unreadable workout` with the existing Delete; unreadable records
+  with a non-string key get an action too. Repairing one means deleting it.
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data
