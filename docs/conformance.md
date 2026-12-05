@@ -24,7 +24,9 @@ Rows done or closed by 0.1.35 (6, 17, 21, 22, 24-28, 30, 31) are in git at c3292
 Artificer Checkpoint and 29 at its Warden Checkpoint (2026-12-03); 29 is about a record, not
 design, so by the developer's decision it needs no ADR. Architecture and Data, this run: neither
 Guild changed since 0.1.35 (no changelog entry), and the code breaks no old rule of theirs that
-lacks a decision; rows 1-3 are carried with their backlog entries named.
+lacks a decision; rows 1-3 are carried with their backlog entries named. Rows 32-36 decided at
+this run's Warden Checkpoint (2026-12-05); 35 (backlog entries over two sentences) and 36
+(resolved Guild proposals archived) were fixed in the same commit, so they are not listed.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
@@ -41,6 +43,9 @@ lacks a decision; rows 1-3 are carried with their backlog entries named.
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
 | 23 | Ops, "What blocks a deploy" (protection) | note 23 | Artificer | tooling |
 | 29 | Documentation, "ADR format" (ADR 0001) | note 29 | Warden | accept |
+| 32 | Testing, "Running the suite" (no console output) | note 32 | Warden | tooling |
+| 33 | Product, "Feature size: one Artificer pass" (slice) | note 33 | Warden | backlog |
+| 34 | AI/Agents, `features[]` and baseline (paused forge) | note 34 | Warden | accept |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` but not `close`;
    `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at c329254.
@@ -87,7 +92,8 @@ lacks a decision; rows 1-3 are carried with their backlog entries named.
     `include-hidden-files`; `.lighthouseci/` is never uploaded. Not yet seen running. Still
     open: no Preview has failed, so it is not seen that the gate goes red on a failing one, nor
     that its check is not green before the audit ends. To do: on the next PR, confirm the
-    artifact is still kept and holds no secret; when a Preview fails, record that it blocked.
+    artifact is still kept and holds no secret; when a Preview fails, record that it blocked
+    and whether `lhci autorun` still uploaded the report after the failed assertion.
 15. No script scans for hardcoded values. A manual search of `app`, `components`
     and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
     hardcoded style values that should use design tokens.
@@ -106,3 +112,15 @@ lacks a decision; rows 1-3 are carried with their backlog entries named.
     PR's checks at its Checkpoint.
 29. ADR 0001 says `.env.example` lists no variables; stale since row 20 of the 0.1.33 run. It
     records what was decided.
+32. With `--reporter=dot --silent`, 75 of 89 output lines are jsdom's "Not implemented:
+    HTMLCanvasElement's getContext()", likely from axe's color-contrast check in the
+    `vitest-axe` tests; `vitest.setup.ts` has no canvas stub. To do: stub it there and
+    confirm the axe results do not change (a test-setup change, so with a suite comparison).
+33. The paused Brief `docs/features/unreadable-exercise-at-finish.md` has 8 acceptance
+    criteria, over the "more than six" signal, with no recorded choice to keep it whole. On
+    resume, Herald re-runs the size check before its Checkpoint: trim to six or fewer, or
+    record the developer's choice under Open questions.
+34. The forge of `unreadable-exercise-at-finish` was paused before Herald's Checkpoint for
+    this upgrade (developer, 2026-12-05): its `features[]` entry was removed and the draft
+    Brief kept; the backlog says `planned`. Accepted: on resume, `/quest-forge` records the
+    baseline first, then Herald reuses or reissues the draft. Guild proposal logged.

@@ -10,32 +10,6 @@ if section 6 prescribes a different shape. -->
 
 Resolved entries: `guild-proposals-archive.md`.
 
-## Proposal: The Lighthouse report can contain the bypass secret
-- **Guild**: Ops/Infra, annex `pipeline-cases.md`, "Lighthouse on the Preview
-  deployment"
-- **Logged by**: Warden, `/quest-adopt` upgrade (storva)
-- **Gap**: The recipe sends the bypass secret as an extra header and keeps the report
-  as an artifact, but the report's settings contain that header. GitHub masks secrets
-  in logs, not in artifacts. If `upload-artifact` skips hidden folders by default (not
-  verified), `.lighthouseci/` is not kept, and adding `include-hidden-files` would
-  publish the secret to whoever can download the artifact.
-- **Proposed rule**: Keep the secret out of the report (or remove it before the
-  upload), then say how the hidden folder is uploaded.
-- **Evidence**: storva `lighthouserc.cjs`, `.github/workflows/accessibility.yml`;
-  Lighthouse 13.6.0 `core/runner.js` (`configSettings`). Read, not run:
-  `docs/conformance.md`, row 14.
-- **Generalization test**: Yes. Any Quest using the recipe with protection on.
-
-## Proposal: Confirmation line of an ADR moved from an approved document
-- **Guild**: Documentation, "ADR format"
-- **Logged by**: Warden, `/quest-adopt` upgrade (storva)
-- **Gap**: When content already approved in another document moves to an ADR, the rule
-  does not say which Checkpoint its "Confirmed by the developer" line names.
-- **Proposed rule**: Name the Checkpoint that approved the move, and say where the
-  content was first approved.
-- **Evidence**: storva ADRs 0006-0010; `docs/conformance.md`, row 26.
-- **Generalization test**: Yes. Any Quest that moves content to meet the 300-line limit.
-
 ## Proposal: Examples in acceptance criteria must be storable data
 - **Guild**: Product/Ideation, "Feature Brief format — Feature Brief Mode's output"
 - **Logged by**: Sentinel, `/quest-forge workout-history` (storva)
@@ -142,3 +116,27 @@ Resolved entries: `guild-proposals-archive.md`.
   from three deferrals (`workout-session`, the 2026-12-03 upgrade,
   `workout-history`) and needed a four-way split at forge time, 2026-12-04.
 - **Generalization test**: Yes. Any Quest that defers work into planned entries.
+
+## Proposal: `--silent` does not mute jsdom's virtual console
+- **Guild**: Testing/QA, annex `regression.md`, "Running the suite"
+- **Logged by**: Warden, `/quest-adopt` upgrade (storva)
+- **Gap**: The rule asks agents to run the suite with `--reporter=dot --silent` to keep
+  output short, but jsdom's "Not implemented" messages (canvas `getContext`, from axe's
+  color-contrast check) still print: 75 of 89 lines in storva.
+- **Proposed rule**: Say that jsdom virtual-console messages need a stub in the test
+  setup (for example `HTMLCanvasElement.prototype.getContext`), checked against the
+  accessibility results.
+- **Evidence**: storva `vitest.setup.ts`; `docs/conformance.md`, row 32.
+- **Generalization test**: Yes. Any Quest running `vitest-axe` on jsdom.
+
+## Proposal: Recording a `/quest-forge` paused before Herald's Checkpoint
+- **Guild**: AI/Agents, `quest-progress-schema.md` and `/quest-forge`
+- **Logged by**: Warden, `/quest-adopt` upgrade (storva)
+- **Gap**: Nothing says how to record a forge paused before Herald's Checkpoint, for
+  example so an upgrade can run: the backlog status, the `features[]` entry and the
+  baseline. storva removed the entry and kept the draft Brief with a status line.
+- **Proposed rule**: Define a paused state (or say to remove the entry), and say that
+  resuming records the baseline again before Herald.
+- **Evidence**: storva `docs/features/unreadable-exercise-at-finish.md`;
+  `docs/conformance.md`, row 34.
+- **Generalization test**: Yes. Any Quest whose upgrade interrupts a forge.

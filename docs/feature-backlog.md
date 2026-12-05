@@ -47,10 +47,8 @@ feature.
 
 - **unreadable-exercise-at-finish** — `planned`
   Finish and expiry save the session even when an exercise record fails its
-  schema, skipping only that exercise's defaults. Note (deferred from
-  `workout-session`; moved via `data-export-import` at the /quest-adopt
-  upgrade, 2026-12-03): a malformed exercise record blocks finishing or
-  expiring a session that uses it.
+  schema, skipping only that exercise's defaults. Draft Brief paused before
+  its Herald Checkpoint (`docs/conformance.md`, rows 33-34).
 - **unreadable-exercise-records** — `planned`
   Every exercise read checks each record on its own: `/exercises` lists a
   failing one as unreadable with Delete, and no screen or write path crashes.
@@ -59,10 +57,9 @@ feature.
   unreadable workout with Delete, its edit route shows an unreadable state,
   and Start refuses it.
 - **unreadable-session-records** — `planned`
-  Extended at the `workout-history` Herald Checkpoint: a `workout_sessions`
-  record whose `status` is neither `in-progress` nor `finished` shows in
-  history as `Unreadable workout` with the existing Delete; unreadable records
-  with a non-string key get an action too. Repairing one means deleting it.
+  A `workout_sessions` record whose `status` is neither `in-progress` nor
+  `finished` shows in history as `Unreadable workout` with Delete, and an
+  unreadable record with a non-string key gets a Delete action too.
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-05T11:00:16.007Z",
+  "updatedAt": "2026-12-05T11:23:18.114Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -242,7 +242,7 @@
         "guildhallVersion": "0.1.40",
         "agentTemplatesVersion": "0.1.19"
       },
-      "status": "in-progress",
+      "status": "done",
       "steps": {
         "loremaster": {
           "status": "done",
@@ -253,10 +253,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "in-progress",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         }
-      }
+      },
+      "completedAt": "2026-12-05T11:23:18.114Z"
     }
   ]
 }
