@@ -189,6 +189,41 @@ export const unavailableButtonStyle: CSSProperties = {
   cursor: "not-allowed",
 };
 
+// Both session-section states share padding and border widths, so nothing
+// moves when the current exercise changes. Longhand border properties only,
+// so switching between the two never mixes a shorthand with a longhand.
+const sessionSectionBase: CSSProperties = {
+  marginBottom: spacing.md,
+  padding: spacing.sm,
+  borderRadius: radius.surface,
+  borderStyle: "solid",
+  borderWidth: 1,
+  borderLeftWidth: sizing.accentBar,
+};
+
+/**
+ * The session's current exercise section, on `surface` with a Workouts-accent
+ * outline and left edge (docs/features/session-current-exercise-focus.md).
+ */
+export const currentSessionSectionStyle: CSSProperties = {
+  ...sessionSectionBase,
+  backgroundColor: colors.surface,
+  borderColor: colors.accentWorkouts,
+  color: colors.text,
+};
+
+/**
+ * Any other session exercise section: dimmed by colour, never by opacity.
+ * Only inherited text turns `textMuted`; controls keep their own styles. The
+ * `border` outline is decorative: the heading identifies the section.
+ */
+export const dimmedSessionSectionStyle: CSSProperties = {
+  ...sessionSectionBase,
+  backgroundColor: "transparent",
+  borderColor: colors.border,
+  color: colors.textMuted,
+};
+
 /** Long user-entered names wrap instead of overflowing a phone screen. */
 export const wrapTextStyle: CSSProperties = {
   overflowWrap: "anywhere",

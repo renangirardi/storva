@@ -54,6 +54,7 @@ device, and the manual checks below.
 | - | `Add set` / `Remove last set` (`workout-session`) | - | PENDING: no manual check done yet. |
 | - | Home in-progress section, and focus after `Discard` (`workout-session`) | - | PENDING: no manual check done yet. |
 | - | Section for a workout in progress that can't be read, and its dialog (`workout-session`, criterion 24l) | - | PENDING: no manual check done yet. |
+| - | `Current` marker and dimmed sections on `/session` (`session-current-exercise-focus`) | - | PENDING: no manual check done yet. |
 | - | History list (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | History entry detail (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | Delete-entry dialog, focus after cancel, after success and after failure (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |

@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type CSSProperties, useId } from "react";
 import {
   canAddSet,
   canRemoveLastSet,
@@ -15,6 +15,8 @@ import {
   type SessionExercise,
 } from "@/lib/domain/workoutSession";
 import {
+  currentSessionSectionStyle,
+  dimmedSessionSectionStyle,
   hintTextStyle,
   secondaryButtonStyle,
   sectionTitleStyle,
@@ -32,6 +34,18 @@ export interface SessionExerciseSectionProps {
   onFieldInput: (input: SessionFieldInput) => void;
   onFieldBlur: (key: string) => void;
   onEdit: (edit: SessionEdit) => void;
+  /** Whether this is the session's current exercise (`findCurrentExerciseIndex`). */
+  current: boolean;
+}
+
+/** A small outlined marker after the progress text: `Done` or `Current`. */
+function pillStyle(borderColor: string): CSSProperties {
+  return {
+    paddingInline: spacing.sm,
+    border: `1px solid ${borderColor}`,
+    borderRadius: radius.pill,
+    fontWeight: 600,
+  };
 }
 
 /**
@@ -46,6 +60,7 @@ export default function SessionExerciseSection({
   onFieldInput,
   onFieldBlur,
   onEdit,
+  current,
 }: SessionExerciseSectionProps) {
   const headingId = useId();
   const maxSetsHintId = useId();
@@ -93,12 +108,8 @@ export default function SessionExerciseSection({
   return (
     <section
       aria-labelledby={headingId}
-      style={{
-        marginBottom: spacing.md,
-        padding: spacing.sm,
-        borderRadius: radius.surface,
-        backgroundColor: colors.surface,
-      }}
+      aria-current={current ? "step" : undefined}
+      style={current ? currentSessionSectionStyle : dimmedSessionSectionStyle}
     >
       <h2 id={headingId} style={sectionTitleStyle}>
         {exerciseName}
@@ -116,18 +127,14 @@ export default function SessionExerciseSection({
         <span>
           {doneCount} of {entry.sets.length} sets done
         </span>
-        {entry.done && (
+        {current && (
           <span
-            style={{
-              paddingInline: spacing.sm,
-              border: `1px solid ${colors.text}`,
-              borderRadius: radius.pill,
-              fontWeight: 600,
-            }}
+            style={{ ...pillStyle(colors.accentWorkouts), color: colors.text }}
           >
-            Done
+            Current
           </span>
         )}
+        {entry.done && <span style={pillStyle(colors.text)}>Done</span>}
       </p>
       <TextField
         id={fieldId(restKey)}

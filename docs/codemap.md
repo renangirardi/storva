@@ -16,7 +16,7 @@
 | `testing/` | Shares test fixtures, fakes | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (48 source files), `lib/domain/` (50) and
+Main files only, in the flat folders `components/` (48 source files), `lib/domain/` (51) and
 `lib/db/` (35).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -41,6 +41,7 @@ Main files only, in the flat folders `components/` (48 source files), `lib/domai
   `components/SessionSetRow.tsx`, `components/UnreadableSessionSections.tsx`,
   `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
   `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
+  `lib/domain/findCurrentExerciseIndex.ts` (current exercise, `session-current-exercise-focus`),
   `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`,
   `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`,
   `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`)
