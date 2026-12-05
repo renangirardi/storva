@@ -52,7 +52,7 @@ icons.
 - **ui-icons-navigation** — `done`
   Add `lucide-react` (approved icon source) and a shared icon component with a
   pencil icon, and put icons on Home's main nav and on `ScreenNav` links.
-- **ui-icons-actions-lists** — `planned`
+- **ui-icons-actions-lists** — `done`
   Icons on action buttons (Start, Save, Add, Delete, Finish and the like) and
   on the exercise, workout and history list items.
 - **session-current-exercise-focus** — `planned`
@@ -123,6 +123,9 @@ feature.
   installed app in Chrome on Android, where data survived manual tests
   (2026-12-04). Chrome grants persistence on its own heuristics, so the cause
   may be the grant, not the check.
+- **exercise-list-long-name-wrap** — `planned` (low priority)
+  Let a long unbroken exercise name wrap in `/exercises` rows (`wrapTextStyle`),
+  as `WorkoutList` and history rows already do (Warden, `ui-icons-actions-lists`).
 - **test-colour-helpers-shared** — `planned` (low priority)
   Replace the local colour helpers in `UpdateBanner.test.tsx` and
   `ConfirmDialog.test.tsx` with `testing/colors.ts` (Warden F3,
