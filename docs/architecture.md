@@ -3,10 +3,10 @@
 Written by Loremaster (Architect) at `/quest-embark`, after Herald's Checkpoint approved
 `docs/quest-brief.md` (location: AI/Agents Guild, "Standard agent output locations"). The
 design came before any Feature Brief. Stale parts were updated at the `/quest-adopt` upgrades
-to Guilds 0.1.33 and 0.1.35 (2026-12-03). This file holds the current design only: modules and
-each feature's files are in `docs/codemap.md`, confirmed decisions with their context and
-alternatives are ADRs in `docs/adr/`, deviations found later are in `docs/conformance.md`, and
-CI detail is in `.github/workflows/`.
+to Guilds 0.1.33, 0.1.35 (2026-12-03) and 0.1.40 (2026-12-05). This file holds the current
+design only: modules and each feature's files are in `docs/codemap.md`, confirmed decisions
+with their context and alternatives are ADRs in `docs/adr/`, deviations found later are in
+`docs/conformance.md`, and CI detail is in `.github/workflows/`.
 
 Per the Architecture Guild's "Extensibility over premature optimization at `/quest-embark`",
 a decision that may need another look once a backlog entry is forged is marked
@@ -161,8 +161,9 @@ input and imported files: the single source of truth for a valid record. The rea
   (`plannedSets` added by `workout-management`).
 
 **`workout_sessions`** (history plus the in-progress session)
-- `id`, `status: "in-progress" | "finished"`, `startedAt`, `finishedAt?`, `createdAt`,
-  `updatedAt`; `workoutId`, which **may dangle**; `workoutName`, a **snapshot** at start.
+- `id`, `status: "in-progress" | "finished"`, `startedAt`, `finishedAt?`, `finishedBy?`
+  (`workout-history`; optional, so older records stay valid), `createdAt`, `updatedAt`;
+  `workoutId`, which **may dangle**; `workoutName`, a **snapshot** at start.
 - `exercises`, an ordered array of `{ exerciseId, exerciseName (snapshot), measurementKind
   (snapshot), restSec, plannedSets (snapshot), done, sets[] }`.
 - Each set is a discriminated union matching the exercise kind, with its own UUID: `{ id, kind:
@@ -242,8 +243,8 @@ when a set is marked done. Both are product decisions.
   the Brief's own acceptance wording. No Playwright.
 - **CI:** `.github/workflows/ci.yml` (the Ops/Infra Guild's steps, in order, commented there)
   and `accessibility.yml` (Lighthouse CI on each Vercel Preview, threshold in
-  `lighthouserc.cjs`; none audited yet, `docs/accessibility.md`). `npm run build` is `next build`
-  then `serwist build` (2.1). No `prisma migrate deploy` job (4.2).
+  `lighthouserc.cjs`; home page only, scores in `docs/accessibility.md`). `npm run build` is
+  `next build` then `serwist build` (2.1). No `prisma migrate deploy` job (4.2).
 - **Size and boundaries:** ESLint limits files to 300 lines and functions to 50 (not in
   tests); older violations are in `eslint-suppressions.json`. `.dependency-cruiser.cjs` forbids
   circular imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks` importing
@@ -271,7 +272,7 @@ when a set is marked done. Both are product decisions.
 
 Confirmed by the developer at `/quest-embark`: **D1** IndexedDB via Dexie instead of Vercel Postgres
 and Prisma, **D2** camelCase record fields, **D3** timestamps from Dexie hooks (all ADR 0001),
-**D4** no Vercel Analytics or Speed Insights (ADR 0002). Under Guilds 0.1.35 none is still a
+**D4** no Vercel Analytics or Speed Insights (ADR 0002). Under Guilds 0.1.40 none is still a
 deviation: D1-D3 match the Data annex `client-side-persistence.md`, and D4 is the Monitoring Guild's
 "Metrics" exception. They are not the D1-D3 of `workout-session`'s "Known limitations". Deviations
 deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs/conformance.md`.
@@ -286,9 +287,8 @@ deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs
   reps-only fit as a new variant; a *combined* kind also needs a migration (ADR 0010).
 - **Timer state not persisted across reload (5)**: **rest-timer**. An additive optional field.
 - **In-progress session exported; reminder 14/3 days (4.4, 4.5)**: **data-export-import**, product.
-- **History as embedded sets with an `exerciseIds` index (4.3)**: **workout-history** (and the
-  out-of-v1 charts). Heavy analytics might want a derived per-set store, buildable from
-  existing data without changing the source shape.
+- **History as embedded sets with an `exerciseIds` index (4.3)**: held for **workout-history**;
+  heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.
 - **No Vercel Analytics (D4)**: any later need for usage metrics. Would need an offline-safe,
   same-origin-only design first.
 - **Flat `components/`, `lib/domain/`, `lib/db/` (3)**: each feature grows codemap "Features".

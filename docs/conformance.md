@@ -1,65 +1,64 @@
 # Conformance
 
-> /quest-adopt, upgrade, 2026-12-03. Guilds 0.1.35 (from 0.1.33).
+> /quest-adopt, upgrade, 2026-12-05. Guilds 0.1.40 (from 0.1.35; includes 0.1.36, committed
+> in b4cc375 without an upgrade run).
 
 ## Before
-Measured at commit f1c184c, before any change of this run. Suite: 1951 tests passed, 3 expected
-fail (`it.fails`, the accepted D1-D3), 1954 total. Type check (`tsc --noEmit`): pass. Build
-(`next build` and `serwist build`): pass. ESLint: pass. `prettier --check`: pass. `lint:deps`:
-no violations, 322 modules, 1260 dependencies (type-only imports not checked).
+Measured at commit c329254, before any change of this run. Suite: 2096 tests passed, 3 expected
+fail (`it.fails`, the accepted D1-D3), 2099 total, 164 files. Type check (`tsc --noEmit`): pass.
+Build (`next build` and `serwist build`): pass. ESLint: pass. `prettier --check`: pass.
+`lint:deps`: no violations, 358 modules, 1547 dependencies (type-only imports not checked).
 
 Run the suite from `F:\Repos\storva` (uppercase drive letter): see row 11.
 
 ## Deviations
-Row numbers continue from the 0.1.33 run. Open rows of that run are kept unchanged; its rows
-already done (4, 5, 7, 12, 13, 16 and 20) are in git at f1c184c. Rows 6 and 21 decided by the
-developer at the Loremaster Checkpoint, 11, 14, 15, 17, 22 and 23 at the Artificer
-Checkpoint, and 24-31 (and note 14's last part) at the Warden Checkpoint, 2026-12-03. The rows
-accepted there are about records, not design, so by the developer's decision they need no ADR.
+Row numbers continue from the 0.1.33 and 0.1.35 runs; open rows are carried with their notes.
+Rows done or closed by 0.1.35 (6, 17, 21, 22, 24-28, 30, 31) are in git at c329254; those of
+0.1.33 (4, 5, 7, 12, 13, 16, 20) at f1c184c. Rows 11, 14, 15 and 23 were decided at the 0.1.35
+Artificer Checkpoint and 29 at its Warden Checkpoint (2026-12-03); 29 is about a record, not
+design, so by the developer's decision it needs no ADR. Architecture and Data, this run: neither
+Guild changed since 0.1.35 (no changelog entry), and the code breaks no old rule of theirs that
+lacks a decision; rows 1-3 are carried with their backlog entries named.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
 | 1 | Data, "A database newer than the code" (`close`) | note 1 | Loremaster | backlog |
 | 2 | Data, "Records that fail their schema on read" | note 2 | Loremaster | backlog |
 | 3 | Data, "Modeling" (timestamps) | note 3 | Loremaster | backlog |
-| 6 | Architecture, "Codebase map" | note 6 | Loremaster | fix now (done) |
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
 | 9 | Code Style, "Function size" | 30 in 27 files | Artificer | baseline |
 | 10 | UX, "Design tokens" (`borderStrong`) | note 10 | Artificer | backlog |
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
-| 17 | Ops, "Regression gates" (`autoUpdate`) | note 17 | Artificer | accept (closed) |
 | 18 | UX, "Controls that become unavailable" | note 18 | Warden | backlog |
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
-| 21 | Architecture, annex `codemap.md` (size) | note 21 | Loremaster | fix now (done) |
-| 22 | Ops, "A Quest not linked to Vercel yet" | note 22 | Artificer | fix now (done) |
 | 23 | Ops, "What blocks a deploy" (protection) | note 23 | Artificer | tooling |
-| 24 | Architecture, annex `codemap.md` (beep) | note 24 | Warden | fix now (done) |
-| 25 | Architecture, annex `codemap.md` (`meta`) | note 25 | Warden | fix now (done) |
-| 26 | Documentation, "ADR format" (confirmation) | note 26 | Warden | fix now (done) |
-| 27 | /quest-adopt, "Deciding a deviation" (pointer) | note 27 | Warden | fix now (done) |
-| 28 | Ops, "A Quest not linked to Vercel yet" (docs) | note 28 | Warden | fix now (done) |
 | 29 | Documentation, "ADR format" (ADR 0001) | note 29 | Warden | accept |
-| 30 | Documentation, "ADR format" (ADRs 0006, 0008) | note 30 | Warden | fix now (done) |
-| 31 | /quest-adopt, "Deciding a deviation" (row 17) | note 31 | Warden | accept |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` but not `close`;
-   `hooks/useDatabaseGuard.ts` has no state for it. No test either.
+   `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at c329254.
+   Backlog entry: `database-close-handling` (`planned`).
 2. `lib/db/listExercises.ts`, `getExercise.ts`, `listWorkouts.ts` and
    `getWorkout.ts` return stored records unchecked. A malformed one is never
    shown as such, and can break a whole screen: `formatExerciseSummary.ts` reads
    `measurement.kind` while `ExerciseList.tsx` renders. A malformed exercise blocking
    finish or expiry is the same cause, so it is part of this row. Already
    recorded, so not part of it: malformed sessions. Decision: its own backlog
-   entry (`malformed-record-handling`), done before `data-export-import`
-   (checking imports does not cover stored records).
+   entry, done before `data-export-import` (checking imports does not cover
+   stored records). At its `/quest-forge` size check (2026-12-05) that entry,
+   `malformed-record-handling`, was split into four `planned` slices that
+   replace it: `unreadable-exercise-at-finish`, `unreadable-exercise-records`,
+   `unreadable-workout-records` and `unreadable-session-records` (the last adds
+   session cases at the `workout-history` Herald Checkpoint: unknown `status`,
+   non-string key).
+   Still so at c329254: the four reads above have no schema check.
+   `workout-history` already reads finished sessions through `safeParse`
+   (`lib/domain/historyEntry.ts`) and shows a failing one as unreadable.
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt`, with
    the time from `components/StartWorkoutSection.tsx`, not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.
-6. `components/` (37 source files), `lib/domain/` (48) and `lib/db/` (32) are flat. Done:
-   `docs/codemap.md` has the "Features" section that the codemap annex now requires, so the map
-   does not need the folders split by feature. Backlog entry `split-modules-by-feature` removed.
+   Still so at c329254. Backlog entry: `session-timestamps-from-hooks` (`planned`, low priority).
 8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (333 lines) and
    `createSessionEditor.ts` (342). Splitting them changes source or tests.
 9. Same file. Longest: `WorkoutForm` (273), `createSessionEditor` (268),
@@ -89,8 +88,6 @@ accepted there are about records, not design, so by the developer's decision the
 15. No script scans for hardcoded values. A manual search of `app`, `components`
     and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
     hardcoded style values that should use design tokens.
-17. `vitest.config.mts`: `autoUpdate` rounds down. Ops/Infra 0.1.11 now asks for that, so the row
-    is closed.
 18. `ExerciseForm.tsx` (235) and `WorkoutForm.tsx` (350) set native `disabled` on the focused
     `Save`; a failed write does not move focus. The delete buttons in
     `DeleteExerciseSection.tsx` (108) and `DeleteWorkoutSection.tsx` (106) do the same while
@@ -99,27 +96,8 @@ accepted there are about records, not design, so by the developer's decision the
 19. About 21 places in 14 test files fail a Dexie method, not the platform API
     (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
     `resetNavigation()`. Low priority: change them when a feature touches those tests.
-21. `docs/architecture.md` had 544 lines (limit 300); now within it. Content moved to ADRs
-    0006-0010, the codemap, and the existing ADRs 0001 and 0002. The first pass dropped reasons and
-    caveats; they were restored after a comparison with the old text. Left out on purpose: stale
-    statements (`.env.example`, `autoUpdate`), status labels and a code snippet.
-22. `README.md`, "Deployment", said the app is deployed on Vercel and that every pull request gets
-    a preview. Done: it says the app is not deployed yet and that previews start once Vercel is
-    linked. Not linked is inferred (no GitHub deployments, no `.vercel`); dashboard not seen.
 23. The branch protection and rulesets APIs both answer 403 on this private repository, so nothing
     forces CI to pass before a merge. To do: the developer chooses GitHub Pro, a public repository
     or accepting it. Until it is decided, merge only with CI green.
-24. `docs/architecture.md`, section 5, said the beep's oscillator starts in the user gesture; it is
-    the `AudioContext` that is created or resumed there (ADR 0009).
-25. `docs/architecture.md`, section 4.3: the `meta` list had become closed, without the session
-    expiry notice (`lib/db/expireWorkoutSession.ts`), and did not say what is not built.
-26. ADRs 0006-0010 had no confirmation line. Accepted: 0001-0005 have it, with no date.
-27. `docs/architecture.md`, section 9, sent every deferred deviation to the backlog, but "tooling"
-    rows stay here.
-28. `docs/accessibility.md` described the Preview audit and the kept report as existing. Accepted:
-    `docs/architecture.md`, sections 1 and 7, which state the design.
 29. ADR 0001 says `.env.example` lists no variables; stale since row 20 of the 0.1.33 run. It
     records what was decided.
-30. ADR 0008 said a changed record shape always needs both migrations; ADR 0006, point 5, named only
-    Next.js as what can break offline navigation.
-31. "Closed" is not one of the decision values; row 17 is written "accept (closed)".
