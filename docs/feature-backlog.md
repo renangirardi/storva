@@ -55,7 +55,7 @@ icons.
 - **ui-icons-actions-lists** — `done`
   Icons on action buttons (Start, Save, Add, Delete, Finish and the like) and
   on the exercise, workout and history list items.
-- **session-current-exercise-focus** — `planned`
+- **session-current-exercise-focus** — `done`
   On the in-progress session screen, highlight the exercise being done (or the
   next one, when none is under way) and dim the exercises before and after it.
 - **session-edit-on-demand** — `planned`
