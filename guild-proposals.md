@@ -166,3 +166,29 @@ Resolved entries: `guild-proposals-archive.md`.
   blocking CI command, including `guildhall check .`, and report it in the Suite block.
 - **Evidence**: storva `docs/conformance.md` line 38 (101 chars); Warden F1.
 - **Generalization test**: Yes. Any Quest whose CI has non-test blocking checks.
+
+## Proposal: Add an icon library through one decorative wrapper
+- **Guild**: UX/Frontend, "Accessibility baseline (WCAG AA)"; Security, "Dependencies"
+- **Logged by**: Herald, `/quest-forge ui-icons-navigation` (storva)
+- **Gap**: No Guild says how an icon library enters an app. Without a rule, icons get
+  imported ad hoc, can leak accessible names into tested labels, and a barrel or dynamic
+  import can bloat the bundle a PWA precaches.
+- **Proposed rule**: An icon library is imported in exactly one wrapper component. The
+  wrapper takes a closed union of role names, renders `aria-hidden` by default, and uses
+  named imports only. A test enforces the import boundary, and the PR records the bundle
+  delta against a stated budget.
+- **Evidence**: storva `docs/features/ui-icons-navigation.md`, Scope 2, criteria 1, 2, 5.
+- **Generalization test**: Yes. Any web UI Quest that adopts an icon library.
+
+## Proposal: Budget a client library's size per route, not per bundle
+- **Guild**: Architecture, performance budgets; Ops/Infra
+- **Logged by**: Artificer, `/quest-forge ui-icons-navigation` (storva)
+- **Gap**: A library whose base component is marked `"use client"` ships that base
+  as client JS even when only server components use it, and Turbopack copies it into
+  every route chunk that needs it instead of sharing one chunk. A total-bundle budget
+  sized for one copy is then broken by the sum of small per-route copies.
+- **Proposed rule**: State a size budget for a new client-side library per route
+  chunk (or count one copy per route that uses it), and measure it after `next build`.
+- **Evidence**: storva `lucide-react` 1.88: about 1 kB gzip in each of 11 route
+  chunks, +11.3 kB total against a 5 kB total budget.
+- **Generalization test**: Yes. Any Next.js Quest that adds a client-marked library.

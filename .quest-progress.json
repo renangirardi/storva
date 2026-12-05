@@ -180,6 +180,36 @@
           "checkpoint": "approved"
         }
       }
+    },
+    {
+      "slug": "ui-icons-navigation",
+      "brief": "docs/features/ui-icons-navigation.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T18:43:01.877Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T18:35:50Z",
+        "passing": 2169,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "F2 (Warden): per-route bundle table must go in the PR description (criterion 5); no code action."
     }
   ],
   "deploys": [
