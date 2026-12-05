@@ -19,6 +19,7 @@ import {
   setDeviceClock,
 } from "@/testing/sessionFixtures";
 import { storedWorkout } from "@/testing/workoutFixtures";
+import { expectLeadingActionIcon } from "@/testing/actionIcon";
 import StartWorkoutSection from "./StartWorkoutSection";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -192,5 +193,42 @@ describe("StartWorkoutSection", () => {
     await screen.findByRole("button", { name: "Start, Push day" });
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("StartWorkoutSection action icons (ui-icons-actions-lists criterion 2)", () => {
+  it("puts the start icon first in each Start button, keeping its text and name", async () => {
+    await renderSection(async (db) => {
+      const { bench } = await seedPushDay(db);
+      await db.workouts.add(storedWorkout("Full body", [bench.id]));
+    });
+
+    const region = screen.getByRole("region", { name: "Start a workout" });
+    await within(region).findAllByRole("listitem");
+    for (const name of ["Full body", "Push day"]) {
+      const start = within(region).getByRole("button", {
+        name: `Start, ${name}`,
+      });
+      expectLeadingActionIcon(start, "lucide-play");
+      expect(start.textContent).toBe("Start");
+    }
+  });
+
+  it("adds no row icon besides the Start button's own (Open question 8)", async () => {
+    await renderSection(seedPushDay);
+
+    const region = screen.getByRole("region", { name: "Start a workout" });
+    const [row] = await within(region).findAllByRole("listitem");
+    expect(row.querySelectorAll("svg")).toHaveLength(1);
+  });
+
+  it("puts the add icon first in the empty state's New workout link (edge case: empty list)", async () => {
+    await renderSection(async () => {});
+
+    await screen.findByText("No workouts yet.");
+    const link = screen.getByRole("link", { name: "New workout" });
+    expectLeadingActionIcon(link, "lucide-plus");
+    expect(link.textContent).toBe("New workout");
+    expect(link.getAttribute("href")).toBe("/workouts/new");
   });
 });

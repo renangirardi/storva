@@ -7,6 +7,7 @@ import ExercisesPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
 import { expectScreenNavIcons } from "@/testing/screenNav";
+import { expectLeadingActionIcon } from "@/testing/actionIcon";
 
 const databases = testDatabaseFactory("storva-exercises-page-test");
 
@@ -73,5 +74,27 @@ describe("ExercisesPage", () => {
     await renderPage();
 
     expectScreenNavIcons([["Home", "/"]]);
+  });
+});
+
+describe("ExercisesPage action icon (ui-icons-actions-lists criterion 2)", () => {
+  it("puts the add icon first in New exercise, keeping its text, name and href", async () => {
+    await renderPage();
+
+    const link = screen.getByRole("link", { name: "New exercise" });
+    expectLeadingActionIcon(link, "lucide-plus");
+    expect(link.textContent).toBe("New exercise");
+    expect(link.getAttribute("href")).toBe("/exercises/new");
+  });
+
+  it("keeps the nav's single Home icon beside the new add icon (edge case: svg counts)", async () => {
+    await renderPage();
+
+    expectScreenNavIcons([["Home", "/"]]);
+    expect(
+      screen
+        .getByRole("link", { name: "New exercise" })
+        .querySelectorAll("svg"),
+    ).toHaveLength(1);
   });
 });

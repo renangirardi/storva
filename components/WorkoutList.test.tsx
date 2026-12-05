@@ -8,6 +8,8 @@ import {
   testDatabaseFactory,
 } from "@/testing/exerciseFixtures";
 import { storedWorkout } from "@/testing/workoutFixtures";
+import { expectNoIcon, expectRowIcon } from "@/testing/actionIcon";
+import { colors } from "@/styles/tokens";
 import WorkoutList from "./WorkoutList";
 
 const databases = testDatabaseFactory("storva-workout-list-test");
@@ -171,5 +173,90 @@ describe("WorkoutList", () => {
     await screen.findByRole("list");
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("WorkoutList row icons (ui-icons-actions-lists criterion 4)", () => {
+  it("puts one clipboard-list icon in accentWorkouts first on each row's name line", async () => {
+    const { db, bench, squat } = await seeded();
+    await db.workouts.bulkAdd([
+      storedWorkout("Legs", [squat.id]),
+      storedWorkout("Push day", [bench.id]),
+    ]);
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    const links = within(await screen.findByRole("list")).getAllByRole("link");
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      const nameLine = link.querySelectorAll("span")[0];
+      expectRowIcon(
+        link,
+        nameLine,
+        "lucide-clipboard-list",
+        colors.accentWorkouts,
+      );
+    }
+  });
+
+  it("keeps each row's name, summary, href and accessible name", async () => {
+    const { db, squat } = await seeded();
+    const legs = storedWorkout("Legs", [squat.id]);
+    await db.workouts.add(legs);
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    const link = await screen.findByRole("link", {
+      name: "Legs 1 exercise · Squat",
+    });
+    expect(link.textContent).toBe("Legs1 exercise · Squat");
+    expect(link.getAttribute("href")).toBe(`/workouts/edit?id=${legs.id}`);
+    expect(await rows()).toEqual([["Legs", "1 exercise · Squat"]]);
+  });
+
+  it("keeps the icon off the summary line, which workouts-exercise-badges owns", async () => {
+    const { db, squat } = await seeded();
+    await db.workouts.add(storedWorkout("Legs", [squat.id]));
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    const [link] = within(await screen.findByRole("list")).getAllByRole("link");
+    const summary = link.querySelectorAll("span")[1];
+    expectNoIcon(summary);
+    expect(summary.style.display).toBe("block");
+  });
+
+  it("shows no list icon while loading, empty or failed (edge case)", async () => {
+    const loading = render(withAppShell(<WorkoutList />));
+    expectNoIcon(loading.container);
+    loading.unmount();
+
+    const { db } = await seeded();
+    const empty = render(withAppShell(<WorkoutList />, { db }));
+    await screen.findByText("No workouts yet.");
+    expectNoIcon(empty.container);
+    empty.unmount();
+
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(db.workouts, "toArray").mockRejectedValue(
+      new Error("Read failed"),
+    );
+    const failed = render(withAppShell(<WorkoutList />, { db }));
+    await screen.findByRole("alert");
+    expectNoIcon(failed.container);
+  });
+
+  it("keeps a wrapping name beside the icon on the same line element (edge case: narrow screens)", async () => {
+    const { db, squat } = await seeded();
+    const long = "Very long workout name ".repeat(6).trim();
+    await db.workouts.add(storedWorkout(long, [squat.id]));
+
+    render(withAppShell(<WorkoutList />, { db }));
+
+    const [link] = within(await screen.findByRole("list")).getAllByRole("link");
+    const nameLine = link.querySelectorAll("span")[0];
+    expect(nameLine.style.display).toBe("flex");
+    expect(nameLine.style.overflowWrap).toBe("anywhere");
+    expect(nameLine.textContent).toBe(long);
   });
 });

@@ -5,7 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { dangerButtonStyle, primaryButtonStyle } from "@/styles/controls";
 import { colors } from "@/styles/tokens";
+import { expectLeadingActionIcon, expectNoIcon } from "@/testing/actionIcon";
 import ConfirmDialog from "./ConfirmDialog";
+import type { IconName } from "./Icon";
 
 const MESSAGE = 'Delete "Squat"? This can\'t be undone.';
 
@@ -258,5 +260,88 @@ describe("ConfirmDialog", () => {
       await openDialog();
       expect(screen.getByRole("dialog")).toBeTruthy();
     });
+  });
+});
+
+describe("ConfirmDialog confirmIcon (ui-icons-actions-lists criterion 3)", () => {
+  function renderDialog(confirmIcon?: IconName) {
+    return render(
+      <ConfirmDialog
+        open
+        message={MESSAGE}
+        confirmLabel="Delete"
+        confirmIcon={confirmIcon}
+        onConfirm={vi.fn()}
+        onCancel={vi.fn()}
+      />,
+    );
+  }
+
+  it.each([
+    ["delete", "lucide-trash-2"],
+    ["discard", "lucide-x"],
+    ["finish", "lucide-flag"],
+  ] as const)(
+    "puts the %s icon (%s) first in the confirm button when confirmIcon is set",
+    (name, lucideClass) => {
+      renderDialog(name);
+
+      expectLeadingActionIcon(
+        screen.getByRole("button", { name: "Delete" }),
+        lucideClass,
+      );
+    },
+  );
+
+  it("keeps the confirm button's text and accessible name when confirmIcon is set", () => {
+    renderDialog("delete");
+
+    expect(screen.getByRole("button", { name: "Delete" }).textContent).toBe(
+      "Delete",
+    );
+  });
+
+  it("renders no icon in the confirm button when confirmIcon is omitted (edge case: no default icon)", () => {
+    renderDialog();
+
+    expectNoIcon(screen.getByRole("button", { name: "Delete" }));
+  });
+
+  it("never gives Cancel an icon, with confirmIcon set", () => {
+    renderDialog("delete");
+
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+    expectNoIcon(cancel);
+    expect(cancel.textContent).toBe("Cancel");
+  });
+
+  it("never gives Cancel an icon, with confirmIcon omitted", () => {
+    renderDialog();
+
+    expectNoIcon(screen.getByRole("button", { name: "Cancel" }));
+  });
+
+  it("keeps the icon in currentColor while busy disables the confirm button (edge case)", () => {
+    render(
+      <ConfirmDialog
+        open
+        busy
+        message={MESSAGE}
+        confirmLabel="Delete"
+        confirmIcon="delete"
+        onConfirm={vi.fn()}
+        onCancel={vi.fn()}
+      />,
+    );
+
+    const confirm = screen.getByRole("button", { name: "Delete" });
+    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    expectLeadingActionIcon(confirm, "lucide-trash-2");
+  });
+
+  it("has no detectable accessibility violations with confirmIcon set", async () => {
+    const { container } = renderDialog("delete");
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -9,6 +9,7 @@ import {
   testDatabaseFactory,
   workoutRecord,
 } from "@/testing/exerciseFixtures";
+import { expectLeadingActionIcon, expectNoIcon } from "@/testing/actionIcon";
 import DeleteExerciseSection from "./DeleteExerciseSection";
 
 const databases = testDatabaseFactory("storva-delete-section-test");
@@ -291,5 +292,37 @@ describe("DeleteExerciseSection", () => {
 
       expect(await axe(container)).toHaveNoViolations();
     });
+  });
+});
+
+describe("DeleteExerciseSection icons (ui-icons-actions-lists criteria 2 and 3)", () => {
+  it("puts the delete icon first in Delete exercise, keeping its text and name", async () => {
+    await renderSection();
+
+    expectLeadingActionIcon(deleteButton(), "lucide-trash-2");
+    expect(deleteButton().textContent).toBe("Delete exercise");
+  });
+
+  it("puts the delete icon first in the dialog's Delete and none in Cancel", async () => {
+    const { user } = await renderSection();
+    await user.click(deleteButton());
+    await screen.findByRole("dialog");
+
+    const confirm = screen.getByRole("button", { name: "Delete" });
+    expectLeadingActionIcon(confirm, "lucide-trash-2");
+    expect(confirm.textContent).toBe("Delete");
+    expectNoIcon(screen.getByRole("button", { name: "Cancel" }));
+  });
+});
+
+describe("DeleteExerciseSection icon while busy (ui-icons-actions-lists edge case)", () => {
+  it("keeps the delete icon in currentColor while Delete exercise is disabled by its check", async () => {
+    await renderSection();
+
+    fireEvent.click(deleteButton());
+
+    expect(deleteButton().disabled).toBe(true);
+    expectLeadingActionIcon(deleteButton(), "lucide-trash-2");
+    await screen.findByRole("dialog");
   });
 });

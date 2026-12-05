@@ -3,10 +3,14 @@ import {
   alertBoxStyle,
   areaNavLinkStyle,
   areaTitleStyle,
+  dangerButtonStyle,
+  iconNameLineStyle,
   iconNavLinkStyle,
   inputStyle,
   navLinkStyle,
   pageTitleStyle,
+  primaryButtonStyle,
+  primaryLinkButtonStyle,
   secondaryButtonStyle,
   unavailableButtonStyle,
 } from "./controls";
@@ -58,5 +62,41 @@ describe("controls (ui-icons-navigation)", () => {
 
   it("spaces a Home nav row's icon from its label by spacing.sm (criterion 3)", () => {
     expect(areaNavLinkStyle(colors.accentWorkouts).gap).toBe(spacing.sm);
+  });
+});
+
+describe("controls (ui-icons-actions-lists)", () => {
+  it.each([
+    ["primaryButtonStyle", primaryButtonStyle],
+    ["primaryLinkButtonStyle", primaryLinkButtonStyle],
+    ["secondaryButtonStyle", secondaryButtonStyle],
+    ["dangerButtonStyle", dangerButtonStyle],
+  ])(
+    "spaces a leading icon from the label by spacing.sm in %s, centred and at least a touch target tall (criterion 2)",
+    (_, style) => {
+      expect(style).toMatchObject({
+        display: "inline-flex",
+        alignItems: "center",
+        gap: spacing.sm,
+        minHeight: sizing.touchTarget,
+      });
+    },
+  );
+
+  it("lays a list row's name line out as a centred flex row with spacing.sm after the icon (criterion 4)", () => {
+    expect(iconNameLineStyle).toMatchObject({
+      display: "flex",
+      alignItems: "center",
+      gap: spacing.sm,
+    });
+  });
+
+  it("keeps the name line's existing bold weight (criterion 4: name style unchanged)", () => {
+    expect(iconNameLineStyle.fontWeight).toBe(600);
+  });
+
+  it("lets a wrapping name stay beside the icon rather than under it (edge case: narrow screens)", () => {
+    expect(iconNameLineStyle.flexWrap ?? "nowrap").toBe("nowrap");
+    expect(iconNameLineStyle.display).not.toBe("block");
   });
 });

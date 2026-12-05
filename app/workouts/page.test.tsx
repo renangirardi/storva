@@ -7,6 +7,7 @@ import WorkoutsPage, { metadata } from "./page";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
 import { expectScreenNavIcons } from "@/testing/screenNav";
+import { expectLeadingActionIcon } from "@/testing/actionIcon";
 
 const databases = testDatabaseFactory("storva-workouts-page-test");
 
@@ -57,6 +58,23 @@ describe("WorkoutsPage", () => {
   });
 
   it("puts a decorative icon before Home in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<WorkoutsPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([["Home", "/"]]);
+  });
+});
+
+describe("WorkoutsPage action icon (ui-icons-actions-lists criterion 2)", () => {
+  it("puts the add icon first in New workout, keeping its text, name and href", () => {
+    render(withAppShell(<WorkoutsPage />, { db: databases.open() }));
+
+    const link = screen.getByRole("link", { name: "New workout" });
+    expectLeadingActionIcon(link, "lucide-plus");
+    expect(link.textContent).toBe("New workout");
+    expect(link.getAttribute("href")).toBe("/workouts/new");
+  });
+
+  it("keeps the nav's single Home icon beside the new add icon (edge case: svg counts)", () => {
     render(withAppShell(<WorkoutsPage />, { db: databases.open() }));
 
     expectScreenNavIcons([["Home", "/"]]);

@@ -10,6 +10,9 @@ import {
   loadExercise,
   testDatabaseFactory,
 } from "@/testing/exerciseFixtures";
+import { expectNoIcon, expectRowIcon } from "@/testing/actionIcon";
+import { hintTextStyle } from "@/styles/controls";
+import { colors } from "@/styles/tokens";
 import ExerciseList, { exerciseEditHref } from "./ExerciseList";
 
 const databases = testDatabaseFactory("storva-exercise-list-test");
@@ -238,5 +241,77 @@ describe("ExerciseList", () => {
 describe("exerciseEditHref", () => {
   it("encodes characters that are not safe in a query string", () => {
     expect(exerciseEditHref("a&b c")).toBe("/exercises/edit?id=a%26b%20c");
+  });
+});
+
+describe("ExerciseList row icons (ui-icons-actions-lists criterion 4)", () => {
+  it("puts one dumbbell icon in accentExercises first on each row's name line", async () => {
+    await renderList(loadExercise("Squat"), durationExercise("Running"));
+
+    const links = within(await screen.findByRole("list")).getAllByRole("link");
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      const nameLine = link.children[0] as HTMLElement;
+      expectRowIcon(link, nameLine, "lucide-dumbbell", colors.accentExercises);
+    }
+  });
+
+  it("keeps each row's name, summary, href and accessible name", async () => {
+    const bench = loadExercise("Bench press", {
+      loadKg: 12.5,
+      reps: 10,
+      restSec: 90,
+    });
+    await renderList(bench);
+
+    const link = await screen.findByRole("link", {
+      name: "Bench press 12.5 kg x 10 reps · rest 90s",
+    });
+    expect(link.textContent).toBe("Bench press12.5 kg x 10 reps · rest 90s");
+    expect(link.getAttribute("href")).toBe(`/exercises/edit?id=${bench.id}`);
+    expect(await rowTexts()).toEqual([
+      ["Bench press", "12.5 kg x 10 reps · rest 90s"],
+    ]);
+  });
+
+  it("keeps the icon out of the summary line and the summary's style unchanged", async () => {
+    await renderList(loadExercise("Squat"));
+
+    const [link] = within(await screen.findByRole("list")).getAllByRole("link");
+    const summary = link.children[1] as HTMLElement;
+    expectNoIcon(summary);
+    expect(summary.style.display).toBe("block");
+    expect(summary.style.fontSize).toBe(`${hintTextStyle.fontSize}px`);
+  });
+
+  it("shows no list icon while loading, empty or failed (edge case)", async () => {
+    const { container, unmount } = render(
+      withAppShell(<ExerciseList />, { db: null }),
+    );
+    expectNoIcon(container);
+    unmount();
+
+    const empty = await renderList();
+    await screen.findByText("No exercises yet.");
+    expectNoIcon(empty.container);
+    empty.unmount();
+
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const db = databases.open();
+    vi.spyOn(db.exercises, "toArray").mockRejectedValue(
+      new Error("Read failed"),
+    );
+    const failed = render(withAppShell(<ExerciseList />, { db }));
+    await screen.findByRole("alert");
+    expectNoIcon(failed.container);
+  });
+
+  it("keeps a long unbroken name on the icon's line (edge case: narrow screens)", async () => {
+    await renderList(loadExercise("X".repeat(80)));
+
+    const [link] = within(await screen.findByRole("list")).getAllByRole("link");
+    const nameLine = link.children[0] as HTMLElement;
+    expect(nameLine.style.display).toBe("flex");
+    expect(nameLine.textContent).toBe("X".repeat(80));
   });
 });
