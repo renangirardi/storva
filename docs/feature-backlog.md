@@ -39,6 +39,39 @@ Each entry: one to two sentences, tagged with a status.
   Save each finished session and list past sessions with what was
   actually done, set by set: load and reps, or duration.
 
+The next eight entries are UI adjustments requested after manual testing
+(2026-12-05). They come before every other `planned` entry, in the order
+listed. The first three are slices of `ui-visual-refresh`, split at its
+`/quest-forge` size check (2026-12-05); the others use their colours and
+icons.
+
+- **ui-palette-refresh** — `done`
+  A warmer dark palette (warm greys, deep orange primary, one accent per area)
+  on every screen. Absorbs `border-strong-token`: add `borderStrong` and use it
+  for component boundaries in place of `textMuted`.
+- **ui-icons-navigation** — `planned`
+  Add `lucide-react` (approved icon source) and a shared icon component with a
+  pencil icon, and put icons on Home's main nav and on `ScreenNav` links.
+- **ui-icons-actions-lists** — `planned`
+  Icons on action buttons (Start, Save, Add, Delete, Finish and the like) and
+  on the exercise, workout and history list items.
+- **session-current-exercise-focus** — `planned`
+  On the in-progress session screen, highlight the exercise being done (or the
+  next one, when none is under way) and dim the exercises before and after it.
+- **session-edit-on-demand** — `planned`
+  Hide the load/reps, duration and rest fields on the session screen until a
+  small edit icon next to that set, exercise or rest is tapped, showing plain
+  values otherwise so the screen stays uncluttered.
+- **session-scroll-to-next-exercise** — `planned`
+  When an exercise is marked finished, scroll the session screen to the next
+  exercise automatically. Finishing a set does not scroll.
+- **home-workout-exercise-count** — `planned`
+  Home's workout options show the number of exercises (e.g. "5 exercises")
+  instead of the text listing every exercise.
+- **workouts-exercise-badges** — `planned`
+  `/workouts` shows each workout's exercises as tags/badges instead of plain
+  text, so the list is easier to scan.
+
 The next four entries are slices of `malformed-record-handling`, split at its
 `/quest-forge` size check (2026-12-05). All four come before
 `data-export-import`: checking imports does not cover stored records. Repair
@@ -72,9 +105,6 @@ feature.
 - **session-timestamps-from-hooks** — `planned` (low priority)
   Let the database hooks set a new session's timestamps from the injected
   clock, as ADR 0001 and the `workout-session` Brief say.
-- **border-strong-token** — `planned`
-  Add the `borderStrong` design token and use it for component boundaries
-  in place of `textMuted`.
 - **focus-on-unavailable-controls** — `planned`
   Keep focus when `Save` or a Delete button becomes unavailable while
   focused, with a Brief first because existing tests assert `disabled`.
@@ -93,6 +123,10 @@ feature.
   installed app in Chrome on Android, where data survived manual tests
   (2026-12-04). Chrome grants persistence on its own heuristics, so the cause
   may be the grant, not the check.
+- **test-colour-helpers-shared** — `planned` (low priority)
+  Replace the local colour helpers in `UpdateBanner.test.tsx` and
+  `ConfirmDialog.test.tsx` with `testing/colors.ts` (Warden F3,
+  `ui-palette-refresh`). Helper moves only; no assertion changes.
 - **test-timezone-restore** — `planned` (low priority)
   Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
   before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and

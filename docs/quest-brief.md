@@ -67,6 +67,18 @@ the whole loop of a gym session:
   confirmation; it never merges. Loremaster decides the details of how
   storage works, including whether to add an optional reminder to
   export.
+- **Look.** The app should feel inviting and friendly, not harsh or stiff.
+  This is the visual-identity reason for moving away from the UX/Frontend
+  Guild's default palette (annex `default-tokens.md`, "Deviation"): the
+  app stays dark-only, uses warm greys instead of cool ones, a deep orange
+  primary, and one accent colour per area (Workouts, Exercises, History,
+  Settings), every pair used meeting WCAG AA. The values live in
+  `styles/tokens.ts`; see `docs/features/ui-palette-refresh.md`.
+  *Added at the `ui-visual-refresh` Herald Checkpoint (`/quest-forge
+  ui-visual-refresh`, Herald, 2026-12-05) by the developer's decision, in
+  their words: "more inviting and friendly; today it is harsh/stiff". It
+  replaces no earlier wording: the Brief stated no visual identity, so
+  the Guild defaults applied.*
 
 The app is hosted on Vercel only so it can be installed and updated.
 After installation, every capability above works fully offline. New
