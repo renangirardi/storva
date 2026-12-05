@@ -49,7 +49,7 @@ icons.
   A warmer dark palette (warm greys, deep orange primary, one accent per area)
   on every screen. Absorbs `border-strong-token`: add `borderStrong` and use it
   for component boundaries in place of `textMuted`.
-- **ui-icons-navigation** — `planned`
+- **ui-icons-navigation** — `done`
   Add `lucide-react` (approved icon source) and a shared icon component with a
   pencil icon, and put icons on Home's main nav and on `ScreenNav` links.
 - **ui-icons-actions-lists** — `planned`
