@@ -444,6 +444,32 @@
         "workout-history"
       ],
       "note": "First /quest-ship. Production deploy of main 4abe9e4 made by the Vercel Git integration (NEXT_ENABLE_ADAPTER=0 stopgap, backlog service-worker-in-next-build); Quartermaster verified it: suite 2096 passing + 3 accepted it.fails, CI green, health and routes OK, runtime logs empty (manually verified). Scribe updated README.md and docs/accessibility.md; orchestrator corrected docs/architecture.md (uptime monitor not set up yet, adapter stopgap). Pending: uptime monitor signup; workout-history manual criteria 38-40 on Android; Node pin in PR #8."
+    },
+    {
+      "deployedAt": "2026-12-06T14:31:01Z",
+      "checkpoint": "approved",
+      "steps": {
+        "quartermaster": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "scribe": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "featuresIncluded": [
+        "ui-palette-refresh",
+        "ui-icons-navigation",
+        "ui-icons-actions-lists",
+        "session-current-exercise-focus",
+        "session-scroll-to-next-exercise",
+        "home-workout-exercise-count",
+        "workouts-exercise-badges",
+        "session-edit-sets-on-demand",
+        "session-edit-rest-on-demand"
+      ],
+      "note": "Scope approved 2026-12-06. PR #11 merged as f0e6310; Vercel production deploy storva-mw7zitusf (alias storva-jet.vercel.app) Ready 2026-12-06T14:31:01Z. main CI green; Lighthouse passed on the PR Preview. Health, all 11 routes, sw.js and manifest (theme_color #1c1917) OK; palette in production HTML. Runtime logs empty but known requests absent: manually verified. Icons confirmed in JS only (no svg in served HTML); browser check pending. Manual a11y rows PENDING. Scribe updated README.md, docs/accessibility.md (Lighthouse 100 on PR #11 Preview, run 47660567856), docs/architecture.md (icons render after hydration) and docs/codemap.md; docs PR from docs/ship-ui-refresh. Left for later: README Node wording vs engines 24.x; ui-icons-navigation Brief says icons render into HTML."
     }
   ],
   "upgrades": [

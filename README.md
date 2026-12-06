@@ -10,14 +10,18 @@ As of the latest deploy, it can:
 - manage an exercise library: each exercise is load-based (kg and reps) or
   duration-based, with defaults that pre-fill every session using it;
 - build workouts from those exercises, in order, with a number of sets each;
-- run a workout set by set, adjusting each set and the rest time, and resume
-  one left in progress; on `Finish`, each exercise's defaults move up to the
-  best done set;
+  Home and `/workouts` show each workout's exercise count, and `/workouts`
+  shows one badge per exercise;
+- run a workout set by set and resume one left in progress: the current
+  exercise stands out and the screen moves to the next one when it is done;
+  sets and rest show as text, with a pencil to edit them; on `Finish`, each
+  exercise's defaults move up to the best done set;
 - list finished workouts in `History`, open one to see every set as actually
   done and how long it took, and delete an entry.
 
-Everything is stored on the device. Features still planned are in the
-backlog linked below.
+Screens use a warm palette with one accent colour per area, and icons on
+navigation, main actions and list rows. Everything is stored on the device.
+Features still planned are in the backlog linked below.
 
 ## Quest Brief
 See [`docs/quest-brief.md`](docs/quest-brief.md). Planned features are listed

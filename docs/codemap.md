@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-06 by Artificer.
+> of truth. Updated 2026-12-06 by Scribe.
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -47,6 +47,12 @@ Main files only, in the flat folders `components/` (55 source files), `lib/domai
   `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`),
   `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
   `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
+- `ui-palette-refresh` — `styles/tokens.ts` (warm palette, `borderStrong`, one accent per area)
+- `ui-icons-navigation` — `components/Icon.tsx`, `components/ScreenNav.tsx` (both shared),
+  Home's nav in `app/page.tsx`; `iconNavLinkStyle` in `styles/controls.ts`
+- `ui-icons-actions-lists` — `Icon` on action buttons and on the rows of
+  `components/ExerciseList.tsx`, `components/WorkoutList.tsx`, `components/HistoryListItem.tsx`;
+  `iconNameLineStyle` in `styles/controls.ts`
 - `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used
   by `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
   `components/SessionDurationField.tsx`, `hooks/useOnDemandFields.ts`,
