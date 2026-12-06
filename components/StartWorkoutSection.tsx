@@ -10,8 +10,7 @@ import {
   type StartWorkoutSessionResult,
 } from "@/lib/db/startWorkoutSession";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
-import { formatWorkoutSummary } from "@/lib/domain/formatWorkoutSummary";
-import { indexExercisesById } from "@/lib/domain/resolveWorkoutItems";
+import { formatExerciseCount } from "@/lib/domain/formatExerciseCount";
 import { UNREADABLE_SESSION_MESSAGES } from "@/lib/domain/unreadableSessionMessages";
 import { SESSION_MESSAGES } from "@/lib/domain/workoutSession";
 import { logEvent } from "@/lib/platform/logEvent";
@@ -48,8 +47,9 @@ const REFUSALS: Record<
 
 /**
  * Home's `Start a workout` (Feature Brief scope item 2): every workout, A-Z,
- * each with a `Start` button. Starting needs no confirmation; `Discard
- * workout` undoes a mistaken start.
+ * each with its exercise count and a `Start` button. Starting needs no
+ * confirmation; `Discard workout` undoes a mistaken start. It still waits on
+ * the exercise list, so its loading and failure states keep their meaning.
  */
 export default function StartWorkoutSection({
   db,
@@ -123,7 +123,6 @@ export default function StartWorkoutSection({
       </>
     );
   } else {
-    const exercisesById = indexExercisesById(exercises.value);
     content = (
       <ul
         style={{
@@ -168,7 +167,7 @@ export default function StartWorkoutSection({
                     display: "block",
                   }}
                 >
-                  {formatWorkoutSummary(workout.items, exercisesById)}
+                  {formatExerciseCount(workout.items.length)}
                 </span>
               </div>
               <button
