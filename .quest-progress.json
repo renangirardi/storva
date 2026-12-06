@@ -330,6 +330,36 @@
         }
       },
       "note": "Warden nit accepted as-is: StartWorkoutSection.exerciseCount.test.tsx \"keeps Loading... until the exercise list arrives\" waits a fixed 20 ms; a waitFor on a stronger signal would be sturdier."
+    },
+    {
+      "slug": "workouts-exercise-badges",
+      "brief": "docs/features/workouts-exercise-badges.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T02:25:48.075Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T02:14:10Z",
+        "passing": 2472,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden nits accepted as-is: (1) docs/accessibility.md badges row reads PENDING alone and cites no criterion; (2) badge tests find the count line and badge group by span position, as criterion 1 defines."
     }
   ],
   "deploys": [
