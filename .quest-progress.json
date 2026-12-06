@@ -300,6 +300,36 @@
         }
       },
       "note": "Warden W4 (fixed-round settle() in testing/sessionScrollScreen.tsx) accepted as-is; conformance.md rows 8-9 left as dated snapshot; ADR 0005 needs no amendment. W3: line 279 stopped-guard in createSessionEditor.ts has no isolated test (unreachable window without a test hook); accepted by developer."
+    },
+    {
+      "slug": "home-workout-exercise-count",
+      "brief": "docs/features/home-workout-exercise-count.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T01:35:59.715Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T01:29:42Z",
+        "passing": 2457,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden nit accepted as-is: StartWorkoutSection.exerciseCount.test.tsx \"keeps Loading... until the exercise list arrives\" waits a fixed 20 ms; a waitFor on a stronger signal would be sturdier."
     }
   ],
   "deploys": [
