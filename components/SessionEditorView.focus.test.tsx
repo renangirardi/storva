@@ -11,7 +11,7 @@ import type {
   SessionExercise,
 } from "@/lib/domain/workoutSession";
 import { loadExercise } from "@/testing/exerciseFixtures";
-import { openField } from "@/testing/sessionFields";
+import { openField, shownField } from "@/testing/sessionFields";
 import { loadSet, pushDay, sessionOf } from "@/testing/sessionFixtures";
 import { storedWorkout } from "@/testing/workoutFixtures";
 import { colors, sizing } from "@/styles/tokens";
@@ -230,13 +230,17 @@ describe("SessionEditorView current exercise (session-current-exercise-focus)", 
 
     for (const name of ["Bench press", "Overhead press"]) {
       openField(`Load (kg) for set 1 of ${name}`, region(name));
+      openField(`Rest (seconds) for ${name}`, region(name));
     }
     for (const [role, prefix] of pairs) {
       const a = current.getByRole(role, { name: `${prefix} Bench press` });
       const b = dimmed.getByRole(role, { name: `${prefix} Overhead press` });
       expect(b.style.cssText).toBe(a.style.cssText);
     }
-    const rest = dimmed.getByRole("textbox", { name: /^Rest/ });
+    const rest = shownField(
+      "Rest (seconds) for Overhead press",
+      region("Overhead press"),
+    );
     expect(rest.style.color).toBe(toRgb(colors.text));
     expect(rest.style.border).toBe(`1px solid ${toRgb(colors.borderStrong)}`);
   });

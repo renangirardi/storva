@@ -49,13 +49,6 @@ describe("SessionScreen sets on demand (session-edit-sets-on-demand)", () => {
     expect(running.getByText("Set 2")).toBeTruthy();
   });
 
-  it("criterion 1: the rest field stays shown in every section", async () => {
-    await renderScrollScreen();
-
-    expect(shownField("Rest (seconds) for Bench press").value).toBe("90");
-    expect(shownField("Rest (seconds) for Running")).toBeTruthy();
-  });
-
   it("criterion 2: each set has one collapsed pencil, named for its set", async () => {
     await renderScrollScreen();
 

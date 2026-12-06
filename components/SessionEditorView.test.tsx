@@ -21,6 +21,7 @@ import {
   sessionOf,
   setDeviceClock,
 } from "@/testing/sessionFixtures";
+import { openField } from "@/testing/sessionFields";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
 import SessionEditorView from "./SessionEditorView";
@@ -119,9 +120,7 @@ describe("SessionEditorView", () => {
 
   it("passes typing, leaving a field and actions to the editor", async () => {
     const { user, editor, bench } = renderView();
-    const rest = screen.getByRole("textbox", {
-      name: "Rest (seconds) for Bench press",
-    });
+    const rest = openField("Rest (seconds) for Bench press");
 
     await user.type(rest, "5");
     expect(editor.typeText).toHaveBeenCalledWith({

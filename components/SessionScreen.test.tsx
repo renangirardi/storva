@@ -333,11 +333,7 @@ describe("SessionScreen", () => {
       render(withAppShell(<SessionScreen />, { db }));
 
       expect(
-        (
-          await screen.findByRole<HTMLInputElement>("textbox", {
-            name: "Rest (seconds) for Bench press",
-          })
-        ).value,
+        (await findOpenField("Rest (seconds) for Bench press")).value,
       ).toBe("120");
     });
   });

@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 
-// Set fields on the session screen sit behind a pencil
-// (session-edit-sets-on-demand, criterion 6). Slice 2 extends this for rest.
+// Set and rest fields on the session screen sit behind a pencil
+// (session-edit-sets-on-demand and session-edit-rest-on-demand, criterion 6).
 
 type Scope = HTMLElement | undefined;
 
@@ -9,8 +9,16 @@ function queries(scope: Scope) {
   return scope ? within(scope) : screen;
 }
 
-/** `Load (kg) for set 2 of Bench press` -> `Edit set 2 of Bench press`. */
+const REST_FIELD = "Rest (seconds) for ";
+
+/**
+ * `Load (kg) for set 2 of Bench press` -> `Edit set 2 of Bench press`;
+ * `Rest (seconds) for Bench press` -> `Edit rest for Bench press`.
+ */
 export function pencilNameFor(name: string): string {
+  if (name.startsWith(REST_FIELD)) {
+    return `Edit rest for ${name.slice(REST_FIELD.length)}`;
+  }
   const at = name.indexOf("for ");
   if (at < 0) {
     throw new Error(`No "for " in the field name "${name}"`);

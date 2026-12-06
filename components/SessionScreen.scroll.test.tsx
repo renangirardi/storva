@@ -46,11 +46,12 @@ const NAMES: Record<string, string[]> = {
     "Discard workout",
     ...[1, 2, 3].map((n) => `Edit set ${n} of Bench press`),
     ...[1, 2].map((n) => `Edit set ${n} of Running`),
+    "Edit rest for Bench press",
+    "Edit rest for Running",
   ],
   checkbox: [1, 2, 3]
     .map((n) => `Done, set ${n} of Bench press`)
     .concat([1, 2].map((n) => `Done, set ${n} of Running`)),
-  textbox: ["Rest (seconds) for Bench press", "Rest (seconds) for Running"],
 };
 
 async function checkAll(
@@ -295,6 +296,8 @@ describe("SessionScreen moves on to the next exercise (session-scroll-to-next-ex
       }
       expect(screen.getAllByRole(role)).toHaveLength(names.length);
     }
+    // Rest and set fields sit behind their pencils: no textbox is shown.
+    expect(screen.queryAllByRole("textbox")).toEqual([]);
   });
 
   it("criterion 15: Mark exercise done stores exactly one write with the same keys", async () => {
