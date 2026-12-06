@@ -270,6 +270,36 @@
         }
       },
       "note": "Warden: SessionEditorView.focus.test.tsx at 279/300 counted lines; session-scroll-to-next-exercise tests go in a new file. Manual a11y spot-check row PENDING in docs/accessibility.md."
+    },
+    {
+      "slug": "session-scroll-to-next-exercise",
+      "brief": "docs/features/session-scroll-to-next-exercise.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T22:07:22.416Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T21:59:09Z",
+        "passing": 2379,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden W4 (fixed-round settle() in testing/sessionScrollScreen.tsx) accepted as-is; conformance.md rows 8-9 left as dated snapshot; ADR 0005 needs no amendment. W3: line 279 stopped-guard in createSessionEditor.ts has no isolated test (unreachable window without a test hook); accepted by developer."
     }
   ],
   "deploys": [
