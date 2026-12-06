@@ -44,22 +44,13 @@ const NAMES: Record<string, string[]> = {
     "Mark exercise done, Running",
     "Finish workout",
     "Discard workout",
+    ...[1, 2, 3].map((n) => `Edit set ${n} of Bench press`),
+    ...[1, 2].map((n) => `Edit set ${n} of Running`),
   ],
   checkbox: [1, 2, 3]
     .map((n) => `Done, set ${n} of Bench press`)
     .concat([1, 2].map((n) => `Done, set ${n} of Running`)),
-  textbox: [
-    "Rest (seconds) for Bench press",
-    ...[1, 2, 3].flatMap((n) => [
-      `Load (kg) for set ${n} of Bench press`,
-      `Reps for set ${n} of Bench press`,
-    ]),
-    "Rest (seconds) for Running",
-    ...[1, 2].flatMap((n) => [
-      `Minutes for set ${n} of Running`,
-      `Seconds for set ${n} of Running`,
-    ]),
-  ],
+  textbox: ["Rest (seconds) for Bench press", "Rest (seconds) for Running"],
 };
 
 async function checkAll(

@@ -37,6 +37,8 @@ import {
   setDeviceClock,
   withEntry,
 } from "@/testing/sessionFixtures";
+// `textbox` presses the row's pencil when the field is hidden (criterion 6).
+import { openField as textbox, shownField } from "@/testing/sessionFields";
 import SessionScreen from "./SessionScreen";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -97,10 +99,6 @@ const doneSet = (s: InProgressSession) =>
   withEntry(s, 0, {
     sets: s.exercises[0].sets.map((set, i) => ({ ...set, done: i === 0 })),
   });
-
-function textbox(name: string): HTMLInputElement {
-  return screen.getByRole<HTMLInputElement>("textbox", { name });
-}
 
 function button(name: string): HTMLButtonElement {
   return screen.getByRole<HTMLButtonElement>("button", { name });
@@ -965,7 +963,9 @@ describe("Finish with drafts (criteria 11, 11a and 11b)", () => {
         loadKg: 10,
       });
       if (loadText === "abc") {
-        await waitFor(() => expect(document.activeElement).toBe(textbox(LOAD)));
+        await waitFor(() =>
+          expect(document.activeElement).toBe(shownField(LOAD)),
+        );
       }
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(await db.exercises.toArray()).toEqual([bench, running]);

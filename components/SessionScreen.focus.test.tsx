@@ -6,6 +6,7 @@ import { withAppShell } from "@/testing/appShellContext";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation } from "@/testing/nextNavigation";
 import { spyOnStore } from "@/testing/rawIndexedDb";
+import { openField } from "@/testing/sessionFields";
 import {
   SAME_DAY,
   seedPushDaySession,
@@ -83,6 +84,9 @@ async function expectCurrent(name: string, other: string) {
 }
 
 function control(role: "button" | "checkbox" | "textbox", name: string) {
+  if (role === "textbox") {
+    return openField(name);
+  }
   return screen.getByRole<HTMLInputElement>(role, { name });
 }
 
@@ -222,7 +226,7 @@ describe("SessionScreen current exercise (session-current-exercise-focus)", () =
 
     await replaceText(
       user,
-      running.getByRole("textbox", { name: "Minutes for set 1 of Running" }),
+      openField("Minutes for set 1 of Running", region("Running")),
       "20",
     );
     await user.click(document.body);

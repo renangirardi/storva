@@ -11,6 +11,7 @@ import type {
   SessionExercise,
 } from "@/lib/domain/workoutSession";
 import { loadExercise } from "@/testing/exerciseFixtures";
+import { openField } from "@/testing/sessionFields";
 import { loadSet, pushDay, sessionOf } from "@/testing/sessionFixtures";
 import { storedWorkout } from "@/testing/workoutFixtures";
 import { colors, sizing } from "@/styles/tokens";
@@ -227,6 +228,9 @@ describe("SessionEditorView current exercise (session-current-exercise-focus)", 
       ["button", "Mark exercise done,"],
     ] as const;
 
+    for (const name of ["Bench press", "Overhead press"]) {
+      openField(`Load (kg) for set 1 of ${name}`, region(name));
+    }
     for (const [role, prefix] of pairs) {
       const a = current.getByRole(role, { name: `${prefix} Bench press` });
       const b = dimmed.getByRole(role, { name: `${prefix} Overhead press` });

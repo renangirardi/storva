@@ -6,6 +6,7 @@ import SessionScreen from "@/components/SessionScreen";
 import { withAppShell } from "./appShellContext";
 import { loadExercise, testDatabaseFactory } from "./exerciseFixtures";
 import { resetNavigation } from "./nextNavigation";
+import { openField } from "./sessionFields";
 import {
   SAME_DAY,
   seedPushDay,
@@ -131,6 +132,9 @@ export function control(
   role: "button" | "checkbox" | "textbox",
   name: string,
 ): HTMLInputElement {
+  if (role === "textbox") {
+    return openField(name);
+  }
   return screen.getByRole<HTMLInputElement>(role, { name });
 }
 
