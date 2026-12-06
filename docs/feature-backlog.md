@@ -63,7 +63,7 @@ icons.
   pencil button; the load/reps or minutes/seconds fields appear only once it
   is tapped. Slice of `session-edit-on-demand`, split at its `/quest-forge`
   size check (2026-12-06).
-- **session-edit-rest-on-demand** — `planned`
+- **session-edit-rest-on-demand** — `done`
   The same for each exercise's rest: "Rest 90s" with a pencil until tapped.
   Slice of `session-edit-on-demand`, split at its size check (2026-12-06).
 - **session-scroll-to-next-exercise** — `done`
