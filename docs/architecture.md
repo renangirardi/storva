@@ -224,10 +224,10 @@ when a set is marked done. Both are product decisions.
 - **New dependencies:** `dexie`, `@serwist/next` + `serwist`, `zod`, `fake-indexeddb` (dev)
   (justified in 2, 4.1 and 7) and `lucide-react` (justified below). The Testing and Code Style
   Guilds justify their own defaults. Dependabot is enabled (Security Guild). `lucide-react` provides
-  tree-shakable SVG icons as React components that render as inline SVG in the HTML. Client JS
-  carries lucide's small base and, on routes whose client components render `Icon`, the path data of
-  its 13 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon font, no
-  image asset, no network request and no hand-drawn SVG paths to maintain.
+  tree-shakable icons as React components that render inline `svg` after hydration (no prerendered
+  HTML holds one). Client JS carries lucide's small base and, on routes rendering `Icon`, the path
+  data of its 13 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon
+  font, no image asset, no network request and no hand-drawn SVG paths to maintain.
 
 ## 7. Testing, CI and deploy
 
