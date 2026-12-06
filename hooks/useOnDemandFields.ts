@@ -31,6 +31,27 @@ function useRevealRequests(
 }
 
 /**
+ * Sets `focusLost` when the fields ref goes from `previous` to `next`.
+ * React calls the ref with null before it removes the element, while the
+ * element can still tell whether it holds focus. StrictMode detaches and
+ * re-attaches fields that stay; if they still hold focus, nothing was lost,
+ * so the flag never outlives that re-attach.
+ */
+function trackFocusLoss(
+  previous: HTMLElement | null,
+  next: HTMLElement | null,
+  focusLost: { current: boolean },
+) {
+  if (next) {
+    if (next.contains(document.activeElement)) {
+      focusLost.current = false;
+    }
+  } else if (previous?.contains(document.activeElement)) {
+    focusLost.current = true;
+  }
+}
+
+/**
  * Open state and focus for fields shown only on demand, behind a toggle
  * button (docs/features/session-edit-sets-on-demand.md). The state is local
  * UI state, never stored, and starts closed. `mustShow` keeps the fields
@@ -54,12 +75,8 @@ export function useOnDemandFields(
   const focusLost = useRef(false);
   const focusOnRender = useRef<string | null>(null);
 
-  // React calls this with null before it removes the element, while the
-  // element can still tell whether it holds focus.
   const fieldsRef = useCallback((element: HTMLElement | null) => {
-    if (!element && fields.current?.contains(document.activeElement)) {
-      focusLost.current = true;
-    }
+    trackFocusLoss(fields.current, element, focusLost);
     fields.current = element;
     element?.addEventListener("focusin", () => setChosenOpen(true));
   }, []);
@@ -69,9 +86,13 @@ export function useOnDemandFields(
     setChosenOpen(true);
   });
 
+  // StrictMode detaches and re-attaches the ref of fields that stay, so
+  // focus counts as lost only if it is no longer inside live fields.
   useLayoutEffect(() => {
-    if (focusLost.current) {
-      focusLost.current = false;
+    const lost =
+      focusLost.current && !fields.current?.contains(document.activeElement);
+    focusLost.current = false;
+    if (lost) {
       buttonRef.current?.focus();
     }
     const id = focusOnRender.current;
