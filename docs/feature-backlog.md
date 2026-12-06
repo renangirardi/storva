@@ -68,7 +68,7 @@ icons.
 - **home-workout-exercise-count** — `done`
   Home's workout options show the number of exercises (e.g. "5 exercises")
   instead of the text listing every exercise.
-- **workouts-exercise-badges** — `planned`
+- **workouts-exercise-badges** — `done`
   `/workouts` shows each workout's exercises as tags/badges instead of plain
   text, so the list is easier to scan.
 
