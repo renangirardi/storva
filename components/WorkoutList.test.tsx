@@ -38,6 +38,26 @@ async function rows() {
     ]);
 }
 
+/** Each row's badge texts, in order: the spans in the row's badge group. */
+async function badgeRows() {
+  const list = await screen.findByRole("list");
+  return within(list)
+    .getAllByRole("link")
+    .map((link) =>
+      Array.from(
+        link.querySelectorAll("span")[2].children,
+        (badge) => badge.textContent,
+      ),
+    );
+}
+
+// workouts-exercise-badges criterion 6 (Authorised test changes): "This
+// feature changes, for `/workouts` only, the summary line set by
+// `workout-management` scope item 3 and criteria 3, 4 and 20, and the row
+// `textContent` pinned by `ui-icons-actions-lists` criterion 4. The row's
+// accessible name is not changed." The four tests citing it below change only
+// as that criterion lists.
+
 describe("WorkoutList", () => {
   it("says No workouts yet. with no workouts (criterion 2)", async () => {
     const { db } = await seeded();
@@ -47,6 +67,9 @@ describe("WorkoutList", () => {
     expect(await screen.findByText("No workouts yet.")).toBeTruthy();
   });
 
+  // workouts-exercise-badges criterion 6: the expected second values "become
+  // `"2 exercises"`, `"1 exercise"` and `"3 exercises"`; badge assertions may
+  // be added".
   it("sorts A-Z and summarises each workout in order (criterion 3)", async () => {
     const { db, bench, squat, running } = await seeded();
     await db.workouts.bulkAdd([
@@ -60,9 +83,14 @@ describe("WorkoutList", () => {
     render(withAppShell(<WorkoutList />, { db }));
 
     expect(await rows()).toEqual([
-      ["Full body", "2 exercises · Running, Bench press"],
-      ["Legs", "1 exercise · Squat"],
-      ["push day", "3 exercises · Bench press, Squat, Running"],
+      ["Full body", "2 exercises"],
+      ["Legs", "1 exercise"],
+      ["push day", "3 exercises"],
+    ]);
+    expect(await badgeRows()).toEqual([
+      ["Running", "Bench press"],
+      ["Squat"],
+      ["Bench press", "Squat", "Running"],
     ]);
   });
 
@@ -78,19 +106,23 @@ describe("WorkoutList", () => {
     ).toBe(`/workouts/edit?id=${legs.id}`);
   });
 
+  // workouts-exercise-badges criterion 6: the two `findByText` calls "become
+  // checks of the badges `Squat` then `Back squat`, `Bench press`".
   it("follows an exercise rename with no reload (criterion 4)", async () => {
     const { db, bench, squat } = await seeded();
     await db.workouts.add(storedWorkout("Legs", [squat.id, bench.id]));
     render(withAppShell(<WorkoutList />, { db }));
-    await screen.findByText("2 exercises · Squat, Bench press");
+    expect(await badgeRows()).toEqual([["Squat", "Bench press"]]);
 
     await db.exercises.update(squat.id, { name: "Back squat" });
 
-    expect(
-      await screen.findByText("2 exercises · Back squat, Bench press"),
-    ).toBeTruthy();
+    await waitFor(async () =>
+      expect(await badgeRows()).toEqual([["Back squat", "Bench press"]]),
+    );
   });
 
+  // workouts-exercise-badges criterion 6: the `findByText` "becomes a check of
+  // the badges `Bench press`, `Missing exercise`".
   it("shows Missing exercise for a deleted exercise (criterion 20)", async () => {
     const { db, bench } = await seeded();
     await db.workouts.add(
@@ -99,9 +131,7 @@ describe("WorkoutList", () => {
 
     render(withAppShell(<WorkoutList />, { db }));
 
-    expect(
-      await screen.findByText("2 exercises · Bench press, Missing exercise"),
-    ).toBeTruthy();
+    expect(await badgeRows()).toEqual([["Bench press", "Missing exercise"]]);
   });
 
   it("drops a row deleted elsewhere", async () => {
@@ -199,6 +229,9 @@ describe("WorkoutList row icons (ui-icons-actions-lists criterion 4)", () => {
     }
   });
 
+  // workouts-exercise-badges criterion 6: `link.textContent`'s expected value
+  // "becomes `"Legs1 exerciseSquat"`" and the `rows()` expectation "becomes
+  // `[["Legs", "1 exercise"]]`". Accessible name and `href` stay unchanged.
   it("keeps each row's name, summary, href and accessible name", async () => {
     const { db, squat } = await seeded();
     const legs = storedWorkout("Legs", [squat.id]);
@@ -209,9 +242,9 @@ describe("WorkoutList row icons (ui-icons-actions-lists criterion 4)", () => {
     const link = await screen.findByRole("link", {
       name: "Legs 1 exercise · Squat",
     });
-    expect(link.textContent).toBe("Legs1 exercise · Squat");
+    expect(link.textContent).toBe("Legs1 exerciseSquat");
     expect(link.getAttribute("href")).toBe(`/workouts/edit?id=${legs.id}`);
-    expect(await rows()).toEqual([["Legs", "1 exercise · Squat"]]);
+    expect(await rows()).toEqual([["Legs", "1 exercise"]]);
   });
 
   it("keeps the icon off the summary line, which workouts-exercise-badges owns", async () => {

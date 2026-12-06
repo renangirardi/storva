@@ -3,10 +3,12 @@ import {
   alertBoxStyle,
   areaNavLinkStyle,
   areaTitleStyle,
+  badgeStyle,
   dangerButtonStyle,
   iconNameLineStyle,
   iconNavLinkStyle,
   inputStyle,
+  missingBadgeStyle,
   navLinkStyle,
   pageTitleStyle,
   primaryButtonStyle,
@@ -14,6 +16,7 @@ import {
   secondaryButtonStyle,
   unavailableButtonStyle,
 } from "./controls";
+import { contrastRatio } from "@/testing/colors";
 import { colors, radius, sizing, spacing } from "./tokens";
 
 describe("controls (ui-palette-refresh)", () => {
@@ -98,5 +101,59 @@ describe("controls (ui-icons-actions-lists)", () => {
   it("lets a wrapping name stay beside the icon rather than under it (edge case: narrow screens)", () => {
     expect(iconNameLineStyle.flexWrap ?? "nowrap").toBe("nowrap");
     expect(iconNameLineStyle.display).not.toBe("block");
+  });
+});
+
+describe("controls (workouts-exercise-badges)", () => {
+  it("draws a badge as a 1px solid borderStrong pill in text colour (criterion 2)", () => {
+    expect(badgeStyle).toMatchObject({
+      borderWidth: 1,
+      borderStyle: "solid",
+      borderColor: colors.borderStrong,
+      borderRadius: radius.pill,
+      color: colors.text,
+    });
+  });
+
+  it("keeps a badge within the row and wraps a long word inside it (criterion 2, edge case)", () => {
+    expect(badgeStyle).toMatchObject({
+      maxWidth: "100%",
+      boxSizing: "border-box",
+      overflowWrap: "anywhere",
+    });
+  });
+
+  it("makes badgeStyle a constant style object, not a function of a colour (criterion 2)", () => {
+    expect(typeof badgeStyle).toBe("object");
+    expect(badgeStyle.border).toBeUndefined();
+  });
+
+  it("differs a missing badge only by a dashed border and textMuted text (criterion 3)", () => {
+    expect(missingBadgeStyle).toStrictEqual({
+      ...badgeStyle,
+      borderStyle: "dashed",
+      color: colors.textMuted,
+    });
+    expect(missingBadgeStyle.borderColor).toBe(badgeStyle.borderColor);
+  });
+
+  it.each([
+    ["text", colors.text],
+    ["textMuted", colors.textMuted],
+  ])(
+    "keeps %s badge text at least 4.5:1 on surface (criterion 2)",
+    (_, color) => {
+      expect(contrastRatio(color, colors.surface)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it("keeps the borderStrong outline at least 3:1 on surface (criterion 2)", () => {
+    expect(
+      contrastRatio(colors.borderStrong, colors.surface),
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it("would not meet 3:1 with the plain border token, which is why badges use borderStrong (edge case)", () => {
+    expect(contrastRatio(colors.border, colors.surface)).toBeLessThan(3);
   });
 });
