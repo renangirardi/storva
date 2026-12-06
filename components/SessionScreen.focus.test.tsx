@@ -98,12 +98,17 @@ describe("SessionScreen current exercise (session-current-exercise-focus)", () =
     await expectCurrent("Bench press", "Running");
   });
 
-  it("criterion 3: checking every Done box of the current exercise moves the highlight, keeps focus and does not scroll", async () => {
+  // Changed by session-scroll-to-next-exercise, criterion 17: "its assertions
+  // that `document.activeElement` is the last checkbox and that
+  // `scrollIntoView` is not called are replaced by assertions that
+  // `scrollIntoView` is called once on the Running region and that focus is on
+  // the Running `h2`; the `window.scrollTo` not-called assertion may stay; its
+  // name may change to match."
+  it("criterion 3: checking every Done box of the current exercise moves the highlight, scrolls to the Running region and focuses its heading", async () => {
     const scrollIntoView = vi.fn();
     Element.prototype.scrollIntoView = scrollIntoView;
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     const { user, stored } = await renderScreen();
-    const last = control("checkbox", "Done, set 3 of Bench press");
 
     for (const position of [1, 2, 3]) {
       await user.click(
@@ -113,8 +118,11 @@ describe("SessionScreen current exercise (session-current-exercise-focus)", () =
 
     await expectCurrent("Running", "Bench press");
     expect((await stored()).exercises[0].done).toBe(true);
-    expect(document.activeElement).toBe(last);
-    expect(scrollIntoView).not.toHaveBeenCalled();
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
+    expect(scrollIntoView.mock.contexts[0]).toBe(region("Running"));
+    expect(document.activeElement).toBe(
+      within(region("Running")).getByRole("heading", { level: 2 }),
+    );
     expect(scrollTo).not.toHaveBeenCalled();
   });
 
