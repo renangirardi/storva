@@ -390,6 +390,36 @@
         }
       },
       "note": "Slice 1 of session-edit-on-demand (split at the size check, 2026-12-06); slice 2 is session-edit-rest-on-demand. Warden W3 accepted as-is: native focusin listener in useOnDemandFields is never removed explicitly (harmless; goes with the node). W4 (scroll test teardown order) deferred to backlog entry scroll-test-teardown-order."
+    },
+    {
+      "slug": "session-edit-rest-on-demand",
+      "brief": "docs/features/session-edit-rest-on-demand.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T11:46:18.808Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T11:34:41Z",
+        "passing": 2577,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Slice 2 of session-edit-on-demand (split at the size check, 2026-12-06); slice 1 is session-edit-sets-on-demand. Sentinel S1 (StrictMode focus defect in slice 1 hook useOnDemandFields) fixed by Artificer; S2 Brief criterion 6 amended for 3 saving tests. Warden review 1 approved into fix cycle: W2 (stored element reference in amended saving tests; Finish case opens rest unused) and W4 (about 25 lines of presentation shared by SessionSetValues and SessionRestValue; extract only for a third case) accepted as-is."
     }
   ],
   "deploys": [
