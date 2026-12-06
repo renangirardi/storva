@@ -4,10 +4,9 @@ import {
   canRemoveLastSet,
   type SessionEdit,
 } from "@/lib/domain/applySessionEdit";
-import {
-  sessionFieldKey,
-  type SessionFieldDraft,
-  type SessionFieldInput,
+import type {
+  SessionFieldDraft,
+  SessionFieldInput,
 } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
 import {
@@ -24,8 +23,8 @@ import {
 } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import SessionExerciseProgress from "./SessionExerciseProgress";
+import SessionRestValue from "./SessionRestValue";
 import SessionSetRow from "./SessionSetRow";
-import TextField from "./TextField";
 
 export interface SessionExerciseSectionProps {
   entry: SessionExercise;
@@ -59,8 +58,6 @@ export default function SessionExerciseSection({
   const headingId = useId();
   const maxSetsHintId = useId();
   const { exerciseId, exerciseName } = entry;
-  const restKey = sessionFieldKey({ kind: "rest", exerciseId });
-  const restDraft = drafts[restKey];
   const canAdd = canAddSet(entry);
   const canRemove = canRemoveLastSet(entry);
 
@@ -113,19 +110,15 @@ export default function SessionExerciseSection({
         {exerciseName}
       </h2>
       <SessionExerciseProgress entry={entry} current={current} />
-      <TextField
-        id={fieldId(restKey)}
-        label="Rest (seconds)"
-        labelContext={`for ${exerciseName}`}
-        inputMode="numeric"
-        value={
-          restDraft && "text" in restDraft
-            ? restDraft.text
-            : String(entry.restSec)
-        }
-        error={errors[restKey]?.message}
-        onChange={(text) => onFieldInput({ kind: "rest", exerciseId, text })}
-        onBlur={() => onFieldBlur(restKey)}
+      <SessionRestValue
+        exerciseId={exerciseId}
+        exerciseName={exerciseName}
+        restSec={entry.restSec}
+        fieldId={fieldId}
+        drafts={drafts}
+        errors={errors}
+        onFieldInput={onFieldInput}
+        onFieldBlur={onFieldBlur}
       />
       <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
         {entry.sets.map((set, index) => (

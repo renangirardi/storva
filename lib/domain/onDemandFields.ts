@@ -51,6 +51,11 @@ export function setFields(
       ];
 }
 
+/** An exercise's rest: one textbox (docs/features/session-edit-rest-on-demand.md). */
+export function restFields(exerciseId: string): OnDemandField[] {
+  return [{ key: sessionFieldKey({ kind: "rest", exerciseId }), kind: "text" }];
+}
+
 /**
  * Whether the fields must be shown whatever was chosen: a draft or an error
  * would otherwise be hidden, and could be lost unseen.

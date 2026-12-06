@@ -61,3 +61,4 @@ device, and the manual checks below.
 | - | Delete-entry dialog, focus after cancel, after success and after failure (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | `/workouts` badges, screen reader and 320 px (`workouts-exercise-badges`) | - | PENDING |
 | - | Set rows on `/session` shown as text, the `Edit set <n> of <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-sets-on-demand`, criteria 2 and 3) | - | PENDING: no manual check done yet. |
+| - | Rest on `/session` shown as `Rest <n>s`, the `Edit rest for <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-rest-on-demand`, criteria 1 and 2) | - | PENDING: no manual check done yet. |
