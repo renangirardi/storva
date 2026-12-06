@@ -261,3 +261,25 @@ export const missingBadgeStyle: CSSProperties = {
   borderStyle: "dashed",
   color: colors.textMuted,
 };
+
+/**
+ * A button whose only content is an icon, e.g. the pencil that shows a
+ * session set's fields (docs/features/session-edit-sets-on-demand.md). The
+ * control owns the accessible name; the icon stays `aria-hidden`.
+ */
+export const iconButtonStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexShrink: 0,
+  minWidth: sizing.touchTarget,
+  minHeight: sizing.touchTarget,
+  padding: 0,
+  boxSizing: "border-box",
+  border: "none",
+  borderRadius: radius.control,
+  backgroundColor: "transparent",
+  color: colors.text,
+  font: "inherit",
+  cursor: "pointer",
+};

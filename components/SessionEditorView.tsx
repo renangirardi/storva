@@ -11,6 +11,7 @@ import {
   SESSION_MESSAGES,
   type InProgressSession,
 } from "@/lib/domain/workoutSession";
+import { revealAndFocus } from "@/lib/platform/revealField";
 import {
   alertBoxStyle,
   areaTitleStyle,
@@ -74,7 +75,7 @@ export default function SessionEditorView({
     const id = key.startsWith("duration-")
       ? minutesSecondsInputId(fieldId(key), error?.parts?.[0] ?? "minutes")
       : fieldId(key);
-    document.getElementById(id)?.focus();
+    revealAndFocus(id);
   }
 
   async function handleFinishClick() {

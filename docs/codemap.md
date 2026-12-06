@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (51 source files), `lib/domain/` (53) and
+Main files only, in the flat folders `components/` (54 source files), `lib/domain/` (54) and
 `lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -47,6 +47,12 @@ Main files only, in the flat folders `components/` (51 source files), `lib/domai
   `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`),
   `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
   `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
+- `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used
+  by `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
+  `components/SessionDurationField.tsx`, `hooks/useOnDemandFields.ts`,
+  `lib/domain/onDemandFields.ts`, `lib/platform/revealField.ts` (`revealAndFocus`, used by
+  `components/SessionEditorView.tsx`); `formatSetValue` from `lib/domain/formatHistoryEntry.ts`;
+  `iconButtonStyle` in `styles/controls.ts`
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored

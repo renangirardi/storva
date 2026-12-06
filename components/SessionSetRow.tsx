@@ -1,15 +1,12 @@
-import {
-  durationFieldTexts,
-  sessionFieldKey,
-  type SessionFieldDraft,
-  type SessionFieldInput,
+import type {
+  SessionFieldDraft,
+  SessionFieldInput,
 } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
 import type { SessionSet } from "@/lib/domain/workoutSession";
 import { labelStyle } from "@/styles/controls";
 import { colors, radius, sizing, spacing } from "@/styles/tokens";
-import MinutesSecondsField from "./MinutesSecondsField";
-import TextField from "./TextField";
+import SessionSetValues from "./SessionSetValues";
 
 export interface SessionSetRowProps {
   exerciseId: string;
@@ -26,11 +23,7 @@ export interface SessionSetRowProps {
   onDoneChange: (done: boolean) => void;
 }
 
-function textOf(draft: SessionFieldDraft | undefined, stored: number): string {
-  return draft && "text" in draft ? draft.text : String(stored);
-}
-
-/** `Set <n>`: its load and reps, or its duration, and a `Done` checkbox. */
+/** `Set <n>`: its value with a pencil for its fields, and a `Done` checkbox. */
 export default function SessionSetRow({
   exerciseId,
   exerciseName,
@@ -43,81 +36,7 @@ export default function SessionSetRow({
   onFieldBlur,
   onDoneChange,
 }: SessionSetRowProps) {
-  const context = `for set ${position} of ${exerciseName}`;
-  const setId = set.id;
-  const doneId = fieldId(`done-${setId}`);
-
-  let values;
-  if (set.kind === "load") {
-    const loadKey = sessionFieldKey({ kind: "load", exerciseId, setId });
-    const repsKey = sessionFieldKey({ kind: "reps", exerciseId, setId });
-    values = (
-      <div style={{ display: "flex", gap: spacing.sm }}>
-        <div style={{ flex: 1 }}>
-          <TextField
-            id={fieldId(loadKey)}
-            label="Load (kg)"
-            labelContext={context}
-            inputMode="decimal"
-            value={textOf(drafts[loadKey], set.loadKg)}
-            error={errors[loadKey]?.message}
-            onChange={(text) =>
-              onFieldInput({ kind: "load", exerciseId, setId, text })
-            }
-            onBlur={() => onFieldBlur(loadKey)}
-          />
-        </div>
-        <div style={{ flex: 1 }}>
-          <TextField
-            id={fieldId(repsKey)}
-            label="Reps"
-            labelContext={context}
-            inputMode="numeric"
-            value={textOf(drafts[repsKey], set.reps)}
-            error={errors[repsKey]?.message}
-            onChange={(text) =>
-              onFieldInput({ kind: "reps", exerciseId, setId, text })
-            }
-            onBlur={() => onFieldBlur(repsKey)}
-          />
-        </div>
-      </div>
-    );
-  } else {
-    const key = sessionFieldKey({ kind: "duration", exerciseId, setId });
-    const draft = drafts[key];
-    const { minutes, seconds } =
-      draft && "minutes" in draft ? draft : durationFieldTexts(set.durationSec);
-    values = (
-      <MinutesSecondsField
-        id={fieldId(key)}
-        legend="Duration"
-        labelContext={context}
-        minutes={minutes}
-        seconds={seconds}
-        error={errors[key]}
-        onMinutesChange={(text) =>
-          onFieldInput({
-            kind: "duration",
-            exerciseId,
-            setId,
-            minutes: text,
-            seconds,
-          })
-        }
-        onSecondsChange={(text) =>
-          onFieldInput({
-            kind: "duration",
-            exerciseId,
-            setId,
-            minutes,
-            seconds: text,
-          })
-        }
-        onBlur={() => onFieldBlur(key)}
-      />
-    );
-  }
+  const doneId = fieldId(`done-${set.id}`);
 
   return (
     <li
@@ -129,7 +48,18 @@ export default function SessionSetRow({
       <p style={{ margin: 0, marginBottom: spacing.xs, fontWeight: 600 }}>
         Set {position}
       </p>
-      {values}
+      <SessionSetValues
+        exerciseId={exerciseId}
+        exerciseName={exerciseName}
+        set={set}
+        position={position}
+        context={`for set ${position} of ${exerciseName}`}
+        fieldId={fieldId}
+        drafts={drafts}
+        errors={errors}
+        onFieldInput={onFieldInput}
+        onFieldBlur={onFieldBlur}
+      />
       <label
         htmlFor={doneId}
         style={{
