@@ -45,7 +45,7 @@ async function renderSection(seed: (db: StorvaDatabase) => Promise<unknown>) {
 }
 
 describe("StartWorkoutSection", () => {
-  it("lists every workout A-Z with its summary and a Start button named after it (criterion 1)", async () => {
+  it("lists every workout A-Z with its exercise count and a Start button named after it (criterion 1)", async () => {
     await renderSection(async (db) => {
       const { bench, running } = await seedPushDay(db);
       await db.workouts.bulkAdd([
@@ -59,9 +59,9 @@ describe("StartWorkoutSection", () => {
     expect(
       rows.map((row) => row.querySelectorAll("span")[0].textContent),
     ).toEqual(["Full body", "legs", "Push day"]);
-    expect(rows[2].querySelectorAll("span")[1].textContent).toBe(
-      "2 exercises · Bench press, Running",
-    );
+    // home-workout-exercise-count criterion 8: "the expected value
+    // `"2 exercises · Bench press, Running"` becomes `"2 exercises"`".
+    expect(rows[2].querySelectorAll("span")[1].textContent).toBe("2 exercises");
     const start = within(rows[2]).getByRole("button", {
       name: "Start, Push day",
     });
