@@ -65,7 +65,7 @@ icons.
 - **session-scroll-to-next-exercise** — `done`
   When an exercise is marked finished, scroll the session screen to the next
   exercise automatically. Finishing a set does not scroll.
-- **home-workout-exercise-count** — `planned`
+- **home-workout-exercise-count** — `done`
   Home's workout options show the number of exercises (e.g. "5 exercises")
   instead of the text listing every exercise.
 - **workouts-exercise-badges** — `planned`
