@@ -7,6 +7,7 @@ import {
   secondaryButtonStyle,
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
+import Icon, { type IconName } from "./Icon";
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -20,6 +21,8 @@ export interface ConfirmDialogProps {
   returnFocusRef?: RefObject<HTMLElement | null>;
   /** `primary` for a confirmation that destroys nothing (`Finish`). */
   confirmTone?: "danger" | "primary";
+  /** A decorative icon before `confirmLabel`; no icon when omitted. */
+  confirmIcon?: IconName;
 }
 
 /**
@@ -36,6 +39,7 @@ export default function ConfirmDialog({
   busy = false,
   returnFocusRef,
   confirmTone = "danger",
+  confirmIcon,
 }: ConfirmDialogProps) {
   const messageId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -92,7 +96,7 @@ export default function ConfirmDialog({
         boxSizing: "border-box",
         backgroundColor: colors.surface,
         color: colors.text,
-        border: `1px solid ${colors.textMuted}`,
+        border: `1px solid ${colors.borderStrong}`,
         borderRadius: radius.sheet,
       }}
     >
@@ -108,6 +112,7 @@ export default function ConfirmDialog({
             confirmTone === "primary" ? primaryButtonStyle : dangerButtonStyle
           }
         >
+          {confirmIcon && <Icon name={confirmIcon} />}
           {confirmLabel}
         </button>
         <button

@@ -34,10 +34,54 @@ export const navLinkStyle: CSSProperties = {
   color: colors.text,
 };
 
+/** A screen-nav link with a leading icon (`components/ScreenNav.tsx`). */
+export const iconNavLinkStyle: CSSProperties = {
+  ...navLinkStyle,
+  gap: spacing.sm,
+};
+
+/**
+ * A list row's name line with a leading area icon; a long name wraps beside
+ * the icon (docs/features/ui-icons-actions-lists.md, Scope item 4).
+ */
+export const iconNameLineStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: spacing.sm,
+  fontWeight: 600,
+};
+
+/**
+ * A Home main-nav entry: a full-width row on `surface` with a left edge in
+ * its area's accent colour (`colors.accent*`), and room for a leading icon.
+ */
+export function areaNavLinkStyle(accent: string): CSSProperties {
+  return {
+    display: "flex",
+    alignItems: "center",
+    gap: spacing.sm,
+    minHeight: sizing.touchTarget,
+    paddingInline: spacing.md,
+    boxSizing: "border-box",
+    backgroundColor: colors.surface,
+    borderRadius: radius.surface,
+    borderLeft: `${sizing.accentBar}px solid ${accent}`,
+    color: colors.text,
+  };
+}
+
+/** A page `h1` in its area's accent colour (`colors.accent*`). */
+export function areaTitleStyle(accent: string): CSSProperties {
+  return { ...pageTitleStyle, color: accent };
+}
+
+// `gap` spaces a leading `Icon` from the label
+// (docs/features/ui-icons-actions-lists.md, Scope item 2).
 const buttonBase: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
+  gap: spacing.sm,
   minHeight: sizing.touchTarget,
   minWidth: sizing.touchTarget,
   paddingInline: spacing.md,
@@ -63,8 +107,8 @@ export const primaryLinkButtonStyle: CSSProperties = {
 export const secondaryButtonStyle: CSSProperties = {
   ...buttonBase,
   // `colors.border` is under the 3:1 non-text floor (tokens.ts), so the
-  // outline uses `textMuted` instead.
-  border: `1px solid ${colors.textMuted}`,
+  // outline uses `borderStrong` instead.
+  border: `1px solid ${colors.borderStrong}`,
   backgroundColor: "transparent",
   color: colors.text,
 };
@@ -82,7 +126,7 @@ export const inputStyle: CSSProperties = {
   minHeight: sizing.touchTarget,
   paddingInline: spacing.sm,
   boxSizing: "border-box",
-  border: `1px solid ${colors.textMuted}`,
+  border: `1px solid ${colors.borderStrong}`,
   borderRadius: radius.control,
   backgroundColor: colors.surface,
   color: colors.text,
@@ -145,7 +189,97 @@ export const unavailableButtonStyle: CSSProperties = {
   cursor: "not-allowed",
 };
 
+// Both session-section states share padding and border widths, so nothing
+// moves when the current exercise changes. Longhand border properties only,
+// so switching between the two never mixes a shorthand with a longhand.
+const sessionSectionBase: CSSProperties = {
+  marginBottom: spacing.md,
+  padding: spacing.sm,
+  borderRadius: radius.surface,
+  borderStyle: "solid",
+  borderWidth: 1,
+  borderLeftWidth: sizing.accentBar,
+};
+
+/**
+ * The session's current exercise section, on `surface` with a Workouts-accent
+ * outline and left edge (docs/features/session-current-exercise-focus.md).
+ */
+export const currentSessionSectionStyle: CSSProperties = {
+  ...sessionSectionBase,
+  backgroundColor: colors.surface,
+  borderColor: colors.accentWorkouts,
+  color: colors.text,
+};
+
+/**
+ * Any other session exercise section: dimmed by colour, never by opacity.
+ * Only inherited text turns `textMuted`; controls keep their own styles. The
+ * `border` outline is decorative: the heading identifies the section.
+ */
+export const dimmedSessionSectionStyle: CSSProperties = {
+  ...sessionSectionBase,
+  backgroundColor: "transparent",
+  borderColor: colors.border,
+  color: colors.textMuted,
+};
+
 /** Long user-entered names wrap instead of overflowing a phone screen. */
 export const wrapTextStyle: CSSProperties = {
   overflowWrap: "anywhere",
+};
+
+/**
+ * A non-interactive outlined pill, e.g. one exercise on a `/workouts` row
+ * (docs/features/workouts-exercise-badges.md). `borderStrong` is the
+ * component-boundary token; a long word wraps inside the pill.
+ */
+export const badgeStyle: CSSProperties = {
+  display: "inline-block",
+  maxWidth: "100%",
+  paddingInline: spacing.sm,
+  boxSizing: "border-box",
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
+  borderRadius: radius.pill,
+  backgroundColor: "transparent",
+  color: colors.text,
+  fontSize: smallFontSize,
+  lineHeight: `${smallLineHeight}px`,
+  fontWeight: "normal",
+  overflowWrap: "anywhere",
+};
+
+/**
+ * A badge for an exercise that no longer exists. Its border colour matches
+ * `badgeStyle`, so the dashed style and the `Missing exercise` text are the
+ * cue, never colour alone.
+ */
+export const missingBadgeStyle: CSSProperties = {
+  ...badgeStyle,
+  borderStyle: "dashed",
+  color: colors.textMuted,
+};
+
+/**
+ * A button whose only content is an icon, e.g. the pencil that shows a
+ * session set's fields (docs/features/session-edit-sets-on-demand.md). The
+ * control owns the accessible name; the icon stays `aria-hidden`.
+ */
+export const iconButtonStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexShrink: 0,
+  minWidth: sizing.touchTarget,
+  minHeight: sizing.touchTarget,
+  padding: 0,
+  boxSizing: "border-box",
+  border: "none",
+  borderRadius: radius.control,
+  backgroundColor: "transparent",
+  color: colors.text,
+  font: "inherit",
+  cursor: "pointer",
 };

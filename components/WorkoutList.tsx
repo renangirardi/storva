@@ -4,10 +4,17 @@ import Link from "next/link";
 import { useAppShell } from "@/hooks/useAppShell";
 import { useExerciseList } from "@/hooks/useExerciseList";
 import { useWorkoutList } from "@/hooks/useWorkoutList";
+import { formatExerciseCount } from "@/lib/domain/formatExerciseCount";
 import { formatWorkoutSummary } from "@/lib/domain/formatWorkoutSummary";
 import { indexExercisesById } from "@/lib/domain/resolveWorkoutItems";
-import { hintTextStyle, wrapTextStyle } from "@/styles/controls";
+import {
+  hintTextStyle,
+  iconNameLineStyle,
+  wrapTextStyle,
+} from "@/styles/controls";
 import { colors, radius, sizing, spacing } from "@/styles/tokens";
+import Icon from "./Icon";
+import WorkoutExerciseBadges from "./WorkoutExerciseBadges";
 
 export function workoutEditHref(id: string): string {
   return `/workouts/edit?id=${encodeURIComponent(id)}`;
@@ -57,6 +64,7 @@ export default function WorkoutList() {
         <li key={workout.id}>
           <Link
             href={workoutEditHref(workout.id)}
+            aria-label={`${workout.name} ${formatWorkoutSummary(workout.items, exercisesById)}`}
             style={{
               display: "block",
               minHeight: sizing.touchTarget,
@@ -68,16 +76,17 @@ export default function WorkoutList() {
               textDecoration: "none",
             }}
           >
-            <span
-              style={{ ...wrapTextStyle, display: "block", fontWeight: 600 }}
-            >
+            <span style={{ ...wrapTextStyle, ...iconNameLineStyle }}>
+              <Icon name="workouts" color={colors.accentWorkouts} />
               {workout.name}
             </span>
-            <span
-              style={{ ...hintTextStyle, ...wrapTextStyle, display: "block" }}
-            >
-              {formatWorkoutSummary(workout.items, exercisesById)}
+            <span style={{ ...hintTextStyle, display: "block" }}>
+              {formatExerciseCount(workout.items.length)}
             </span>
+            <WorkoutExerciseBadges
+              items={workout.items}
+              exercisesById={exercisesById}
+            />
           </Link>
         </li>
       ))}

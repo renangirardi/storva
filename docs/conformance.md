@@ -35,7 +35,7 @@ this run's Warden Checkpoint (2026-12-05); 35 (backlog entries over two sentence
 | 3 | Data, "Modeling" (timestamps) | note 3 | Loremaster | backlog |
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
 | 9 | Code Style, "Function size" | 30 in 27 files | Artificer | baseline |
-| 10 | UX, "Design tokens" (`borderStrong`) | note 10 | Artificer | backlog |
+| 10 | UX, "Design tokens" (`borderStrong`) | note 10 | Artificer | resolved (palette) |
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
@@ -79,6 +79,8 @@ this run's Warden Checkpoint (2026-12-05); 35 (backlog entries over two sentence
     (109, 179), `UpdateBanner.tsx` (36, 59); the divider in `SessionSetRow.tsx`
     (126) does too. `textMuted` is lighter than `borderStrong`, so no contrast
     failure. A visible source change, so it waits for a feature.
+    **Resolved by `ui-palette-refresh`:** `tokens.ts` has `borderStrong`, and every
+    boundary listed above uses it.
 11. The hook passed from PowerShell (full run). `git hook run pre-push` from Git
     Bash at `/f/Repos/storva` failed: all 150 files. The developer reports that in
     another session a single test file passed in Git Bash from the same path, where

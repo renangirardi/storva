@@ -1,40 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import ScreenNav from "@/components/ScreenNav";
 import StorageStatusSection from "@/components/StorageStatusSection";
-import { colors, sizing, spacing, typography } from "@/styles/tokens";
+import { areaTitleStyle } from "@/styles/controls";
+import { colors } from "@/styles/tokens";
 
 export const metadata: Metadata = {
   title: "Settings | storva",
 };
 
-const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
-
 export default function SettingsPage() {
   return (
     <main>
-      <nav aria-label="Main">
-        <Link
-          href="/"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            minHeight: sizing.touchTarget,
-            color: colors.text,
-          }}
-        >
-          Home
-        </Link>
-      </nav>
-      <h1
-        style={{
-          margin: 0,
-          marginBottom: spacing.md,
-          fontSize: titleFontSize,
-          lineHeight: `${titleLineHeight}px`,
-        }}
-      >
-        Settings
-      </h1>
+      <ScreenNav links={[{ href: "/", label: "Home" }]} />
+      <h1 style={areaTitleStyle(colors.accentSettings)}>Settings</h1>
       <StorageStatusSection />
     </main>
   );

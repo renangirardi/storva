@@ -99,6 +99,13 @@ describe("DatabaseBlockedMessage", () => {
     );
   });
 
+  it("leaves its title in neutral text, not an area accent (ui-palette-refresh edge case)", () => {
+    renderMessage({ status: "newer-version" });
+
+    // No colour of its own: it inherits the body colour, colors.text.
+    expect(screen.getByRole("heading", { level: 1 }).style.color).toBe("");
+  });
+
   it("can trigger its action from the keyboard", async () => {
     const user = userEvent.setup();
     const { onCheckAgain } = renderMessage({ status: "newer-version" });

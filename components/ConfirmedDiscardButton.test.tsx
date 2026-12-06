@@ -8,6 +8,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { expectLeadingActionIcon, expectNoIcon } from "@/testing/actionIcon";
 import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
 
 const FAILED = "Couldn't discard the workout. Try again.";
@@ -200,5 +201,49 @@ describe("ConfirmedDiscardButton", () => {
     await user.click(confirmButton());
     await screen.findByText(FAILED);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("ConfirmedDiscardButton icons (ui-icons-actions-lists criteria 2 and 3)", () => {
+  it("puts the discard icon first in Discard workout, keeping its text and name", () => {
+    renderButton();
+
+    const button = screen.getByRole("button", { name: "Discard workout" });
+    expectLeadingActionIcon(button, "lucide-x");
+    expect(button.textContent).toBe("Discard workout");
+  });
+
+  it("keeps the accessibleName override with the icon in place", () => {
+    renderButton(undefined, "Discard workout that can't be read");
+
+    const button = screen.getByRole("button", {
+      name: "Discard workout that can't be read",
+    });
+    expectLeadingActionIcon(button, "lucide-x");
+    expect(button.textContent).toBe("Discard workout");
+  });
+
+  it("puts the discard icon first in the dialog's Discard and none in Cancel", async () => {
+    const { user } = renderButton();
+
+    await user.click(trigger());
+
+    expectLeadingActionIcon(confirmButton(), "lucide-x");
+    expect(confirmButton().textContent).toBe("Discard");
+    expectNoIcon(screen.getByRole("button", { name: "Cancel" }));
+  });
+
+  it("keeps the dialog's Discard icon while the discard is in progress (edge case: busy)", async () => {
+    let finish: (value: boolean) => void = () => {};
+    const { user } = renderButton(
+      () => new Promise<boolean>((resolve) => (finish = resolve)),
+    );
+    await user.click(trigger());
+
+    await user.click(confirmButton());
+
+    expect(confirmButton().disabled).toBe(true);
+    expectLeadingActionIcon(confirmButton(), "lucide-x");
+    await act(async () => finish(true));
   });
 });

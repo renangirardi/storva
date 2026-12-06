@@ -6,6 +6,7 @@ import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import type { Workout } from "@/lib/domain/workout";
 import { loadExercise, testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { storedWorkout, workoutSessionRecord } from "@/testing/workoutFixtures";
+import { expectLeadingActionIcon, expectNoIcon } from "@/testing/actionIcon";
 import DeleteWorkoutSection from "./DeleteWorkoutSection";
 
 const databases = testDatabaseFactory("storva-delete-workout-section-test");
@@ -165,5 +166,25 @@ describe("DeleteWorkoutSection", () => {
     await screen.findByRole("alert");
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("DeleteWorkoutSection icons (ui-icons-actions-lists criteria 2 and 3)", () => {
+  it("puts the delete icon first in Delete workout, keeping its text and name", async () => {
+    await renderSection();
+
+    expectLeadingActionIcon(deleteButton(), "lucide-trash-2");
+    expect(deleteButton().textContent).toBe("Delete workout");
+  });
+
+  it("puts the delete icon first in the dialog's Delete and none in Cancel", async () => {
+    const { user } = await renderSection();
+    await user.click(deleteButton());
+    await screen.findByRole("dialog");
+
+    const confirm = screen.getByRole("button", { name: "Delete" });
+    expectLeadingActionIcon(confirm, "lucide-trash-2");
+    expect(confirm.textContent).toBe("Delete");
+    expectNoIcon(screen.getByRole("button", { name: "Cancel" }));
   });
 });

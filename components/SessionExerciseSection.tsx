@@ -1,13 +1,12 @@
-import { useId } from "react";
+import { type Ref, useId } from "react";
 import {
   canAddSet,
   canRemoveLastSet,
   type SessionEdit,
 } from "@/lib/domain/applySessionEdit";
-import {
-  sessionFieldKey,
-  type SessionFieldDraft,
-  type SessionFieldInput,
+import type {
+  SessionFieldDraft,
+  SessionFieldInput,
 } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
 import {
@@ -15,14 +14,17 @@ import {
   type SessionExercise,
 } from "@/lib/domain/workoutSession";
 import {
+  currentSessionSectionStyle,
+  dimmedSessionSectionStyle,
   hintTextStyle,
   secondaryButtonStyle,
   sectionTitleStyle,
   unavailableButtonStyle,
 } from "@/styles/controls";
-import { colors, radius, spacing } from "@/styles/tokens";
+import { spacing } from "@/styles/tokens";
+import SessionExerciseProgress from "./SessionExerciseProgress";
+import SessionRestValue from "./SessionRestValue";
 import SessionSetRow from "./SessionSetRow";
-import TextField from "./TextField";
 
 export interface SessionExerciseSectionProps {
   entry: SessionExercise;
@@ -32,6 +34,10 @@ export interface SessionExerciseSectionProps {
   onFieldInput: (input: SessionFieldInput) => void;
   onFieldBlur: (key: string) => void;
   onEdit: (edit: SessionEdit) => void;
+  /** Whether this is the session's current exercise (`findCurrentExerciseIndex`). */
+  current: boolean;
+  /** Lets the screen move focus here once the previous exercise is done. */
+  headingRef?: Ref<HTMLHeadingElement>;
 }
 
 /**
@@ -46,13 +52,12 @@ export default function SessionExerciseSection({
   onFieldInput,
   onFieldBlur,
   onEdit,
+  current,
+  headingRef,
 }: SessionExerciseSectionProps) {
   const headingId = useId();
   const maxSetsHintId = useId();
   const { exerciseId, exerciseName } = entry;
-  const doneCount = entry.sets.filter((set) => set.done).length;
-  const restKey = sessionFieldKey({ kind: "rest", exerciseId });
-  const restDraft = drafts[restKey];
   const canAdd = canAddSet(entry);
   const canRemove = canRemoveLastSet(entry);
 
@@ -93,55 +98,27 @@ export default function SessionExerciseSection({
   return (
     <section
       aria-labelledby={headingId}
-      style={{
-        marginBottom: spacing.md,
-        padding: spacing.sm,
-        borderRadius: radius.surface,
-        backgroundColor: colors.surface,
-      }}
+      aria-current={current ? "step" : undefined}
+      style={current ? currentSessionSectionStyle : dimmedSessionSectionStyle}
     >
-      <h2 id={headingId} style={sectionTitleStyle}>
+      <h2
+        ref={headingRef}
+        id={headingId}
+        tabIndex={-1}
+        style={sectionTitleStyle}
+      >
         {exerciseName}
       </h2>
-      <p
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: spacing.sm,
-          margin: 0,
-          marginBottom: spacing.sm,
-        }}
-      >
-        <span>
-          {doneCount} of {entry.sets.length} sets done
-        </span>
-        {entry.done && (
-          <span
-            style={{
-              paddingInline: spacing.sm,
-              border: `1px solid ${colors.text}`,
-              borderRadius: radius.pill,
-              fontWeight: 600,
-            }}
-          >
-            Done
-          </span>
-        )}
-      </p>
-      <TextField
-        id={fieldId(restKey)}
-        label="Rest (seconds)"
-        labelContext={`for ${exerciseName}`}
-        inputMode="numeric"
-        value={
-          restDraft && "text" in restDraft
-            ? restDraft.text
-            : String(entry.restSec)
-        }
-        error={errors[restKey]?.message}
-        onChange={(text) => onFieldInput({ kind: "rest", exerciseId, text })}
-        onBlur={() => onFieldBlur(restKey)}
+      <SessionExerciseProgress entry={entry} current={current} />
+      <SessionRestValue
+        exerciseId={exerciseId}
+        exerciseName={exerciseName}
+        restSec={entry.restSec}
+        fieldId={fieldId}
+        drafts={drafts}
+        errors={errors}
+        onFieldInput={onFieldInput}
+        onFieldBlur={onFieldBlur}
       />
       <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
         {entry.sets.map((set, index) => (

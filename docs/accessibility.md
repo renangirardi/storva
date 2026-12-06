@@ -24,15 +24,22 @@ checked for this Quest.
 | 2026-12-04 | PR #6 / `5f446a1` | 100 | Home page only, automated. |
 | 2026-12-04 | PR #7 (`workout-history`) / `97a1125` | 100 | Home page only, automated (`https://storva-kd2vx32ju-renan-7e40.vercel.app/`). First production deploy (`4abe9e4`) followed this merge. |
 | 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
+| - | `ui-palette-refresh` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
+| - | `ui-icons-navigation` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
+| - | `ui-icons-actions-lists` PR | - | PENDING: record this feature's run on its Vercel Preview (home page only, automated). |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a
 device, and the manual checks below.
 
 ## Token contrast notes
-- `colors.border` on `colors.background` is about 1.7:1, below the 3:1
-  non-text floor (Guild known gap). Do not rely on a border alone to mark a
-  component boundary.
+- `colors.border` on `colors.background` is about 1.7:1 (1.5:1 on `surface`), below the 3:1
+  non-text floor. It is decorative only, and kept for inactive controls. Any
+  boundary that identifies a component uses `colors.borderStrong` (about
+  3.6:1 on `background`, 3.2:1 on `surface`; `ui-palette-refresh`).
+- `colors.primary` is a fill under `text` (about 4.7:1), never a text colour.
+  As a fill on `surface` it is about 2.9:1, which is fine because a filled
+  button is identified by its label text (`ui-palette-refresh`).
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
@@ -47,6 +54,11 @@ device, and the manual checks below.
 | - | `Add set` / `Remove last set` (`workout-session`) | - | PENDING: no manual check done yet. |
 | - | Home in-progress section, and focus after `Discard` (`workout-session`) | - | PENDING: no manual check done yet. |
 | - | Section for a workout in progress that can't be read, and its dialog (`workout-session`, criterion 24l) | - | PENDING: no manual check done yet. |
+| - | `Current` marker and dimmed sections on `/session` (`session-current-exercise-focus`) | - | PENDING: no manual check done yet. |
+| - | Scroll and focus move to the next exercise, or to `Finish workout`, after the current exercise becomes done, by `Mark exercise done` and by the last `Done` check, with a screen reader and with reduced motion (`session-scroll-to-next-exercise`, criterion 19) | - | PENDING: no manual check done yet. |
 | - | History list (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | History entry detail (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | Delete-entry dialog, focus after cancel, after success and after failure (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
+| - | `/workouts` badges, screen reader and 320 px (`workouts-exercise-badges`) | - | PENDING |
+| - | Set rows on `/session` shown as text, the `Edit set <n> of <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-sets-on-demand`, criteria 2 and 3) | - | PENDING: no manual check done yet. |
+| - | Rest on `/session` shown as `Rest <n>s`, the `Edit rest for <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-rest-on-demand`, criteria 1 and 2) | - | PENDING: no manual check done yet. |

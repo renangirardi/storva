@@ -21,6 +21,9 @@ import {
   sessionOf,
   setDeviceClock,
 } from "@/testing/sessionFixtures";
+import { openField } from "@/testing/sessionFields";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import SessionEditorView from "./SessionEditorView";
 
 const SAVE_FAILED = "Couldn't save your last change. Try again.";
@@ -106,11 +109,18 @@ function setVisibility(state: DocumentVisibilityState) {
 }
 
 describe("SessionEditorView", () => {
+  it("colours the workout name title in the Workouts accent and still wraps it (ui-palette-refresh criterion 5)", () => {
+    const { session } = renderView();
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe(session.workoutName);
+    expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+    expect(title.style.overflowWrap).toBe("anywhere");
+  });
+
   it("passes typing, leaving a field and actions to the editor", async () => {
     const { user, editor, bench } = renderView();
-    const rest = screen.getByRole("textbox", {
-      name: "Rest (seconds) for Bench press",
-    });
+    const rest = openField("Rest (seconds) for Bench press");
 
     await user.type(rest, "5");
     expect(editor.typeText).toHaveBeenCalledWith({

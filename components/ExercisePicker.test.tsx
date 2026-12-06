@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { Exercise } from "@/lib/domain/exercise";
 import type { WorkoutFormItem } from "@/lib/domain/workoutFormItems";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import { fixtureId, loadExercise } from "@/testing/exerciseFixtures";
 import { formItem } from "@/testing/workoutFixtures";
 import ExercisePicker from "./ExercisePicker";
@@ -75,6 +77,25 @@ describe("ExercisePicker", () => {
     expect(option("Squat").getAttribute("aria-disabled")).toBe("true");
     expect(option("Squat").textContent).not.toContain("Added");
     expect(onAdd).not.toHaveBeenCalled();
+  });
+
+  it("bounds its panel and each exercise option with borderStrong (ui-palette-refresh criterion 3)", () => {
+    renderPicker();
+
+    expect(screen.getByRole("dialog").style.borderColor).toBe(
+      toRgb(colors.borderStrong),
+    );
+    expect(option("Bench press").style.borderColor).toBe(
+      toRgb(colors.borderStrong),
+    );
+  });
+
+  it("keeps an inactive option at the limit on border, not borderStrong (ui-palette-refresh edge case)", () => {
+    renderPicker(Array.from({ length: 30 }, () => formItem(fixtureId())));
+
+    expect(option("Squat").getAttribute("aria-disabled")).toBe("true");
+    expect(option("Squat").style.borderColor).toBe(toRgb(colors.border));
+    expect(option("Squat").style.color).toBe(toRgb(colors.textMuted));
   });
 
   it("filters ignoring accents", async () => {

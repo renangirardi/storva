@@ -17,6 +17,7 @@ import {
   validDurationFormValues,
   validLoadFormValues,
 } from "@/testing/exerciseFixtures";
+import { expectLeadingActionIcon } from "@/testing/actionIcon";
 import ExerciseForm, { type ExerciseSaveOutcome } from "./ExerciseForm";
 
 afterEach(() => {
@@ -724,5 +725,28 @@ describe("ExerciseForm", () => {
       expect(saveButton().tagName).toBe("BUTTON");
       expect(saveButton().type).toBe("submit");
     });
+  });
+});
+
+describe("ExerciseForm save icon (ui-icons-actions-lists criterion 2)", () => {
+  it("puts the save icon first in Save, keeping its text, name and type", () => {
+    renderForm();
+
+    expectLeadingActionIcon(saveButton(), "lucide-save");
+    expect(saveButton().textContent).toBe("Save");
+    expect(saveButton().type).toBe("submit");
+  });
+
+  it("keeps the save icon in currentColor while Save is disabled mid-save (edge case)", async () => {
+    const onSave = vi.fn(() => new Promise<ExerciseSaveOutcome>(() => {}));
+    const { user } = renderForm({
+      initialValues: validLoadFormValues(),
+      onSave,
+    });
+
+    await user.click(saveButton());
+
+    expect(saveButton().disabled).toBe(true);
+    expectLeadingActionIcon(saveButton(), "lucide-save");
   });
 });

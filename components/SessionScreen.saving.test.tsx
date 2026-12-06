@@ -37,6 +37,8 @@ import {
   setDeviceClock,
   withEntry,
 } from "@/testing/sessionFixtures";
+// `textbox` presses the row's pencil when the field is hidden (criterion 6).
+import { openField as textbox, shownField } from "@/testing/sessionFields";
 import SessionScreen from "./SessionScreen";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -97,10 +99,6 @@ const doneSet = (s: InProgressSession) =>
   withEntry(s, 0, {
     sets: s.exercises[0].sets.map((set, i) => ({ ...set, done: i === 0 })),
   });
-
-function textbox(name: string): HTMLInputElement {
-  return screen.getByRole<HTMLInputElement>("textbox", { name });
-}
 
 function button(name: string): HTMLButtonElement {
   return screen.getByRole<HTMLButtonElement>("button", { name });
@@ -245,11 +243,13 @@ describe("going to the background (criterion 5b)", () => {
       expect((await firstEntry(session.id)).restSec).toBe(value),
     );
     expect(textbox(REST).value).toBe(text);
-    expect(document.activeElement).toBe(textbox(REST));
+    expect(document.activeElement).toBe(shownField(REST));
   });
 
   it("keeps the stored text on screen until the field is left (point 5)", async () => {
     const { user, session } = await renderScreen();
+    // Brief criterion 6, amended 2026-12-06: open rest fields before the scenario.
+    const running = textbox("Rest (seconds) for Running");
     await type(user, REST, "120");
     goToBackground();
     await waitFor(async () =>
@@ -259,9 +259,7 @@ describe("going to the background (criterion 5b)", () => {
     await inOtherWindow().workoutSessions.put(
       withEntry(withEntry(session, 0, { restSec: 45 }), 1, { restSec: 33 }),
     );
-    await waitFor(() =>
-      expect(textbox("Rest (seconds) for Running").value).toBe("33"),
-    );
+    await waitFor(() => expect(running.value).toBe("33"));
     expect(textbox(REST).value).toBe("120");
     await leaveField(user);
 
@@ -965,7 +963,9 @@ describe("Finish with drafts (criteria 11, 11a and 11b)", () => {
         loadKg: 10,
       });
       if (loadText === "abc") {
-        await waitFor(() => expect(document.activeElement).toBe(textbox(LOAD)));
+        await waitFor(() =>
+          expect(document.activeElement).toBe(shownField(LOAD)),
+        );
       }
       expect(screen.queryByRole("dialog")).toBeNull();
       expect(await db.exercises.toArray()).toEqual([bench, running]);
@@ -1052,13 +1052,13 @@ describe("Finish with drafts (criteria 11, 11a and 11b)", () => {
     "shows nothing about the end while this window's %s completes after the live update (point 9)",
     async (how) => {
       const { db, user, session } = await renderScreen(doneSet);
+      const rest = textbox(REST);
       await user.click(
         button(how === "Finish" ? "Finish workout" : "Discard workout"),
       );
       await screen.findByRole("dialog");
-      if (how === "Discard") {
-        fireEvent.change(textbox(REST), { target: { value: "120" } });
-      }
+      if (how === "Discard")
+        fireEvent.change(rest, { target: { value: "120" } });
       // The transaction commits, but its result reaches the screen late.
       let letThrough = () => {};
       const gate = new Promise<void>((resolve) => {
@@ -1383,14 +1383,14 @@ describe("StrictMode's double mount", () => {
 describe("another field of the same session", () => {
   it("keeps a draft while another window changes other values", async () => {
     const { user, session } = await renderScreen();
+    // Brief criterion 6, amended 2026-12-06: open rest fields before the scenario.
+    const running = textbox("Rest (seconds) for Running");
     await type(user, REST, "120");
 
     await inOtherWindow().workoutSessions.put(
       withEntry(session, 1, { restSec: 33 }),
     );
-    await waitFor(() =>
-      expect(textbox("Rest (seconds) for Running").value).toBe("33"),
-    );
+    await waitFor(() => expect(running.value).toBe("33"));
     expect(textbox(REST).value).toBe("120");
     await leaveField(user);
 

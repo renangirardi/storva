@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import TextField, { type TextFieldProps } from "./TextField";
 
 function ControlledField(props: Partial<TextFieldProps>) {
@@ -19,6 +21,14 @@ function ControlledField(props: Partial<TextFieldProps>) {
 }
 
 describe("TextField", () => {
+  it("bounds the input with borderStrong (ui-palette-refresh criterion 3)", () => {
+    render(<ControlledField />);
+
+    expect(
+      screen.getByRole("textbox", { name: "Name" }).style.borderColor,
+    ).toBe(toRgb(colors.borderStrong));
+  });
+
   it("labels the input", () => {
     render(<ControlledField />);
 

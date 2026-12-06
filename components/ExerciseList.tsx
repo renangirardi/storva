@@ -6,8 +6,9 @@ import { useAppShell } from "@/hooks/useAppShell";
 import { useExerciseList } from "@/hooks/useExerciseList";
 import { filterExercisesByName } from "@/lib/domain/filterExercisesByName";
 import { formatExerciseSummary } from "@/lib/domain/formatExerciseSummary";
-import { hintTextStyle } from "@/styles/controls";
+import { hintTextStyle, iconNameLineStyle } from "@/styles/controls";
 import { colors, radius, sizing, spacing } from "@/styles/tokens";
+import Icon from "./Icon";
 import TextField from "./TextField";
 
 export function exerciseEditHref(id: string): string {
@@ -79,7 +80,8 @@ export default function ExerciseList() {
                   textDecoration: "none",
                 }}
               >
-                <span style={{ display: "block", fontWeight: 600 }}>
+                <span style={iconNameLineStyle}>
+                  <Icon name="exercises" color={colors.accentExercises} />
                   {exercise.name}
                 </span>
                 <span style={{ ...hintTextStyle, display: "block" }}>

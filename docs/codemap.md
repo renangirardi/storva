@@ -1,23 +1,23 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-05 by Loremaster.
+> of truth. Updated 2026-12-06 by Artificer.
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Adapts browser APIs (storage, service worker, log) thinly | `lib/domain/` |
+| `lib/platform/` | Wraps browser APIs: storage, service worker, log, `matchMedia` | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
 | `styles/` | Defines design tokens plus shared control styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
 | `components/` | Renders the UI | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
-| `testing/` | Shares test fixtures, fakes | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
+| `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (47 source files), `lib/domain/` (50) and
-`lib/db/` (35).
+Main files only, in the flat folders `components/` (55 source files), `lib/domain/` (54) and
+`lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
   `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
@@ -41,9 +41,28 @@ Main files only, in the flat folders `components/` (47 source files), `lib/domai
   `components/SessionSetRow.tsx`, `components/UnreadableSessionSections.tsx`,
   `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
   `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
+  `lib/domain/findCurrentExerciseIndex.ts` (current exercise, `session-current-exercise-focus`),
   `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`,
   `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`,
-  `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`)
+  `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`),
+  `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
+  `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
+- `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used
+  by `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
+  `components/SessionDurationField.tsx`, `hooks/useOnDemandFields.ts`,
+  `lib/domain/onDemandFields.ts`, `lib/platform/revealField.ts` (`revealAndFocus`, used by
+  `components/SessionEditorView.tsx`); `formatSetValue` from `lib/domain/formatHistoryEntry.ts`;
+  `iconButtonStyle` in `styles/controls.ts`
+- `session-edit-rest-on-demand` — `components/SessionRestValue.tsx` (`Rest <n>s` and its
+  pencil, used by `components/SessionExerciseSection.tsx`); `restFields` in
+  `lib/domain/onDemandFields.ts`; `formatSessionRest` in `lib/domain/formatRestSeconds.ts`
+- `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
+  `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
+  `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
+- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line,
+  used by `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`)
+- `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges,
+  used by `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
 - `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
   `components/HistoryEntryScreen.tsx`, `components/HistorySessionDetail.tsx`,
   `components/HistoryExerciseSection.tsx`, `components/HistoryDeletedNotice.tsx`,
@@ -56,7 +75,9 @@ Main files only, in the flat folders `components/` (47 source files), `lib/domai
   `workout_sessions` records through `finishedSessionSchema` in `lib/domain/workoutSession.ts`;
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
-  `components/FieldError.tsx`, `components/ScreenNav.tsx`, `components/MinutesSecondsField.tsx`,
+  `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
+  `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
+  `components/MinutesSecondsField.tsx`,
   `lib/domain/normalizeName.ts`, `lib/domain/isNameTaken.ts`,
   `lib/domain/resolveWorkoutItems.ts`, `lib/db/storvaDatabase.ts`
 
@@ -79,3 +100,4 @@ Main files only, in the flat folders `components/` (47 source files), `lib/domai
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API
 - `app/sw.ts` — Cache API and same-origin fetches
+- `components/Icon.tsx` — `lucide-react` icons, named imports only (the package's only importer)

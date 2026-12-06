@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import { cleanup } from "@testing-library/react";
-import { afterEach, expect } from "vitest";
+import { afterEach, beforeEach, expect } from "vitest";
 import type { AxeMatchers } from "vitest-axe";
 import * as axeMatchers from "vitest-axe/matchers";
 
@@ -20,4 +20,19 @@ expect.extend(axeMatchers);
 
 afterEach(() => {
   cleanup();
+});
+
+// jsdom has no `scrollIntoView`. Moving on to the next exercise calls it
+// (docs/features/session-scroll-to-next-exercise.md, Scope item 7), so before
+// every test a fresh no-op is installed, replacing whatever an earlier test
+// assigned or deleted; the test may then replace it or spy on it.
+beforeEach(() => {
+  if (typeof Element === "undefined") {
+    return;
+  }
+  Object.defineProperty(Element.prototype, "scrollIntoView", {
+    configurable: true,
+    writable: true,
+    value: () => {},
+  });
 });

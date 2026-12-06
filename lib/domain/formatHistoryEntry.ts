@@ -84,7 +84,8 @@ export function formatHistoryExerciseSummary(entry: SessionExercise): string {
   return `${plural(countDoneSets(entry.sets), "set")} done · planned ${entry.plannedSets} · ${formatRestSeconds(entry.restSec)}`;
 }
 
-function formatSetValue(set: SessionSet): string {
+/** `10 kg x 10 reps`, or a duration as `30:00` (also the session's set rows). */
+export function formatSetValue(set: SessionSet): string {
   return set.kind === "load"
     ? `${formatLoadKg(set.loadKg)} x ${formatReps(set.reps)}`
     : formatSeconds(set.durationSec);

@@ -31,6 +31,14 @@ import {
   withEntry,
   withoutIds,
 } from "@/testing/sessionFixtures";
+// `textbox` presses the row's pencil when the field is hidden (criterion 6).
+import {
+  findOpenField,
+  openField as textbox,
+  shownField,
+} from "@/testing/sessionFields";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import SessionScreen from "./SessionScreen";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -71,10 +79,6 @@ async function renderScreen(
   const view = render(withAppShell(<SessionScreen />, { db }));
   await screen.findByRole("button", { name: "Finish workout" });
   return { db, user, ...seeded, ...view, session };
-}
-
-function textbox(name: string): HTMLInputElement {
-  return screen.getByRole<HTMLInputElement>("textbox", { name });
 }
 
 function button(name: string): HTMLButtonElement {
@@ -147,6 +151,36 @@ function doneSets(count: number): (s: InProgressSession) => InProgressSession {
 }
 
 describe("SessionScreen", () => {
+  describe("title colour (ui-palette-refresh criterion 5)", () => {
+    it("colours the workout name title in the Workouts accent", async () => {
+      await renderScreen();
+
+      const title = screen.getByRole("heading", { level: 1 });
+      expect(title.textContent).toBe("Push day");
+      expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+    });
+
+    it("colours the Workout saved. title in the Workouts accent", async () => {
+      const { user } = await renderScreen(doneSets(1));
+      await user.click(button("Finish workout"));
+      await user.click(await screen.findByRole("button", { name: "Finish" }));
+      await screen.findByText("Workout saved.");
+
+      expect(screen.getByRole("heading", { level: 1 }).style.color).toBe(
+        toRgb(colors.accentWorkouts),
+      );
+    });
+
+    it("colours the Workout title with no session in progress in the Workouts accent", async () => {
+      render(withAppShell(<SessionScreen />, { db: databases.open() }));
+      await screen.findByText("No workout in progress.");
+
+      const title = screen.getByRole("heading", { level: 1 });
+      expect(title.textContent).toBe("Workout");
+      expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+    });
+  });
+
   describe("layout and names (scope item 4)", () => {
     it("shows each exercise with its progress, rest and sets, in order", async () => {
       await renderScreen();
@@ -299,11 +333,7 @@ describe("SessionScreen", () => {
       render(withAppShell(<SessionScreen />, { db }));
 
       expect(
-        (
-          await screen.findByRole<HTMLInputElement>("textbox", {
-            name: "Rest (seconds) for Bench press",
-          })
-        ).value,
+        (await findOpenField("Rest (seconds) for Bench press")).value,
       ).toBe("120");
     });
   });
@@ -446,13 +476,9 @@ describe("SessionScreen", () => {
       unmount();
       render(withAppShell(<SessionScreen />, { db }));
 
-      expect(
-        (
-          await screen.findByRole<HTMLInputElement>("textbox", {
-            name: "Reps for set 1 of Bench press",
-          })
-        ).value,
-      ).toBe("10");
+      expect((await findOpenField("Reps for set 1 of Bench press")).value).toBe(
+        "10",
+      );
     });
 
     it("keeps invalid text and its message when the field loses focus", async () => {
@@ -684,7 +710,7 @@ describe("SessionScreen", () => {
       expect(message.getAttribute("role")).toBe("alert");
       await waitFor(() =>
         expect(document.activeElement).toBe(
-          textbox("Reps for set 2 of Bench press"),
+          shownField("Reps for set 2 of Bench press"),
         ),
       );
       expect(screen.queryByRole("dialog")).toBeNull();
@@ -704,7 +730,7 @@ describe("SessionScreen", () => {
 
       await waitFor(() =>
         expect(document.activeElement).toBe(
-          textbox("Load (kg) for set 3 of Bench press"),
+          shownField("Load (kg) for set 3 of Bench press"),
         ),
       );
     });
@@ -717,7 +743,7 @@ describe("SessionScreen", () => {
 
       await waitFor(() =>
         expect(document.activeElement).toBe(
-          textbox("Minutes for set 1 of Running"),
+          shownField("Minutes for set 1 of Running"),
         ),
       );
     });

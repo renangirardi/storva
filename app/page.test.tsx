@@ -6,9 +6,143 @@ import {
   persistenceStateFor,
   withAppShell,
 } from "@/testing/appShellContext";
+import { colors, sizing, spacing } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import HomePage from "./page";
 
 describe("HomePage", () => {
+  describe("area accents on the Main nav (ui-palette-refresh criterion 4)", () => {
+    it("keeps the four links in order with their hrefs, each named by its label alone", () => {
+      render(<HomePage />);
+
+      const links = within(
+        screen.getByRole("navigation", { name: "Main" }),
+      ).getAllByRole("link");
+
+      expect(
+        links.map((link) => [link.textContent, link.getAttribute("href")]),
+      ).toEqual([
+        ["Workouts", "/workouts"],
+        ["Exercises", "/exercises"],
+        ["History", "/history"],
+        ["Settings", "/settings"],
+      ]);
+      for (const label of ["Workouts", "Exercises", "History", "Settings"]) {
+        expect(screen.getByRole("link", { name: label })).toBeTruthy();
+      }
+    });
+
+    it.each([
+      ["Workouts", colors.accentWorkouts],
+      ["Exercises", colors.accentExercises],
+      ["History", colors.accentHistory],
+      ["Settings", colors.accentSettings],
+    ])(
+      "draws %s as a surface row with its area accent on the left edge",
+      (label, accent) => {
+        render(<HomePage />);
+
+        const { style } = screen.getByRole("link", { name: label });
+
+        expect(style.backgroundColor).toBe(toRgb(colors.surface));
+        expect(style.borderLeftWidth).toBe(`${sizing.accentBar}px`);
+        expect(style.borderLeftStyle).toBe("solid");
+        expect(style.borderLeftColor).toBe(toRgb(accent));
+        expect(style.color).toBe(toRgb(colors.text));
+        expect(parseFloat(style.minHeight)).toBeGreaterThanOrEqual(
+          sizing.touchTarget,
+        );
+      },
+    );
+
+    it("gives each link a different accent", () => {
+      render(<HomePage />);
+
+      const edges = within(screen.getByRole("navigation", { name: "Main" }))
+        .getAllByRole("link")
+        .map((link) => link.style.borderLeftColor);
+
+      expect(new Set(edges).size).toBe(4);
+    });
+  });
+
+  describe("area icons on the Main nav (ui-icons-navigation criterion 3)", () => {
+    it.each([
+      ["Workouts", "lucide-clipboard-list", colors.accentWorkouts],
+      ["Exercises", "lucide-dumbbell", colors.accentExercises],
+      ["History", "lucide-history", colors.accentHistory],
+      ["Settings", "lucide-settings", colors.accentSettings],
+    ])(
+      "shows one %s icon (%s) in its area accent before the label",
+      (label, lucideClass, accent) => {
+        render(<HomePage />);
+
+        const link = screen.getByRole("link", { name: label });
+        const svgs = link.querySelectorAll("svg");
+
+        expect(svgs).toHaveLength(1);
+        const [svg] = svgs;
+        expect(link.firstChild).toBe(svg);
+        expect(svg.classList.contains(lucideClass)).toBe(true);
+        expect(svg.getAttribute("stroke")).toBe(accent);
+        expect(svg.getAttribute("aria-hidden")).toBe("true");
+      },
+    );
+
+    it("keeps each link's text and accessible name to its label alone, and the label in colors.text", () => {
+      render(<HomePage />);
+
+      const links = within(
+        screen.getByRole("navigation", { name: "Main" }),
+      ).getAllByRole("link");
+
+      expect(links.map((link) => link.textContent)).toEqual([
+        "Workouts",
+        "Exercises",
+        "History",
+        "Settings",
+      ]);
+      for (const link of links) {
+        expect(screen.getByRole("link", { name: link.textContent! })).toBe(
+          link,
+        );
+        expect(link.style.color).toBe(toRgb(colors.text));
+      }
+    });
+
+    it("spaces the icon from its label by spacing.sm and keeps the row centred (edge case: large font)", () => {
+      render(<HomePage />);
+
+      for (const link of within(
+        screen.getByRole("navigation", { name: "Main" }),
+      ).getAllByRole("link")) {
+        expect(link.style.gap).toBe(`${spacing.sm}px`);
+        expect(link.style.alignItems).toBe("center");
+        expect(link.querySelector("svg")!.style.flexShrink).toBe("0");
+      }
+    });
+
+    it("gives every row a different icon (edge case)", () => {
+      render(<HomePage />);
+
+      const classes = within(screen.getByRole("navigation", { name: "Main" }))
+        .getAllByRole("link")
+        .map((link) => link.querySelector("svg")!.getAttribute("class"));
+
+      expect(new Set(classes).size).toBe(4);
+    });
+  });
+
+  it("leaves the storva title in neutral text, not an area accent (ui-palette-refresh criterion 5)", () => {
+    render(<HomePage />);
+
+    const title = screen.getByRole("heading", { level: 1 });
+
+    expect(title.textContent).toBe("storva");
+    // No colour of its own: it inherits the body colour, colors.text.
+    expect(title.style.color).toBe("");
+  });
+
   it("renders the app name as the single top-level heading", () => {
     render(<HomePage />);
 

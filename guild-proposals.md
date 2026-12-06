@@ -47,6 +47,9 @@ Resolved entries: `guild-proposals-archive.md`.
   `test:` commit with no Brief citation, when Warden confirms that no assertion
   changed.
 - **Evidence**: storva `lib/domain/isSessionExpired.test.ts:9-16`; Warden finding 7.
+  Second case (`/quest-forge ui-palette-refresh`, Warden F3): moving a local test
+  helper into a shared `testing/` module, with no assertion changed, is the same
+  kind of edit, and the rule should cover it too.
 - **Generalization test**: Yes. Any Quest with a test suite.
 
 ## Proposal: An empty runtime log is not proof of no errors
@@ -140,3 +143,52 @@ Resolved entries: `guild-proposals-archive.md`.
 - **Evidence**: storva `docs/features/unreadable-exercise-at-finish.md`;
   `docs/conformance.md`, row 34.
 - **Generalization test**: Yes. Any Quest whose upgrade interrupts a forge.
+
+## Proposal: Unit-test every design-token contrast pair
+- **Guild**: UX/Frontend, annex `default-tokens.md`; Testing/QA
+- **Logged by**: Sentinel, `/quest-forge ui-palette-refresh` (storva)
+- **Gap**: axe under jsdom cannot compute colour contrast, so the contrast a Quest's
+  tokens commit to is checked only by hand or by Lighthouse on a Preview.
+- **Proposed rule**: Every token contrast pair a Quest commits to is a named row in a
+  unit test on the token module, using one shared WCAG helper. Accent-like pairs are
+  derived from the token keys, so a new token is checked automatically.
+- **Evidence**: storva `styles/tokens.test.ts`, `testing/colors.ts`.
+- **Generalization test**: Yes. Any UI Quest with custom design tokens.
+
+## Proposal: Run every blocking CI command before a build or test Checkpoint
+- **Guild**: Testing/QA, annex `regression.md` ("Suite" block); Ops/Infra, "What
+  blocks a deploy"
+- **Logged by**: Warden, `/quest-forge ui-palette-refresh` (storva)
+- **Gap**: Artificer's and Sentinel's "Suite" blocks cover only tests, so a doc line
+  over the markdown limit (`guildhall check .`) reached Warden and would have turned
+  CI red.
+- **Proposed rule**: Before their Checkpoints, Artificer and Sentinel run every
+  blocking CI command, including `guildhall check .`, and report it in the Suite block.
+- **Evidence**: storva `docs/conformance.md` line 38 (101 chars); Warden F1.
+- **Generalization test**: Yes. Any Quest whose CI has non-test blocking checks.
+
+## Proposal: Add an icon library through one decorative wrapper
+- **Guild**: UX/Frontend, "Accessibility baseline (WCAG AA)"; Security, "Dependencies"
+- **Logged by**: Herald, `/quest-forge ui-icons-navigation` (storva)
+- **Gap**: No Guild says how an icon library enters an app. Without a rule, icons get
+  imported ad hoc, can leak accessible names into tested labels, and a barrel or dynamic
+  import can bloat the bundle a PWA precaches.
+- **Proposed rule**: An icon library is imported in exactly one wrapper component. The
+  wrapper takes a closed union of role names, renders `aria-hidden` by default, and uses
+  named imports only. A test enforces the import boundary, and the PR records the bundle
+  delta against a stated budget.
+- **Evidence**: storva `docs/features/ui-icons-navigation.md`, Scope 2, criteria 1, 2, 5.
+- **Generalization test**: Yes. Any web UI Quest that adopts an icon library.
+
+## Proposal: Budget a client library's size per route, not per bundle
+- **Guild**: Architecture, performance budgets; Ops/Infra
+- **Logged by**: Artificer, `/quest-forge ui-icons-navigation` (storva)
+- **Gap**: A library whose base component is marked `"use client"` ships that base
+  as client JS even when only server components use it, and Turbopack copies it into
+  every route chunk that needs it instead of sharing one chunk. A total-bundle budget
+  sized for one copy is then broken by the sum of small per-route copies.
+- **Proposed rule**: State a size budget for a new client-side library per route
+  chunk (or count one copy per route that uses it), and measure it after `next build`.
+- **Evidence**: storva `lucide-react` 1.88: about 1 kB gzip in each of 11 route
+  chunks, +11.3 kB total against a 5 kB total budget.
+- **Generalization test**: Yes. Any Next.js Quest that adds a client-marked library.

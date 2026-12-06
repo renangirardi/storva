@@ -41,6 +41,7 @@ import {
 import { spacing, typography } from "@/styles/tokens";
 import ExercisePicker from "./ExercisePicker";
 import FieldError from "./FieldError";
+import Icon from "./Icon";
 import TextField from "./TextField";
 import WorkoutItemRow, { type WorkoutItemRowIds } from "./WorkoutItemRow";
 
@@ -321,6 +322,7 @@ export default function WorkoutForm({
               ...(canAdd ? {} : unavailableButtonStyle),
             }}
           >
+            <Icon name="add" />
             Add exercise
           </button>
           {!canAdd && (
@@ -348,6 +350,7 @@ export default function WorkoutForm({
         )}
 
         <button type="submit" disabled={saving} style={primaryButtonStyle}>
+          <Icon name="save" />
           Save
         </button>
       </form>

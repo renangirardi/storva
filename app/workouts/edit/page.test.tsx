@@ -6,6 +6,9 @@ import { loadExercise, testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation, setSearchParams } from "@/testing/nextNavigation";
 import { storedWorkout } from "@/testing/workoutFixtures";
 import EditWorkoutPage, { metadata } from "./page";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
+import { expectScreenNavIcons } from "@/testing/screenNav";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -17,6 +20,14 @@ afterEach(async () => {
 });
 
 describe("EditWorkoutPage", () => {
+  it("colours its Edit workout title in the Workouts accent (ui-palette-refresh criterion 5)", () => {
+    render(withAppShell(<EditWorkoutPage />, { db: databases.open() }));
+
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title.textContent).toBe("Edit workout");
+    expect(title.style.color).toBe(toRgb(colors.accentWorkouts));
+  });
+
   it("is titled Edit workout", () => {
     render(withAppShell(<EditWorkoutPage />, { db: databases.open() }));
 
@@ -62,5 +73,14 @@ describe("EditWorkoutPage", () => {
     await screen.findByRole("textbox", { name: "Name" });
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("puts a decorative icon before Home and Back to workouts in the screen nav (ui-icons-navigation criterion 4)", () => {
+    render(withAppShell(<EditWorkoutPage />, { db: databases.open() }));
+
+    expectScreenNavIcons([
+      ["Home", "/"],
+      ["Back to workouts", "/workouts"],
+    ]);
   });
 });

@@ -33,7 +33,7 @@ export default function UpdateBanner({ onReload, onLater }: UpdateBannerProps) {
         // `colors.border` is under 3:1 against both `surface` and
         // `background` (tokens.ts), and this banner floats over page content,
         // so its edge needs a pair that clears the WCAG 1.4.11 floor.
-        border: `1px solid ${colors.textMuted}`,
+        border: `1px solid ${colors.borderStrong}`,
         borderRadius: radius.surface,
       }}
     >
@@ -56,7 +56,7 @@ export default function UpdateBanner({ onReload, onLater }: UpdateBannerProps) {
           onClick={onLater}
           style={{
             ...buttonBase,
-            border: `1px solid ${colors.textMuted}`,
+            border: `1px solid ${colors.borderStrong}`,
             backgroundColor: "transparent",
             color: colors.text,
           }}

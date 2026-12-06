@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { SessionExercise } from "@/lib/domain/workoutSession";
 import { loadSet } from "@/testing/sessionFixtures";
+import { openField } from "@/testing/sessionFields";
 import SessionExerciseSection from "./SessionExerciseSection";
 
 function entry(change: Partial<SessionExercise> = {}): SessionExercise {
@@ -19,7 +20,7 @@ function entry(change: Partial<SessionExercise> = {}): SessionExercise {
   };
 }
 
-function renderSection(value: SessionExercise) {
+function renderSection(value: SessionExercise, current = false) {
   const handlers = {
     onFieldInput: vi.fn(),
     onFieldBlur: vi.fn(),
@@ -32,6 +33,7 @@ function renderSection(value: SessionExercise) {
       fieldId={(key) => `f-${key}`}
       drafts={{}}
       errors={{}}
+      current={current}
       {...handlers}
     />,
   );
@@ -124,10 +126,7 @@ describe("SessionExerciseSection", () => {
     const value = entry();
     const { user, onFieldInput } = renderSection(value);
 
-    await user.type(
-      screen.getByRole("textbox", { name: "Rest (seconds) for Bench press" }),
-      "5",
-    );
+    await user.type(openField("Rest (seconds) for Bench press"), "5");
 
     expect(onFieldInput).toHaveBeenCalledWith({
       kind: "rest",

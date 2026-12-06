@@ -11,17 +11,19 @@ import {
   SESSION_MESSAGES,
   type InProgressSession,
 } from "@/lib/domain/workoutSession";
+import { revealAndFocus } from "@/lib/platform/revealField";
 import {
   alertBoxStyle,
-  pageTitleStyle,
+  areaTitleStyle,
   primaryButtonStyle,
   wrapTextStyle,
 } from "@/styles/controls";
-import { spacing } from "@/styles/tokens";
+import { colors, spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
 import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
+import Icon from "./Icon";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
-import SessionExerciseSection from "./SessionExerciseSection";
+import SessionExerciseList from "./SessionExerciseList";
 
 export interface SessionEditorViewProps {
   editor: SessionEditor;
@@ -73,7 +75,7 @@ export default function SessionEditorView({
     const id = key.startsWith("duration-")
       ? minutesSecondsInputId(fieldId(key), error?.parts?.[0] ?? "minutes")
       : fieldId(key);
-    document.getElementById(id)?.focus();
+    revealAndFocus(id);
   }
 
   async function handleFinishClick() {
@@ -102,7 +104,9 @@ export default function SessionEditorView({
 
   return (
     <>
-      <h1 style={{ ...pageTitleStyle, ...wrapTextStyle }}>
+      <h1
+        style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
+      >
         {session.workoutName}
       </h1>
       {saveFailed === "screen" && (
@@ -110,18 +114,14 @@ export default function SessionEditorView({
           {SESSION_MESSAGES.saveFailed}
         </p>
       )}
-      {session.exercises.map((entry) => (
-        <SessionExerciseSection
-          key={entry.exerciseId}
-          entry={entry}
-          fieldId={fieldId}
-          drafts={drafts}
-          errors={errors}
-          onFieldInput={editor.typeText}
-          onFieldBlur={editor.leaveField}
-          onEdit={editor.act}
-        />
-      ))}
+      <SessionExerciseList
+        exercises={session.exercises}
+        editor={editor}
+        fieldId={fieldId}
+        drafts={drafts}
+        errors={errors}
+        finishButtonRef={finishButtonRef}
+      />
       <div style={{ marginTop: spacing.lg }}>
         <button
           ref={finishButtonRef}
@@ -129,6 +129,7 @@ export default function SessionEditorView({
           onClick={() => void handleFinishClick()}
           style={primaryButtonStyle}
         >
+          <Icon name="finish" />
           Finish workout
         </button>
         {saveFailed === "finish" && (
@@ -153,6 +154,7 @@ export default function SessionEditorView({
         open={confirmingFinish}
         message={finishConfirmationMessage(session)}
         confirmLabel="Finish"
+        confirmIcon="finish"
         confirmTone="primary"
         onConfirm={() => void handleFinishConfirm()}
         onCancel={() => setConfirmingFinish(false)}

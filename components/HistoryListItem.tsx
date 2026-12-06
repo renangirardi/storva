@@ -6,8 +6,9 @@ import {
 } from "@/lib/domain/formatHistoryEntry";
 import { formatSessionDateTime } from "@/lib/domain/formatSessionDate";
 import type { HistoryEntry } from "@/lib/domain/historyEntry";
-import { navLinkStyle, wrapTextStyle } from "@/styles/controls";
+import { iconNavLinkStyle, wrapTextStyle } from "@/styles/controls";
 import { colors, spacing } from "@/styles/tokens";
+import Icon from "./Icon";
 import UnreadableHistoryItem from "./UnreadableHistoryItem";
 
 export interface HistoryListItemProps {
@@ -33,8 +34,9 @@ export default function HistoryListItem({ entry }: HistoryListItemProps) {
         <Link
           href={historyEntryPath(entry.key)}
           aria-label={historyEntryLinkName(session)}
-          style={navLinkStyle}
+          style={iconNavLinkStyle}
         >
+          <Icon name="history" color={colors.accentHistory} />
           {session.workoutName}
         </Link>
       </p>

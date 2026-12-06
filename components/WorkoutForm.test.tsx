@@ -20,6 +20,9 @@ import {
   loadExercise,
 } from "@/testing/exerciseFixtures";
 import { formItem, storedWorkout } from "@/testing/workoutFixtures";
+import { expectLeadingActionIcon, expectNoIcon } from "@/testing/actionIcon";
+import { colors } from "@/styles/tokens";
+import { toRgb } from "@/testing/colors";
 import WorkoutForm, { type WorkoutSaveOutcome } from "./WorkoutForm";
 
 afterEach(() => {
@@ -1162,5 +1165,61 @@ describe("WorkoutForm focus, limits and edge cases", () => {
     fireEvent.submit(form);
 
     expect(onSave).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("WorkoutForm action icons (ui-icons-actions-lists criterion 2)", () => {
+  it("puts the add icon first in Add exercise, keeping its text and name", () => {
+    renderForm();
+
+    expectLeadingActionIcon(button("Add exercise"), "lucide-plus");
+    expect(button("Add exercise").textContent).toBe("Add exercise");
+  });
+
+  it("puts the save icon first in Save, keeping its text, name and type", () => {
+    renderForm();
+
+    expectLeadingActionIcon(button("Save"), "lucide-save");
+    expect(button("Save").textContent).toBe("Save");
+    expect(button("Save").type).toBe("submit");
+  });
+
+  it("keeps Add exercise's icon in currentColor, so it takes the muted colour, when the workout is full (edge case)", () => {
+    const exercises = Array.from({ length: 30 }, (_, i) =>
+      loadExercise(`E${i}`),
+    );
+    renderForm({ exercises, initialValues: withItems(...exercises) });
+
+    const add = button("Add exercise");
+    expect(add.getAttribute("aria-disabled")).toBe("true");
+    expectLeadingActionIcon(add, "lucide-plus");
+    expect(add.style.color).toBe(toRgb(colors.textMuted));
+  });
+
+  it("keeps the save icon in currentColor while Save is disabled mid-save (edge case)", async () => {
+    const { user } = renderForm({
+      initialValues: withItems(BENCH),
+      onSave: vi.fn(() => new Promise<WorkoutSaveOutcome>(() => {})),
+    });
+    await user.type(screen.getByRole("textbox", { name: "Name" }), "Push day");
+
+    await user.click(button("Save"));
+
+    expect(button("Save").disabled).toBe(true);
+    expectLeadingActionIcon(button("Save"), "lucide-save");
+  });
+
+  it("gives the out-of-scope row buttons no icon (Move up, Move down, Remove, Sets − and +)", () => {
+    renderForm({ initialValues: withItems(BENCH, SQUAT) });
+
+    for (const name of [
+      "Move up, Squat",
+      "Move down, Bench press",
+      "Remove Bench press",
+      "Fewer sets for Bench press",
+      "More sets for Bench press",
+    ]) {
+      expectNoIcon(button(name));
+    }
   });
 });

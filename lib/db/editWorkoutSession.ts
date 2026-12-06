@@ -2,12 +2,21 @@ import {
   applySessionEdit,
   type SessionEdit,
 } from "@/lib/domain/applySessionEdit";
-import { inProgressSessionSchema } from "@/lib/domain/workoutSession";
+import {
+  inProgressSessionSchema,
+  type SessionExercise,
+} from "@/lib/domain/workoutSession";
 import { isInProgressSession } from "./hasInProgressSession";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type EditWorkoutSessionResult =
   { status: "saved" } | { status: "unchanged" } | { status: "not-in-progress" };
+
+/** As `EditWorkoutSessionResult`, with the exercises as written when saved. */
+export type StoredSessionEditResult =
+  | { status: "saved"; exercises: SessionExercise[] }
+  | { status: "unchanged" }
+  | { status: "not-in-progress" };
 
 export interface EditWorkoutSessionOptions {
   generateId?: () => string;
@@ -25,8 +34,23 @@ export async function editWorkoutSession(
   db: StorvaDatabase,
   sessionId: string,
   edit: SessionEdit,
-  { generateId = () => crypto.randomUUID() }: EditWorkoutSessionOptions = {},
+  options: EditWorkoutSessionOptions = {},
 ): Promise<EditWorkoutSessionResult> {
+  const result = await storeSessionEdit(db, sessionId, edit, options);
+  return result.status === "saved" ? { status: "saved" } : result;
+}
+
+/**
+ * `editWorkoutSession`, also returning the exercises it wrote, so a screen
+ * action can tell what its own write stored
+ * (docs/features/session-scroll-to-next-exercise.md, open question 7).
+ */
+export async function storeSessionEdit(
+  db: StorvaDatabase,
+  sessionId: string,
+  edit: SessionEdit,
+  { generateId = () => crypto.randomUUID() }: EditWorkoutSessionOptions = {},
+): Promise<StoredSessionEditResult> {
   return db.transaction("rw", db.workoutSessions, async () => {
     const record = await db.workoutSessions.get(sessionId);
     if (!record || !isInProgressSession(record)) {
@@ -39,6 +63,6 @@ export async function editWorkoutSession(
     }
     const valid = inProgressSessionSchema.parse(next);
     await db.workoutSessions.update(sessionId, { exercises: valid.exercises });
-    return { status: "saved" } as const;
+    return { status: "saved", exercises: valid.exercises } as const;
   });
 }

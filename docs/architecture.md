@@ -78,12 +78,11 @@ offline check (annex `offline-pwa.md`) runs again after any such upgrade.
 
 ## 3. Folder structure
 
-The Architecture Guild default (`/app`, `/components`, `/lib`, `/hooks`, `/testing`,
-co-located tests) plus the UX/Frontend Guild's `/styles/tokens.ts`. Modules, responsibilities,
-dependencies, entry points and each feature's main files are in `docs/codemap.md`. Outside the
-modules: `/public` holds icons (incl. maskable) and static assets; `/docs` holds the Brief,
-backlog, this file, the codemap, conformance, Feature Briefs (`features/`), `accessibility.md`
-and ADRs (`adr/`).
+The Architecture Guild default (`/app`, `/components`, `/lib`, `/hooks`, `/testing`, co-located
+tests) plus the UX/Frontend Guild's `/styles/tokens.ts`. Modules, responsibilities, dependencies,
+entry points and each feature's main files are in `docs/codemap.md`. Outside the modules: `/public`
+holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
+codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
 **Not built yet:** export/import on `settings/`; the rest timer on `session/`; recent
 sessions and the backup reminder on Home; `/lib/backup` (export envelope, import parsing and
@@ -93,10 +92,9 @@ validation, export-format migrations); wake lock and beep adapters in `/lib/plat
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (Code Style: one component per file, PascalCase). They stay thin: they
   call `/lib` and hold no business rules (Guild, "Folder structure").
-- **`/lib/db` and `/lib/platform` are data-access/adapter code inside `/lib`**, as the Guild
-  allows. Both are tested at the true external boundary (`fake-indexeddb`; stubbed
-  `navigator.wakeLock`, `AudioContext`, `navigator.storage`) and count toward the `/lib`
-  coverage threshold (section 7).
+- **`/lib/db` and `/lib/platform` are data-access/adapter code inside `/lib`**, as the Guild allows.
+  Both are tested at the true external boundary (`fake-indexeddb`; stubbed `navigator.wakeLock`,
+  `AudioContext`, `navigator.storage`) and count toward the `/lib` coverage threshold (section 7).
 - **`/lib` is larger than usual.** Almost all behaviour (default write-back, set editing,
   validation, import/export, migrations, timer arithmetic) is pure logic; `/app` and
   `/components` should only wire and render. Every `/lib` function that depends on time takes `now`
@@ -126,9 +124,8 @@ and atomic-import needs. `hooks/useLiveQuery.ts` wraps Dexie's `liveQuery`;
 The annex's on-device equivalents apply; the reasons for engine, names and timestamps: ADR 0001.
 
 - **Migrations:** Dexie's version history in `/lib/db` is the committed history: append-only,
-  forward-only, a shipped `version(n)` block never edited, and each upgrade tested from
-  version *n* to *n+1*. They run on the device; the CI analogue is the upgrade tests in the
-  normal unit-test job.
+  forward-only, a shipped `version(n)` block never edited, each upgrade tested from *n* to *n+1*.
+  They run on the device; the CI analogue is the upgrade tests in the normal unit-test job.
 - **Rollback safety:** older code meeting a newer DB (for example after a Vercel rollback)
   detects it itself before and after opening (ADR 0004), shows a blocking "your data was
   written by a newer version of storva, reconnect to update" message, and never crashes,
@@ -219,15 +216,18 @@ optional `endsAt` on the in-progress session would allow it), and whether the ti
 when a set is marked done. Both are product decisions.
 
 ## 6. Security
-- **Input validation:** Zod schemas from `/lib/domain` validate every form submission and
-  every imported file before anything is saved (criterion 10, Security Guild). Invalid input
-  produces a visible message, never a silent save.
-- **No app secrets** (gitleaks still runs). **Imported strings render only as React text**:
-  no `dangerouslySetInnerHTML`.
+- **Input validation:** Zod (`/lib/domain`) validates every form submission and imported file before
+  saving (criterion 10, Security Guild); invalid input shows a message, never a silent save.
+- **No app secrets** (gitleaks still runs). **Imported strings render only as React text**: no
+  `dangerouslySetInnerHTML`.
 - **The `connect-src 'self'` CSP** (2.1) mechanically enforces criterion 8.
-- **New dependencies** (justified in 2, 4.1 and 7): `dexie`, `@serwist/next` + `serwist`, `zod`,
-  `fake-indexeddb` (dev). The Testing and Code Style Guilds justify their own defaults.
-  Dependabot is enabled (Security Guild).
+- **New dependencies:** `dexie`, `@serwist/next` + `serwist`, `zod`, `fake-indexeddb` (dev)
+  (justified in 2, 4.1 and 7) and `lucide-react` (justified below). The Testing and Code Style
+  Guilds justify their own defaults. Dependabot is enabled (Security Guild). `lucide-react` provides
+  tree-shakable SVG icons as React components that render as inline SVG in the HTML. Client JS
+  carries lucide's small base and, on routes whose client components render `Icon`, the path data of
+  its 13 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon font, no
+  image asset, no network request and no hand-drawn SVG paths to maintain.
 
 ## 7. Testing, CI and deploy
 

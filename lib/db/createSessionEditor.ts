@@ -23,13 +23,12 @@ import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
 import {
   SESSION_MESSAGES,
   type InProgressSession,
+  type SessionExercise,
 } from "@/lib/domain/workoutSession";
 import { logEvent } from "@/lib/platform/logEvent";
+import { createDraftAttempts } from "./createDraftAttempts";
 import { discardWorkoutSession } from "./discardWorkoutSession";
-import {
-  editWorkoutSession,
-  type EditWorkoutSessionResult,
-} from "./editWorkoutSession";
+import { storeSessionEdit } from "./editWorkoutSession";
 import { finishWorkoutSession } from "./finishWorkoutSession";
 import { readInProgressSession } from "./readInProgressSession";
 import type { StorvaDatabase } from "./storvaDatabase";
@@ -63,6 +62,10 @@ export type ConfirmFinishResult =
   | { status: "finished"; outcomes: EntryFinishOutcome[] }
   | { status: "not-finished" };
 
+export type StoredExercisesListener = (
+  exercises: readonly SessionExercise[],
+) => void;
+
 export interface SessionEditor {
   readonly sessionId: string;
   subscribe: (listener: () => void) => () => void;
@@ -71,7 +74,12 @@ export interface SessionEditor {
   sync: (session: InProgressSession) => void;
   typeText: (input: SessionFieldInput) => void;
   leaveField: (key: string) => void;
-  act: (edit: SessionEdit) => void;
+  /**
+   * Saves pending drafts, then writes the edit. Only when that write stores
+   * it, `onStored` gets the exercises as written; the screen still learns of
+   * them through `sync` (ADR 0005).
+   */
+  act: (edit: SessionEdit, onStored?: StoredExercisesListener) => void;
   saveDrafts: () => void;
   /** The screen is going; call before the next one checks expiry. */
   leaveScreen: () => void;
@@ -102,12 +110,8 @@ export function createSessionEditor(
 ): SessionEditor {
   const sessionId = initial.id;
   const listeners = new Set<() => void>();
-  // Saving one typed value twice (a blur, then the tap that caused it) would
-  // be a second write, so later save points join the first attempt.
-  const attempts = new Map<
-    SessionFieldInput,
-    Promise<EditWorkoutSessionResult>
-  >();
+  // A blur and the tap that caused it join one write of the same text.
+  const attempts = createDraftAttempts(db, sessionId);
   let queue: Promise<unknown> = Promise.resolve();
 
   let session = initial;
@@ -152,16 +156,6 @@ export function createSessionEditor(
     return discarding || ended;
   }
 
-  function attempt({ input, edit }: DraftToSave) {
-    let running = attempts.get(input);
-    if (!running) {
-      running = editWorkoutSession(db, sessionId, edit);
-      attempts.set(input, running);
-      running.catch(() => attempts.delete(input));
-    }
-    return running;
-  }
-
   /** Whether everything was saved. */
   async function save(
     toSave: readonly DraftToSave[],
@@ -177,7 +171,7 @@ export function createSessionEditor(
         return;
       }
       try {
-        const { status } = await attempt(draft);
+        const { status } = await attempts.attempt(draft);
         if (stopped()) {
           return;
         }
@@ -275,7 +269,7 @@ export function createSessionEditor(
       void enqueueSave("screen");
     },
 
-    act(edit) {
+    act(edit, onStored) {
       const saved = enqueueSave("screen");
       void enqueue(async () => {
         if (!(await saved)) {
@@ -285,16 +279,18 @@ export function createSessionEditor(
         if (stopped()) {
           return;
         }
+        let stored: readonly SessionExercise[] | null = null;
         try {
-          const { status } = await editWorkoutSession(db, sessionId, edit);
+          const result = await storeSessionEdit(db, sessionId, edit);
           if (stopped()) {
             return;
           }
-          if (status === "not-in-progress") {
+          if (result.status === "not-in-progress") {
             refused = true;
             changeRefused = true;
-          } else if (status === "saved") {
+          } else if (result.status === "saved") {
             actionFailed = false;
+            stored = result.exercises;
           }
         } catch (error) {
           if (stopped()) {
@@ -305,6 +301,9 @@ export function createSessionEditor(
           failurePlace = "screen";
         }
         changed();
+        if (stored) {
+          onStored?.(stored);
+        }
       });
     },
 

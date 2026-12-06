@@ -151,6 +151,275 @@
       },
       "note": "Herald Checkpoint: developer asked for changes. OQ10 changed: deleting a history entry is in scope. OQ6 changed: show workout duration for sessions finished with Finish, not for expired ones. OQ2, OQ3, OQ11, OQ14 and all other defaults confirmed; OQ14 extends malformed-record-handling to session records. Herald amends the Brief, then a new Herald Checkpoint. Herald amended the Brief (41 criteria; finishedBy field, no Dexie version bump; delete from detail page). Developer approved the amended Brief with new open questions 18-27 at their recommended defaults. Artificer Checkpoint approved (2049 tests, 0 regressions; 3 existing tests changed citing Brief criteria 1, 23, 24; rollback safety of finishedBy confirmed by test). Open: docs/architecture.md still lists history/ as not built; criteria 38-39 and the accessibility spot check are manual, pre-ship. Sentinel Checkpoint: D1 (criterion 27 example uses offset timestamps the schema refuses; storva writes Z only). Developer chose option b: Herald rewrites criterion 27 with Z instants and requires data-export-import to normalize or reject offsets; Sentinel then updates the test; Sentinel Checkpoint re-presented. Guild proposal (criterion examples must be data the stored schema accepts) logged. Sentinel re-test after D1 (b): 2096 passing, 0 failing, 0 regressions. Sentinel Checkpoint approved. TZ-restore Guild proposal logged. Warden: no blocking findings; developer chose to fix should-fix 1-3 (architecture.md Not built yet lists history/; finishSessionRecord finishedBy default; stale Brief line citations in 3 tests). Notes 4-6, 8 accepted as notes; note 7 (TZ restore in isSessionExpired.test.ts) moved to backlog entry test-timezone-restore. Fix cycle re-entered at Artificer. Fix pass: Artificer fixed should-fix 1-3 (2096 passing, 0 regressions); Artificer Checkpoint approved. Fix pass: Sentinel re-test (2096 passing, 0 regressions, no tests added) approved. Warden re-review clean; Warden Checkpoint approved. Feature done. Pre-ship: CI on the PR (coverage, commitlint, secret scan, Lighthouse); manual criteria 38-39 and the criterion 40 spot checks on Android.",
       "completedAt": "2026-12-04T14:57:40.530Z"
+    },
+    {
+      "slug": "ui-palette-refresh",
+      "brief": "docs/features/ui-palette-refresh.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T15:03:58.348Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T11:46:17Z",
+        "passing": 2096,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      }
+    },
+    {
+      "slug": "ui-icons-navigation",
+      "brief": "docs/features/ui-icons-navigation.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T18:43:01.877Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T18:35:50Z",
+        "passing": 2169,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "F2 (Warden): per-route bundle table must go in the PR description (criterion 5); no code action."
+    },
+    {
+      "slug": "ui-icons-actions-lists",
+      "brief": "docs/features/ui-icons-actions-lists.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T20:17:05.191Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T20:08:11Z",
+        "passing": 2239,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden: ExerciseList long unbroken names do not wrap (pre-existing) -> backlog exercise-list-long-name-wrap. PR must include the per-route bundle table (criterion 5)."
+    },
+    {
+      "slug": "session-current-exercise-focus",
+      "brief": "docs/features/session-current-exercise-focus.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T21:15:51.737Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T21:07:55Z",
+        "passing": 2334,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden: SessionEditorView.focus.test.tsx at 279/300 counted lines; session-scroll-to-next-exercise tests go in a new file. Manual a11y spot-check row PENDING in docs/accessibility.md."
+    },
+    {
+      "slug": "session-scroll-to-next-exercise",
+      "brief": "docs/features/session-scroll-to-next-exercise.md",
+      "status": "done",
+      "forgedAt": "2026-12-05T22:07:22.416Z",
+      "baseline": {
+        "recordedAt": "2026-12-05T21:59:09Z",
+        "passing": 2379,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden W4 (fixed-round settle() in testing/sessionScrollScreen.tsx) accepted as-is; conformance.md rows 8-9 left as dated snapshot; ADR 0005 needs no amendment. W3: line 279 stopped-guard in createSessionEditor.ts has no isolated test (unreachable window without a test hook); accepted by developer."
+    },
+    {
+      "slug": "home-workout-exercise-count",
+      "brief": "docs/features/home-workout-exercise-count.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T01:35:59.715Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T01:29:42Z",
+        "passing": 2457,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden nit accepted as-is: StartWorkoutSection.exerciseCount.test.tsx \"keeps Loading... until the exercise list arrives\" waits a fixed 20 ms; a waitFor on a stronger signal would be sturdier."
+    },
+    {
+      "slug": "workouts-exercise-badges",
+      "brief": "docs/features/workouts-exercise-badges.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T02:25:48.075Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T02:14:10Z",
+        "passing": 2472,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden nits accepted as-is: (1) docs/accessibility.md badges row reads PENDING alone and cites no criterion; (2) badge tests find the count line and badge group by span position, as criterion 1 defines."
+    },
+    {
+      "slug": "session-edit-sets-on-demand",
+      "brief": "docs/features/session-edit-sets-on-demand.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T03:13:38.970Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T02:56:27Z",
+        "passing": 2497,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Slice 1 of session-edit-on-demand (split at the size check, 2026-12-06); slice 2 is session-edit-rest-on-demand. Warden W3 accepted as-is: native focusin listener in useOnDemandFields is never removed explicitly (harmless; goes with the node). W4 (scroll test teardown order) deferred to backlog entry scroll-test-teardown-order."
+    },
+    {
+      "slug": "session-edit-rest-on-demand",
+      "brief": "docs/features/session-edit-rest-on-demand.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T11:46:18.808Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T11:34:41Z",
+        "passing": 2577,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Slice 2 of session-edit-on-demand (split at the size check, 2026-12-06); slice 1 is session-edit-sets-on-demand. Sentinel S1 (StrictMode focus defect in slice 1 hook useOnDemandFields) fixed by Artificer; S2 Brief criterion 6 amended for 3 saving tests. Warden review 1 approved into fix cycle: W2 (stored element reference in amended saving tests; Finish case opens rest unused) and W4 (about 25 lines of presentation shared by SessionSetValues and SessionRestValue; extract only for a third case) accepted as-is."
     }
   ],
   "deploys": [

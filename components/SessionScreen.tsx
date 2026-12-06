@@ -16,8 +16,8 @@ import {
 import { SESSION_MESSAGES } from "@/lib/domain/workoutSession";
 import {
   alertBoxStyle,
+  areaTitleStyle,
   navLinkStyle,
-  pageTitleStyle,
   wrapTextStyle,
 } from "@/styles/controls";
 import { colors, spacing } from "@/styles/tokens";
@@ -72,7 +72,9 @@ export default function SessionScreen() {
   if (summary) {
     return (
       <>
-        <h1 style={{ ...pageTitleStyle, ...wrapTextStyle }}>
+        <h1
+          style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
+        >
           {summary.workoutName}
         </h1>
         <WorkoutSavedSummary
@@ -141,7 +143,7 @@ export default function SessionScreen() {
 
   return (
     <>
-      <h1 style={pageTitleStyle}>Workout</h1>
+      <h1 style={areaTitleStyle(colors.accentWorkouts)}>Workout</h1>
       {message !== undefined && (
         <p role="status" style={{ margin: 0, marginBottom: spacing.sm }}>
           {message}
