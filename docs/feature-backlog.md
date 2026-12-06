@@ -62,7 +62,7 @@ icons.
   Hide the load/reps, duration and rest fields on the session screen until a
   small edit icon next to that set, exercise or rest is tapped, showing plain
   values otherwise so the screen stays uncluttered.
-- **session-scroll-to-next-exercise** — `planned`
+- **session-scroll-to-next-exercise** — `done`
   When an exercise is marked finished, scroll the session screen to the next
   exercise automatically. Finishing a set does not scroll.
 - **home-workout-exercise-count** — `planned`

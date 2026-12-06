@@ -115,6 +115,10 @@ stand out more on the screen, with the next and previous ones a bit dimmed."
 3. **It moves forward.** Checking every `Done` box of the first exercise makes the second
    region current and the first not current. The last checkbox clicked keeps focus, and
    neither `scrollIntoView` nor `window.scrollTo` is called. *(test)*
+   *Note (2026-12-05):* the no-scroll and keep-focus part of this criterion is superseded by
+   `session-scroll-to-next-exercise` (its criterion 17): completing the current exercise by
+   checking its last set now scrolls to the next exercise and moves focus to its heading. The
+   highlight part stands.
 4. **Finished early.** `Mark exercise done` on the current exercise, with sets still undone,
    makes the next not-done exercise current. *(test)*
 5. **Editing a past exercise.** With the first exercise done and the second current: typing a
