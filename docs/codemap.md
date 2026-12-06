@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (50 source files), `lib/domain/` (53) and
+Main files only, in the flat folders `components/` (51 source files), `lib/domain/` (53) and
 `lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -50,8 +50,10 @@ Main files only, in the flat folders `components/` (50 source files), `lib/domai
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
-- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (Home's row count line,
-  used by `components/StartWorkoutSection.tsx`)
+- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line,
+  used by `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`)
+- `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges,
+  used by `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
 - `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
   `components/HistoryEntryScreen.tsx`, `components/HistorySessionDetail.tsx`,
   `components/HistoryExerciseSection.tsx`, `components/HistoryDeletedNotice.tsx`,

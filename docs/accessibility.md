@@ -59,3 +59,4 @@ device, and the manual checks below.
 | - | History list (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | History entry detail (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | Delete-entry dialog, focus after cancel, after success and after failure (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
+| - | `/workouts` badges, screen reader and 320 px (`workouts-exercise-badges`) | - | PENDING |

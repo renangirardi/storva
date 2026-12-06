@@ -2,8 +2,10 @@ import type { Exercise } from "./exercise";
 import { exerciseLabel } from "./resolveWorkoutItems";
 
 /**
- * `3 exercises · Bench press, Squat, Running`, in workout order. Planned sets
- * are left out on purpose: they would make the line too long to scan.
+ * `3 exercises · Bench press, Squat, Running`, in workout order: what follows
+ * the workout name in the `/workouts` row link's accessible name. Not shown on
+ * screen (docs/features/workouts-exercise-badges.md, scope item 7). Planned
+ * sets are left out on purpose.
  */
 export function formatWorkoutSummary(
   items: readonly { exerciseId: string }[],

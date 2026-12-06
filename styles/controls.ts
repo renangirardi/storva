@@ -228,3 +228,36 @@ export const dimmedSessionSectionStyle: CSSProperties = {
 export const wrapTextStyle: CSSProperties = {
   overflowWrap: "anywhere",
 };
+
+/**
+ * A non-interactive outlined pill, e.g. one exercise on a `/workouts` row
+ * (docs/features/workouts-exercise-badges.md). `borderStrong` is the
+ * component-boundary token; a long word wraps inside the pill.
+ */
+export const badgeStyle: CSSProperties = {
+  display: "inline-block",
+  maxWidth: "100%",
+  paddingInline: spacing.sm,
+  boxSizing: "border-box",
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
+  borderRadius: radius.pill,
+  backgroundColor: "transparent",
+  color: colors.text,
+  fontSize: smallFontSize,
+  lineHeight: `${smallLineHeight}px`,
+  fontWeight: "normal",
+  overflowWrap: "anywhere",
+};
+
+/**
+ * A badge for an exercise that no longer exists. Its border colour matches
+ * `badgeStyle`, so the dashed style and the `Missing exercise` text are the
+ * cue, never colour alone.
+ */
+export const missingBadgeStyle: CSSProperties = {
+  ...badgeStyle,
+  borderStyle: "dashed",
+  color: colors.textMuted,
+};
