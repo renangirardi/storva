@@ -360,6 +360,36 @@
         }
       },
       "note": "Warden nits accepted as-is: (1) docs/accessibility.md badges row reads PENDING alone and cites no criterion; (2) badge tests find the count line and badge group by span position, as criterion 1 defines."
+    },
+    {
+      "slug": "session-edit-sets-on-demand",
+      "brief": "docs/features/session-edit-sets-on-demand.md",
+      "status": "done",
+      "forgedAt": "2026-12-06T03:13:38.970Z",
+      "baseline": {
+        "recordedAt": "2026-12-06T02:56:27Z",
+        "passing": 2497,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Slice 1 of session-edit-on-demand (split at the size check, 2026-12-06); slice 2 is session-edit-rest-on-demand. Warden W3 accepted as-is: native focusin listener in useOnDemandFields is never removed explicitly (harmless; goes with the node). W4 (scroll test teardown order) deferred to backlog entry scroll-test-teardown-order."
     }
   ],
   "deploys": [
