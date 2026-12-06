@@ -39,7 +39,7 @@ Each entry: one to two sentences, tagged with a status.
   Save each finished session and list past sessions with what was
   actually done, set by set: load and reps, or duration.
 
-The next eight entries are UI adjustments requested after manual testing
+The next nine entries are UI adjustments requested after manual testing
 (2026-12-05). They come before every other `planned` entry, in the order
 listed. The first three are slices of `ui-visual-refresh`, split at its
 `/quest-forge` size check (2026-12-05); the others use their colours and
@@ -58,10 +58,14 @@ icons.
 - **session-current-exercise-focus** — `done`
   On the in-progress session screen, highlight the exercise being done (or the
   next one, when none is under way) and dim the exercises before and after it.
-- **session-edit-on-demand** — `planned`
-  Hide the load/reps, duration and rest fields on the session screen until a
-  small edit icon next to that set, exercise or rest is tapped, showing plain
-  values otherwise so the screen stays uncluttered.
+- **session-edit-sets-on-demand** — `done`
+  Each set row on the session screen shows its values as plain text with a
+  pencil button; the load/reps or minutes/seconds fields appear only once it
+  is tapped. Slice of `session-edit-on-demand`, split at its `/quest-forge`
+  size check (2026-12-06).
+- **session-edit-rest-on-demand** — `planned`
+  The same for each exercise's rest: "Rest 90s" with a pencil until tapped.
+  Slice of `session-edit-on-demand`, split at its size check (2026-12-06).
 - **session-scroll-to-next-exercise** — `done`
   When an exercise is marked finished, scroll the session screen to the next
   exercise automatically. Finishing a set does not scroll.
@@ -134,3 +138,7 @@ feature.
   Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
   before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and
   teardown only; no assertion changes.
+- **scroll-test-teardown-order** — `planned` (low priority)
+  Make `endScrollTest` in `testing/sessionScrollScreen.tsx` unmount the screen before removing
+  `scrollIntoView` and disposing the DB, so a late scroll can't leak into the next test (Warden W4,
+  `session-edit-sets-on-demand`). Teardown only; no assertion changes.
