@@ -1,4 +1,4 @@
-import { type CSSProperties, useId } from "react";
+import { type Ref, useId } from "react";
 import {
   canAddSet,
   canRemoveLastSet,
@@ -22,7 +22,8 @@ import {
   sectionTitleStyle,
   unavailableButtonStyle,
 } from "@/styles/controls";
-import { colors, radius, spacing } from "@/styles/tokens";
+import { spacing } from "@/styles/tokens";
+import SessionExerciseProgress from "./SessionExerciseProgress";
 import SessionSetRow from "./SessionSetRow";
 import TextField from "./TextField";
 
@@ -36,16 +37,8 @@ export interface SessionExerciseSectionProps {
   onEdit: (edit: SessionEdit) => void;
   /** Whether this is the session's current exercise (`findCurrentExerciseIndex`). */
   current: boolean;
-}
-
-/** A small outlined marker after the progress text: `Done` or `Current`. */
-function pillStyle(borderColor: string): CSSProperties {
-  return {
-    paddingInline: spacing.sm,
-    border: `1px solid ${borderColor}`,
-    borderRadius: radius.pill,
-    fontWeight: 600,
-  };
+  /** Lets the screen move focus here once the previous exercise is done. */
+  headingRef?: Ref<HTMLHeadingElement>;
 }
 
 /**
@@ -61,11 +54,11 @@ export default function SessionExerciseSection({
   onFieldBlur,
   onEdit,
   current,
+  headingRef,
 }: SessionExerciseSectionProps) {
   const headingId = useId();
   const maxSetsHintId = useId();
   const { exerciseId, exerciseName } = entry;
-  const doneCount = entry.sets.filter((set) => set.done).length;
   const restKey = sessionFieldKey({ kind: "rest", exerciseId });
   const restDraft = drafts[restKey];
   const canAdd = canAddSet(entry);
@@ -111,31 +104,15 @@ export default function SessionExerciseSection({
       aria-current={current ? "step" : undefined}
       style={current ? currentSessionSectionStyle : dimmedSessionSectionStyle}
     >
-      <h2 id={headingId} style={sectionTitleStyle}>
+      <h2
+        ref={headingRef}
+        id={headingId}
+        tabIndex={-1}
+        style={sectionTitleStyle}
+      >
         {exerciseName}
       </h2>
-      <p
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: spacing.sm,
-          margin: 0,
-          marginBottom: spacing.sm,
-        }}
-      >
-        <span>
-          {doneCount} of {entry.sets.length} sets done
-        </span>
-        {current && (
-          <span
-            style={{ ...pillStyle(colors.accentWorkouts), color: colors.text }}
-          >
-            Current
-          </span>
-        )}
-        {entry.done && <span style={pillStyle(colors.text)}>Done</span>}
-      </p>
+      <SessionExerciseProgress entry={entry} current={current} />
       <TextField
         id={fieldId(restKey)}
         label="Rest (seconds)"

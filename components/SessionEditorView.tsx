@@ -6,7 +6,6 @@ import type {
   SessionEditorSnapshot,
 } from "@/lib/db/createSessionEditor";
 import { finishConfirmationMessage } from "@/lib/domain/checkFinishPreconditions";
-import { findCurrentExerciseIndex } from "@/lib/domain/findCurrentExerciseIndex";
 import type { EntryFinishOutcome } from "@/lib/domain/formatFinishSummaryLine";
 import {
   SESSION_MESSAGES,
@@ -23,7 +22,7 @@ import ConfirmDialog from "./ConfirmDialog";
 import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
 import Icon from "./Icon";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
-import SessionExerciseSection from "./SessionExerciseSection";
+import SessionExerciseList from "./SessionExerciseList";
 
 export interface SessionEditorViewProps {
   editor: SessionEditor;
@@ -69,7 +68,6 @@ export default function SessionEditorView({
 
   const { drafts, errors, saveFailed, finishMessage } = snapshot;
   const fieldId = (key: string) => `${idPrefix}-${key}`;
-  const currentIndex = findCurrentExerciseIndex(session.exercises);
 
   function focusField(key: string) {
     const error = editor.getSnapshot().errors[key];
@@ -115,19 +113,14 @@ export default function SessionEditorView({
           {SESSION_MESSAGES.saveFailed}
         </p>
       )}
-      {session.exercises.map((entry, index) => (
-        <SessionExerciseSection
-          key={entry.exerciseId}
-          entry={entry}
-          fieldId={fieldId}
-          drafts={drafts}
-          errors={errors}
-          onFieldInput={editor.typeText}
-          onFieldBlur={editor.leaveField}
-          onEdit={editor.act}
-          current={index === currentIndex}
-        />
-      ))}
+      <SessionExerciseList
+        exercises={session.exercises}
+        editor={editor}
+        fieldId={fieldId}
+        drafts={drafts}
+        errors={errors}
+        finishButtonRef={finishButtonRef}
+      />
       <div style={{ marginTop: spacing.lg }}>
         <button
           ref={finishButtonRef}

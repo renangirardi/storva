@@ -1,23 +1,23 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-05 by Loremaster.
+> of truth. Updated 2026-12-05 by Artificer.
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Adapts browser APIs (storage, service worker, log) thinly | `lib/domain/` |
+| `lib/platform/` | Wraps browser APIs: storage, service worker, log, `matchMedia` | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
 | `styles/` | Defines design tokens plus shared control styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
 | `components/` | Renders the UI | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
-| `testing/` | Shares test fixtures, fakes | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
+| `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (48 source files), `lib/domain/` (51) and
-`lib/db/` (35).
+Main files only, in the flat folders `components/` (50 source files), `lib/domain/` (52) and
+`lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
   `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
@@ -44,7 +44,12 @@ Main files only, in the flat folders `components/` (48 source files), `lib/domai
   `lib/domain/findCurrentExerciseIndex.ts` (current exercise, `session-current-exercise-focus`),
   `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`,
   `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`,
-  `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`)
+  `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`),
+  `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
+  `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
+- `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
+  `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
+  `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
 - `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
   `components/HistoryEntryScreen.tsx`, `components/HistorySessionDetail.tsx`,
   `components/HistoryExerciseSection.tsx`, `components/HistoryDeletedNotice.tsx`,
