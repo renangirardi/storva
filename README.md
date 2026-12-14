@@ -14,7 +14,8 @@ As of the latest deploy, it can:
   shows one badge per exercise;
 - run a workout set by set and resume one left in progress: the current
   exercise stands out and the screen moves to the next one when it is done;
-  sets and rest show as text, with a pencil to edit them; on `Finish`, each
+  sets and rest show as text, with a pencil to edit them, and each set's
+  `Done` is an icon toggle beside its pencil; on `Finish`, each
   exercise's defaults move up to the best done set;
 - list finished workouts in `History`, open one to see every set as actually
   done and how long it took, and delete an entry.
