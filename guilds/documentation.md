@@ -168,8 +168,8 @@ covers it, the orchestrating skill sets it to `Accepted` and adds one
 line under Status: "Confirmed by the developer at <skill, agent>
 Checkpoint, <date>." For content moved from a document already approved,
 the line names the Checkpoint that approved the move and adds "(moved;
-first approved at <skill>)". An ADR never says `Accepted` while it is
-still waiting for that review.
+first approved at <skill>)", wrapped at 100 characters. An ADR never
+says `Accepted` while it is still waiting for that review.
 
 Format, stored at `/docs/adr/NNNN-short-title.md` (zero-padded sequential
 number, e.g. `0001-use-sqlite-for-cache.md`):
@@ -194,6 +194,12 @@ Proposed | Accepted | Superseded by ADR-000X
 > gaps or duplicates). The `Proposed` → `Accepted` flip is
 > agent-reviewed: Scribe flags an `Accepted` ADR with no confirmation
 > line.
+
+When a later Feature Brief refines an accepted ADR (a path, a name, a
+limit) without reversing it, the ADR's decision text stays and gets a
+dated note naming the feature and what changed; a new ADR is written only
+when the decision itself is reversed (quest-ledger).
+> Enforcement: agent-reviewed.
 
 ### Code documentation
 This Guild does not introduce a separate commenting policy — it applies

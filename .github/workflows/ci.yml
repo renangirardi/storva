@@ -78,7 +78,7 @@ jobs:
           # The version is cliVersion in .guildhall-lock.json: change both
           # together.
           - name: Markdown size
-            command: npx --yes github:renangirardi/guildhall#v0.11.1 check .
+            command: npx --yes github:renangirardi/guildhall#v0.11.2 check .
           - name: Format check
             command: npm run format:check
           - name: Type check
