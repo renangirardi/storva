@@ -71,16 +71,16 @@ describe("SessionSetValues pencil (criterion 2)", () => {
     expect(pencil.style.color).toBe(toRgb(colors.text));
   });
 
-  it("sits after the value and before Done; open fields sit between it and Done", async () => {
+  it("sits after the value and before Done; open fields come after Done", async () => {
     const { user, pencil } = renderRow(LOAD_SET);
     await user.click(pencil);
 
     const order = [
       screen.getByText("12.5 kg x 8 reps"),
       pencil,
+      screen.getByRole("checkbox"),
       shownField(LOAD),
       shownField(REPS),
-      screen.getByRole("checkbox"),
     ];
     for (let i = 1; i < order.length; i += 1) {
       const relation = order[i - 1].compareDocumentPosition(order[i]);

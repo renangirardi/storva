@@ -236,11 +236,11 @@ describe("SessionScreen", () => {
       }
     });
 
-    it("names each Done checkbox after its set and exercise, with Done as the visible label", async () => {
+    it("names each Done checkbox after its set and exercise, with no visible label", async () => {
       await renderScreen();
-
       const done = checkbox("Done, set 2 of Bench press");
-      expect(done.closest("label")?.textContent).toBe("Done");
+      expect(done.closest("label")).toBeNull();
+      expect(done.labels).toHaveLength(0);
     });
 
     it("shows names with markup as plain text", async () => {

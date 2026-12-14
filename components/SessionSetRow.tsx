@@ -4,8 +4,7 @@ import type {
 } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
 import type { SessionSet } from "@/lib/domain/workoutSession";
-import { labelStyle } from "@/styles/controls";
-import { colors, radius, sizing, spacing } from "@/styles/tokens";
+import { colors, spacing } from "@/styles/tokens";
 import SessionSetValues from "./SessionSetValues";
 
 export interface SessionSetRowProps {
@@ -23,7 +22,7 @@ export interface SessionSetRowProps {
   onDoneChange: (done: boolean) => void;
 }
 
-/** `Set <n>`: its value with a pencil for its fields, and a `Done` checkbox. */
+/** `Set <n>`: its value, a pencil for its fields and a `Done` icon checkbox. */
 export default function SessionSetRow({
   exerciseId,
   exerciseName,
@@ -59,37 +58,9 @@ export default function SessionSetRow({
         errors={errors}
         onFieldInput={onFieldInput}
         onFieldBlur={onFieldBlur}
+        doneId={doneId}
+        onDoneChange={onDoneChange}
       />
-      <label
-        htmlFor={doneId}
-        style={{
-          ...labelStyle,
-          display: "inline-flex",
-          alignItems: "center",
-          gap: spacing.sm,
-          minHeight: sizing.touchTarget,
-          marginBottom: 0,
-          paddingInlineEnd: spacing.md,
-          borderRadius: radius.control,
-          cursor: "pointer",
-        }}
-      >
-        <input
-          id={doneId}
-          type="checkbox"
-          checked={set.done}
-          onChange={(event) => onDoneChange(event.target.checked)}
-          // Starts with the visible label (WCAG 2.5.3). An aria-label, not
-          // hidden text, because the context follows a comma.
-          aria-label={`Done, set ${position} of ${exerciseName}`}
-          style={{
-            width: sizing.touchTarget / 2,
-            height: sizing.touchTarget / 2,
-            margin: 0,
-          }}
-        />
-        Done
-      </label>
     </li>
   );
 }

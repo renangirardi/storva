@@ -2,6 +2,7 @@
 // Named imports only, so unused icons stay out of the bundle.
 import {
   ArrowLeft,
+  Check,
   ClipboardList,
   Dumbbell,
   Flag,
@@ -16,6 +17,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import { sizing } from "@/styles/tokens";
 
 /**
@@ -36,7 +38,8 @@ export type IconName =
   | "save"
   | "finish"
   | "delete"
-  | "discard";
+  | "discard"
+  | "done";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -52,26 +55,33 @@ const ICONS: Record<IconName, LucideIcon> = {
   finish: Flag,
   delete: Trash2,
   discard: X,
+  done: Check,
 };
 
 export interface IconProps {
   name: IconName;
   /** A `colors.*` value; defaults to `currentColor`, the text colour. */
   color?: string;
+  /** Layout only, e.g. to place the icon over a control. */
+  style?: CSSProperties;
 }
 
 /**
  * A decorative icon: hidden from assistive tech, never focusable, with no
  * accessible name of its own. The control that contains it owns the name.
  */
-export default function Icon({ name, color = "currentColor" }: IconProps) {
+export default function Icon({
+  name,
+  color = "currentColor",
+  style,
+}: IconProps) {
   const LucideComponent = ICONS[name];
   return (
     <LucideComponent
       aria-hidden="true"
       size={sizing.icon}
       color={color}
-      style={{ flexShrink: 0 }}
+      style={{ flexShrink: 0, ...style }}
     />
   );
 }
