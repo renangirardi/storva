@@ -14,6 +14,7 @@ description: >-
   user: "ship those two"
   assistant: "Delegating to quartermaster to verify the blocking checks and deploy."
   </example>
+model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -70,7 +71,7 @@ stop without scaffolding anything.
 - This gate is enforced by instruction only: subagent `tools:` can't
   restrict `Bash` to command patterns, and project-wide permission rules
   would restrict every agent. A `PreToolUse` hook is the open proposal
-  in guildhall's `guild-proposals.md`.
+  in guildhall's `guild-proposals/`.
 
 Never edit `guilds/`.
 

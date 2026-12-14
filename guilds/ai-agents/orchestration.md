@@ -138,7 +138,7 @@ for this phase/feature/deploy — a fix-retry cycle overwrites the previous
 pass's recorded state rather than accumulating one entry per attempt.
 This project's other progress-tracking fields already stay this lean
 (no per-attempt history anywhere else in `.quest-progress.json`); a full
-retry history is a `guild-proposals.md` candidate only if a real Quest
+retry history is a `guild-proposals/` candidate only if a real Quest
 turns out to need one, not assumed necessary now.
 > Enforcement: agent-reviewed — a script can check that every
 > `steps.<agent>.checkpoint` in `.quest-progress.json` reached `approved`
@@ -171,8 +171,30 @@ Guild-authoring one — should include:
    end, any decision it made that wasn't covered by an existing Guild or
    the spec. This is the practice this Guild's own authoring has
    followed at every step, and it's what feeds
-   "Logging a `guild-proposals.md` entry" (`proposals-and-gaps.md`).
+   "Logging a `guild-proposals/` entry" (`proposals-and-gaps.md`).
 > Enforcement: agent-reviewed — a human, or the agent dispatching another
 > agent, checks a prompt roughly follows this shape before sending it;
 > not something CI can check, since prompts aren't committed artifacts
 > the way code is.
+
+## Agent model choice
+Every agent file declares `model:` in its frontmatter, so the model an
+agent runs on follows its role, not whichever model the main session
+happens to use. Judgment roles whose mistakes are costly to undo (product
+brief, architecture, review) take the most capable model; roles with the
+most volume and a fully specified task (building, testing, deploying,
+documenting) take a cheaper one. The values live in each agent file; the
+reasoning, in ADR 0011. A role moves up a model when its output fails
+Warden review or a Checkpoint repeatedly for lack of judgment rather than
+missing input; it moves down only with evidence of no loss in quality.
+
+A Quest overrides a guildhall agent's model in `.claude/quest-manifest.json`
+(`"modelOverrides": { "<agent id>": "<model>" }`) and runs `guildhall update`,
+which keeps and reapplies it, or restores the template's model once it is
+removed. Never edit the agent file: `update` overwrites it. A change that
+should hold for every Quest is a `guild-proposals/` entry.
+> Enforcement: automated (custom) — `guildhall check` fails when a file
+> in `.claude/agents/` (or `templates/claude/agents/` in guildhall) has
+> no `model:` in its frontmatter; `update` rejects an override naming an
+> agent the Quest lacks. Which model fits a role stays a judgment call.
+> Evidence: ADR 0011.

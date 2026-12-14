@@ -22,6 +22,7 @@ description: >-
   user: "/quest-forge csv-export"
   assistant: "Delegating to herald in Feature Brief Mode for csv-export."
   </example>
+model: opus
 tools: Read, Write, Edit, Glob, Grep
 ---
 
@@ -106,7 +107,7 @@ docs, entry points, routes and tests — not every file.
 1. Report the mode, the files written, or the questions you stopped on.
 2. Apply the generalization test in
    `guilds/ai-agents/proposals-and-gaps.md`: a pattern that would recur
-   across five unrelated Quests goes to `guild-proposals.md`; something
-   real but not yours to act on goes to `process-gaps.md`.
+   across five unrelated Quests goes to `guild-proposals/`; something
+   real but not yours to act on goes to `process-gaps/`.
 3. Name every decision no Guild covered, labeled "no Guild coverage —
    used judgment".
