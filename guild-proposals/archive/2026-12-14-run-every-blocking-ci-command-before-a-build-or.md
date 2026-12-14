@@ -9,3 +9,4 @@
   blocking CI command, including `guildhall check .`, and report it in the Suite block.
 - **Evidence**: storva `docs/conformance.md` line 38 (101 chars); Warden F1.
 - **Generalization test**: Yes. Any Quest whose CI has non-test blocking checks.
+- **Status**: accepted — guildhall 0.1.45 (2026-12-14).

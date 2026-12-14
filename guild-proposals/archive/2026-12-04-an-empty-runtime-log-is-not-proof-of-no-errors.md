@@ -9,3 +9,4 @@
 - **Evidence**: storva first `/quest-ship`, 2026-12-04; `/api/health` (`force-dynamic`)
   called before the query.
 - **Generalization test**: Yes. Any Quest that reads platform logs after a deploy.
+- **Status**: accepted — guildhall 0.1.44 (2026-12-14).

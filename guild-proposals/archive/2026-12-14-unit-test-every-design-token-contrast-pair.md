@@ -8,3 +8,4 @@
   derived from the token keys, so a new token is checked automatically.
 - **Evidence**: storva `styles/tokens.test.ts`, `testing/colors.ts`.
 - **Generalization test**: Yes. Any UI Quest with custom design tokens.
+- **Status**: accepted — guildhall 0.1.45 (2026-12-14).

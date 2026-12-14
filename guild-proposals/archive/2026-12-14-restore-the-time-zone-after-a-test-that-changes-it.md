@@ -11,3 +11,4 @@
   criterion 31 test on Windows.
 - **Generalization test**: Yes. Any Quest whose tests depend on the time zone and run
   on Windows.
+- **Status**: accepted — guildhall 0.1.45 (2026-12-14).

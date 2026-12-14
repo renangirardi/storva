@@ -9,3 +9,4 @@
   accessibility results.
 - **Evidence**: storva `vitest.setup.ts`; `docs/conformance.md`, row 32.
 - **Generalization test**: Yes. Any Quest running `vitest-axe` on jsdom.
+- **Status**: accepted — guildhall 0.1.45 (2026-12-14).

@@ -9,3 +9,6 @@
 - **Evidence**: storva `docs/features/unreadable-exercise-at-finish.md`;
   `docs/conformance.md`, row 34.
 - **Generalization test**: Yes. Any Quest whose upgrade interrupts a forge.
+- **Status**: accepted — guildhall 0.1.46 (2026-12-14): remove the `features[]` entry,
+  backlog back to `planned`, baseline recorded again on resume (AI/Agents,
+  `quest-progress-schema.md`).

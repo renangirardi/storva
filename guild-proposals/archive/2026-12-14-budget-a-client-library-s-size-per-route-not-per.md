@@ -10,3 +10,6 @@
 - **Evidence**: storva `lucide-react` 1.88: about 1 kB gzip in each of 11 route
   chunks, +11.3 kB total against a 5 kB total budget.
 - **Generalization test**: Yes. Any Next.js Quest that adds a client-marked library.
+- **Status**: accepted in reduced form — guildhall 0.1.45 (2026-12-14): one copy per
+  route chunk, measured after `next build` (Architecture, "Client vs Server
+  Components"); no bundler-specific rules.

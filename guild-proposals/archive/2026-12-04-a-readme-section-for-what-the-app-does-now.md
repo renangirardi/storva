@@ -7,3 +7,4 @@
   Scribe at each `/quest-ship` for the features that shipped.
 - **Evidence**: storva `README.md`, first `/quest-ship`, 2026-12-04.
 - **Generalization test**: Yes. Any Quest that ships more than once.
+- **Status**: accepted — guildhall 0.1.44 (2026-12-14).

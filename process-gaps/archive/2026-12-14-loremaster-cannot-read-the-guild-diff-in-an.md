@@ -8,4 +8,6 @@
   tools, not a Guild rule.
 - **Suggested next step**: the skill gives Loremaster the Guild diff and the old text
   as files, or its template gets a read-only shell.
-- **Status**: logged, not yet reviewed.
+- **Status**: resolved — already fixed in guildhall 0.1.36: `/quest-adopt` writes the
+  Guild diff and the old `docs/architecture.md` to `.git/quest-adopt/` for Loremaster.
+  Logged during the upgrade to 0.1.35, before that fix.

@@ -11,3 +11,4 @@
   from three deferrals (`workout-session`, the 2026-12-03 upgrade,
   `workout-history`) and needed a four-way split at forge time, 2026-12-04.
 - **Generalization test**: Yes. Any Quest that defers work into planned entries.
+- **Status**: accepted — guildhall 0.1.44 (2026-12-14).

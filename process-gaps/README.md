@@ -23,7 +23,3 @@ Entry format:
 
 Format: `- [Title](file.md) — <affected area> — <Quest, date>`
 
-- [The suite fails from a lowercase drive letter on
-  Windows](2026-12-14-the-suite-fails-from-a-lowercase-drive-letter-on.md)
-- [Loremaster cannot read the Guild diff in an
-  upgrade](2026-12-14-loremaster-cannot-read-the-guild-diff-in-an.md)

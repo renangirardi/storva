@@ -9,3 +9,4 @@
 - **Evidence**: storva `docs/features/workout-history.md` criterion 27 (before the
   fix), `lib/domain/workoutSession.ts` (`z.iso.datetime()`); Sentinel defect D1.
 - **Generalization test**: Yes. Any Quest with persisted data and schema validation.
+- **Status**: accepted — guildhall 0.1.44 (2026-12-14).

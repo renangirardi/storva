@@ -9,4 +9,6 @@
   the problem. Git Bash evidence is mixed: from `/f/Repos/storva` the pre-push hook
   failed (all 150 files), while in another session the developer reports a single
   test file passed, where Node saw `F:` (`docs/conformance.md`, row 11).
-- **Status**: logged, not yet reviewed.
+- **Status**: closed, no guildhall action (2026-12-14): an environment or vitest issue,
+  not a Guild rule; `README.md` documents the workaround (run from an uppercase `F:`
+  drive).

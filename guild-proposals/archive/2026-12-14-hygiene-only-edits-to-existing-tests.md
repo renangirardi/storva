@@ -13,3 +13,4 @@
   helper into a shared `testing/` module, with no assertion changed, is the same
   kind of edit, and the rule should cover it too.
 - **Generalization test**: Yes. Any Quest with a test suite.
+- **Status**: accepted — guildhall 0.1.45 (2026-12-14).

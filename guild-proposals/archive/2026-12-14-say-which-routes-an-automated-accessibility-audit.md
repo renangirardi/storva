@@ -7,3 +7,4 @@
   accessibility doc lists the routes not audited yet.
 - **Evidence**: storva `docs/accessibility.md`, `lighthouserc.cjs` (one URL).
 - **Generalization test**: Yes. Any multi-route `web-app` with an automated audit.
+- **Status**: accepted — guildhall 0.1.45 (2026-12-14).

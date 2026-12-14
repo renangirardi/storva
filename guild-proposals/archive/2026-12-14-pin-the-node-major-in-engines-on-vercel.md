@@ -9,3 +9,4 @@
 - **Evidence**: storva production build log for 4abe9e4 (engines warning, Node 26.x).
 - **Generalization test**: Yes. Any Quest deployed on Vercel with an open-ended
   `engines.node`.
+- **Status**: accepted — guildhall 0.1.44 (2026-12-14).

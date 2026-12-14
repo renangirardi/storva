@@ -7,3 +7,4 @@
   relevant logs first, before any diagnosis, and the Quest records the retention.
 - **Evidence**: storva first `/quest-ship`, 2026-12-04, `vercel logs --since 1h`.
 - **Generalization test**: Yes. Any Quest on a hosted plan with short log retention.
+- **Status**: accepted — guildhall 0.1.44 (2026-12-14).
