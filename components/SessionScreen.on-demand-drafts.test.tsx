@@ -159,16 +159,14 @@ describe("SessionScreen drafts on demand (session-edit-sets-on-demand)", () => {
     );
   });
 
-  it("Tab from Reps goes to that row's Done and leaves the row open (edge case)", async () => {
+  it("Tab from Reps goes to the next set's pencil and leaves the row open (edge case)", async () => {
     const { user } = await renderScrollScreen();
     await user.click(pencil("set 1 of Bench press"));
 
     await user.tab();
     await user.tab();
 
-    expect(document.activeElement).toBe(
-      control("checkbox", "Done, set 1 of Bench press"),
-    );
+    expect(document.activeElement).toBe(pencil("set 2 of Bench press"));
     expect(isOpen("set 1 of Bench press")).toBe(true);
   });
 });

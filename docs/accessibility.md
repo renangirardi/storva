@@ -38,6 +38,11 @@ device, and the manual checks below.
 - `colors.primary` is a fill under `text` (about 4.7:1), never a text colour.
   As a fill on `surface` it is about 2.9:1, which is fine because a filled
   button is identified by its label text (`ui-palette-refresh`).
+- Icon controls on `/session` (`session-set-row-icons`): the off outline `borderStrong` is
+  about 3.6:1 on `background` and 3.2:1 on `surface`; the `colors.text` icon, and the `colors.text`
+  fill (Edit on), about 16.0:1 on `background` and 13.9:1 on `surface`; the `success` fill
+  (Done on) about 5.3:1 on `background` and 4.6:1 on `surface`; the `colors.background` icon
+  on the `colors.text` fill about 16.0:1 and on the `success` fill about 5.3:1. All at least 3:1.
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
@@ -60,3 +65,4 @@ device, and the manual checks below.
 | - | `/workouts` badges, screen reader and 320 px (`workouts-exercise-badges`) | - | PENDING |
 | - | Set rows on `/session` shown as text, the `Edit set <n> of <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-sets-on-demand`, criteria 2 and 3) | - | PENDING: no manual check done yet. |
 | - | Rest on `/session` shown as `Rest <n>s`, the `Edit rest for <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-rest-on-demand`, criteria 1 and 2) | - | PENDING: no manual check done yet. |
+| - | Set rows on `/session` (`session-set-row-icons`, criterion 4): with a screen reader, Done announced as "Done, set 2 of Bench press, checkbox, not checked / checked"; the pencil's expanded and collapsed state; the focus ring visible on both controls, at 320 px | - | PENDING: no manual check done yet. |

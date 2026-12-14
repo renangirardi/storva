@@ -276,10 +276,38 @@ export const iconButtonStyle: CSSProperties = {
   minHeight: sizing.touchTarget,
   padding: 0,
   boxSizing: "border-box",
-  border: "none",
+  // Longhands, not the `border` shorthand: the on state overrides only
+  // `borderColor`, and React resets a removed longhand to empty, which would
+  // wipe a shorthand-set colour when the control turns off again.
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
   borderRadius: radius.control,
   backgroundColor: "transparent",
   color: colors.text,
   font: "inherit",
   cursor: "pointer",
 };
+
+/**
+ * `iconButtonStyle` in its off or on look: on is a solid `fill` with the icon
+ * in the background colour, off is the outline
+ * (docs/features/session-set-row-icons.md). Pair with `iconToggleColor`.
+ */
+export function iconToggleStyle(
+  on: boolean,
+  fill: string = colors.text,
+): CSSProperties {
+  if (!on) return iconButtonStyle;
+  return {
+    ...iconButtonStyle,
+    borderColor: fill,
+    backgroundColor: fill,
+    color: colors.background,
+  };
+}
+
+/** The icon colour that goes with `iconToggleStyle`. */
+export function iconToggleColor(on: boolean): string {
+  return on ? colors.background : colors.text;
+}

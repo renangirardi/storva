@@ -2,7 +2,6 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
 import { revealAndFocus } from "@/lib/platform/revealField";
-import { iconButtonStyle } from "@/styles/controls";
 import { sizing } from "@/styles/tokens";
 import { shownField } from "@/testing/sessionFields";
 import { renderRest, REST, REST_KEY } from "@/testing/sessionRestHarness";
@@ -53,7 +52,7 @@ describe("SessionRestValue pencil (criterion 1)", () => {
     expect(sizing.touchTarget).toBeGreaterThanOrEqual(44);
     expect(parseFloat(pencil.style.minWidth)).toBe(sizing.touchTarget);
     expect(parseFloat(pencil.style.minHeight)).toBe(sizing.touchTarget);
-    expect(pencil.style.borderStyle).toBe(String(iconButtonStyle.border));
+    expect(pencil.style.borderStyle).toBe("solid");
   });
 
   it("sits after Rest 90s and before the open field", async () => {

@@ -126,6 +126,14 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
   proposing anything: check Runtime Logs and correlate the incident's
   start time against the most recent deploy to establish whether a
   deploy caused it.
+- On a hosting plan with short log retention (e.g. one hour), the first
+  step of an incident is saving the relevant logs, before any diagnosis;
+  the retention window is recorded in the Quest's deploy docs. Why: a
+  diagnosis that takes longer than the window finds nothing to read.
+- An empty runtime-log query counts as "no errors" only if a known
+  request made during the check (e.g. a call to `/api/health`) shows up
+  in it. Otherwise the result is reported as `manually verified`, not
+  green: an empty result can also mean the query or the logs failed.
 - If the diagnosis points to a bad deploy, the agent may propose a fix —
   typically the rollback described in the Ops/Infra Guild — but does not
   execute it. This is the same `agent-recommended, human-confirmed`
@@ -152,7 +160,7 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
   dependency the same way is still undefined, with no stated reason it
   was left out — it simply hasn't been built yet.
 
-Worth a `guild-proposals.md` entry once a Quest that actually depends on
+Worth a `guild-proposals/` entry once a Quest that actually depends on
 a third-party API for its core function needs this, rather than guessed
 at now with nothing to validate against.
 
@@ -168,7 +176,7 @@ at now with nothing to validate against.
 
 These four are candidates for a future revision of this Guild once real
 Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md`.
+via `guild-proposals/`.
 
 ## Enforcement maturity
 The most likely `agent-reviewed` rule to mature into `automated` (per the
@@ -187,6 +195,9 @@ tooling to automate it is missing.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.9** (2026-12-14) — "Incident response": save logs first on
+  short-retention plans; an empty log query is green only if a known
+  request appears in it. From storva.
 - **0.1.8** (2026-12-03) — "Metrics": analytics packages are skipped when
   the Quest Brief forbids telemetry. From storva.
 - **0.1.7** (2026-12-01) — Wording only: references to the retired

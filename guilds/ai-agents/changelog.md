@@ -5,6 +5,20 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.27** (2026-12-14) — "Size limits": `docs/integration-contract/<op>.md`,
+  200 lines. From quest-ledger.
+- **0.1.26** (2026-12-14) — `quest-progress-schema.md`: a `/quest-forge`
+  paused before Herald's Checkpoint is removed from `features[]`;
+  resuming records the baseline again. From storva.
+- **0.1.25** (2026-12-14) — new "How the two logs are stored":
+  `guild-proposals/` and `process-gaps/` are folders, one file per entry,
+  a `README.md` index and `archive/` (ADR 0012). New size limits.
+- **0.1.24** (2026-12-14) — "Agent model choice": a Quest overrides an
+  agent's model in `.claude/quest-manifest.json`, `modelOverrides`, kept
+  and reapplied by `update` (ADR 0011).
+- **0.1.23** (2026-12-14) — new "Agent model choice" in the
+  orchestration annex: every agent file declares `model:`, checked by
+  `guildhall check` (ADR 0011).
 - **0.1.22** (2026-12-04) — `.quest-progress.json` schema gains optional
   `features[].fixFindings`, which puts a fix pass in fix mode (ADR 0010).
 - **0.1.21** (2026-12-04) — "Standard agent prompt structure": a

@@ -6,10 +6,11 @@ import {
   setFields,
   type FieldFocus,
 } from "@/lib/domain/onDemandFields";
-import { iconButtonStyle } from "@/styles/controls";
+import { iconToggleColor, iconToggleStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import Icon from "./Icon";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
+import SessionSetDone from "./SessionSetDone";
 import SessionDurationField from "./SessionDurationField";
 import SessionLoadFields, {
   type SessionSetFieldsProps,
@@ -19,6 +20,9 @@ export interface SessionSetValuesProps extends SessionSetFieldsProps {
   /** 1-based; the set's number on screen. */
   position: number;
   exerciseName: string;
+  /** The DOM id of the Done checkbox. */
+  doneId: string;
+  onDoneChange: (done: boolean) => void;
 }
 
 /**
@@ -62,20 +66,26 @@ export default function SessionSetValues(props: SessionSetValuesProps) {
           aria-expanded={open}
           aria-label={`Edit set ${props.position} of ${props.exerciseName}`}
           onClick={pressPencil}
-          style={iconButtonStyle}
+          style={iconToggleStyle(open)}
         >
-          <Icon name="edit" />
+          <Icon name="edit" color={iconToggleColor(open)} />
         </button>
+        <SessionSetDone {...props} />
       </div>
       {open && (
         <div ref={fieldsRef}>
-          {set.kind === "load" ? (
-            <SessionLoadFields {...props} set={set} />
-          ) : (
-            <SessionDurationField {...props} set={set} />
-          )}
+          <SessionSetFieldsView {...props} />
         </div>
       )}
     </>
+  );
+}
+
+function SessionSetFieldsView(props: SessionSetValuesProps) {
+  const { set } = props;
+  return set.kind === "load" ? (
+    <SessionLoadFields {...props} set={set} />
+  ) : (
+    <SessionDurationField {...props} set={set} />
   );
 }

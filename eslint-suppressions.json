@@ -104,11 +104,6 @@
       "count": 1
     }
   },
-  "components/SessionSetRow.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "components/SetsStepper.tsx": {
     "max-lines-per-function": {
       "count": 1

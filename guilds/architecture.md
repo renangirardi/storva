@@ -98,7 +98,7 @@ decided on information that doesn't exist yet.
 > extensibility, versus over-fit a specific feature or over-engineered
 > for a hypothetical one, is a judgment call; `/quest-embark`'s human
 > Checkpoint (AI/Agents Guild) is the backstop, and a flagged decision
-> that turns out wrong at a later `/quest-forge` is a `guild-proposals.md`
+> that turns out wrong at a later `/quest-forge` is a `guild-proposals/`
 > candidate if the same shape would recur across Quests.
 
 ### Default stack
@@ -197,6 +197,8 @@ Server Component.
   happen server-side without an extra client-server round trip. Defaulting
   a component to `"use client"` "just in case" quietly opts a whole
   subtree out of that benefit.
+- A size budget for a new client-side library counts one copy per route
+  chunk that imports it, measured after `next build`, not once per app.
 > Enforcement: agent-reviewed.
 
 ### Type checking
@@ -238,7 +240,7 @@ for what favoring extensibility means concretely for data-model choices.
 > and decision authority" for the Architect's authority boundary.
 
 ## Proposal log
-Proposals affecting this Guild are tracked per-Quest in `guild-proposals.md`
+Proposals affecting this Guild are tracked per-Quest in `guild-proposals/`
 and reviewed via the `review-proposals` CLI command. See the master spec,
 section 6.
 

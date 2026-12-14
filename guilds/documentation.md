@@ -43,7 +43,12 @@ the Ops/Infra Guild's own applicability line; no "Accessibility" section
 for a Quest with no UI, per the UX/Frontend Guild's own applicability
 line):
 1. **Title + one-line description** — what the Quest does, in one
-   sentence.
+   sentence. Below it, once the Quest has shipped, a short **What it
+   does** list: one line per user-visible capability live in the latest
+   deploy, added by Scribe at each `/quest-ship` for that deploy's
+   `featuresIncluded`. It links nothing out; the Feature Briefs hold
+   the detail. Why: after a few deploys, the one sentence no longer
+   tells a reader what they can actually do with the app (storva).
 2. **Quest Brief link** — a pointer to the Quest's own requirements
    document (e.g. `docs/quest-brief.md`), not a restatement of it. The
    Quest Brief is the source of truth for *what* was requested; the
@@ -149,10 +154,10 @@ Use this test, in order:
    isn't obvious from the code, a single code comment is enough (see
    "Code documentation" below); most decisions need neither.
 
-An ADR is not a substitute for a `guild-proposals.md` entry, and the two
+An ADR is not a substitute for a `guild-proposals/` entry, and the two
 are not mutually exclusive: an ADR records a decision specific to *this*
 Quest; a proposal records a candidate rule that would generalize to other
-Quests (AI/Agents Guild's "Logging a `guild-proposals.md` entry"). The
+Quests (AI/Agents Guild's "Logging a `guild-proposals/` entry"). The
 same decision can warrant both — write the ADR for this Quest's record,
 and separately apply the generalization test to decide if it also belongs
 in the proposal log.
@@ -163,8 +168,8 @@ covers it, the orchestrating skill sets it to `Accepted` and adds one
 line under Status: "Confirmed by the developer at <skill, agent>
 Checkpoint, <date>." For content moved from a document already approved,
 the line names the Checkpoint that approved the move and adds "(moved;
-first approved at <skill>)". An ADR never says `Accepted` while it is
-still waiting for that review.
+first approved at <skill>)", wrapped at 100 characters. An ADR never
+says `Accepted` while it is still waiting for that review.
 
 Format, stored at `/docs/adr/NNNN-short-title.md` (zero-padded sequential
 number, e.g. `0001-use-sqlite-for-cache.md`):
@@ -189,6 +194,12 @@ Proposed | Accepted | Superseded by ADR-000X
 > gaps or duplicates). The `Proposed` → `Accepted` flip is
 > agent-reviewed: Scribe flags an `Accepted` ADR with no confirmation
 > line.
+
+When a later Feature Brief refines an accepted ADR (a path, a name, a
+limit) without reversing it, the ADR's decision text stays and gets a
+dated note naming the feature and what changed; a new ADR is written only
+when the decision itself is reversed (quest-ledger).
+> Enforcement: agent-reviewed.
 
 ### Code documentation
 This Guild does not introduce a separate commenting policy — it applies

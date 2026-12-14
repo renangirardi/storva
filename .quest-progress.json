@@ -420,6 +420,36 @@
         }
       },
       "note": "Slice 2 of session-edit-on-demand (split at the size check, 2026-12-06); slice 1 is session-edit-sets-on-demand. Sentinel S1 (StrictMode focus defect in slice 1 hook useOnDemandFields) fixed by Artificer; S2 Brief criterion 6 amended for 3 saving tests. Warden review 1 approved into fix cycle: W2 (stored element reference in amended saving tests; Finish case opens rest unused) and W4 (about 25 lines of presentation shared by SessionSetValues and SessionRestValue; extract only for a third case) accepted as-is."
+    },
+    {
+      "slug": "session-set-row-icons",
+      "brief": "docs/features/session-set-row-icons.md",
+      "status": "done",
+      "forgedAt": "2026-12-14T17:42:13.289Z",
+      "baseline": {
+        "recordedAt": "2026-12-14T17:33:45Z",
+        "passing": 2641,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Sentinel Checkpoint (2026-12-14): routed back to Artificer to fix iconToggleStyle border shorthand/longhand defect (2 failing criterion-3 tests in SessionSetDone.test.tsx). Fixed by Artificer (iconButtonStyle border longhands); suite 2681 passing, 0 failing. Warden Checkpoint (2026-12-14): developer chose to fix W1 and W2; W3 (branch name docs/ship-ui-refresh, developer decides at commit time) and W4 (pre-existing jsdom getContext noise, not from this feature) accepted as-is. Warden re-review clean (W1, W2 fixed); approved 2026-12-14."
     }
   ],
   "deploys": [

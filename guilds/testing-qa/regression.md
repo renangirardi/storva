@@ -16,6 +16,11 @@ Sentinel, Warden, Quartermaster) keeps its output short:
    as totals: `--coverage --coverage.reporter=text-summary`. Never the
    per-file table.
 3. To inspect one failure, re-run only that file, not the suite.
+4. `--silent` does not mute jsdom's virtual console ("Not implemented"
+   messages, e.g. canvas `getContext` from axe's color-contrast rule).
+   Stub the missing API in the test setup (e.g.
+   `HTMLCanvasElement.prototype.getContext`), and confirm the axe
+   results are unchanged after the stub.
 
 Why: per-test output grows with every feature and is read three or four
 times per `/quest-forge`, once per agent that runs the suite. Failure ids
@@ -62,6 +67,11 @@ Evidence: ADR 0009.
 > to untested existing code with no characterization test.
 
 ## Reporting at the Checkpoint
+Before their Checkpoints, Artificer and Sentinel run every command the
+Quest's CI blocks on — lint, type check, tests, build and
+`guildhall check .` — not only the suite, and the block says so. Why:
+storva's CI went red on a 101-character line no local step had run.
+
 Every Checkpoint from Artificer on opens with one block:
 
 ```markdown
@@ -80,12 +90,36 @@ without a justifying Brief line, cannot be approved, not even by explicit
 acceptance: the code is fixed, or the developer changes the Feature Brief
 and the test changes with that line as its justification (rule 3).
 
+**Hygiene-only edits** to existing tests — setup or teardown, or moving
+a local helper into a shared `testing/` module — need no Brief line.
+They go in their own `test:` commit, are listed under "Existing tests
+changed" as hygiene, and Warden confirms that no assertion changed.
+
+If CI blocks on coverage, Warden runs the coverage command once at the
+end of its review, reports the result in its block and deletes the
+generated `coverage/` folder, so the gate isn't first met after a push
+(quest-ledger). When a coverage run raises the committed thresholds
+(Ops/Infra Guild's ratchet), that change belongs to the agent whose run
+did it — usually Sentinel — and its block lists the new numbers.
+
+**Behaviour-preserving refactors.** When a Feature Brief says a refactor
+of a pure function changes no output, Sentinel proves it once with a
+seeded differential test — the base commit's copy against the new code
+on generated inputs — reports the result, and deletes that test; the
+regular tests stay (quest-ledger).
+
 ## Acceptance criteria to tests
 Sentinel lists, in its Checkpoint summary, each acceptance criterion of
 the Feature Brief next to the test that covers it. A criterion with no
 test is a gap Warden flags. Those tests are never deleted when a later
 feature lands; if a later Brief supersedes a criterion, that Brief says
 so and the test changes under rule 3.
+
+A criterion checked against the developer's real, private data can't be
+a permanent test. Agents may check it read-only (a throwaway script, a
+local server) and report numbers only, never the data; the criterion is
+met when the developer confirms the page at Warden's Checkpoint
+(quest-ledger).
 
 ## Known defects
 A defect found by QA and not fixed yet may stay in the suite as
@@ -109,5 +143,5 @@ When a regression is found after its feature was marked `done` (by the
 developer, in production, or by a later run's suite), the agent that
 finds it:
 1. Adds a failing test that reproduces it (rule 4), then the fix.
-2. Logs a `process-gaps.md` entry naming which rule should have caught it
+2. Logs a `process-gaps/` entry naming which rule should have caught it
    and why it didn't.

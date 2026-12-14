@@ -10,7 +10,7 @@ import type {
   SessionFieldInput,
 } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
-import { iconButtonStyle } from "@/styles/controls";
+import { iconToggleColor, iconToggleStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import Icon from "./Icon";
 import TextField from "./TextField";
@@ -80,9 +80,9 @@ export default function SessionRestValue(props: SessionRestValueProps) {
           aria-expanded={open}
           aria-label={`Edit rest for ${props.exerciseName}`}
           onClick={pressPencil}
-          style={iconButtonStyle}
+          style={iconToggleStyle(open)}
         >
-          <Icon name="edit" />
+          <Icon name="edit" color={iconToggleColor(open)} />
         </button>
       </div>
       {open && (

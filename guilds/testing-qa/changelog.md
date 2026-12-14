@@ -5,6 +5,16 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.11** (2026-12-14) — `regression.md`: the agent whose coverage run
+  raises the thresholds reports the new numbers. From quest-ledger.
+- **0.1.10** (2026-12-14) — `test-techniques.md`: order and tie-break tests,
+  user-facing messages, slow fixtures. `regression.md`: Warden runs
+  coverage once; differential proof of behaviour-preserving refactors;
+  criteria on real private data. From quest-ledger.
+- **0.1.9** (2026-12-14) — `regression.md`: run every blocking CI command
+  before a Checkpoint; hygiene-only test edits; jsdom virtual-console
+  stub. `test-techniques.md`: restore `TZ` without deleting it. From
+  storva.
 - **0.1.8** (2026-12-04) — Annex `regression.md`: "Running the suite" —
   counts and failures only, coverage as totals and only where reported.
   Replaces the JSON reporter for the baseline.

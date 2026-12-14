@@ -5,6 +5,13 @@
 > A section cited as "above" or "below" may live in `guilds/ux-frontend.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.8** (2026-12-14) — new "Form controls that reflect URL state". From
+  quest-ledger.
+- **0.1.7** (2026-12-14) — "Design tokens": a display constant shared by
+  components lives in the shared format module. From quest-ledger.
+- **0.1.6** (2026-12-14) — "Color contrast": each token pair a named unit-test
+  row; "Accessibility documentation": scores name the routes they cover.
+  From storva.
 - **0.1.5** (2026-12-03) — New annex `interaction-patterns.md`. New
   `borderStrong` role; the `border` gap became a table of every failing
   default pair; `/styles/controls.ts` allowed and scanned. From storva.
