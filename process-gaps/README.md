@@ -23,3 +23,6 @@ Entry format:
 
 Format: `- [Title](file.md) — <affected area> — <Quest, date>`
 
+- [Border shorthand loses the outline colour](2026-12-14-border-shorthand-with-unavailable-style.md)
+  — `styles/controls.ts`, button callers — storva, 2026-12-14
+
