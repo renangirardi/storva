@@ -1,27 +1,17 @@
 import { type Ref, useId } from "react";
-import {
-  canAddSet,
-  canRemoveLastSet,
-  type SessionEdit,
-} from "@/lib/domain/applySessionEdit";
+import type { SessionEdit } from "@/lib/domain/applySessionEdit";
 import type {
   SessionFieldDraft,
   SessionFieldInput,
 } from "@/lib/domain/parseSessionField";
 import type { ExerciseFieldError } from "@/lib/domain/validateExerciseForm";
-import {
-  SESSION_MESSAGES,
-  type SessionExercise,
-} from "@/lib/domain/workoutSession";
+import type { SessionExercise } from "@/lib/domain/workoutSession";
 import {
   currentSessionSectionStyle,
   dimmedSessionSectionStyle,
-  hintTextStyle,
-  secondaryButtonStyle,
   sectionTitleStyle,
-  unavailableButtonStyle,
 } from "@/styles/controls";
-import { spacing } from "@/styles/tokens";
+import SessionExerciseActions from "./SessionExerciseActions";
 import SessionExerciseProgress from "./SessionExerciseProgress";
 import SessionRestValue from "./SessionRestValue";
 import SessionSetRow from "./SessionSetRow";
@@ -58,42 +48,6 @@ export default function SessionExerciseSection({
   const headingId = useId();
   const maxSetsHintId = useId();
   const { exerciseId, exerciseName } = entry;
-  const canAdd = canAddSet(entry);
-  const canRemove = canRemoveLastSet(entry);
-
-  function setButton(
-    label: string,
-    available: boolean,
-    edit: SessionEdit,
-    describedBy?: string,
-  ) {
-    return (
-      <button
-        type="button"
-        // aria-disabled rather than disabled: a tap can make this button
-        // unavailable while it has focus, and focus must stay on it.
-        aria-disabled={available ? undefined : true}
-        aria-describedby={available ? undefined : describedBy}
-        // Starts with the visible label (WCAG 2.5.3 Label in Name).
-        aria-label={`${label}, ${exerciseName}`}
-        onClick={() => {
-          if (available) {
-            onEdit(edit);
-          }
-        }}
-        style={{
-          ...secondaryButtonStyle,
-          ...(available ? {} : unavailableButtonStyle),
-        }}
-      >
-        {label}
-      </button>
-    );
-  }
-
-  const doneLabel = entry.done
-    ? "Mark exercise not done"
-    : "Mark exercise done";
 
   return (
     <section
@@ -139,43 +93,11 @@ export default function SessionExerciseSection({
           />
         ))}
       </ol>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: spacing.sm,
-          marginTop: spacing.sm,
-        }}
-      >
-        {setButton(
-          "Add set",
-          canAdd,
-          { type: "add-set", exerciseId },
-          maxSetsHintId,
-        )}
-        {setButton("Remove last set", canRemove, {
-          type: "remove-last-set",
-          exerciseId,
-        })}
-        <button
-          type="button"
-          aria-label={`${doneLabel}, ${exerciseName}`}
-          onClick={() =>
-            onEdit({ type: "exercise-done", exerciseId, done: !entry.done })
-          }
-          style={secondaryButtonStyle}
-        >
-          {doneLabel}
-        </button>
-      </div>
-      {!canAdd && (
-        <p
-          id={maxSetsHintId}
-          style={{ ...hintTextStyle, marginTop: spacing.xs }}
-        >
-          {SESSION_MESSAGES.maxSetsHint}
-        </p>
-      )}
+      <SessionExerciseActions
+        entry={entry}
+        maxSetsHintId={maxSetsHintId}
+        onEdit={onEdit}
+      />
     </section>
   );
 }

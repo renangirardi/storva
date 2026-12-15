@@ -25,6 +25,7 @@ const ICON_CLASSES = [
   ["delete", "lucide-trash-2"],
   ["discard", "lucide-x"],
   ["done", "lucide-check"],
+  ["remove", "lucide-minus"],
 ] as const satisfies readonly (readonly [IconName, string])[];
 
 /** The single `svg` an `Icon` renders, failing if there is not exactly one. */
@@ -164,9 +165,9 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     expectTypeOf<"trash-2">().not.toExtend<IconName>();
   });
 
-  it("runs the per-name checks for exactly the fourteen names of IconName", () => {
-    expect(ICON_CLASSES).toHaveLength(14);
-    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(14);
+  it("runs the per-name checks for exactly the fifteen names of IconName", () => {
+    expect(ICON_CLASSES).toHaveLength(15);
+    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(15);
     expectTypeOf<(typeof ICON_CLASSES)[number][0]>().toEqualTypeOf<IconName>();
   });
 
@@ -182,11 +183,11 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     ]);
   });
 
-  it("gives each of the thirteen names a distinct lucide icon (edge case)", () => {
+  it("gives each of the fifteen names a distinct lucide icon (edge case)", () => {
     const classes = ICON_CLASSES.map(([name]) =>
       renderIcon(<Icon name={name} />).getAttribute("class"),
     );
 
-    expect(new Set(classes).size).toBe(14);
+    expect(new Set(classes).size).toBe(15);
   });
 });
