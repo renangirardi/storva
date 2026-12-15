@@ -156,11 +156,7 @@ describe("AppShell", () => {
 
   describe("database newer than the code (criterion 18)", () => {
     it.each([
-      [
-        "Home",
-        <HomePage key="home" />,
-        "Your personal, offline workout tracker.",
-      ],
+      ["Home", <HomePage key="home" />, "Workouts"],
       ["Settings", <SettingsPage key="settings" />, "Storage and offline"],
       ["Page not found", <NotFoundPage key="not-found" />, "Page not found"],
     ])(

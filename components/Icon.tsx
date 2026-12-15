@@ -1,6 +1,7 @@
 // The only file that imports `lucide-react` (docs/features/ui-icons-navigation.md).
 // Named imports only, so unused icons stay out of the bundle.
 import {
+  Activity,
   ArrowLeft,
   Check,
   ClipboardList,
@@ -24,7 +25,8 @@ import { sizing } from "@/styles/tokens";
 /**
  * The role an icon plays. Later features add names; they must not rename
  * or remap these (docs/features/ui-icons-navigation.md, "Edge cases").
- * The action names come from docs/features/ui-icons-actions-lists.md.
+ * The action names come from docs/features/ui-icons-actions-lists.md;
+ * `brand` from docs/features/home-title-refresh.md.
  */
 export type IconName =
   | "home"
@@ -41,7 +43,8 @@ export type IconName =
   | "delete"
   | "discard"
   | "done"
-  | "remove";
+  | "remove"
+  | "brand";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -59,6 +62,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   discard: X,
   done: Check,
   remove: Minus,
+  brand: Activity,
 };
 
 export interface IconProps {

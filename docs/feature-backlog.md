@@ -99,7 +99,7 @@ icons and colours of `ui-icons-navigation` and `ui-icons-actions-lists`.
 - **session-exercise-actions-icons** — `done`
   On the in-progress session screen, Add set, Remove last set and Mark exercise
   done get icons and colours, like the other action buttons.
-- **home-title-refresh** — `planned`
+- **home-title-refresh** — `done`
   Home shows a more professional app title and drops the "Your personal,
   offline workout tracker." line.
 - **workout-form-item-actions-icons** — `planned`
@@ -131,3 +131,6 @@ The next six entries are experience features requested on 2026-12-14.
   button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
   `WorkoutItemRow`, `WorkoutForm` Add exercise, `ExercisePicker`). Escaped defect, see
   `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.
+- **blocked-screen-brand-mark** — `planned` (low priority)
+  Give the blocked-database screen's `storva` heading the same brand mark as Home
+  (`home-title-refresh`), keeping `DatabaseBlockedMessage.tsx` within its size baseline.

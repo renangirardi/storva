@@ -1,12 +1,11 @@
 import Link from "next/link";
 import HomeSessionSection from "@/components/HomeSessionSection";
+import HomeTitle from "@/components/HomeTitle";
 import Icon from "@/components/Icon";
 import PersistenceWarning from "@/components/PersistenceWarning";
 import SessionExpiryNoticeMessage from "@/components/SessionExpiryNoticeMessage";
 import { areaNavLinkStyle } from "@/styles/controls";
-import { colors, spacing, typography } from "@/styles/tokens";
-
-const [titleFontSize, titleLineHeight] = typography.scale["2xl"];
+import { colors, spacing } from "@/styles/tokens";
 
 const NAV_LINKS = [
   {
@@ -38,19 +37,7 @@ const NAV_LINKS = [
 export default function HomePage() {
   return (
     <main>
-      <h1
-        style={{
-          margin: 0,
-          marginBottom: spacing.sm,
-          fontSize: titleFontSize,
-          lineHeight: `${titleLineHeight}px`,
-        }}
-      >
-        storva
-      </h1>
-      <p style={{ margin: 0, color: colors.textMuted }}>
-        Your personal, offline workout tracker.
-      </p>
+      <HomeTitle />
       <PersistenceWarning linkToSettings />
       <SessionExpiryNoticeMessage />
       <HomeSessionSection />
