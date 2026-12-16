@@ -57,7 +57,8 @@ function `endsAt - now` in `/lib`.
      `restSec > 0`: its `exerciseId`, name and `restSec`), `no-rest` (current exercise with
      `restSec` 0) or `all-done` (index `-1`). It reuses `findCurrentExerciseIndex`; it defines no
      other "current" rule.
-2. **The bar.** `SessionEditorView` renders one bar, a region named `Rest timer`, fixed to the
+2. **The bar.** `SessionEditorView` renders one bar, a `group` named `Rest timer` (not a
+   `region` landmark, so screen-wide landmark counts in existing tests hold), fixed to the
    bottom of the viewport (`position: fixed`, `bottom: 0`, full width), whenever it renders, in
    every timer state. No other session state shows it. It holds, in this order:
    - a label line (`typography.scale.sm`): `Rest for <exercise name>`, `No rest for <exercise
@@ -140,13 +141,13 @@ then Running, `restSec` 60), with an injected clock and fake timers.
    `restSec` 0 → `no-rest`; every entry done, or no entries → `all-done`. No input is changed.
    *(test)*
 2. **Always shown, idle follows the current exercise.** Before any action, the `Rest timer`
-   region shows `Rest for Bench press`, a `timer` with `1:30`, and an available `Start rest`
+   group shows `Rest for Bench press`, a `timer` with `1:30`, and an available `Start rest`
    button. After `Mark exercise done, Bench press` it shows `Rest for Running` and `1:00`
    without any press. Storing Running's rest as 120 (type, leave the field) shows `2:00`;
    typing 150 without leaving still shows `2:00`. With Running's rest stored as 0, it shows
    `No rest for Running`, `0:00` and `Start rest` with `aria-disabled="true"`; with every entry
    done, `All exercises done`, `0:00` and the same unavailable button. Pressing an unavailable
-   button changes nothing. The region is not rendered on the summary, the "no workout in
+   button changes nothing. The group is not rendered on the summary, the "no workout in
    progress" state or the unreadable state. *(test)*
 3. **Counts down from an end time.** Pressing `Start rest` with Bench press current at clock
    1 000 000: the button reads `Stop rest` and still has focus; the timer shows `1:30`, then
@@ -176,7 +177,10 @@ then Running, `restSec` 60), with an injected clock and fake timers.
    Rest over and unavailable. The bar's text pairs (`text`, `textMuted` and `accentWorkouts` on
    `surface`) are checked at 4.5:1 or more in `styles/tokens.test.ts`, added there if missing.
    Every existing test passes without a changed assertion, including the
-   `session-scroll-to-next-exercise` tests. `docs/accessibility.md` has a `PENDING` row for the
+   `session-scroll-to-next-exercise` tests, except one authorised change (developer,
+   Artificer Checkpoint 2026-12-16): `components/SessionScreen.scroll.test.tsx` criterion 9
+   adds `Start rest` to `NAMES.button`, since the screen now has this one new button.
+   `docs/accessibility.md` has a `PENDING` row for the
    rest timer bar (`rest-timer-countdown`): the Start/Stop name change heard with a screen
    reader, `Rest over` announced once, focus not hidden under the bar, 320 px wide.
    `docs/codemap.md` lists the new files. *(test, review)*

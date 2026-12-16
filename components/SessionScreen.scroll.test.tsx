@@ -48,6 +48,7 @@ const NAMES: Record<string, string[]> = {
     ...[1, 2].map((n) => `Edit set ${n} of Running`),
     "Edit rest for Bench press",
     "Edit rest for Running",
+    "Start rest",
   ],
   checkbox: [1, 2, 3]
     .map((n) => `Done, set ${n} of Bench press`)
