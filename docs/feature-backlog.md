@@ -17,7 +17,7 @@ Each entry: one to two sentences, tagged with a status.
 
 Slices of `rest-timer`, split at its `/quest-forge` size check (2026-12-16):
 
-- **rest-timer-countdown** — `in-progress`
+- **rest-timer-countdown** — `done`
   A bar fixed to the bottom of `/session` shows the current exercise's rest as `m:ss` with one
   Start/Stop button; the countdown runs from an end time and ends in "Rest over".
 - **rest-timer-beep** — `planned`

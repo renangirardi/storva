@@ -15,4 +15,8 @@
 - **Suggested next step**: a maintenance feature adding a CI script that lists hooks and
   handler-taking components without a sibling `*.test.ts(x)`, with an allowlist for the six
   existing gaps (a violation baseline), or record them as deviations in `docs/conformance.md`.
+- **More evidence**: same feature, fix pass: extracting the Finish block created
+  `hooks/useFinishFlow.ts` and `components/SessionEditorActions.tsx` with no own test file;
+  their behaviour is fully covered by `SessionEditorView.test.tsx` (Warden finding 13,
+  accepted as-is by the developer).
 - **Status**: logged, not yet reviewed.
