@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-15 by Artificer (home-title-refresh).
+> of truth. Updated 2026-12-15 by Artificer (workout-form-item-actions-icons).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (58 source files), `lib/domain/` (54) and
+Main files only, in the flat folders `components/` (59 source files), `lib/domain/` (54) and
 `lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -70,6 +70,9 @@ Main files only, in the flat folders `components/` (58 source files), `lib/domai
 - `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: decorative brand mark tile plus
   the `storva` wordmark, used by `app/page.tsx`); `brand` icon in `components/Icon.tsx` (sixteen
   names)
+- `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
+  `Move down` and `Remove` buttons, used by `components/WorkoutItemRow.tsx`); `moveUp` and
+  `moveDown` icons in `components/Icon.tsx` (eighteen names)
 - `session-edit-rest-on-demand` — `components/SessionRestValue.tsx` (`Rest <n>s` and its
   pencil, used by `components/SessionExerciseSection.tsx`); `restFields` in
   `lib/domain/onDemandFields.ts`; `formatSessionRest` in `lib/domain/formatRestSeconds.ts`

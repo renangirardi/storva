@@ -48,16 +48,16 @@ describe("WorkoutItemRow", () => {
     renderRow(BENCH, 2, 3);
 
     const moveUp = screen.getByRole("button", { name: "Move up, Bench press" });
-    expect(moveUp.textContent).toBe("Move up");
+    expect(moveUp.textContent).toBe("");
   });
 
-  it("shows Move down as its visible text, with the exercise only in the name", () => {
+  it("has no visible text on Move down, only the name", () => {
     renderRow(BENCH, 2, 3);
 
     const moveDown = screen.getByRole("button", {
       name: "Move down, Bench press",
     });
-    expect(moveDown.textContent).toBe("Move down");
+    expect(moveDown.textContent).toBe("");
   });
 
   it.each([

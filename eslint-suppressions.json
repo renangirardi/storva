@@ -132,11 +132,6 @@
       "count": 2
     }
   },
-  "components/WorkoutItemRow.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "components/WorkoutList.tsx": {
     "max-lines-per-function": {
       "count": 1

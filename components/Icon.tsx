@@ -2,7 +2,9 @@
 // Named imports only, so unused icons stay out of the bundle.
 import {
   Activity,
+  ArrowDown,
   ArrowLeft,
+  ArrowUp,
   Check,
   ClipboardList,
   Dumbbell,
@@ -26,7 +28,8 @@ import { sizing } from "@/styles/tokens";
  * The role an icon plays. Later features add names; they must not rename
  * or remap these (docs/features/ui-icons-navigation.md, "Edge cases").
  * The action names come from docs/features/ui-icons-actions-lists.md;
- * `brand` from docs/features/home-title-refresh.md.
+ * `brand` from docs/features/home-title-refresh.md; `moveUp` and `moveDown`
+ * from docs/features/workout-form-item-actions-icons.md.
  */
 export type IconName =
   | "home"
@@ -44,7 +47,9 @@ export type IconName =
   | "discard"
   | "done"
   | "remove"
-  | "brand";
+  | "brand"
+  | "moveUp"
+  | "moveDown";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -63,6 +68,8 @@ const ICONS: Record<IconName, LucideIcon> = {
   done: Check,
   remove: Minus,
   brand: Activity,
+  moveUp: ArrowUp,
+  moveDown: ArrowDown,
 };
 
 export interface IconProps {

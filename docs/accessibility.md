@@ -52,6 +52,7 @@ device, and the manual checks below.
 - Home brand mark (`home-title-refresh`): the `colors.text` icon on the `colors.primary` tile about
   4.7:1; the `colors.primary` tile on `background` about 3.4:1 (the non-text floor is 3:1); the
   `colors.text` wordmark on `background` about 16.0:1. The tile is decorative (`aria-hidden`).
+- Workout form item buttons (`workout-form-item-actions-icons`): the `accentWorkouts` icon about 9.1:1 on `surface` and 10.5:1 on `background`; the `borderStrong` outline 3.2:1 and 3.6:1; the unavailable `textMuted` icon about 6.0:1 and 6.9:1. Non-text pairs at least 3:1; the unavailable `colors.border` outline is exempt (inactive control).
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
@@ -73,6 +74,7 @@ device, and the manual checks below.
 | - | Delete-entry dialog, focus after cancel, after success and after failure (`workout-history`, criterion 40) | - | PENDING: no manual check done yet. |
 | - | `/workouts` badges, screen reader and 320 px (`workouts-exercise-badges`) | - | PENDING |
 | - | Set rows on `/session` shown as text, the `Edit set <n> of <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-sets-on-demand`, criteria 2 and 3) | - | PENDING: no manual check done yet. |
+| - | Workout form item buttons `Move up`, `Move down` and `Remove` on `/workouts/new` and `/workouts/edit` (`workout-form-item-actions-icons`): a screen reader (VoiceOver iOS or TalkBack) announces each name as a button, with no icon text, and the unavailable state; voice control (iOS Voice Control or Android Voice Access) operates them by speaking their names and shows them with "Show names" / labels; the focus ring is visible on each square; at 320 px the three squares sit on one line under the stepper; at 200% text size nothing overlaps | - | PENDING: no manual check done yet. |
 | - | Rest on `/session` shown as `Rest <n>s`, the `Edit rest for <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-rest-on-demand`, criteria 1 and 2) | - | PENDING: no manual check done yet. |
 | - | Set rows on `/session` (`session-set-row-icons`, criterion 4): with a screen reader, Done announced as "Done, set 2 of Bench press, checkbox, not checked / checked"; the pencil's expanded and collapsed state; the focus ring visible on both controls, at 320 px | - | PENDING: no manual check done yet. |
 | - | `Add set`, `Remove last set` and `Mark exercise done` / `not done` on `/session` (`session-exercise-actions-icons`): with a screen reader, names announced unchanged (for example "Add set, Bench press, button"), the unavailable state announced as dimmed, the filled look on the done exercise; the focus ring visible on all three, at 320 px | - | PENDING: no manual check done yet. |

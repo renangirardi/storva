@@ -2,15 +2,10 @@ import type { Exercise } from "@/lib/domain/exercise";
 import { formatExerciseSummary } from "@/lib/domain/formatExerciseSummary";
 import { exerciseLabel } from "@/lib/domain/resolveWorkoutItems";
 import type { WorkoutFormItem } from "@/lib/domain/workoutFormItems";
-import {
-  hintTextStyle,
-  secondaryButtonStyle,
-  unavailableButtonStyle,
-  visuallyHiddenStyle,
-  wrapTextStyle,
-} from "@/styles/controls";
+import { hintTextStyle, wrapTextStyle } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
 import SetsStepper from "./SetsStepper";
+import WorkoutItemActions from "./WorkoutItemActions";
 
 /** The DOM ids of one row's controls, so the form can move focus to them. */
 export interface WorkoutItemRowIds {
@@ -50,37 +45,6 @@ export default function WorkoutItemRow({
   const canMoveUp = position > 1;
   const canMoveDown = position < count;
 
-  function moveButton(
-    direction: -1 | 1,
-    available: boolean,
-    id: string,
-    word: "up" | "down",
-  ) {
-    return (
-      <button
-        id={id}
-        type="button"
-        // aria-disabled rather than disabled: after `Move up` takes a row to
-        // the top, focus stays on that button instead of being dropped.
-        aria-disabled={available ? undefined : true}
-        // Starts with the visible label (WCAG 2.5.3 Label in Name). An
-        // aria-label, not hidden text, so no browser inserts a stray space.
-        aria-label={`Move ${word}, ${name}`}
-        onClick={() => {
-          if (available) {
-            onMove(direction);
-          }
-        }}
-        style={{
-          ...secondaryButtonStyle,
-          ...(available ? {} : unavailableButtonStyle),
-        }}
-      >
-        Move {word}
-      </button>
-    );
-  }
-
   return (
     <li
       style={{
@@ -106,25 +70,14 @@ export default function WorkoutItemRow({
           error={setsError}
         />
       </div>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: spacing.sm,
-          marginTop: spacing.sm,
-        }}
-      >
-        {moveButton(-1, canMoveUp, ids.moveUp, "up")}
-        {moveButton(1, canMoveDown, ids.moveDown, "down")}
-        <button
-          id={ids.remove}
-          type="button"
-          onClick={onRemove}
-          style={secondaryButtonStyle}
-        >
-          Remove<span style={visuallyHiddenStyle}> {name}</span>
-        </button>
-      </div>
+      <WorkoutItemActions
+        name={name}
+        ids={ids}
+        canMoveUp={canMoveUp}
+        canMoveDown={canMoveDown}
+        onMove={onMove}
+        onRemove={onRemove}
+      />
     </li>
   );
 }

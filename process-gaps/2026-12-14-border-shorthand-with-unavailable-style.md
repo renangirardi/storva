@@ -20,3 +20,5 @@
   line 24, with a round-trip test per caller. `workout-form-item-actions-icons` may cover
   `WorkoutItemRow` on its own.
 - **Status**: reviewed 2026-12-14; backlog entry `secondary-button-border-longhands`.
+  `WorkoutItemRow`'s Move up, Move down and Remove fixed by `workout-form-item-actions-icons`
+  (2026-12-15); its Sets stepper still has the defect.
