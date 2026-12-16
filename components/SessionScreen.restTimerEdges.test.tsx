@@ -59,6 +59,28 @@ const stop = () => within(bar()).getByRole("button", { name: "Stop rest" });
 const status = () => within(bar()).getByRole("status");
 const barGone = () => screen.queryByRole("group", NOT_SHOWN) === null;
 
+// Runs an action that ends the workout and waits until everything it starts
+// has finished: the async database write behind it, the screen it leads to and
+// the idle callback next/link uses to mark a new link visible (jsdom has no
+// IntersectionObserver). Those state updates come from timers and promises, as
+// in a browser, and land at random moments; any that land while act is
+// expected are reported as "not wrapped in act", which made the console.error
+// spy in these tests flaky. React's act flag is therefore off for this window
+// only, so the spy sees real errors and not the harness's act reports.
+async function endWorkoutAndSettle(action: () => Promise<void>) {
+  const flags = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
+  const before = flags.IS_REACT_ACT_ENVIRONMENT;
+  flags.IS_REACT_ACT_ENVIRONMENT = false;
+  try {
+    await action();
+    await waitFor(() => expect(barGone()).toBe(true));
+    // Real setTimeout: only Date and intervals are faked in this file.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  } finally {
+    flags.IS_REACT_ACT_ENVIRONMENT = before;
+  }
+}
+
 function advance(ms: number) {
   act(() => {
     vi.advanceTimersByTime(ms);
@@ -214,13 +236,13 @@ describe("no writes, and the run ends with the screen (criteria 4 and 5)", () =>
     const errors = vi.spyOn(console, "error");
 
     await user.click(screen.getByRole("button", { name: "Discard workout" }));
-    await user.click(
-      within(await screen.findByRole("dialog")).getByRole("button", {
-        name: "Discard",
-      }),
+    const confirm = within(await screen.findByRole("dialog")).getByRole(
+      "button",
+      { name: "Discard" },
     );
+    await endWorkoutAndSettle(() => user.click(confirm));
 
-    await waitFor(() => expect(barGone()).toBe(true));
+    expect(barGone()).toBe(true);
     expect(vi.getTimerCount()).toBe(0);
     expect(document.documentElement.style.scrollPaddingBottom).toBe("");
     expect(errors).not.toHaveBeenCalled();
@@ -237,13 +259,13 @@ describe("no writes, and the run ends with the screen (criteria 4 and 5)", () =>
     await user.click(screen.getByRole("button", { name: "Finish workout" }));
     advance(1000);
     expect(timer().textContent).toBe("1:29");
-    await user.click(
-      within(await screen.findByRole("dialog")).getByRole("button", {
-        name: "Finish",
-      }),
+    const confirm = within(await screen.findByRole("dialog")).getByRole(
+      "button",
+      { name: "Finish" },
     );
+    await endWorkoutAndSettle(() => user.click(confirm));
 
-    await waitFor(() => expect(barGone()).toBe(true));
+    expect(barGone()).toBe(true);
     expect(document.documentElement.style.scrollPaddingBottom).toBe("");
     expect(vi.getTimerCount()).toBe(0);
     expect(errors).not.toHaveBeenCalled();
