@@ -18,4 +18,4 @@
   in `pre-push`), and have every agent that writes code run lint and format before its
   Checkpoint. Then consider a Guild proposal: "every agent run that edits code ends with the
   same lint and format checks CI runs".
-- **Status**: logged, not yet reviewed.
+- **Status**: reviewed 2026-12-16; backlog entry `pre-commit-lint-format`.
