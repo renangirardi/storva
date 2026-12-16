@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-16T20:46:01.643Z",
+  "updatedAt": "2026-12-16T20:55:02.170Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -558,10 +558,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -569,7 +569,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-16 with all open questions 1-11 at their recommended defaults. Work on branch feat/history-pagination (session branch name refused by pre-push). Artificer Checkpoint approved 2026-12-16 (2832 passing, 0 regressions; Icon.test.tsx 18->19 change confirmed by the developer; focus to first readable link when row 1 is unreadable accepted). Sentinel Checkpoint approved 2026-12-16 (2847 passing, 0 regressions; no test for focus when first row is unreadable). Warden Checkpoint approved 2026-12-16 into fix cycle: fix W1-W4; W5 (two scenarios in one focus test) and W6 (pre-existing jsdom getContext noise) accepted as-is. Fix pass: Artificer fixed W1 (onNavigate) and W3; orchestrator fixed W2, W4 in the Brief; 2848 passing; Checkpoint approved. Fix pass: Sentinel re-test (2851 passing, +3 modifier-click tests) approved. Warden re-review: W1-W4 resolved; N1-N4 from Sentinel commit 7555d68 (max-lines, prettier, comment, title). Developer chose to fix N1-N4 (second fix cycle) and log the missing pre-commit lint/format gap. Process gap logged: process-gaps/2026-12-16-no-pre-commit-lint-or-format.md.",
+      "note": "Herald Checkpoint approved 2026-12-16 with all open questions 1-11 at their recommended defaults. Work on branch feat/history-pagination (session branch name refused by pre-push). Artificer Checkpoint approved 2026-12-16 (2832 passing, 0 regressions; Icon.test.tsx 18->19 change confirmed by the developer; focus to first readable link when row 1 is unreadable accepted). Sentinel Checkpoint approved 2026-12-16 (2847 passing, 0 regressions; no test for focus when first row is unreadable). Warden Checkpoint approved 2026-12-16 into fix cycle: fix W1-W4; W5 (two scenarios in one focus test) and W6 (pre-existing jsdom getContext noise) accepted as-is. Fix pass: Artificer fixed W1 (onNavigate) and W3; orchestrator fixed W2, W4 in the Brief; 2848 passing; Checkpoint approved. Fix pass: Sentinel re-test (2851 passing, +3 modifier-click tests) approved. Warden re-review: W1-W4 resolved; N1-N4 from Sentinel commit 7555d68 (max-lines, prettier, comment, title). Developer chose to fix N1-N4 (second fix cycle) and log the missing pre-commit lint/format gap. Process gap logged: process-gaps/2026-12-16-no-pre-commit-lint-or-format.md. Second fix pass: Artificer fixed N1-N4 (2851 passing, lint/format clean); Checkpoint approved.",
       "fixFindings": [
         "N1 blocking: components/HistoryList.pagination.test.tsx is 314 counted lines (max-lines 300). Move the four modifier-click tests and the RouterContext helper they need into components/HistoryList.pagination.modifiers.test.tsx; do not raise the limit.",
         "N2 blocking: components/HistoryList.pagination.test.tsx:349 fails prettier --check; format it.",
