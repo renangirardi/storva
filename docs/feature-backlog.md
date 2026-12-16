@@ -15,10 +15,17 @@ Each entry: one to two sentences, tagged with a status.
 
 ## Entries
 
-- **rest-timer** — `planned`
-  A countdown for rest intervals, pre-filled from the exercise's rest
-  time, that beeps (no vibration) when it ends and keeps the screen awake
-  while it runs.
+Slices of `rest-timer`, split at its `/quest-forge` size check (2026-12-16):
+
+- **rest-timer-countdown** — `in-progress`
+  A bar fixed to the bottom of `/session` shows the current exercise's rest as `m:ss` with one
+  Start/Stop button; the countdown runs from an end time and ends in "Rest over".
+- **rest-timer-beep** — `planned`
+  A Web Audio beep generated in code when the countdown reaches zero in the foreground, unlocked
+  by the Start tap; no vibration (Quest Brief criterion 6).
+- **rest-timer-wake-lock** — `planned`
+  Keep the screen awake while the countdown runs, re-requested on return to the page, with a
+  visible notice when unsupported or refused (Quest Brief criterion 7).
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 

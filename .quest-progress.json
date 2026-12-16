@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-16T21:05:43.878Z",
+  "updatedAt": "2026-12-16T21:57:08.232Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -571,6 +571,36 @@
       },
       "note": "Herald Checkpoint approved 2026-12-16 with all open questions 1-11 at their recommended defaults. Work on branch feat/history-pagination (session branch name refused by pre-push). Artificer Checkpoint approved 2026-12-16 (2832 passing, 0 regressions; Icon.test.tsx 18->19 change confirmed by the developer; focus to first readable link when row 1 is unreadable accepted). Sentinel Checkpoint approved 2026-12-16 (2847 passing, 0 regressions; no test for focus when first row is unreadable). Warden Checkpoint approved 2026-12-16 into fix cycle: fix W1-W4; W5 (two scenarios in one focus test) and W6 (pre-existing jsdom getContext noise) accepted as-is. Fix pass: Artificer fixed W1 (onNavigate) and W3; orchestrator fixed W2, W4 in the Brief; 2848 passing; Checkpoint approved. Fix pass: Sentinel re-test (2851 passing, +3 modifier-click tests) approved. Warden re-review: W1-W4 resolved; N1-N4 from Sentinel commit 7555d68 (max-lines, prettier, comment, title). Developer chose to fix N1-N4 (second fix cycle) and log the missing pre-commit lint/format gap. Process gap logged: process-gaps/2026-12-16-no-pre-commit-lint-or-format.md. Second fix pass: Artificer fixed N1-N4 (2851 passing, lint/format clean); Checkpoint approved. Second fix pass: Sentinel re-test (2851 passing, lint/format clean) approved. Warden final re-review clean (2851 passing; lint, format, tsc, depcruise clean); Checkpoint approved. Feature done. Pre-ship: PR CI (guildhall check, gitleaks), 360 px pager wrap, airplane-mode reload of /history?page=2, keyboard/screen-reader spot check, real back button.",
       "completedAt": "2026-12-16T21:05:43.878Z"
+    },
+    {
+      "slug": "rest-timer-countdown",
+      "brief": "docs/features/rest-timer-countdown.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-16T21:57:08.232Z",
+      "baseline": {
+        "recordedAt": "2026-12-16T21:37:03Z",
+        "passing": 2851,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "Slice 1 of rest-timer (split approved 2026-12-16; rest-timer-beep and rest-timer-wake-lock planned). Developer changes at split: one always-visible bottom bar with a Start/Stop toggle, idle display shows the current exercise rest, stopwatch-style digits. Branch feat/rest-timer, stacked on feat/history-pagination (not yet merged)."
     }
   ],
   "deploys": [
