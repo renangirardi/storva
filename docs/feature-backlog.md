@@ -118,7 +118,7 @@ The next six entries are experience features requested on 2026-12-14.
 - **progress-dashboard** — `planned`
   A dashboard with how often the user trains and the average load increase,
   in %, per muscle group, so they see how each muscle group is progressing.
-- **workout-archive** — `planned`
+- **workout-archive** — `done`
   Archive and unarchive workouts, so old ones stop piling up in Home's Start
   list.
 - **session-progress-bar** — `done`

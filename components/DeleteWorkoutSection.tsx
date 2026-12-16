@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { deleteWorkout } from "@/lib/db/deleteWorkout";
 import { isWorkoutInProgress } from "@/lib/db/isWorkoutInProgress";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
@@ -10,7 +10,11 @@ import {
   WORKOUT_IN_PROGRESS_DELETE_MESSAGE,
 } from "@/lib/domain/workoutDeleteBlockers";
 import { logEvent } from "@/lib/platform/logEvent";
-import { alertBoxStyle, dangerButtonStyle } from "@/styles/controls";
+import {
+  actionRowStyle,
+  alertBoxStyle,
+  dangerButtonStyle,
+} from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
 import Icon from "./Icon";
@@ -22,6 +26,10 @@ export interface DeleteWorkoutSectionProps {
   onDeleted: () => void;
   /** Called when the workout was already deleted in another window. */
   onNotFound: () => void;
+  /** Rendered above this section's own alert, e.g. another action's alert. */
+  alertsBefore?: ReactNode;
+  /** Rendered before the Delete button in the same wrapping action row. */
+  actionsBefore?: ReactNode;
 }
 
 const DELETE_FAILED_MESSAGE = "Couldn't delete the workout. Try again.";
@@ -35,6 +43,8 @@ export default function DeleteWorkoutSection({
   workout,
   onDeleted,
   onNotFound,
+  alertsBefore,
+  actionsBefore,
 }: DeleteWorkoutSectionProps) {
   const [message, setMessage] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -95,21 +105,25 @@ export default function DeleteWorkoutSection({
 
   return (
     <section aria-label="Delete" style={{ marginTop: spacing.xl }}>
+      {alertsBefore}
       {message && (
         <p role="alert" style={{ ...alertBoxStyle, marginBottom: spacing.md }}>
           {message}
         </p>
       )}
-      <button
-        ref={deleteButtonRef}
-        type="button"
-        onClick={() => void handleDeleteClick()}
-        disabled={busy && !confirming}
-        style={dangerButtonStyle}
-      >
-        <Icon name="delete" />
-        Delete workout
-      </button>
+      <div style={actionRowStyle}>
+        {actionsBefore}
+        <button
+          ref={deleteButtonRef}
+          type="button"
+          onClick={() => void handleDeleteClick()}
+          disabled={busy && !confirming}
+          style={dangerButtonStyle}
+        >
+          <Icon name="delete" />
+          Delete workout
+        </button>
+      </div>
       <ConfirmDialog
         open={confirming}
         message={deleteWorkoutConfirmationMessage(workout.name)}
