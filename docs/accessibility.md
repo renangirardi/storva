@@ -25,6 +25,7 @@ checked for this Quest.
 | 2026-12-04 | PR #7 (`workout-history`) / `97a1125` | 100 | Home page only, automated (`https://storva-kd2vx32ju-renan-7e40.vercel.app/`). First production deploy (`4abe9e4`) followed this merge. |
 | 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
 | 2026-12-06 | PR #11 / `b5eb125` | 100 | Home page only, automated (`https://storva-iu4m8aou8-renan-7e40.vercel.app/`). One run for the PR's nine features, including `ui-palette-refresh`, `ui-icons-navigation` and `ui-icons-actions-lists`. Production deploy (`f0e6310`) followed this merge. |
+| - | `home-title-refresh` | - | PENDING: Lighthouse run for Home (`/`) after the PR. |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a
@@ -48,6 +49,9 @@ device, and the manual checks below.
   5.3:1 and 4.6:1; the `success` fill about 5.3:1 and 4.6:1; the `background` icon and label on the
   `success` fill (Mark exercise not done) about 5.3:1; the `text` label on `background` about 16.0:1 and
   on `surface` 13.9:1; the `borderStrong` outline as above. Non-text pairs at least 3:1, text at least 4.5:1.
+- Home brand mark (`home-title-refresh`): the `colors.text` icon on the `colors.primary` tile about
+  4.7:1; the `colors.primary` tile on `background` about 3.4:1 (the non-text floor is 3:1); the
+  `colors.text` wordmark on `background` about 16.0:1. The tile is decorative (`aria-hidden`).
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |

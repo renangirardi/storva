@@ -226,7 +226,7 @@ when a set is marked done. Both are product decisions.
   Guilds justify their own defaults. Dependabot is enabled (Security Guild). `lucide-react` provides
   tree-shakable icons as React components that render inline `svg` after hydration (no prerendered
   HTML holds one). Client JS carries lucide's small base and, on routes rendering `Icon`, the path
-  data of its 13 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon
+  data of its 16 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon
   font, no image asset, no network request and no hand-drawn SVG paths to maintain.
 
 ## 7. Testing, CI and deploy

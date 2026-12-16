@@ -10,6 +10,7 @@ import Icon, { type IconName } from "./Icon";
 // renders. Later features add names but never remap these (Edge cases).
 // ui-icons-actions-lists, Scope item 1 and criterion 1: the union grows from
 // seven names to thirteen; the six action names are appended below.
+// home-title-refresh, criterion 5: `brand` is appended, making sixteen.
 const ICON_CLASSES = [
   ["home", "lucide-house"],
   ["back", "lucide-arrow-left"],
@@ -26,6 +27,7 @@ const ICON_CLASSES = [
   ["discard", "lucide-x"],
   ["done", "lucide-check"],
   ["remove", "lucide-minus"],
+  ["brand", "lucide-activity"],
 ] as const satisfies readonly (readonly [IconName, string])[];
 
 /** The single `svg` an `Icon` renders, failing if there is not exactly one. */
@@ -165,9 +167,9 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     expectTypeOf<"trash-2">().not.toExtend<IconName>();
   });
 
-  it("runs the per-name checks for exactly the fifteen names of IconName", () => {
-    expect(ICON_CLASSES).toHaveLength(15);
-    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(15);
+  it("runs the per-name checks for exactly the sixteen names of IconName", () => {
+    expect(ICON_CLASSES).toHaveLength(16);
+    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(16);
     expectTypeOf<(typeof ICON_CLASSES)[number][0]>().toEqualTypeOf<IconName>();
   });
 
@@ -183,11 +185,11 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     ]);
   });
 
-  it("gives each of the fifteen names a distinct lucide icon (edge case)", () => {
+  it("gives each of the sixteen names a distinct lucide icon (edge case)", () => {
     const classes = ICON_CLASSES.map(([name]) =>
       renderIcon(<Icon name={name} />).getAttribute("class"),
     );
 
-    expect(new Set(classes).size).toBe(15);
+    expect(new Set(classes).size).toBe(16);
   });
 });
