@@ -124,7 +124,7 @@ The next six entries are experience features requested on 2026-12-14.
 - **session-progress-bar** — `planned`
   A simple progress bar fixed at the top of the in-progress session screen that
   fills with colour as each set is marked done.
-- **history-pagination** — `planned`
+- **history-pagination** — `in-progress`
   Paginate `/history`, so a long history isn't one very long screen.
 - **secondary-button-border-longhands** — `planned`
   Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
