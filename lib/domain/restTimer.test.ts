@@ -3,6 +3,7 @@ import {
   formatRestClock,
   remainingRestSeconds,
   restEndsAt,
+  restIdleExerciseId,
   restIdleState,
 } from "./restTimer";
 
@@ -88,5 +89,41 @@ describe("restIdleState", () => {
     const copy = structuredClone(input);
     restIdleState(input);
     expect(input).toEqual(copy);
+  });
+});
+
+describe("restTimer boundaries", () => {
+  it("formats the minute edges 59, 60 and 61 seconds", () => {
+    expect([59, 60, 61].map(formatRestClock)).toEqual(["0:59", "1:00", "1:01"]);
+  });
+
+  it("shows the full 1800 s rest at the start and none past the end", () => {
+    const endsAt = restEndsAt(0, 1800);
+    expect(remainingRestSeconds(endsAt, 0, 1800)).toBe(1800);
+    expect(remainingRestSeconds(endsAt, -5_000_000, 1800)).toBe(1800);
+    expect(remainingRestSeconds(endsAt, 1_800_000, 1800)).toBe(0);
+  });
+
+  it("has nothing to count for a rest of 0", () => {
+    expect(remainingRestSeconds(restEndsAt(5, 0), 5, 0)).toBe(0);
+  });
+
+  it("takes the first undone entry even when an earlier one is done out of order", () => {
+    const state = restIdleState([
+      entry("a", 30, true),
+      entry("b", 0, false),
+      entry("c", 60, false),
+    ]);
+    expect(state).toEqual({
+      kind: "no-rest",
+      exerciseId: "b",
+      exerciseName: "Name b",
+    });
+  });
+
+  it("names the current exercise id, or null when every entry is done", () => {
+    expect(restIdleExerciseId(restIdleState([entry("a", 9, false)]))).toBe("a");
+    expect(restIdleExerciseId(restIdleState([entry("a", 0, false)]))).toBe("a");
+    expect(restIdleExerciseId({ kind: "all-done" })).toBeNull();
   });
 });
