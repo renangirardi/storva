@@ -17,7 +17,8 @@
   listed file they touch.
 - **Evidence**: storva, 2026-12-14: `session-set-row-icons` Warden finding W1 and fix cycle;
   2026-12-15: `session-exercise-actions-icons` Warden review raised it again as a recurring
-  checklist gap.
+  checklist gap; 2026-12-16: `rest-timer-countdown` Warden finding 1 (blocking) grew
+  `components/SessionEditorView.tsx` 118 → 124 counted function lines, a third fix cycle.
 - **Generalization test**: Yes. Any Quest with a violation baseline (every adopted project,
   and any Quest that suppresses size rules) hits it the first time an approved edit touches a
   listed file.

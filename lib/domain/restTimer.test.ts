@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   formatRestClock,
+  isRestOverStale,
   remainingRestSeconds,
   restEndsAt,
   restIdleExerciseId,
   restIdleState,
+  REST_IDLE,
+  startRest,
+  tickRest,
+  type RestTimerState,
 } from "./restTimer";
 
 // rest-timer-countdown, criterion 1: the rules.
@@ -125,5 +130,52 @@ describe("restTimer boundaries", () => {
     expect(restIdleExerciseId(restIdleState([entry("a", 9, false)]))).toBe("a");
     expect(restIdleExerciseId(restIdleState([entry("a", 0, false)]))).toBe("a");
     expect(restIdleExerciseId({ kind: "all-done" })).toBeNull();
+  });
+});
+
+describe("rest transitions", () => {
+  const ready = restIdleState([entry("a", 90, false)]);
+  const running = startRest(ready, 1000);
+
+  it("starts a run only when the current exercise has a rest", () => {
+    expect(running).toEqual({
+      phase: "running",
+      endsAt: 91_000,
+      restSec: 90,
+      exerciseId: "a",
+      exerciseName: "Name a",
+    });
+    expect(startRest(restIdleState([entry("a", 0, false)]), 0)).toBe(REST_IDLE);
+    expect(startRest({ kind: "all-done" }, 0)).toBe(REST_IDLE);
+  });
+
+  it("keeps the run while time is left and ends it at zero, recording the current exercise", () => {
+    expect(tickRest(running, 90_999, "a")).toBe(running);
+    expect(tickRest(running, 91_000, "b")).toEqual({
+      phase: "over",
+      exerciseId: "a",
+      exerciseName: "Name a",
+      currentId: "b",
+    });
+  });
+
+  it("leaves idle and over states unchanged on a tick", () => {
+    const over: RestTimerState = {
+      phase: "over",
+      exerciseId: "a",
+      exerciseName: "Name a",
+      currentId: "a",
+    };
+    expect(tickRest(REST_IDLE, 0, "a")).toBe(REST_IDLE);
+    expect(tickRest(over, 0, "a")).toBe(over);
+  });
+
+  it("clears rest over only when the current exercise changes", () => {
+    const over = tickRest(running, 91_000, "a");
+    expect(isRestOverStale(over, "a")).toBe(false);
+    expect(isRestOverStale(over, "b")).toBe(true);
+    expect(isRestOverStale(over, null)).toBe(true);
+    expect(isRestOverStale(running, "b")).toBe(false);
+    expect(isRestOverStale(REST_IDLE, "b")).toBe(false);
   });
 });

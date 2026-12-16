@@ -59,3 +59,64 @@ export function restIdleState(
 export function restIdleExerciseId(state: RestIdleState): string | null {
   return state.kind === "all-done" ? null : state.exerciseId;
 }
+
+interface RunTarget {
+  exerciseId: string;
+  exerciseName: string;
+}
+
+export type RestTimerState =
+  | { phase: "idle" }
+  | ({ phase: "running"; endsAt: number; restSec: number } & RunTarget)
+  | ({
+      phase: "over";
+      /** The current exercise when the run ended; a change clears "over". */
+      currentId: string | null;
+    } & RunTarget);
+
+export const REST_IDLE: RestTimerState = { phase: "idle" };
+
+/** Start is allowed only when the current exercise has a rest; else idle. */
+export function startRest(idle: RestIdleState, now: number): RestTimerState {
+  if (idle.kind !== "ready") {
+    return REST_IDLE;
+  }
+  return {
+    phase: "running",
+    endsAt: restEndsAt(now, idle.restSec),
+    restSec: idle.restSec,
+    exerciseId: idle.exerciseId,
+    exerciseName: idle.exerciseName,
+  };
+}
+
+/**
+ * One tick of a run: the same run while time is left, "over" (recording the
+ * current exercise) once it reaches zero. Any other state is unchanged.
+ */
+export function tickRest(
+  state: RestTimerState,
+  now: number,
+  currentId: string | null,
+): RestTimerState {
+  if (state.phase !== "running") {
+    return state;
+  }
+  if (remainingRestSeconds(state.endsAt, now, state.restSec) > 0) {
+    return state;
+  }
+  return {
+    phase: "over",
+    exerciseId: state.exerciseId,
+    exerciseName: state.exerciseName,
+    currentId,
+  };
+}
+
+/** "Rest over" ends when the current exercise changes. */
+export function isRestOverStale(
+  state: RestTimerState,
+  currentId: string | null,
+): boolean {
+  return state.phase === "over" && state.currentId !== currentId;
+}

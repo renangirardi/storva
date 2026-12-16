@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import type {
   SessionEditor,
   SessionEditorSnapshot,
 } from "@/lib/db/createSessionEditor";
-import { finishConfirmationMessage } from "@/lib/domain/checkFinishPreconditions";
 import type { EntryFinishOutcome } from "@/lib/domain/formatFinishSummaryLine";
 import {
   SESSION_MESSAGES,
@@ -15,16 +14,13 @@ import { revealAndFocus } from "@/lib/platform/revealField";
 import {
   alertBoxStyle,
   areaTitleStyle,
-  primaryButtonStyle,
   wrapTextStyle,
 } from "@/styles/controls";
 import { restTimerContentStyle } from "@/styles/restTimer";
 import { colors, spacing } from "@/styles/tokens";
-import ConfirmDialog from "./ConfirmDialog";
-import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
-import Icon from "./Icon";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
 import RestTimerBar from "./RestTimerBar";
+import SessionEditorActions from "./SessionEditorActions";
 import SessionExerciseList from "./SessionExerciseList";
 
 export interface SessionEditorViewProps {
@@ -47,11 +43,6 @@ export default function SessionEditorView({
   onDiscarded,
 }: SessionEditorViewProps) {
   const idPrefix = useId();
-  const [confirmingFinish, setConfirmingFinish] = useState(false);
-  const [finishing, setFinishing] = useState(false);
-  // State updates are not synchronous, so a fast double tap on `Finish` in
-  // the dialog could finish twice; the ref closes that gap.
-  const finishingRef = useRef(false);
   const finishButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => editor.sync(session), [editor, session]);
@@ -80,30 +71,6 @@ export default function SessionEditorView({
     revealAndFocus(id);
   }
 
-  async function handleFinishClick() {
-    const result = await editor.prepareFinish();
-    if (result.status === "ready") {
-      setConfirmingFinish(true);
-    } else if (result.status === "invalid-field") {
-      focusField(result.key);
-    }
-  }
-
-  async function handleFinishConfirm() {
-    if (finishingRef.current) {
-      return;
-    }
-    finishingRef.current = true;
-    setFinishing(true);
-    const result = await editor.confirmFinish(() => new Date());
-    finishingRef.current = false;
-    setFinishing(false);
-    setConfirmingFinish(false);
-    if (result.status === "finished") {
-      onFinished(session.workoutName, result.outcomes);
-    }
-  }
-
   return (
     <>
       <div style={restTimerContentStyle}>
@@ -128,44 +95,15 @@ export default function SessionEditorView({
           errors={errors}
           finishButtonRef={finishButtonRef}
         />
-        <div style={{ marginTop: spacing.lg }}>
-          <button
-            ref={finishButtonRef}
-            type="button"
-            onClick={() => void handleFinishClick()}
-            style={primaryButtonStyle}
-          >
-            <Icon name="finish" />
-            Finish workout
-          </button>
-          {saveFailed === "finish" && (
-            <p role="alert" style={alertBoxStyle}>
-              {SESSION_MESSAGES.saveFailed}
-            </p>
-          )}
-          {finishMessage && (
-            <p role="alert" style={alertBoxStyle}>
-              {finishMessage}
-            </p>
-          )}
-        </div>
-        <div style={{ marginTop: spacing.md }}>
-          <ConfirmedDiscardButton
-            confirmation={SESSION_MESSAGES.discardConfirmation}
-            discard={editor.discard}
-            onDiscarded={onDiscarded}
-          />
-        </div>
-        <ConfirmDialog
-          open={confirmingFinish}
-          message={finishConfirmationMessage(session)}
-          confirmLabel="Finish"
-          confirmIcon="finish"
-          confirmTone="primary"
-          onConfirm={() => void handleFinishConfirm()}
-          onCancel={() => setConfirmingFinish(false)}
-          busy={finishing}
-          returnFocusRef={finishButtonRef}
+        <SessionEditorActions
+          editor={editor}
+          session={session}
+          saveFailed={saveFailed}
+          finishMessage={finishMessage}
+          finishButtonRef={finishButtonRef}
+          focusField={focusField}
+          onFinished={onFinished}
+          onDiscarded={onDiscarded}
         />
       </div>
       <RestTimerBar exercises={session.exercises} />

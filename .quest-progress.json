@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-16T22:40:44.795Z",
+  "updatedAt": "2026-12-16T22:48:43.269Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -589,18 +589,28 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "approved"
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Slice 1 of rest-timer (split approved 2026-12-16; rest-timer-beep and rest-timer-wake-lock planned). Developer changes at split: one always-visible bottom bar with a Start/Stop toggle, idle display shows the current exercise rest, stopwatch-style digits. Branch feat/rest-timer, stacked on feat/history-pagination (not yet merged). Herald Checkpoint approved 2026-12-16 with all open questions at their defaults (system monospace tabular-nums font). Artificer Checkpoint: SessionScreen.scroll.test.tsx criterion 9 counts buttons exactly; developer chose to authorise it in the Brief (criterion 6) and keep the bar a group, not a region. Orchestrator amended the Brief and added Start rest to NAMES.button. Artificer Checkpoint approved 2026-12-16 (2888 passing, 0 regressions). Sentinel Checkpoint approved 2026-12-16 (2914 passing; unavailable Start during Rest over returns to idle, pinned by test, accepted)."
+      "note": "Slice 1 of rest-timer (split approved 2026-12-16; rest-timer-beep and rest-timer-wake-lock planned). Developer changes at split: one always-visible bottom bar with a Start/Stop toggle, idle display shows the current exercise rest, stopwatch-style digits. Branch feat/rest-timer, stacked on feat/history-pagination (not yet merged). Herald Checkpoint approved 2026-12-16 with all open questions at their defaults (system monospace tabular-nums font). Artificer Checkpoint: SessionScreen.scroll.test.tsx criterion 9 counts buttons exactly; developer chose to authorise it in the Brief (criterion 6) and keep the bar a group, not a region. Orchestrator amended the Brief and added Start rest to NAMES.button. Artificer Checkpoint approved 2026-12-16 (2888 passing, 0 regressions). Sentinel Checkpoint approved 2026-12-16 (2914 passing; unavailable Start during Rest over returns to idle, pinned by test, accepted). Warden Checkpoint approved 2026-12-16 into fix cycle: fix 1-4, 6, 8, 9, 11; accepted as-is: 5 (RestTimerButton has no own test file), 7 (no reserved notice line; rest-timer-wake-lock raises the height constant), 10 (backlog at 147/150; archive done entries before the next entry), 12 (pre-existing npm audit low/moderate). Log evidence on the suppressed-files proposal and a process gap for the missing test-file existence script.",
+      "fixFindings": [
+        "1 blocking: components/SessionEditorView.tsx is in eslint-suppressions.json (max-lines-per-function) and grew (function 118->124, file 166->174 raw). Extract the Finish block into a new component (e.g. SessionEditorActions.tsx) so the function is <=118 and the file <=166.",
+        "2 should-fix: hooks/useRestTimer.ts holds business rules (Rest over cleared on current exercise change 184-188; Start allowed only when ready else back to idle 194-198; end-of-run rule 149-166). Move them to pure transitions in lib/domain/restTimer.ts with unit tests; hook keeps state, interval, listener.",
+        "3 should-fix: no hooks/useRestTimer.test.ts; add renderHook tests for the Scope item 9 contract (onStart synchronous in the press, onEnd once, running only between Start and Stop/end/unmount). Sentinel.",
+        "4 should-fix: components/RestTimerBar.tsx:104-108 duplicates the hook rule; use onPress={toggle}.",
+        "6 note: role=timer at components/RestTimerBar.tsx:98 has no accessible name; add aria-labelledby or aria-label.",
+        "8 note: docs/architecture.md section 5 (206-216), section 10 row, and ADR 0009 say not built yet; record slice 1 built and the REVISIT answers (no reload survival, no auto-start in v1). Orchestrator.",
+        "9 note: weak tests: SessionScreen.restTimer.test.tsx:286 checks token against itself, 285 uses a literal, 273 proves little; SessionScreen.restTimerEdges.test.tsx:140-150 back half tests nothing new; describe at 139 mixes unrelated tests. Sentinel.",
+        "11 note: docs/codemap.md line 12 styles/ row says tokens plus shared control styles; mention feature layout styles. Orchestrator."
+      ]
     }
   ],
   "deploys": [

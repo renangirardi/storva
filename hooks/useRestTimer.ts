@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  isRestOverStale,
+  REST_IDLE,
   remainingRestSeconds,
-  restEndsAt,
   restIdleExerciseId,
+  startRest,
+  tickRest,
   type RestIdleState,
+  type RestTimerState,
 } from "@/lib/domain/restTimer";
 
 // The rest timer's state (docs/features/rest-timer-countdown.md, Scope items
@@ -12,21 +16,7 @@ import {
 
 const TICK_MS = 250;
 
-interface RunTarget {
-  exerciseId: string;
-  exerciseName: string;
-}
-
-export type RestTimerState =
-  | { phase: "idle" }
-  | ({ phase: "running"; endsAt: number; restSec: number } & RunTarget)
-  | ({
-      phase: "over";
-      /** The current exercise when the run ended; a change clears "over". */
-      currentId: string | null;
-    } & RunTarget);
-
-const IDLE: RestTimerState = { phase: "idle" };
+export type { RestTimerState };
 
 export interface UseRestTimerOptions {
   /** The idle state of the stored record; the hook follows it when idle. */
@@ -79,29 +69,25 @@ function useRestTicks(active: boolean, tick: () => void) {
   }, [active]);
 }
 
-/** One tick of a run: refresh the clock, or end the run once it reaches zero. */
+/** One tick: refresh the clock, or end the run once it reaches zero. */
 function tickRun(
   latest: Latest,
   setClock: (at: number) => void,
   setStored: (next: RestTimerState) => void,
 ) {
-  const { stored: run, now, onEnd, currentId } = latest;
-  if (run.phase !== "running") {
+  const { stored, now, onEnd, currentId } = latest;
+  if (stored.phase !== "running") {
     return;
   }
   const at = now();
-  if (remainingRestSeconds(run.endsAt, at, run.restSec) > 0) {
+  const next = tickRest(stored, at, currentId);
+  if (next === stored) {
     setClock(at);
     return;
   }
   // A second tick before the next render must not end the run again.
-  latest.stored = IDLE;
-  setStored({
-    phase: "over",
-    exerciseId: run.exerciseId,
-    exerciseName: run.exerciseName,
-    currentId,
-  });
+  latest.stored = REST_IDLE;
+  setStored(next);
   onEnd?.();
 }
 
@@ -111,7 +97,7 @@ export function useRestTimer({
   onStart,
   onEnd,
 }: UseRestTimerOptions): RestTimer {
-  const [stored, setStored] = useState<RestTimerState>(IDLE);
+  const [stored, setStored] = useState<RestTimerState>(REST_IDLE);
   const [clock, setClock] = useState(0);
   const currentId = restIdleExerciseId(idle);
   const latest = useRef<Latest>({ stored, now, onEnd, currentId });
@@ -120,11 +106,11 @@ export function useRestTimer({
   });
 
   // "Rest over" ends when the current exercise changes (derived in render).
-  const overIsStale = stored.phase === "over" && stored.currentId !== currentId;
+  const overIsStale = isRestOverStale(stored, currentId);
   if (overIsStale) {
-    setStored(IDLE);
+    setStored(REST_IDLE);
   }
-  const state = overIsStale ? IDLE : stored;
+  const state = overIsStale ? REST_IDLE : stored;
 
   useRestTicks(state.phase === "running", () =>
     tickRun(latest.current, setClock, setStored),
@@ -132,19 +118,13 @@ export function useRestTimer({
 
   function toggle() {
     if (state.phase === "running" || idle.kind !== "ready") {
-      setStored(IDLE);
+      setStored(REST_IDLE);
       return;
     }
     onStart?.();
     const at = now();
     setClock(at);
-    setStored({
-      phase: "running",
-      endsAt: restEndsAt(at, idle.restSec),
-      restSec: idle.restSec,
-      exerciseId: idle.exerciseId,
-      exerciseName: idle.exerciseName,
-    });
+    setStored(startRest(idle, at));
   }
 
   let seconds = idle.kind === "ready" ? idle.restSec : 0;

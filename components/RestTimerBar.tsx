@@ -95,17 +95,17 @@ export default function RestTimerBar({
         {over ? "Rest over" : ""}
       </p>
       <div style={restTimerRowStyle}>
-        <span role="timer" style={restTimerDigitsStyle(digitsColor)}>
+        <span
+          role="timer"
+          aria-label="Rest time left"
+          style={restTimerDigitsStyle(digitsColor)}
+        >
           {formatRestClock(seconds)}
         </span>
         <RestTimerButton
           running={running}
           unavailable={!running && idle.kind !== "ready"}
-          onPress={() => {
-            if (running || over || idle.kind === "ready") {
-              toggle();
-            }
-          }}
+          onPress={toggle}
         />
       </div>
     </div>

@@ -27,3 +27,6 @@ Format: `- [Title](file.md) — <affected area> — <Quest, date>`
   — `styles/controls.ts`, button callers — storva, 2026-12-14
 - [No lint or format check before a commit](2026-12-16-no-pre-commit-lint-or-format.md)
   — `.husky`, agent Suite steps — storva, 2026-12-16
+- [Test-file existence rule is not enforced by a
+  script](2026-12-16-test-file-existence-not-enforced.md)
+  — hooks and components test files, CI — storva, 2026-12-16
