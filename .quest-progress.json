@@ -510,6 +510,36 @@
         }
       },
       "note": "Warden review clean (2026-12-15); two non-blocking notes accepted as-is: codemap.md:68 session-exercise-actions-icons entry says fifteen names (history), HomeTitle.test.tsx:26-32 checks only the h1 next sibling. Bundle max +110 B gzip on / vs be77c11."
+    },
+    {
+      "slug": "workout-form-item-actions-icons",
+      "brief": "docs/features/workout-form-item-actions-icons.md",
+      "status": "done",
+      "forgedAt": "2026-12-15T19:31:48.850Z",
+      "baseline": {
+        "recordedAt": "2026-12-15T19:24:35Z",
+        "passing": 2744,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden Checkpoint (2026-12-15): developer chose to fix W1 via the fix cycle. W1 fixed (codemap 58 -> 59); Warden re-review clean. Bundle max +220 B gzip on /workouts/edit vs 8c20095; 18 lucide icons."
     }
   ],
   "deploys": [

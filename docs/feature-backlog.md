@@ -102,7 +102,7 @@ icons and colours of `ui-icons-navigation` and `ui-icons-actions-lists`.
 - **home-title-refresh** — `done`
   Home shows a more professional app title and drops the "Your personal,
   offline workout tracker." line.
-- **workout-form-item-actions-icons** — `planned`
+- **workout-form-item-actions-icons** — `done`
   In the workout form (new and edit), each exercise's Move up, Move down and
   Remove become icon buttons styled like the other actions.
 
@@ -129,7 +129,7 @@ The next six entries are experience features requested on 2026-12-14.
 - **secondary-button-border-longhands** — `planned`
   Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
   button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
-  `WorkoutItemRow`, `WorkoutForm` Add exercise, `ExercisePicker`). Escaped defect, see
+  `WorkoutForm` Add exercise, `ExercisePicker`). Escaped defect, see
   `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.
 - **blocked-screen-brand-mark** — `planned` (low priority)
   Give the blocked-database screen's `storva` heading the same brand mark as Home

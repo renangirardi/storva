@@ -885,7 +885,7 @@ describe("WorkoutForm focus, limits and edge cases", () => {
       return found;
     }
 
-    it("gives every Move button an accessible name that starts with its visible text", () => {
+    it("gives every icon-only Move button an accessible name and no visible text", () => {
       const missing = formItem(fixtureId());
       renderForm({
         initialValues: {
@@ -894,17 +894,17 @@ describe("WorkoutForm focus, limits and edge cases", () => {
         },
       });
 
-      const moves = rowButtonNames().filter(({ visible }) =>
-        visible.startsWith("Move"),
+      const moves = rowButtonNames().filter(({ name }) =>
+        name.startsWith("Move"),
       );
 
       expect(moves.map(({ visible }) => visible)).toEqual([
-        "Move up",
-        "Move down",
-        "Move up",
-        "Move down",
-        "Move up",
-        "Move down",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
       ]);
       expect(moves.map(({ name }) => name)).toEqual([
         "Move up, Bench press",
@@ -914,9 +914,6 @@ describe("WorkoutForm focus, limits and edge cases", () => {
         "Move up, Squat",
         "Move down, Squat",
       ]);
-      for (const { visible, name } of moves) {
-        expect(name.startsWith(visible)).toBe(true);
-      }
     });
 
     it("updates a Move button's name when the exercise is renamed", () => {
@@ -1209,13 +1206,10 @@ describe("WorkoutForm action icons (ui-icons-actions-lists criterion 2)", () => 
     expectLeadingActionIcon(button("Save"), "lucide-save");
   });
 
-  it("gives the out-of-scope row buttons no icon (Move up, Move down, Remove, Sets − and +)", () => {
+  it("gives the out-of-scope row buttons no icon (Sets − and +)", () => {
     renderForm({ initialValues: withItems(BENCH, SQUAT) });
 
     for (const name of [
-      "Move up, Squat",
-      "Move down, Bench press",
-      "Remove Bench press",
       "Fewer sets for Bench press",
       "More sets for Bench press",
     ]) {

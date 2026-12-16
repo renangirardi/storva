@@ -11,6 +11,7 @@ import Icon, { type IconName } from "./Icon";
 // ui-icons-actions-lists, Scope item 1 and criterion 1: the union grows from
 // seven names to thirteen; the six action names are appended below.
 // home-title-refresh, criterion 5: `brand` is appended, making sixteen.
+// workout-form-item-actions-icons, criterion 1: `moveUp` and `moveDown` make eighteen.
 const ICON_CLASSES = [
   ["home", "lucide-house"],
   ["back", "lucide-arrow-left"],
@@ -28,6 +29,8 @@ const ICON_CLASSES = [
   ["done", "lucide-check"],
   ["remove", "lucide-minus"],
   ["brand", "lucide-activity"],
+  ["moveUp", "lucide-arrow-up"],
+  ["moveDown", "lucide-arrow-down"],
 ] as const satisfies readonly (readonly [IconName, string])[];
 
 /** The single `svg` an `Icon` renders, failing if there is not exactly one. */
@@ -167,9 +170,15 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     expectTypeOf<"trash-2">().not.toExtend<IconName>();
   });
 
-  it("runs the per-name checks for exactly the sixteen names of IconName", () => {
-    expect(ICON_CLASSES).toHaveLength(16);
-    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(16);
+  it("adds moveUp and moveDown to IconName and rejects their lucide names (workout-form-item-actions-icons criterion 1)", () => {
+    expectTypeOf<"moveUp" | "moveDown">().toExtend<IconName>();
+    expectTypeOf<"arrow-up">().not.toExtend<IconName>();
+    expectTypeOf<"arrow-down">().not.toExtend<IconName>();
+  });
+
+  it("runs the per-name checks for exactly the eighteen names of IconName", () => {
+    expect(ICON_CLASSES).toHaveLength(18);
+    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(18);
     expectTypeOf<(typeof ICON_CLASSES)[number][0]>().toEqualTypeOf<IconName>();
   });
 
@@ -185,11 +194,11 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     ]);
   });
 
-  it("gives each of the sixteen names a distinct lucide icon (edge case)", () => {
+  it("gives each of the eighteen names a distinct lucide icon (edge case)", () => {
     const classes = ICON_CLASSES.map(([name]) =>
       renderIcon(<Icon name={name} />).getAttribute("class"),
     );
 
-    expect(new Set(classes).size).toBe(16);
+    expect(new Set(classes).size).toBe(18);
   });
 });
