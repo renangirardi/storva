@@ -608,6 +608,26 @@
         "session-set-row-icons"
       ],
       "note": "Scope approved 2026-12-14. PR #15 merged as b505a0a (2026-12-14T20:31:03Z); Vercel auto-deployed main. Quartermaster: production dpl_5BNW1rym6fM1BhMj72Mxh2H9LZUe (storva-8uut9vue7) Ready, aliased storva-jet.vercel.app; suite on main 2681/0/3; /api/health ok, 6 routes 200, sw.js and manifest OK; Done toggle found in served JS. Runtime logs empty for 30 min (unverified). Manual mobile/screen-reader checks PENDING. Scribe updated README.md (session bullet) and docs/accessibility.md (Set row manual-check row); guildhall check clean."
+    },
+    {
+      "deployedAt": "2026-12-16T00:36:26Z",
+      "checkpoint": "approved",
+      "steps": {
+        "quartermaster": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "scribe": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "featuresIncluded": [
+        "session-exercise-actions-icons",
+        "home-title-refresh",
+        "workout-form-item-actions-icons"
+      ],
+      "note": "Scope approved 2026-12-16. PRs #17, #18, #19 merged; main 01f427b (2026-12-16T00:36:24Z); Vercel auto-deployed main. Quartermaster: production dpl_7Su6wM8Y7um13awyKGqUh9GBGXWE (storva-h5g0i42g1) Ready 2026-12-16T00:36:26Z, aliased storva-jet.vercel.app; main CI success; suite on main 2771/0/3; /api/health ok, 11 routes 200, sw.js, manifest, 404 OK; activity, arrow-up/arrow-down, minus icons and Move aria-label template in served JS. Runtime logs 0 records (unverified). Manual mobile/screen reader/voice checks PENDING; Lighthouse rows unverified. Scribe updated docs/architecture.md (18 icons) and docs/accessibility.md (home-title-refresh manual row); README unchanged by choice; guildhall check clean."
     }
   ],
   "upgrades": [
