@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-16T22:25:22.096Z",
+  "updatedAt": "2026-12-16T22:40:44.795Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -593,14 +593,14 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
-      "note": "Slice 1 of rest-timer (split approved 2026-12-16; rest-timer-beep and rest-timer-wake-lock planned). Developer changes at split: one always-visible bottom bar with a Start/Stop toggle, idle display shows the current exercise rest, stopwatch-style digits. Branch feat/rest-timer, stacked on feat/history-pagination (not yet merged). Herald Checkpoint approved 2026-12-16 with all open questions at their defaults (system monospace tabular-nums font). Artificer Checkpoint: SessionScreen.scroll.test.tsx criterion 9 counts buttons exactly; developer chose to authorise it in the Brief (criterion 6) and keep the bar a group, not a region. Orchestrator amended the Brief and added Start rest to NAMES.button. Artificer Checkpoint approved 2026-12-16 (2888 passing, 0 regressions)."
+      "note": "Slice 1 of rest-timer (split approved 2026-12-16; rest-timer-beep and rest-timer-wake-lock planned). Developer changes at split: one always-visible bottom bar with a Start/Stop toggle, idle display shows the current exercise rest, stopwatch-style digits. Branch feat/rest-timer, stacked on feat/history-pagination (not yet merged). Herald Checkpoint approved 2026-12-16 with all open questions at their defaults (system monospace tabular-nums font). Artificer Checkpoint: SessionScreen.scroll.test.tsx criterion 9 counts buttons exactly; developer chose to authorise it in the Brief (criterion 6) and keep the bar a group, not a region. Orchestrator amended the Brief and added Start rest to NAMES.button. Artificer Checkpoint approved 2026-12-16 (2888 passing, 0 regressions). Sentinel Checkpoint approved 2026-12-16 (2914 passing; unavailable Start during Rest over returns to idle, pinned by test, accepted)."
     }
   ],
   "deploys": [
