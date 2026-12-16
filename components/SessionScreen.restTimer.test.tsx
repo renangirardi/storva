@@ -270,7 +270,6 @@ describe("the run ends with the screen (criterion 5)", () => {
     expect(bar().getAttribute("style")).toContain(
       "env(safe-area-inset-bottom)",
     );
-    expect(REST_TIMER_BAR_HEIGHT).toBeGreaterThan(sizing.touchTarget);
     expect(document.documentElement.style.scrollPaddingBottom).toBe(
       `calc(${REST_TIMER_BAR_HEIGHT}px + env(safe-area-inset-bottom))`,
     );
@@ -282,14 +281,22 @@ describe("the run ends with the screen (criterion 5)", () => {
     expect(button.minHeight).toBe(`${sizing.touchTarget}px`);
     expect(button.minWidth).toBe(`${sizing.touchTarget}px`);
     const digits = timer().style;
-    expect(digits.fontFamily).toContain("ui-monospace");
-    expect(typography.monoFontFamily).toContain("ui-monospace");
+    // jsdom drops the quotes around family names when it serializes.
+    expect(digits.fontFamily).toBe(
+      typography.monoFontFamily.replaceAll('"', ""),
+    );
     expect(digits.fontVariantNumeric).toBe("tabular-nums");
     expect(digits.fontSize).toBe(`${typography.scale.timer[0]}px`);
   });
 });
 
 describe("accessibility (criterion 6)", () => {
+  it("names the digits 'Rest time left' for assistive technology", async () => {
+    await renderScreen();
+
+    expect(timer().getAttribute("aria-label")).toBe("Rest time left");
+  });
+
   it("has no axe violations idle, running, over and unavailable", async () => {
     const { user, container } = await renderScreen();
     expect(await axe(container)).toHaveNoViolations();

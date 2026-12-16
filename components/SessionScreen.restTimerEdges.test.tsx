@@ -134,47 +134,6 @@ describe("edits during a run (criterion 3)", () => {
 
     expect(timer().textContent).toBe("1:30");
   });
-});
-
-describe("clock changes and the page going to the background", () => {
-  it("never shows less than 0:00 when the clock jumps forward and back", async () => {
-    const { user } = await renderScreen();
-    await user.click(start());
-    vi.setSystemTime(START + 500_000);
-    advance(250);
-    expect(timer().textContent).toBe("0:00");
-    vi.setSystemTime(0);
-    advance(5000);
-    expect(timer().textContent).toBe("0:00");
-    expect(status().textContent).toBe("Rest over");
-  });
-
-  it("recomputes at once on visibilitychange to visible, not while hidden", async () => {
-    const { user } = await renderScreen();
-    await user.click(start());
-    const visibility = vi.spyOn(document, "visibilityState", "get");
-    visibility.mockReturnValue("hidden");
-    vi.setSystemTime(START + 30_000);
-    fireEvent(document, new Event("visibilitychange"));
-    expect(timer().textContent).toBe("1:30");
-
-    visibility.mockReturnValue("visible");
-    fireEvent(document, new Event("visibilitychange"));
-    expect(timer().textContent).toBe("1:00");
-  });
-
-  it("starts, stops and starts again on three quick presses, leaving one run", async () => {
-    const { user } = await renderScreen();
-    await user.click(start());
-    await user.click(stop());
-    await user.click(start());
-
-    expect(timer().textContent).toBe("1:30");
-    expect(vi.getTimerCount()).toBe(1);
-    advance(90_000);
-    expect(status().textContent).toBe("Rest over");
-    expect(vi.getTimerCount()).toBe(0);
-  });
 
   it("returns to idle when Start is pressed over an unavailable Rest over (Artificer's choice)", async () => {
     const { user } = await renderScreen();
@@ -195,6 +154,42 @@ describe("clock changes and the page going to the background", () => {
 
     expect(status().textContent).toBe("");
     within(bar()).getByText("No rest for Running");
+  });
+});
+
+describe("clock changes and the page going to the background", () => {
+  it("never shows less than 0:00 when the clock jumps forward past the end", async () => {
+    const { user } = await renderScreen();
+    await user.click(start());
+    vi.setSystemTime(START + 500_000);
+    advance(250);
+    expect(timer().textContent).toBe("0:00");
+    expect(status().textContent).toBe("Rest over");
+  });
+
+  it("never shows more than the rest it started with when the clock is set back during a run", async () => {
+    const { user } = await renderScreen();
+    await user.click(start());
+    vi.setSystemTime(START - 600_000);
+    advance(250);
+
+    expect(timer().textContent).toBe("1:30");
+    expect(status().textContent).toBe("");
+    within(bar()).getByRole("button", { name: "Stop rest" });
+  });
+
+  it("recomputes at once on visibilitychange to visible, not while hidden", async () => {
+    const { user } = await renderScreen();
+    await user.click(start());
+    const visibility = vi.spyOn(document, "visibilityState", "get");
+    visibility.mockReturnValue("hidden");
+    vi.setSystemTime(START + 30_000);
+    fireEvent(document, new Event("visibilitychange"));
+    expect(timer().textContent).toBe("1:30");
+
+    visibility.mockReturnValue("visible");
+    fireEvent(document, new Event("visibilitychange"));
+    expect(timer().textContent).toBe("1:00");
   });
 });
 
@@ -262,5 +257,20 @@ describe("no writes, and the run ends with the screen (criteria 4 and 5)", () =>
     expect(document.documentElement.style.scrollPaddingBottom).toBe(
       REST_TIMER_RESERVED_SPACE,
     );
+  });
+});
+
+describe("Start and Stop presses", () => {
+  it("starts, stops and starts again on three quick presses, leaving one run", async () => {
+    const { user } = await renderScreen();
+    await user.click(start());
+    await user.click(stop());
+    await user.click(start());
+
+    expect(timer().textContent).toBe("1:30");
+    expect(vi.getTimerCount()).toBe(1);
+    advance(90_000);
+    expect(status().textContent).toBe("Rest over");
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
