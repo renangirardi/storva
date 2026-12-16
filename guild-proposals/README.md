@@ -30,3 +30,6 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Check suppressed files for line growth
   mechanically](2026-12-15-check-suppressed-files-for-line-growth.md) — Code Style, "Violation
   baseline"; AI/Agents, "Guild maintenance" — storva, 2026-12-15
+- [Sticky bars reserve scroll padding so focus is never
+  covered](2026-12-15-sticky-bars-reserve-scroll-padding.md) — UX/Frontend, "Accessibility
+  baseline (WCAG AA)" — storva, 2026-12-15

@@ -121,7 +121,7 @@ The next six entries are experience features requested on 2026-12-14.
 - **workout-archive** — `planned`
   Archive and unarchive workouts, so old ones stop piling up in Home's Start
   list.
-- **session-progress-bar** — `planned`
+- **session-progress-bar** — `done`
   A simple progress bar fixed at the top of the in-progress session screen that
   fills with colour as each set is marked done.
 - **history-pagination** — `planned`

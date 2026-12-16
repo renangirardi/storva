@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-15 by Artificer (workout-form-item-actions-icons).
+> of truth. Updated 2026-12-15 by Artificer (session-progress-bar).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (59 source files), `lib/domain/` (54) and
+Main files only, in the flat folders `components/` (60 source files), `lib/domain/` (55) and
 `lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -63,6 +63,9 @@ Main files only, in the flat folders `components/` (59 source files), `lib/domai
   set value line in `components/SessionSetValues.tsx`); `done` icon in `components/Icon.tsx`;
   `iconToggleStyle` and `iconToggleColor` in `styles/controls.ts`, also used by
   `components/SessionRestValue.tsx`
+- `session-progress-bar` — `components/SessionProgressBar.tsx` (sticky band, rendered first by
+  `components/SessionEditorView.tsx`, which also sets `scroll-padding-top` on the document root
+  while shown), `lib/domain/sessionSetProgress.ts`
 - `session-exercise-actions-icons` — `components/SessionExerciseActions.tsx` (`Add set`,
   `Remove last set` and the done toggle with leading icons, used by
   `components/SessionExerciseSection.tsx`); `remove` icon in `components/Icon.tsx` (fifteen
