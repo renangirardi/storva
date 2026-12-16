@@ -1,6 +1,6 @@
 # Feature Brief: history-pagination
 
-> Status: draft, awaiting Herald Checkpoint.
+> Status: approved at Herald Checkpoint (2026-12-16); open questions 1-11 at their defaults.
 
 Written by Herald (Feature Brief Mode) during `/quest-forge history-pagination`. Backlog entry:
 `docs/feature-backlog.md`, **history-pagination** ("Paginate `/history`, so a long history
@@ -136,7 +136,8 @@ from 1 Jan 2026 to 14 Feb 2026.
    (criterion 8)" (lines 48-62), the assertion `toHaveLength(200)` on the list's items becomes
    20 for page 1, plus `Page 1 of 10`. The test title may change to match. What stays asserted
    in `lib/db/listHistoryEntries.test.ts` (lines 42-53, still `toHaveLength(200)`) is that all
-   200 records are still read. No other existing assertion changes. *(test)*
+   200 records are still read. No other existing assertion changes, except the count of
+   names in `components/Icon.test.tsx`, 18 → 19 (Open question 7). *(test)*
 2. **Boundaries.**
    - With 0, 1 or 20 sessions there is no `History pages` navigation and no `Page` text. 1 or
      20 sessions are all listed.

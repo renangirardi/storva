@@ -35,7 +35,7 @@ export default function HistoryPager({
         <Link
           href={historyPagePath(page - 1)}
           style={iconNavLinkStyle}
-          onClick={onFollow}
+          onNavigate={onFollow}
         >
           <Icon name="back" />
           Newer workouts
@@ -46,7 +46,7 @@ export default function HistoryPager({
         <Link
           href={historyPagePath(page + 1)}
           style={iconNavLinkStyle}
-          onClick={onFollow}
+          onNavigate={onFollow}
         >
           Older workouts
           <Icon name="forward" />

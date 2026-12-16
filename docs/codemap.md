@@ -111,7 +111,7 @@ Main files only, in the flat folders `components/` (62 source files), `lib/domai
 - `app/page.tsx` — `/`, home: start or resume a workout, storage warning
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
-- `app/history/page.tsx` — `/history`, finished workouts; also `entry/page.tsx` (`?id=`)
+- `app/history/page.tsx` — `/history`, finished workouts (`?page=`); also `entry/page.tsx` (`?id=`)
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, storage status
 - `app/not-found.tsx` — any unknown path

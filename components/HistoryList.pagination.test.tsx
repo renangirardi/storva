@@ -1,5 +1,14 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRequire } from "node:module";
+import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { deleteHistoryEntry } from "@/lib/db/deleteHistoryEntry";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
@@ -36,9 +45,32 @@ async function seed(db: StorvaDatabase, days: number) {
   return sessions;
 }
 
+// Load the context the way `next/link` does (CommonJS), so both share one object.
+const { RouterContext } = createRequire(import.meta.url)(
+  "next/dist/shared/lib/router-context.shared-runtime",
+);
+
+// A Link only calls `onNavigate` when an router context exists.
+const appRouter = {
+  push: vi.fn(),
+  replace: vi.fn(),
+  back: vi.fn(),
+  forward: vi.fn(),
+  refresh: vi.fn(),
+  prefetch: vi.fn(async () => {}),
+};
+
+function inRouter(db: StorvaDatabase): ReactNode {
+  return (
+    <RouterContext value={appRouter as never}>
+      {withAppShell(<HistoryList />, { db })}
+    </RouterContext>
+  );
+}
+
 function renderList(db: StorvaDatabase, query = "") {
   setSearchParams(query);
-  return render(withAppShell(<HistoryList />, { db }));
+  return render(inRouter(db));
 }
 
 function itemCount(): number {
@@ -264,7 +296,7 @@ describe("HistoryList: live updates and focus", () => {
 
     await userEvent.click(screen.getByRole("link", { name: "Older workouts" }));
     setSearchParams("page=2");
-    rerender(withAppShell(<HistoryList />, { db }));
+    rerender(inRouter(db));
 
     await waitFor(() =>
       expect(document.activeElement).toBe(
@@ -277,12 +309,29 @@ describe("HistoryList: live updates and focus", () => {
 
     await userEvent.click(screen.getByRole("link", { name: "Newer workouts" }));
     setSearchParams("");
-    rerender(withAppShell(<HistoryList />, { db }));
+    rerender(inRouter(db));
     await waitFor(() =>
       expect(document.activeElement?.getAttribute("aria-label")).toContain(
         "14 Feb 2026, 09:00",
       ),
     );
+  });
+
+  it("moves no focus when a modified click opens a new tab and the page later changes (criterion 5, scope 5)", async () => {
+    const db = databases.open();
+    await seed(db, 45);
+    const { rerender } = renderList(db);
+    await screen.findByRole("list");
+
+    fireEvent.click(screen.getByRole("link", { name: "Older workouts" }), {
+      ctrlKey: true,
+    });
+    setSearchParams("page=2");
+    rerender(inRouter(db));
+
+    await screen.findByText("Page 2 of 3");
+    const entries = within(screen.getByRole("list")).getAllByRole("link");
+    expect(document.activeElement).not.toBe(entries[0]);
   });
 
   it("moves no focus on a directly loaded page 2 (criterion 5)", async () => {
