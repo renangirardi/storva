@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-16 by Artificer (history-pagination).
+> of truth. Updated 2026-12-16 by Artificer (rest-timer-countdown).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (62 source files), `lib/domain/` (55) and
+Main files only, in the flat folders `components/` (64 source files), `lib/domain/` (56) and
 `lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -99,6 +99,12 @@ Main files only, in the flat folders `components/` (62 source files), `lib/domai
   pager link), `components/HistoryPager.tsx`, `components/HistoryLoading.tsx` (also the
   `Suspense` fallback in `app/history/page.tsx`); `forward` icon in `components/Icon.tsx`
   (nineteen names); `components/HistoryList.tsx` now only picks the state
+- `rest-timer-countdown` — `components/RestTimerBar.tsx` (fixed bottom bar, rendered by
+  `components/SessionEditorView.tsx`), `components/RestTimerButton.tsx`, `hooks/useRestTimer.ts`
+  (state `idle`, `running`, `over`; `onStart`, `onEnd`), `lib/domain/restTimer.ts` (end time,
+  remaining seconds, `m:ss`, idle state; uses `findCurrentExerciseIndex`), `styles/restTimer.ts`
+  (bar height constant and layout); `typography.monoFontFamily` and `scale.timer` in
+  `styles/tokens.ts`. Next slices `rest-timer-beep` and `rest-timer-wake-lock` extend this bar
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),

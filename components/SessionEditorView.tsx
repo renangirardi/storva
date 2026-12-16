@@ -18,11 +18,13 @@ import {
   primaryButtonStyle,
   wrapTextStyle,
 } from "@/styles/controls";
+import { restTimerContentStyle } from "@/styles/restTimer";
 import { colors, spacing } from "@/styles/tokens";
 import ConfirmDialog from "./ConfirmDialog";
 import ConfirmedDiscardButton from "./ConfirmedDiscardButton";
 import Icon from "./Icon";
 import { minutesSecondsInputId } from "./MinutesSecondsField";
+import RestTimerBar from "./RestTimerBar";
 import SessionExerciseList from "./SessionExerciseList";
 
 export interface SessionEditorViewProps {
@@ -104,63 +106,69 @@ export default function SessionEditorView({
 
   return (
     <>
-      <h1
-        style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
-      >
-        {session.workoutName}
-      </h1>
-      {saveFailed === "screen" && (
-        <p role="alert" style={{ ...alertBoxStyle, marginBottom: spacing.md }}>
-          {SESSION_MESSAGES.saveFailed}
-        </p>
-      )}
-      <SessionExerciseList
-        exercises={session.exercises}
-        editor={editor}
-        fieldId={fieldId}
-        drafts={drafts}
-        errors={errors}
-        finishButtonRef={finishButtonRef}
-      />
-      <div style={{ marginTop: spacing.lg }}>
-        <button
-          ref={finishButtonRef}
-          type="button"
-          onClick={() => void handleFinishClick()}
-          style={primaryButtonStyle}
+      <div style={restTimerContentStyle}>
+        <h1
+          style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
         >
-          <Icon name="finish" />
-          Finish workout
-        </button>
-        {saveFailed === "finish" && (
-          <p role="alert" style={alertBoxStyle}>
+          {session.workoutName}
+        </h1>
+        {saveFailed === "screen" && (
+          <p
+            role="alert"
+            style={{ ...alertBoxStyle, marginBottom: spacing.md }}
+          >
             {SESSION_MESSAGES.saveFailed}
           </p>
         )}
-        {finishMessage && (
-          <p role="alert" style={alertBoxStyle}>
-            {finishMessage}
-          </p>
-        )}
-      </div>
-      <div style={{ marginTop: spacing.md }}>
-        <ConfirmedDiscardButton
-          confirmation={SESSION_MESSAGES.discardConfirmation}
-          discard={editor.discard}
-          onDiscarded={onDiscarded}
+        <SessionExerciseList
+          exercises={session.exercises}
+          editor={editor}
+          fieldId={fieldId}
+          drafts={drafts}
+          errors={errors}
+          finishButtonRef={finishButtonRef}
+        />
+        <div style={{ marginTop: spacing.lg }}>
+          <button
+            ref={finishButtonRef}
+            type="button"
+            onClick={() => void handleFinishClick()}
+            style={primaryButtonStyle}
+          >
+            <Icon name="finish" />
+            Finish workout
+          </button>
+          {saveFailed === "finish" && (
+            <p role="alert" style={alertBoxStyle}>
+              {SESSION_MESSAGES.saveFailed}
+            </p>
+          )}
+          {finishMessage && (
+            <p role="alert" style={alertBoxStyle}>
+              {finishMessage}
+            </p>
+          )}
+        </div>
+        <div style={{ marginTop: spacing.md }}>
+          <ConfirmedDiscardButton
+            confirmation={SESSION_MESSAGES.discardConfirmation}
+            discard={editor.discard}
+            onDiscarded={onDiscarded}
+          />
+        </div>
+        <ConfirmDialog
+          open={confirmingFinish}
+          message={finishConfirmationMessage(session)}
+          confirmLabel="Finish"
+          confirmIcon="finish"
+          confirmTone="primary"
+          onConfirm={() => void handleFinishConfirm()}
+          onCancel={() => setConfirmingFinish(false)}
+          busy={finishing}
+          returnFocusRef={finishButtonRef}
         />
       </div>
-      <ConfirmDialog
-        open={confirmingFinish}
-        message={finishConfirmationMessage(session)}
-        confirmLabel="Finish"
-        confirmIcon="finish"
-        confirmTone="primary"
-        onConfirm={() => void handleFinishConfirm()}
-        onCancel={() => setConfirmingFinish(false)}
-        busy={finishing}
-        returnFocusRef={finishButtonRef}
-      />
+      <RestTimerBar exercises={session.exercises} />
     </>
   );
 }

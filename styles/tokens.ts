@@ -40,6 +40,10 @@ export const spacing = {
 export const typography = {
   fontFamily:
     '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  // The rest timer's digits: a system monospace stack, no font file
+  // (docs/features/rest-timer-countdown.md, Scope item 7).
+  monoFontFamily:
+    'ui-monospace, "Roboto Mono", "Droid Sans Mono", "SF Mono", Menlo, Consolas, monospace',
   scale: {
     xs: [12, 16],
     sm: [14, 20],
@@ -47,6 +51,7 @@ export const typography = {
     lg: [18, 28],
     xl: [20, 28],
     "2xl": [24, 32],
+    timer: [40, 48],
   },
 } as const;
 

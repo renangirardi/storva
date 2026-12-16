@@ -1,6 +1,6 @@
 # Feature Brief: rest-timer-countdown
 
-> Status: draft. Herald Checkpoint not approved yet.
+> Status: approved at Herald Checkpoint (2026-12-16); open questions at their defaults.
 
 Written by Herald (Feature Brief Mode) during `/quest-forge rest-timer`. Herald's size check split
 `rest-timer` into three slices; this file covers the first. The developer approved the split on
