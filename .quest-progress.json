@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-16T19:31:37.459Z",
+  "updatedAt": "2026-12-16T19:40:12.678Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -558,10 +558,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -569,7 +569,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-16 with all open questions 1-11 at their recommended defaults. Work on branch feat/history-pagination (session branch name refused by pre-push)."
+      "note": "Herald Checkpoint approved 2026-12-16 with all open questions 1-11 at their recommended defaults. Work on branch feat/history-pagination (session branch name refused by pre-push). Artificer Checkpoint approved 2026-12-16 (2832 passing, 0 regressions; Icon.test.tsx 18->19 change confirmed by the developer; focus to first readable link when row 1 is unreadable accepted)."
     }
   ],
   "deploys": [
