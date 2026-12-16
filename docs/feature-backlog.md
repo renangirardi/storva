@@ -96,7 +96,7 @@ icons and colours of `ui-icons-navigation` and `ui-icons-actions-lists`.
   On the in-progress session screen, each set row's Done becomes an icon button
   next to Edit, and both show their on/off state clearly (filled or outlined
   icon, or a background colour) so the user sees which is active.
-- **session-exercise-actions-icons** — `planned`
+- **session-exercise-actions-icons** — `done`
   On the in-progress session screen, Add set, Remove last set and Mark exercise
   done get icons and colours, like the other action buttons.
 - **home-title-refresh** — `planned`
@@ -126,3 +126,8 @@ The next six entries are experience features requested on 2026-12-14.
   fills with colour as each set is marked done.
 - **history-pagination** — `planned`
   Paginate `/history`, so a long history isn't one very long screen.
+- **secondary-button-border-longhands** — `planned`
+  Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
+  button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
+  `WorkoutItemRow`, `WorkoutForm` Add exercise, `ExercisePicker`). Escaped defect, see
+  `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.

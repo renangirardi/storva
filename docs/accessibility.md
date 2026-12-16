@@ -43,6 +43,11 @@ device, and the manual checks below.
   fill (Edit on), about 16.0:1 on `background` and 13.9:1 on `surface`; the `success` fill
   (Done on) about 5.3:1 on `background` and 4.6:1 on `surface`; the `colors.background` icon
   on the `colors.text` fill about 16.0:1 and on the `success` fill about 5.3:1. All at least 3:1.
+- Exercise action buttons on `/session` (`session-exercise-actions-icons`): the `accentWorkouts` icon
+  about 10.5:1 on `background` and 9.1:1 on `surface`; the `success` icon (Mark exercise done) about
+  5.3:1 and 4.6:1; the `success` fill about 5.3:1 and 4.6:1; the `background` icon and label on the
+  `success` fill (Mark exercise not done) about 5.3:1; the `text` label on `background` about 16.0:1 and
+  on `surface` 13.9:1; the `borderStrong` outline as above. Non-text pairs at least 3:1, text at least 4.5:1.
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
@@ -66,3 +71,4 @@ device, and the manual checks below.
 | - | Set rows on `/session` shown as text, the `Edit set <n> of <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-sets-on-demand`, criteria 2 and 3) | - | PENDING: no manual check done yet. |
 | - | Rest on `/session` shown as `Rest <n>s`, the `Edit rest for <exercise>` pencil, its `aria-expanded` state and focus on open and close, with a screen reader and at 320 px (`session-edit-rest-on-demand`, criteria 1 and 2) | - | PENDING: no manual check done yet. |
 | - | Set rows on `/session` (`session-set-row-icons`, criterion 4): with a screen reader, Done announced as "Done, set 2 of Bench press, checkbox, not checked / checked"; the pencil's expanded and collapsed state; the focus ring visible on both controls, at 320 px | - | PENDING: no manual check done yet. |
+| - | `Add set`, `Remove last set` and `Mark exercise done` / `not done` on `/session` (`session-exercise-actions-icons`): with a screen reader, names announced unchanged (for example "Add set, Bench press, button"), the unavailable state announced as dimmed, the filled look on the done exercise; the focus ring visible on all three, at 320 px | - | PENDING: no manual check done yet. |

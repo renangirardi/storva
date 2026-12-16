@@ -27,3 +27,6 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Add an icon library through one decorative
   wrapper](2026-12-14-add-an-icon-library-through-one-decorative-wrapper.md) — UX/Frontend,
   "Accessibility baseline (WCAG AA)"; Security, "Dependencies"
+- [Check suppressed files for line growth
+  mechanically](2026-12-15-check-suppressed-files-for-line-growth.md) — Code Style, "Violation
+  baseline"; AI/Agents, "Guild maintenance" — storva, 2026-12-15

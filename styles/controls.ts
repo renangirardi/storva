@@ -113,6 +113,37 @@ export const secondaryButtonStyle: CSSProperties = {
   color: colors.text,
 };
 
+/**
+ * A text button with a leading icon, as the `/session` exercise actions
+ * (docs/features/session-exercise-actions-icons.md): outlined, `unavailable`
+ * (muted, still focusable) or `on` (a solid `colors.success` fill). Longhand
+ * borders throughout, so moving between looks never leaves a stale colour.
+ */
+export function sessionActionStyle(
+  look: "outline" | "unavailable" | "on",
+): CSSProperties {
+  const outline: CSSProperties = {
+    ...buttonBase,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: colors.borderStrong,
+    backgroundColor: "transparent",
+    color: colors.text,
+  };
+  if (look === "unavailable") {
+    return { ...outline, ...unavailableButtonStyle };
+  }
+  if (look === "on") {
+    return {
+      ...outline,
+      borderColor: colors.success,
+      backgroundColor: colors.success,
+      color: colors.background,
+    };
+  }
+  return outline;
+}
+
 export const dangerButtonStyle: CSSProperties = {
   ...buttonBase,
   border: "none",

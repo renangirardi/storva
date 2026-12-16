@@ -8,6 +8,7 @@ import {
   Flag,
   History,
   House,
+  Minus,
   Pencil,
   Play,
   Plus,
@@ -39,7 +40,8 @@ export type IconName =
   | "finish"
   | "delete"
   | "discard"
-  | "done";
+  | "done"
+  | "remove";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -56,6 +58,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   delete: Trash2,
   discard: X,
   done: Check,
+  remove: Minus,
 };
 
 export interface IconProps {

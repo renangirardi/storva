@@ -450,6 +450,36 @@
         }
       },
       "note": "Sentinel Checkpoint (2026-12-14): routed back to Artificer to fix iconToggleStyle border shorthand/longhand defect (2 failing criterion-3 tests in SessionSetDone.test.tsx). Fixed by Artificer (iconButtonStyle border longhands); suite 2681 passing, 0 failing. Warden Checkpoint (2026-12-14): developer chose to fix W1 and W2; W3 (branch name docs/ship-ui-refresh, developer decides at commit time) and W4 (pre-existing jsdom getContext noise, not from this feature) accepted as-is. Warden re-review clean (W1, W2 fixed); approved 2026-12-14."
+    },
+    {
+      "slug": "session-exercise-actions-icons",
+      "brief": "docs/features/session-exercise-actions-icons.md",
+      "status": "done",
+      "forgedAt": "2026-12-14T21:18:18.435Z",
+      "baseline": {
+        "recordedAt": "2026-12-14T21:08:26Z",
+        "passing": 2681,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden review clean (2026-12-15). Sentinel measured bundle vs main: max +234 B on /session, 15 icon definitions. App-wide border fix left to backlog entry secondary-button-border-longhands."
     }
   ],
   "deploys": [
