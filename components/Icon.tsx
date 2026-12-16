@@ -4,6 +4,7 @@ import {
   Activity,
   ArrowDown,
   ArrowLeft,
+  ArrowRight,
   ArrowUp,
   Check,
   ClipboardList,
@@ -29,7 +30,8 @@ import { sizing } from "@/styles/tokens";
  * or remap these (docs/features/ui-icons-navigation.md, "Edge cases").
  * The action names come from docs/features/ui-icons-actions-lists.md;
  * `brand` from docs/features/home-title-refresh.md; `moveUp` and `moveDown`
- * from docs/features/workout-form-item-actions-icons.md.
+ * from docs/features/workout-form-item-actions-icons.md; `forward` from
+ * docs/features/history-pagination.md.
  */
 export type IconName =
   | "home"
@@ -49,7 +51,8 @@ export type IconName =
   | "remove"
   | "brand"
   | "moveUp"
-  | "moveDown";
+  | "moveDown"
+  | "forward";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -70,6 +73,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   brand: Activity,
   moveUp: ArrowUp,
   moveDown: ArrowDown,
+  forward: ArrowRight,
 };
 
 export interface IconProps {

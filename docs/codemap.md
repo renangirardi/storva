@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-15 by Artificer (workout-form-item-actions-icons).
+> of truth. Updated 2026-12-16 by Artificer (history-pagination).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (59 source files), `lib/domain/` (54) and
+Main files only, in the flat folders `components/` (62 source files), `lib/domain/` (55) and
 `lib/db/` (36).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -94,6 +94,11 @@ Main files only, in the flat folders `components/` (59 source files), `lib/domai
   `lib/db/getHistoryEntry.ts`, `lib/db/deleteHistoryEntry.ts`; reads finished
   `workout_sessions` records through `finishedSessionSchema` in `lib/domain/workoutSession.ts`;
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
+- `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules,
+  slice, paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a
+  pager link), `components/HistoryPager.tsx`, `components/HistoryLoading.tsx` (also the
+  `Suspense` fallback in `app/history/page.tsx`); `forward` icon in `components/Icon.tsx`
+  (nineteen names); `components/HistoryList.tsx` now only picks the state
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),

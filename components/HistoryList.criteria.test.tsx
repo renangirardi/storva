@@ -45,7 +45,7 @@ describe("HistoryList: criteria on the list page", () => {
     expect(await screen.findByText("1 exercise · 1 set done")).toBeTruthy();
   });
 
-  it("lists all 200 of 200 finished sessions (criterion 8)", async () => {
+  it("lists page 1 of 200 finished sessions: 20 items and Page 1 of 10 (criterion 8, changed by history-pagination criterion 1)", async () => {
     const db = databases.open();
     await db.workoutSessions.bulkAdd(
       Array.from(
@@ -58,7 +58,9 @@ describe("HistoryList: criteria on the list page", () => {
     renderList(db);
 
     const list = await screen.findByRole("list");
-    expect(within(list).getAllByRole("listitem")).toHaveLength(200);
+    // history-pagination criterion 1 (authorised test change): 200 -> 20.
+    expect(within(list).getAllByRole("listitem")).toHaveLength(20);
+    expect(screen.getByText("Page 1 of 10")).toBeTruthy();
   });
 
   it("shows · took 52:30 for a Finish from 18:05:00 to 18:57:30 (criterion 26)", async () => {
