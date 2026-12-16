@@ -334,6 +334,28 @@ describe("HistoryList: live updates and focus", () => {
     expect(document.activeElement).not.toBe(entries[0]);
   });
 
+  it.each([
+    ["shift", { shiftKey: true }],
+    ["meta", { metaKey: true }],
+    ["alt", { altKey: true }],
+  ])(
+    "moves no focus when a %s click leaves the page and the page later changes (criterion 5, scope 5)",
+    async (_name, init) => {
+      const db = databases.open();
+      await seed(db, 45);
+      const { rerender } = renderList(db);
+      await screen.findByRole("list");
+
+      fireEvent.click(screen.getByRole("link", { name: "Older workouts" }), init);
+      setSearchParams("page=2");
+      rerender(inRouter(db));
+
+      await screen.findByText("Page 2 of 3");
+      const entries = within(screen.getByRole("list")).getAllByRole("link");
+      expect(document.activeElement).not.toBe(entries[0]);
+    },
+  );
+
   it("moves no focus on a directly loaded page 2 (criterion 5)", async () => {
     const db = databases.open();
     await seed(db, 45);
