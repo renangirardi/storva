@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -167,6 +168,9 @@ describe("beeps once at zero in the foreground (criterion 3)", () => {
     await waitFor(() =>
       expect(screen.queryByRole("group", { name: "Rest timer" })).toBeNull(),
     );
+    // The bar leaves the DOM before React runs its passive cleanups (the
+    // interval's clearInterval); flush them so no tick can fire in between.
+    await act(async () => {});
 
     advance(120_000);
     expect(oscillators()).toHaveLength(0);

@@ -45,6 +45,9 @@ async function renderScreen() {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
   const view = render(withAppShell(<SessionScreen />, { db }));
   await screen.findByRole("button", { name: "Finish workout" });
+  // findByRole can resolve before React runs the mount's passive effects
+  // (the scroll padding); flush them so the tests read a settled screen.
+  await act(async () => {});
   vi.setSystemTime(START);
   return { db, user, ...view, ...seeded };
 }
@@ -258,6 +261,9 @@ describe("the run ends with the screen (criterion 5)", () => {
     await waitFor(() =>
       expect(screen.queryByRole("group", { name: "Rest timer" })).toBeNull(),
     );
+    // The bar leaves the DOM before React runs its passive cleanups (the
+    // interval's clearInterval); flush them so no tick can fire in between.
+    await act(async () => {});
     expect(vi.getTimerCount()).toBe(0);
   });
 
