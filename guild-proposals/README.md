@@ -36,3 +36,6 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [A fixed or sticky bar reserves its space and sets scroll
   padding](2026-12-16-fixed-bars-reserve-space-and-scroll-padding.md) — UX/Frontend,
   "Accessibility baseline (WCAG AA)" — storva, 2026-12-16
+- [Every code-writing Checkpoint runs every CI-blocking
+  command](2026-12-16-checkpoints-run-every-ci-blocking-command.md) — Testing/QA,
+  "Reporting at the Checkpoint"; Ops/Infra, "What blocks a deploy" — storva, 2026-12-16

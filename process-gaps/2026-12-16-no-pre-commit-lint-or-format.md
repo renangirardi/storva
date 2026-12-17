@@ -8,6 +8,15 @@
   and format run only in CI on a pull request, so the failure surfaced one review later and
   cost a second fix cycle (Artificer, Sentinel, Warden). Sentinel's "Suite" step runs the
   tests but not lint or format.
+- **Recurrence (2026-12-16, `/quest-forge rest-timer-beep`)**: before anything was committed,
+  Warden's review found 6 blocking CI failures that the Artificer and Sentinel Checkpoints
+  had passed: `max-lines` (369 of 300), `no-this-alias`, a `tsc --noEmit` TS7006 and a
+  Prettier failure in Sentinel's new test files, and two `guildhall check .` size limits in
+  Artificer's edits to `docs/codemap.md` and `docs/architecture.md`. The gap is wider than
+  lint and format: typecheck and `guildhall check .` were not run before those Checkpoints
+  either. It cost another full fix cycle. Logged by the orchestrator at the developer's
+  request; see also the guild proposal
+  `guild-proposals/2026-12-16-checkpoints-run-every-ci-blocking-command.md`.
 - **Why it wasn't escalated as a Guild proposal**: the fix is either repo tooling (a
   pre-commit hook, e.g. `lint-staged` with eslint and prettier on staged files) or a change
   to what Sentinel's and Artificer's "Suite" step runs. Which one, and whether it becomes an
