@@ -54,13 +54,16 @@ the whole loop of a gym session:
     the higher of the two reps values. A lighter load changes nothing;
   - **duration-based exercises**: the longer of the current default and
     the longest done duration;
-  - **rest time**: the value used in the session.
+  - **rest time**: not changed by finishing, except to repair a stored
+    value that fails validation; it changes only in the exercise's edit
+    screen.
 
   *Amended at the `workout-session` Herald Checkpoint (`/quest-forge
   workout-session`) by the developer's decision. This replaces "the highest
   load and the highest reps across the sets" and "the longest duration
   across the sets". See `docs/features/workout-session.md`, Open questions
-  1 and 2.*
+  1 and 2. The rest time bullet was amended at the `finish-keeps-rest-default`
+  Herald Checkpoint; it read "the value used in the session".*
 - **Review.** Every finished session is saved to a history that shows
   what was actually done, set by set: load and reps, or duration.
 - **Keep.** All data stays on the device. The app asks the browser for
@@ -195,9 +198,12 @@ Settled at Herald's Checkpoint and reflected above:
 - Defaults live on the exercise globally and are updated when a workout
   is finished, from the sets marked done. Load and reps come from the
   heaviest done set, duration from the longest, and they only ever go up.
-  Rest takes the value used. (Amended at the `workout-session` Herald
-  Checkpoint; originally "highest load, highest reps, longest duration,
-  and the rest time used".)
+  Rest is not changed by finishing, except to repair a stored value that
+  fails validation; it changes only in the exercise's edit screen.
+  (Amended at the `workout-session` Herald Checkpoint; originally
+  "highest load, highest reps, longest duration, and the rest time used".
+  The rest sentence was amended at the `finish-keeps-rest-default` Herald
+  Checkpoint; it read "Rest takes the value used".)
 - Import replaces all data after confirmation.
 - Load is in kilograms only.
 - The rest timer only has to work in the foreground.

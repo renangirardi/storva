@@ -82,7 +82,7 @@ describe("expireWorkoutSession", () => {
     });
     expect(await db.exercises.get(bench.id)).toMatchObject({
       measurement: { kind: "load", defaultLoadKg: 12, defaultReps: 8 },
-      defaultRestSec: 120,
+      defaultRestSec: 90,
     });
     expect(await db.exercises.get(running.id)).toEqual(running);
     expect(await getSessionExpiryNotice(db)).toEqual(notice);

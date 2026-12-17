@@ -1,5 +1,8 @@
-import { computeUpdatedDefaults } from "@/lib/domain/computeUpdatedDefaults";
-import { exerciseSchema } from "@/lib/domain/exercise";
+import {
+  computeUpdatedDefaults,
+  type ExerciseDefaults,
+} from "@/lib/domain/computeUpdatedDefaults";
+import { exerciseSchema, type Exercise } from "@/lib/domain/exercise";
 import type { EntryFinishOutcome } from "@/lib/domain/formatFinishSummaryLine";
 import {
   SESSION_FINISHED,
@@ -8,6 +11,37 @@ import {
   type InProgressSession,
 } from "@/lib/domain/workoutSession";
 import type { StorvaDatabase } from "./storvaDatabase";
+
+/**
+ * Validated whole, so the write-back can never store a value the exercise form
+ * would refuse. Rest is written only to repair a stored value that fails the
+ * schema, using the session's rest (finish-keeps-rest-default). Name, id and
+ * createdAt are not written.
+ */
+async function writeDefaults(
+  db: StorvaDatabase,
+  exercise: Exercise,
+  defaults: ExerciseDefaults,
+  sessionRestSec: number,
+): Promise<Exercise> {
+  const kept = exerciseSchema.safeParse({ ...exercise, ...defaults });
+  if (kept.success) {
+    await db.exercises.update(exercise.id, {
+      measurement: kept.data.measurement,
+    });
+    return kept.data;
+  }
+  const repaired = exerciseSchema.parse({
+    ...exercise,
+    ...defaults,
+    defaultRestSec: sessionRestSec,
+  });
+  await db.exercises.update(exercise.id, {
+    measurement: repaired.measurement,
+    defaultRestSec: repaired.defaultRestSec,
+  });
+  return repaired;
+}
 
 /**
  * The finish steps shared by `Finish` and an expiry (Feature Brief scope
@@ -36,13 +70,12 @@ export async function finishSessionRecord(
       outcomes.push({ exerciseName, status: result.status });
       continue;
     }
-    // Validated whole, so the write-back can never store a value the exercise
-    // form would refuse. Name, id and createdAt are not written.
-    const valid = exerciseSchema.parse({ ...exercise, ...result.defaults });
-    await db.exercises.update(exercise.id, {
-      measurement: valid.measurement,
-      defaultRestSec: valid.defaultRestSec,
-    });
+    const valid = await writeDefaults(
+      db,
+      exercise,
+      result.defaults,
+      entry.restSec,
+    );
     outcomes.push({
       exerciseName,
       status: "updated",

@@ -169,7 +169,7 @@ describe("rest still comes from the session record (criterion 3)", () => {
     ]);
   });
 
-  it("loads a stored rest of 120, shows it and times 2:00, Finish updates the default, history shows rest 120s", async () => {
+  it("loads a stored rest of 120, shows it and times 2:00, Finish keeps the default, history shows rest 120s", async () => {
     const db = databases.open();
     const seeded = await seedPushDaySession(db);
     await db.workoutSessions.put(
@@ -189,7 +189,7 @@ describe("rest still comes from the session record (criterion 3)", () => {
     await user.click(screen.getByRole("button", { name: "Finish workout" }));
     await user.click(await screen.findByRole("button", { name: "Finish" }));
     await screen.findByText("Workout saved.");
-    expect((await db.exercises.get(seeded.bench.id))?.defaultRestSec).toBe(120);
+    expect((await db.exercises.get(seeded.bench.id))?.defaultRestSec).toBe(90);
 
     view.unmount();
     setSearchParams(`id=${encodeURIComponent(seeded.session.id)}`);

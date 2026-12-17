@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T17:56:38.374Z",
+  "updatedAt": "2026-12-17T19:41:19.502Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -805,6 +805,36 @@
         "failing": []
       },
       "note": "Branch stacked on feat/rest-timer-bar-compact (PR #27 open). Baseline from the pre-push full run on 2d28bb7 (clean tree, same commit). Herald Checkpoint approved 2026-12-17 with both defaults (drop run exerciseId too; narrow the Picks). Artificer Checkpoint approved 2026-12-17 (3125 passing, 0 regressions; restTimer.ts 160->148; criterion 4 test fixtures only). Sentinel Checkpoint approved 2026-12-17 (3126 passing; existing tests prove criteria 1-5; +1 edge-case test over with currentId null at the developer's request). Warden Checkpoint approved 2026-12-17: clean review, no findings.",
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      }
+    },
+    {
+      "slug": "finish-keeps-rest-default",
+      "brief": "docs/features/finish-keeps-rest-default.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T18:11:49.642Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T18:03:13Z",
+        "passing": 3126,
+        "failing": []
+      },
+      "note": "Branch stacked on feat/rest-timer-drop-exercise-name (PR #28 open). Baseline from the pre-push full run on d109eee (clean tree, same commit). Herald Checkpoint approved 2026-12-17: Q1 Quest Brief amended (Learn from the last session rest bullet; Assumptions rest sentence); Q2 took the alternative (repair a stored rest that fails the schema with the session rest; criterion 6 rewritten); Q3, Q4 defaults. Artificer Checkpoint approved 2026-12-17 (3130 passing, 0 regressions; criterion 8 amended to add startWorkoutSession criterion 19 test 120->90; 3 new tests in finishSessionRecord.test.ts; finishWorkoutSession.test.ts 407 lines unchanged). Sentinel Checkpoint approved 2026-12-17 (3143 passing; +SessionScreen.finishKeepsRest.test.tsx, +expireWorkoutSession.restRepair.test.ts, +4 in finishSessionRecord.test.ts; both-invalid edge case tested at finishSessionRecord level only: an invalid session rest fails the session schema, so the screen and expiry never reach the write-back). Warden Checkpoint approved 2026-12-17: no blocking findings; the developer approved fixing the three doc-wording findings directly, without a fix cycle (no code or tests changed): Brief edge case both-invalid reworded to the real path (unreadable session, no Finish, expiry does nothing); Quest Brief rest wording qualified with the repair exception; architecture.md 4.3 (rest only to repair).",
       "steps": {
         "herald": {
           "status": "done",

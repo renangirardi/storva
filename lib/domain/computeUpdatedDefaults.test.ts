@@ -52,10 +52,10 @@ describe("computeUpdatedDefaults", () => {
   describe("criterion 14: from 20 kg x 10, rest 90", () => {
     it.each<[string, SessionSet[], number, ExerciseDefaults]>([
       [
-        "15 kg x 6, rest 60: lower load keeps load and reps, rest follows",
+        "15 kg x 6, rest 60: lower load keeps load, reps and rest",
         [loadSet(15, 6)],
         60,
-        loadDefaults(20, 10, 60),
+        loadDefaults(20, 10, 90),
       ],
       [
         "20 kg x 12 and 15 kg x 15, rest 90: equal load takes the higher reps",
@@ -73,7 +73,7 @@ describe("computeUpdatedDefaults", () => {
         "22.5 kg x 6 and 20 kg x 12, rest 120: higher load brings its own reps, even if lower",
         [loadSet(22.5, 6), loadSet(20, 12)],
         120,
-        loadDefaults(22.5, 6, 120),
+        loadDefaults(22.5, 6, 90),
       ],
       [
         "22.5 kg x 6, 22.5 kg x 7 and 20 kg x 12, rest 90: a tie at the heaviest load takes its best reps",
@@ -116,13 +116,13 @@ describe("computeUpdatedDefaults", () => {
   });
 
   describe("criterion 12: the Feature Brief's example finish", () => {
-    it("gives Bench press 12 kg x 8 (the heaviest set's reps) and rest 120", () => {
+    it("gives Bench press 12 kg x 8 (the heaviest set's reps) and keeps rest 90", () => {
       expect(
         updated(
           loadDefaults(10, 10, 90),
           loadEntry([loadSet(10, 10), loadSet(10, 10), loadSet(12, 8)], 120),
         ),
-      ).toEqual(loadDefaults(12, 8, 120));
+      ).toEqual(loadDefaults(12, 8, 90));
     });
   });
 
@@ -190,20 +190,20 @@ describe("computeUpdatedDefaults", () => {
       ["lower", 30],
       ["zero", 0],
     ])(
-      "takes the entry's rest when it is %s than before",
+      "keeps the exercise's rest when the entry's is %s than before",
       (_label, restSec) => {
         expect(
           updated(LOAD_DEFAULTS, loadEntry([loadSet(15, 6)], restSec))
             .defaultRestSec,
-        ).toBe(restSec);
+        ).toBe(90);
       },
     );
 
-    it("takes the duration entry's rest too", () => {
+    it("keeps the exercise's rest for a duration entry too", () => {
       expect(
         updated(DURATION_DEFAULTS, durationEntry([durationSet(10)], 15))
           .defaultRestSec,
-      ).toBe(15);
+      ).toBe(60);
     });
 
     it.each<[string, ExerciseDefaults, ReturnType<typeof loadEntry>]>([

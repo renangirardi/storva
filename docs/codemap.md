@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-17 by Artificer (session-rest-read-only).
+> Updated 2026-12-17 by Artificer (finish-keeps-rest-default).
 
 ## Modules
 | Path | Responsibility | Depends on |

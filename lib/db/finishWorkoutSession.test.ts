@@ -65,7 +65,7 @@ describe("finishWorkoutSession", () => {
     expect(await db.exercises.get(bench.id)).toEqual({
       ...bench,
       measurement: { kind: "load", defaultLoadKg: 12, defaultReps: 8 },
-      defaultRestSec: 120,
+      defaultRestSec: 90,
       updatedAt: CLOCK_NOW.toISOString(),
     });
     expect(await db.exercises.get(running.id)).toEqual({
@@ -100,7 +100,7 @@ describe("finishWorkoutSession", () => {
           status: "updated",
           defaults: {
             measurement: { kind: "load", defaultLoadKg: 12, defaultReps: 8 },
-            defaultRestSec: 120,
+            defaultRestSec: 90,
           },
         },
         {
@@ -184,7 +184,7 @@ describe("finishWorkoutSession", () => {
     expect((await db.workoutSessions.get(session.id))?.status).toBe("finished");
   });
 
-  it("keeps a load and reps edited higher during the session, because defaults only go up, with the session's rest and the edited name (criterion 23)", async () => {
+  it("keeps a load and reps edited higher during the session, because defaults only go up, with the edited name (criterion 23)", async () => {
     const db = databases.open();
     const { bench, session: started } = await seedPushDaySession(db);
     const session = withEntry(started, 0, {
@@ -199,11 +199,11 @@ describe("finishWorkoutSession", () => {
 
     await finishWorkoutSession(db, session.id, FINISHED_AT);
 
-    // 12 kg x 8 is below the edited 15 kg x 10, so the pair stays; rest follows.
+    // 12 kg x 8 is below the edited 15 kg x 10, so the pair stays.
     expect(await db.exercises.get(bench.id)).toMatchObject({
       name: "Bench press (flat)",
       measurement: { kind: "load", defaultLoadKg: 15, defaultReps: 10 },
-      defaultRestSec: 100,
+      defaultRestSec: 90,
       createdAt: FIXTURE_CREATED_AT,
     });
     expect(
@@ -247,7 +247,7 @@ describe("finishWorkoutSession", () => {
     });
   });
 
-  it("stores a write-back that the exercise schema accepts and that has no -0 (criterion 21)", async () => {
+  it("stores a write-back that the exercise schema accepts (criterion 21)", async () => {
     const db = databases.open();
     const { bench, session: started } = await seedPushDaySession(db);
     const session = withEntry(started, 0, {
@@ -260,7 +260,7 @@ describe("finishWorkoutSession", () => {
 
     const stored = await db.exercises.get(bench.id);
     expect(exerciseSchema.safeParse(stored).success).toBe(true);
-    expect(Object.is(stored?.defaultRestSec, 0)).toBe(true);
+    expect(stored?.defaultRestSec).toBe(90);
   });
 
   it("finishes a session whose finishedAt is earlier than startedAt (clock set back)", async () => {
@@ -399,7 +399,7 @@ describe("finishWorkoutSession", () => {
 
     expect(await db.exercises.get(plank.id)).toMatchObject({
       measurement: { kind: "duration", defaultDurationSec: 90 },
-      defaultRestSec: 45,
+      defaultRestSec: 30,
     });
   });
 });

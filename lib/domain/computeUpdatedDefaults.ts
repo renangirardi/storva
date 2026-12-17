@@ -44,14 +44,14 @@ function updatedDuration(
 
 /**
  * An exercise's defaults after a finished session entry (Feature Brief scope
- * item 8, Open questions 1, 2 and 18). Only sets marked done count; load,
- * reps and duration only ever go up, while rest takes the entry's `restSec`
- * whichever way it moved. An entry with no done set, or whose exercise now
- * has another measurement kind, changes nothing.
+ * item 8, amended by finish-keeps-rest-default). Only sets marked done
+ * count; load, reps and duration only ever go up. Rest is not learned: it stays
+ * the exercise's own `defaultRestSec`. An entry with no done set, or whose
+ * exercise now has another measurement kind, changes nothing.
  */
 export function computeUpdatedDefaults(
   exercise: ExerciseDefaults,
-  entry: Pick<SessionExercise, "measurementKind" | "restSec" | "sets">,
+  entry: Pick<SessionExercise, "measurementKind" | "sets">,
 ): UpdatedDefaultsResult {
   const { measurement } = exercise;
   if (measurement.kind !== entry.measurementKind) {
@@ -78,6 +78,6 @@ export function computeUpdatedDefaults(
   }
   return {
     status: "updated",
-    defaults: { measurement: next, defaultRestSec: entry.restSec },
+    defaults: { measurement: next, defaultRestSec: exercise.defaultRestSec },
   };
 }
