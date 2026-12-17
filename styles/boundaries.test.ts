@@ -53,6 +53,7 @@ describe("component boundaries (ui-palette-refresh criterion 3)", () => {
         "components/ExercisePicker.tsx",
         "components/UpdateBanner.tsx",
         "components/SessionSetRow.tsx",
+        "components/SessionProgressBar.tsx",
       ]),
     );
   });

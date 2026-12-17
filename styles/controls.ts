@@ -114,6 +114,20 @@ export const secondaryButtonStyle: CSSProperties = {
 };
 
 /**
+ * The `Archive workout` / `Unarchive workout` button
+ * (docs/features/workout-archive.md): outlined and lettered in the Workouts
+ * accent (about 9:1 on `background`, over the 4.5:1 text and 3:1 boundary
+ * floors), so it reads as a calm workout action, apart from the red Delete.
+ */
+export const archiveButtonStyle: CSSProperties = {
+  ...buttonBase,
+  border: `1px solid ${colors.accentWorkouts}`,
+  backgroundColor: "transparent",
+  color: colors.accentWorkouts,
+  fontWeight: 600,
+};
+
+/**
  * A text button with a leading icon, as the `/session` exercise actions
  * (docs/features/session-exercise-actions-icons.md): outlined, `unavailable`
  * (muted, still focusable) or `on` (a solid `colors.success` fill). Longhand
@@ -143,6 +157,13 @@ export function sessionActionStyle(
   }
   return outline;
 }
+
+/** A row of buttons that wraps onto the next line instead of overflowing. */
+export const actionRowStyle: CSSProperties = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: spacing.md,
+};
 
 export const dangerButtonStyle: CSSProperties = {
   ...buttonBase,
