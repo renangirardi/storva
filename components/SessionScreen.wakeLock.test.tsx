@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FakeWakeLock } from "@/testing/fakeWakeLock";
+import { openField } from "@/testing/sessionFields";
 import {
   advance,
   markBenchDone,
@@ -20,7 +21,6 @@ import {
   tearDownWakeLockScreen,
   bar,
 } from "@/testing/wakeLockScreen";
-import SessionScreen from "./SessionScreen";
 
 // rest-timer-wake-lock, criteria 2 to 4, against a real database.
 
@@ -50,6 +50,15 @@ describe("held exactly while running (criterion 2)", () => {
     await markBenchDone(user);
     await waitFor(() => within(bar()).getByText("Rest for Running"));
     expect(wake.requests).toHaveLength(0);
+    const input = openField("Rest (seconds) for Running");
+    await user.clear(input);
+    await user.type(input, "0");
+    await user.click(document.body);
+    await waitFor(() => within(bar()).getByText("No rest for Running"));
+
+    await user.click(startButton());
+
+    expect(wake.requests).toHaveLength(0);
   });
 
   it("makes one request for the screen on Start, with no notice once granted", async () => {
@@ -76,6 +85,8 @@ describe("held exactly while running (criterion 2)", () => {
     advance(90_000);
     expect(released()).toEqual([1]);
     advance(600_000);
+    await flush();
+    expect(vi.getTimerCount()).toBe(0);
     expect(wake.requests).toHaveLength(1);
   });
 
@@ -102,6 +113,8 @@ describe("held exactly while running (criterion 2)", () => {
       }),
     );
     await waitFor(() => expect(released()).toEqual([1]));
+    await flush();
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("releases once when Discard is confirmed mid-run", async () => {
@@ -114,6 +127,8 @@ describe("held exactly while running (criterion 2)", () => {
       }),
     );
     await waitFor(() => expect(released()).toEqual([1]));
+    await flush();
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
 
@@ -218,5 +233,3 @@ describe("hidden and back (criterion 4)", () => {
     expect(wake.requests).toHaveLength(1);
   });
 });
-
-void SessionScreen;
