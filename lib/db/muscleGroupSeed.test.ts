@@ -115,4 +115,26 @@ describe("default muscle groups", () => {
 
     expect(await names(reopen(db))).toEqual([]);
   });
+
+  it("leaves a version 1 database unseeded when the upgrade fails, then retries", async () => {
+    const records = await createVersionOneDatabase();
+    const failing = databases.open(() => {
+      throw new Error("quota");
+    });
+    await expect(failing.open()).rejects.toThrow();
+    failing.close();
+
+    const stuck = new Dexie(NAME);
+    await stuck.open();
+    expect(stuck.verno).toBe(1);
+    expect(stuck.tables.map((table) => table.name)).not.toContain(
+      "muscle_groups",
+    );
+    stuck.close();
+
+    const db = databases.open(() => NOW);
+    expect(await names(db)).toHaveLength(11);
+    expect(db.verno).toBe(2);
+    expect(await db.exercises.toArray()).toEqual([records.exercise]);
+  });
 });
