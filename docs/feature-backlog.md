@@ -37,7 +37,7 @@ Small UI adjustments to the in-progress session screen (2026-12-17):
   Finish stops writing the session's rest into the exercise's default rest, so the default
   changes only in Edit exercise (amends the Quest Brief's "Learn from the last session" rest
   rule and `workout-session` criteria 12-14 and 23; from `session-rest-read-only` question 2).
-- **rest-timer-drop-exercise-name** — `planned` (low priority)
+- **rest-timer-drop-exercise-name** — `done` (low priority)
   Remove `exerciseName` from the rest timer state (`lib/domain/restTimer.ts`, `restIdleState`):
   nothing reads it since `rest-timer-bar-compact` dropped the bar's title (Warden note 3).
 

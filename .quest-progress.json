@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T16:52:41.017Z",
+  "updatedAt": "2026-12-17T17:56:38.374Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -793,6 +793,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-17 with all defaults (padding spacing.xs 4px, height 145->97, no unavailable reason text, reserved lines kept). Artificer Checkpoint approved 2026-12-17 (3122 passing, 0 regressions; RestTimerBar.tsx 116->97, restTimer.ts 102->87; new SessionScreen.restTimerCompact.test.tsx). Open for Sentinel: rest-0 case used Running instead of Bench press stored as 0 (Brief line 79). Sentinel Checkpoint approved 2026-12-17 (3125 passing; rest-0 case was test setup, not a defect; +2 restTimerCompact, +1 restTimerCompactEdges; Brief edge case Rest over + notice together unreachable, no test). Warden Checkpoint approved 2026-12-17, no blocking or should-fix findings. Accepted as-is: notes 1 (rest-read-only test renamed \"and Start unavailable\" vs Brief \"with\") and 2 (styles/restTimer.test.ts height test renamed, not named in Brief). Note 3 (exerciseName unread in rest timer state) added to backlog as rest-timer-drop-exercise-name."
+    },
+    {
+      "slug": "rest-timer-drop-exercise-name",
+      "brief": "docs/features/rest-timer-drop-exercise-name.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T17:02:35.314Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T16:58:58Z",
+        "passing": 3125,
+        "failing": []
+      },
+      "note": "Branch stacked on feat/rest-timer-bar-compact (PR #27 open). Baseline from the pre-push full run on 2d28bb7 (clean tree, same commit). Herald Checkpoint approved 2026-12-17 with both defaults (drop run exerciseId too; narrow the Picks). Artificer Checkpoint approved 2026-12-17 (3125 passing, 0 regressions; restTimer.ts 160->148; criterion 4 test fixtures only). Sentinel Checkpoint approved 2026-12-17 (3126 passing; existing tests prove criteria 1-5; +1 edge-case test over with currentId null at the developer's request). Warden Checkpoint approved 2026-12-17: clean review, no findings.",
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      }
     }
   ],
   "deploys": [
