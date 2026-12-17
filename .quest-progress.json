@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T09:15:04.839Z",
+  "updatedAt": "2026-12-17T10:55:44.982Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -712,10 +712,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -723,7 +723,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Slice 3 of rest-timer (countdown and beep done). Herald Checkpoint approved 2026-12-17 with all open questions at their defaults."
+      "note": "Slice 3 of rest-timer (countdown and beep done). Herald Checkpoint approved 2026-12-17 with all open questions at their defaults. Artificer Checkpoint approved 2026-12-17 (3154 passing, 0 regressions; extra module lib/platform/wakeLockController.ts accepted; test-only race fix (await act flush) in SessionScreen.restBeep, restTimer, restTimerEdges tests, assertions unchanged, pre-existing on main)."
     }
   ],
   "deploys": [
