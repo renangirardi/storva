@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRestBeep } from "@/hooks/useRestBeep";
 import { useRestTimer } from "@/hooks/useRestTimer";
 import {
   formatRestClock,
@@ -26,10 +27,10 @@ export interface RestTimerBarProps {
   >[];
   /** Epoch milliseconds; defaults to `Date.now`. */
   now?: () => number;
-  /** Called inside the Start press (rest-timer-beep unlocks audio here). */
+  /** Called inside the Start press (the beep also unlocks audio here). */
   onStart?: () => void;
-  /** Called once when a run reaches zero. */
-  onEnd?: () => void;
+  /** Called once when a run reaches zero, with the run's end time. */
+  onEnd?: (endsAt: number) => void;
 }
 
 function labelText(idle: RestIdleState, runName: string | null): string {
@@ -66,12 +67,8 @@ export default function RestTimerBar({
   onEnd,
 }: RestTimerBarProps) {
   const idle = restIdleState(exercises);
-  const { state, seconds, toggle } = useRestTimer({
-    idle,
-    now,
-    onStart,
-    onEnd,
-  });
+  const beep = useRestBeep({ now, onStart, onEnd });
+  const { state, seconds, toggle } = useRestTimer({ idle, now, ...beep });
   useScrollPaddingAboveBar();
 
   const running = state.phase === "running";

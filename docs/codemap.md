@@ -1,13 +1,14 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-16 by Artificer (workout-archive, rest-timer-countdown).
+> of truth. Updated 2026-12-16 by Artificer (workout-archive, rest-timer-countdown,
+> rest-timer-beep).
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Wraps browser APIs: storage, service worker, log, `matchMedia` | `lib/domain/` |
+| `lib/platform/` | Wraps storage, service worker, log, `matchMedia`, Web Audio | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
 | `styles/` | Defines design tokens, shared control styles and feature layout styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
@@ -117,7 +118,9 @@ Main files only, in the flat folders `components/` (69 source files), `lib/domai
   remaining seconds, `m:ss`, idle state, `startRest`/`tickRest`/`isRestOverStale`
   transitions; uses `findCurrentExerciseIndex`), `styles/restTimer.ts`
   (bar height constant and layout); `typography.monoFontFamily` and `scale.timer` in
-  `styles/tokens.ts`. Next slices `rest-timer-beep` and `rest-timer-wake-lock` extend this bar
+  `styles/tokens.ts`. Next slice `rest-timer-wake-lock` extends this bar
+- `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
+  `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),

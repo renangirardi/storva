@@ -120,3 +120,15 @@ export function isRestOverStale(
 ): boolean {
   return state.phase === "over" && state.currentId !== currentId;
 }
+
+/**
+ * Whether the end-of-rest beep plays (docs/features/rest-timer-beep.md,
+ * Scope item 3): the page is visible now and was not hidden since `endsAt`.
+ */
+export function shouldBeepAtEnd(
+  endsAt: number,
+  visibleSince: number,
+  visibleNow: boolean,
+): boolean {
+  return visibleNow && visibleSince <= endsAt;
+}

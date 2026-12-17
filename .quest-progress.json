@@ -664,6 +664,36 @@
       },
       "note": "Slice 1 of rest-timer (split approved 2026-12-16; rest-timer-beep and rest-timer-wake-lock planned). Developer changes at split: one always-visible bottom bar with a Start/Stop toggle, idle display shows the current exercise rest, stopwatch-style digits. Branch feat/rest-timer, stacked on feat/history-pagination (not yet merged). Herald Checkpoint approved 2026-12-16 with all open questions at their defaults (system monospace tabular-nums font). Artificer Checkpoint: SessionScreen.scroll.test.tsx criterion 9 counts buttons exactly; developer chose to authorise it in the Brief (criterion 6) and keep the bar a group, not a region. Orchestrator amended the Brief and added Start rest to NAMES.button. Artificer Checkpoint approved 2026-12-16 (2888 passing, 0 regressions). Sentinel Checkpoint approved 2026-12-16 (2914 passing; unavailable Start during Rest over returns to idle, pinned by test, accepted). Warden Checkpoint approved 2026-12-16 into fix cycle: fix 1-4, 6, 8, 9, 11; accepted as-is: 5 (RestTimerButton has no own test file), 7 (no reserved notice line; rest-timer-wake-lock raises the height constant), 10 (backlog at 147/150; archive done entries before the next entry), 12 (pre-existing npm audit low/moderate). Log evidence on the suppressed-files proposal and a process gap for the missing test-file existence script. Fix pass: Artificer fixed 1 (SessionEditorView function 124->70, file 174->112; new SessionEditorActions.tsx and hooks/useFinishFlow.ts), 2, 4, 6; orchestrator fixed 8, 11 and logged evidence and the test-file-existence process gap; 2918 passing; Checkpoint approved. Fix pass: Sentinel added hooks/useRestTimer.test.ts (13), tightened weak tests, fixed a flaky no-console-error test (act warnings from async settle; 20/20 runs); 2933 passing; Checkpoint approved. Warden re-review: 1-4, 6, 8, 9, 11 resolved; no blocking. Accepted as-is: 13 (useFinishFlow and SessionEditorActions have no own test file; covered by SessionEditorView tests; logged as evidence in the test-file-existence process gap), 14 (small toggle/display rules and an unused type re-export left in useRestTimer), 15 (fixed 20 ms settle in endWorkoutAndSettle). Feature done. Pre-ship: PR CI (stacked on feat/history-pagination), screen reader Start/Stop and Rest over, focus not hidden, 320 px, Android soft keyboard, stopwatch font on device, Lighthouse contrast.",
       "completedAt": "2026-12-16T23:38:29.355Z"
+    },
+    {
+      "slug": "rest-timer-beep",
+      "brief": "docs/features/rest-timer-beep.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T00:51:48.143Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T00:51:48.143Z",
+        "passing": 3064,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Sentinel Checkpoint approved without a Discard test for criterion 3 (Finish and unmount covered). Possible pre-existing flake: components/SessionScreen.restTimer.test.tsx > is not shown on the summary after Finish."
     }
   ],
   "deploys": [
