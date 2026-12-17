@@ -138,6 +138,9 @@ describe("AppShell", () => {
       const { container } = renderShell();
 
       expect(await axe(container)).toHaveNoViolations();
+      // Teardown only: let the first open (which seeds the default muscle
+      // groups) finish before the database is deleted under it.
+      await screen.findByText("Screen content");
     });
   });
 
