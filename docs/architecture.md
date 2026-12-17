@@ -84,10 +84,10 @@ entry points and each feature's main files are in `docs/codemap.md`. Outside the
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
 codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
-**Not built yet:** export/import on `settings/`; the rest timer on `session/`; recent
+**Not built yet:** export/import on `settings/`; the rest timer's beep and wake lock; recent
 sessions and the backup reminder on Home; `/lib/backup` (export envelope, import parsing and
 validation, export-format migrations); wake lock and beep adapters in `/lib/platform` and
-`useRestTimer`/`useWakeLock` in `/hooks` (section 5).
+`useWakeLock` in `/hooks` (section 5).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (Code Style: one component per file, PascalCase). They stay thin: they
@@ -204,16 +204,16 @@ and `meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and 
 and the exact size limit are that Brief's.
 
 ## 5. Browser capabilities (rest timer)
-Structural only, not built yet (`rest-timer`); full decision: ADR 0009. The countdown stores
+Countdown built (`rest-timer-countdown`); beep and wake lock not yet; ADR 0009. The countdown stores
 `endsAt` and computes `endsAt - now` in `/lib`; the beep when it ends is a Web Audio oscillator, its
 `AudioContext` created/resumed in the user gesture that starts the timer; no Vibration API call
 anywhere (criterion 6); the Screen Wake Lock is held while the timer runs and re-acquired on
 `visibilitychange`, with a visible notice if unsupported. Both adapters live in `/lib/platform`
 behind small interfaces.
 
-**[REVISIT: rest-timer]** Whether a running timer survives a reload or tab discard (an
-optional `endsAt` on the in-progress session would allow it), and whether the timer starts
-when a set is marked done. Both are product decisions.
+**Resolved (developer, `rest-timer-countdown`, 2026-12-16):** in v1 a running timer does not
+survive a reload or tab discard (nothing stored), and it starts only from its Start button, not
+when a set is marked done. Either can come back as its own backlog entry.
 
 ## 6. Security
 - **Input validation:** Zod (`/lib/domain`) validates every form submission and imported file before
@@ -285,7 +285,7 @@ deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs
   (ADR 0003) but depends on Next.js's RSC request conventions. Fallback: single-route shell.
 - **Measurement as a two-variant union (4.3)**: **exercise-management**. Mixed measurements or
   reps-only fit as a new variant; a *combined* kind also needs a migration (ADR 0010).
-- **Timer state not persisted across reload (5)**: **rest-timer**. An additive optional field.
+- **Timer state not persisted across reload (5)**: kept in v1; an additive optional field later.
 - **In-progress session exported; reminder 14/3 days (4.4, 4.5)**: **data-export-import**, product.
 - **History as embedded sets with an `exerciseIds` index (4.3)**: held for **workout-history**;
   heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.

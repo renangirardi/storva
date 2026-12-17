@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contrastRatio } from "@/testing/colors";
-import { colors, sizing } from "./tokens";
+import { colors, sizing, typography } from "./tokens";
 
 describe("tokens (ui-palette-refresh)", () => {
   it("has exactly the fourteen palette colours of the Brief, and no other key (criterion 1)", () => {
@@ -30,6 +30,15 @@ describe("tokens (ui-palette-refresh)", () => {
     for (const value of Object.values(colors)) {
       expect(value).toMatch(/^#[0-9a-f]{6}$/);
     }
+  });
+});
+
+describe("rest timer typography (rest-timer-countdown, Scope item 7)", () => {
+  it("has a system monospace stack and a 40/48 timer size", () => {
+    expect(typography.monoFontFamily).toBe(
+      'ui-monospace, "Roboto Mono", "Droid Sans Mono", "SF Mono", Menlo, Consolas, monospace',
+    );
+    expect(typography.scale.timer).toEqual([40, 48]);
   });
 });
 

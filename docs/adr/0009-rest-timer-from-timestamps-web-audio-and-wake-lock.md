@@ -5,7 +5,8 @@ Accepted
 
 Decided by Loremaster at `/quest-embark` in `docs/architecture.md`, section 5; the developer
 approved it at the Loremaster Checkpoint. Moved here when that file was cut to 300 lines
-(`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). Not built yet: `rest-timer`.
+(`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). Countdown built (`rest-timer-countdown`);
+beep and wake lock not yet (`rest-timer-beep`, `rest-timer-wake-lock`).
 
 Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
 at /quest-embark).

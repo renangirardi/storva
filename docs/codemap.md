@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-16 by Artificer (workout-archive, history-pagination).
+> of truth. Updated 2026-12-16 by Artificer (workout-archive, rest-timer-countdown).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -9,14 +9,14 @@
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
 | `lib/platform/` | Wraps browser APIs: storage, service worker, log, `matchMedia` | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
-| `styles/` | Defines design tokens plus shared control styles | — |
+| `styles/` | Defines design tokens, shared control styles and feature layout styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
 | `components/` | Renders the UI | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (66 source files), `lib/domain/` (56) and
+Main files only, in the flat folders `components/` (69 source files), `lib/domain/` (57) and
 `lib/db/` (37).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -46,6 +46,7 @@ Main files only, in the flat folders `components/` (66 source files), `lib/domai
   `actionRowStyle` in `styles/controls.ts`
 - `workout-session` — `components/HomeSessionSection.tsx`, `components/StartWorkoutSection.tsx`,
   `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
+  `components/SessionEditorActions.tsx` (Finish, discard, dialog), `hooks/useFinishFlow.ts`,
   `components/SessionSetRow.tsx`, `components/UnreadableSessionSections.tsx`,
   `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
   `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
@@ -110,6 +111,13 @@ Main files only, in the flat folders `components/` (66 source files), `lib/domai
   pager link), `components/HistoryPager.tsx`, `components/HistoryLoading.tsx` (also the
   `Suspense` fallback in `app/history/page.tsx`); `forward` icon in `components/Icon.tsx`
   (nineteen names); `components/HistoryList.tsx` now only picks the state
+- `rest-timer-countdown` — `components/RestTimerBar.tsx` (fixed bottom bar, rendered by
+  `components/SessionEditorView.tsx`), `components/RestTimerButton.tsx`, `hooks/useRestTimer.ts`
+  (state `idle`, `running`, `over`; `onStart`, `onEnd`), `lib/domain/restTimer.ts` (end time,
+  remaining seconds, `m:ss`, idle state, `startRest`/`tickRest`/`isRestOverStale`
+  transitions; uses `findCurrentExerciseIndex`), `styles/restTimer.ts`
+  (bar height constant and layout); `typography.monoFontFamily` and `scale.timer` in
+  `styles/tokens.ts`. Next slices `rest-timer-beep` and `rest-timer-wake-lock` extend this bar
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),

@@ -53,6 +53,9 @@ device, and the manual checks below.
   4.7:1; the `colors.primary` tile on `background` about 3.4:1 (the non-text floor is 3:1); the
   `colors.text` wordmark on `background` about 16.0:1. The tile is decorative (`aria-hidden`).
 - Workout form item buttons (`workout-form-item-actions-icons`): the `accentWorkouts` icon about 9.1:1 on `surface` and 10.5:1 on `background`; the `borderStrong` outline 3.2:1 and 3.6:1; the unavailable `textMuted` icon about 6.0:1 and 6.9:1. Non-text pairs at least 3:1; the unavailable `colors.border` outline is exempt (inactive control).
+- Rest timer bar on `/session` (`rest-timer-countdown`): `text` (running digits), `textMuted` (idle digits) and
+  `accentWorkouts` (`Rest over`, ended digits) on `surface` are already in the 4.5:1 checks of `styles/tokens.test.ts` (about 13.9:1,
+  6.0:1 and 9.1:1). The bar's top edge `borderStrong` on `background` is about 3.6:1.
 
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
@@ -81,3 +84,4 @@ device, and the manual checks below.
 | - | `Add set`, `Remove last set` and `Mark exercise done` / `not done` on `/session` (`session-exercise-actions-icons`): with a screen reader, names announced unchanged (for example "Add set, Bench press, button"), the unavailable state announced as dimmed, the filled look on the done exercise; the focus ring visible on all three, at 320 px | - | PENDING: no manual check done yet. |
 | - | Progress bar on `/session` (`session-progress-bar`): with a screen reader, "Workout progress, progress bar" with the value read as "<d> of <n> sets done"; the sticky band stays at the top while scrolling at 320 px; keyboard focus and scrolls to the next exercise are not covered by the band; the Discard and Finish confirm dialogs paint above the band (`zIndex: 1`) | - | PENDING: no manual check done yet. |
 | - | Archive on `/workouts/edit` (`workout-archive`): a screen reader (VoiceOver iOS or TalkBack) announces `Archive workout` / `Unarchive workout` as a button, keeps focus on it after the tap, announces the `This workout is archived...` status note and a failure alert; the `Archived` heading and list on `/workouts` and `All your workouts are archived.` with the `Workouts` link on Home; at 320 px and 200% text size nothing clips, `Delete workout` wraps below the archive button and nothing scrolls sideways | - | PENDING: no manual check done yet. |
+| - | Rest timer bar on `/session` (`rest-timer-countdown`): the `Start rest` / `Stop rest` name change heard with a screen reader, `Rest over` announced once and the seconds never announced, focus not hidden under the bar when tabbing to `Discard workout` and `Finish workout`, the bar and `30:00` with `Stop rest` on one line at 320 px, with a long exercise name at 320 px | - | PENDING: no manual check done yet. |

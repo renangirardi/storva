@@ -15,10 +15,15 @@ Each entry: one to two sentences, tagged with a status.
 
 ## Entries
 
-- **rest-timer** — `planned`
-  A countdown for rest intervals, pre-filled from the exercise's rest
-  time, that beeps (no vibration) when it ends and keeps the screen awake
-  while it runs.
+Remaining slices of `rest-timer`, split at its `/quest-forge` size check (2026-12-16;
+`rest-timer-countdown` is done):
+
+- **rest-timer-beep** — `planned`
+  A Web Audio beep generated in code when the countdown reaches zero in the foreground, unlocked
+  by the Start tap; no vibration (Quest Brief criterion 6).
+- **rest-timer-wake-lock** — `planned`
+  Keep the screen awake while the countdown runs, re-requested on return to the page, with a
+  visible notice when unsupported or refused (Quest Brief criterion 7).
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
@@ -89,22 +94,6 @@ feature.
   `scrollIntoView` and disposing the DB, so a late scroll can't leak into the next test (Warden W4,
   `session-edit-sets-on-demand`). Teardown only; no assertion changes.
 
-The next four entries are UI adjustments requested on 2026-12-14. They use the
-icons and colours of `ui-icons-navigation` and `ui-icons-actions-lists`.
-
-- **session-set-row-icons** — `done`
-  On the in-progress session screen, each set row's Done becomes an icon button
-  next to Edit, and both show their on/off state clearly (filled or outlined
-  icon, or a background colour) so the user sees which is active.
-- **session-exercise-actions-icons** — `done`
-  On the in-progress session screen, Add set, Remove last set and Mark exercise
-  done get icons and colours, like the other action buttons.
-- **home-title-refresh** — `done`
-  Home shows a more professional app title and drops the "Your personal,
-  offline workout tracker." line.
-- **workout-form-item-actions-icons** — `done`
-  In the workout form (new and edit), each exercise's Move up, Move down and
-  Remove become icon buttons styled like the other actions.
 
 The next six entries are experience features requested on 2026-12-14.
 `exercise-muscle-groups` needs `muscle-group-management`, and
@@ -118,14 +107,6 @@ The next six entries are experience features requested on 2026-12-14.
 - **progress-dashboard** — `planned`
   A dashboard with how often the user trains and the average load increase,
   in %, per muscle group, so they see how each muscle group is progressing.
-- **workout-archive** — `done`
-  Archive and unarchive workouts, so old ones stop piling up in Home's Start
-  list.
-- **session-progress-bar** — `done`
-  A simple progress bar fixed at the top of the in-progress session screen that
-  fills with colour as each set is marked done.
-- **history-pagination** — `done`
-  Paginate `/history`, so a long history isn't one very long screen.
 - **secondary-button-border-longhands** — `planned`
   Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
   button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,

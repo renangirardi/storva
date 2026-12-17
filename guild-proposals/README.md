@@ -33,3 +33,6 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Sticky bars reserve scroll padding so focus is never
   covered](2026-12-15-sticky-bars-reserve-scroll-padding.md) — UX/Frontend, "Accessibility
   baseline (WCAG AA)" — storva, 2026-12-15
+- [A fixed or sticky bar reserves its space and sets scroll
+  padding](2026-12-16-fixed-bars-reserve-space-and-scroll-padding.md) — UX/Frontend,
+  "Accessibility baseline (WCAG AA)" — storva, 2026-12-16
