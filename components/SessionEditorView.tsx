@@ -83,8 +83,8 @@ export default function SessionEditorView({
 
   return (
     <>
-      <SessionProgressBar exercises={session.exercises} />
       <div style={restTimerContentStyle}>
+        <SessionProgressBar exercises={session.exercises} />
         <h1
           style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
         >
