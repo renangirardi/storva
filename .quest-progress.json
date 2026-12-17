@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T15:32:35.334Z",
+  "updatedAt": "2026-12-17T16:52:41.017Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -763,6 +763,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-17 with all defaults; Quest Brief amended (Train, criterion 2 step 3); finish-keeps-rest-default added to backlog (question 2). Artificer Checkpoint approved 2026-12-17 (3105 passing, 0 regressions; -80 rest-edit tests per Brief criterion 5; it.fails in createSessionEditor.test.ts retargeted 90->10; 1 stale eslint suppression entry (5 lines) pruned). Sentinel Checkpoint approved 2026-12-17 (3119 passing; +SessionScreen.rest-read-only.test.tsx 13, +1 SessionExerciseProgress; textMuted contrast already in styles/tokens.test.ts). Warden Checkpoint approved 2026-12-17 into fix cycle: fix 1-5 (1 and 5 via Herald Brief amendment); 6 corrected in this note; 7 handled at commit (feat/test types). Fix pass: Herald amended criterion 5 and status (findings 1, 5); Artificer fixed 2-4 (saving.test 1417, createSessionEditor.test 1108, helpers to testing/sessionFixtures.ts); Artificer fix Checkpoint approved 2026-12-17 (3119 passing). Sentinel fix Checkpoint approved 2026-12-17 (3119 passing; renames and helper moves only). Warden re-review: findings 1-5 resolved; Checkpoint approved 2026-12-17 into a second fix cycle for N1, N2. Second fix pass: Herald fixed N1 wording; Artificer renamed N2 leftovers; Artificer Checkpoint approved 2026-12-17 (3119 passing). Sentinel second fix Checkpoint approved 2026-12-17 (3119 passing). Warden second re-review: N1, N2 resolved; Checkpoint approved 2026-12-17. Accepted as-is: nit, Brief criterion 5 line 134 \"the findOpenField case\" is part of the reload test already named (true, redundant)."
+    },
+    {
+      "slug": "rest-timer-bar-compact",
+      "brief": "docs/features/rest-timer-bar-compact.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T16:01:59.342Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T15:52:26Z",
+        "passing": 3119,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint approved 2026-12-17 with all defaults (padding spacing.xs 4px, height 145->97, no unavailable reason text, reserved lines kept). Artificer Checkpoint approved 2026-12-17 (3122 passing, 0 regressions; RestTimerBar.tsx 116->97, restTimer.ts 102->87; new SessionScreen.restTimerCompact.test.tsx). Open for Sentinel: rest-0 case used Running instead of Bench press stored as 0 (Brief line 79). Sentinel Checkpoint approved 2026-12-17 (3125 passing; rest-0 case was test setup, not a defect; +2 restTimerCompact, +1 restTimerCompactEdges; Brief edge case Rest over + notice together unreachable, no test). Warden Checkpoint approved 2026-12-17, no blocking or should-fix findings. Accepted as-is: notes 1 (rest-read-only test renamed \"and Start unavailable\" vs Brief \"with\") and 2 (styles/restTimer.test.ts height test renamed, not named in Brief). Note 3 (exerciseName unread in rest timer state) added to backlog as rest-timer-drop-exercise-name."
     }
   ],
   "deploys": [
