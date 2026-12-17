@@ -113,6 +113,10 @@ export function testDatabaseFactory(name: string) {
       return current;
     },
     async dispose(): Promise<void> {
+      // A test that never awaited the database leaves its first open (which
+      // seeds the default muscle groups) running; closing now would abort
+      // that version change and surface as an unhandled rejection.
+      await current?.open().catch(() => undefined);
       current?.close();
       current = undefined;
       await Dexie.delete(name);

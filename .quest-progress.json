@@ -870,7 +870,7 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -882,7 +882,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Backlog entry storage-persistence-investigation removed on 2026-12-17 at the developer's request (the not-persistent warning no longer shows). Herald Checkpoint approved 2026-12-17 with two changes, applied in a Herald revision pass: Q1 dedicated screen (/settings/muscle-groups, linked from /settings); Q2 seed the developer's eleven Portuguese default groups once (populate + version(2) upgrade), never re-created. Q3-Q6 as proposed. Q11 (Portuguese seed names vs English-only UI rule): Herald default taken, names are developer-chosen user data seeded as written, UI labels stay English."
+      "note": "Backlog entry storage-persistence-investigation removed on 2026-12-17 at the developer's request (the not-persistent warning no longer shows). Herald Checkpoint approved 2026-12-17 with two changes, applied in a Herald revision pass: Q1 dedicated screen (/settings/muscle-groups, linked from /settings); Q2 seed the developer's eleven Portuguese default groups once (populate + version(2) upgrade), never re-created. Q3-Q6 as proposed. Q11 (Portuguese seed names vs English-only UI rule): Herald default taken, names are developer-chosen user data seeded as written, UI labels stay English. Artificer done 2026-12-17: 3196 passing, 0 regressions; changed tests: storvaDatabase.test.ts schema-version (Brief criterion 1), same file 'refreshes only updatedAt' clock setup only (not in Brief, flagged for Warden), testing/rawIndexedDb.ts newer version 3 (criterion 1), testing/exerciseFixtures.ts dispose awaits open() (test infra, not in Brief)."
     }
   ],
   "deploys": [

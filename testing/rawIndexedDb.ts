@@ -150,7 +150,7 @@ export function deleteRawDatabase(name: string): Promise<void> {
   });
 }
 
-/** The stores a `version(2)` storva schema might have: v1's plus one more. */
+/** The stores a `version(3)` storva schema might have: v2's plus one more. */
 export const NEWER_SCHEMA_STORES: RawStoreSeed[] = [
   {
     name: "exercises",
@@ -168,11 +168,12 @@ export const NEWER_SCHEMA_STORES: RawStoreSeed[] = [
     records: [{ id: "s1", status: "completed" }],
   },
   { name: "meta", keyPath: "key" },
+  { name: "muscle_groups", keyPath: "id" },
   { name: "body_measurements", keyPath: "id", records: [{ id: "m1" }] },
 ];
 
-/** Dexie `version(2)` is native IndexedDB version 20. */
-export const NEWER_NATIVE_VERSION = 20;
+/** Dexie `version(3)` is native IndexedDB version 30. */
+export const NEWER_NATIVE_VERSION = 30;
 
 const heldStores = new Set<() => Promise<void>>();
 

@@ -130,7 +130,7 @@ The annex's on-device equivalents apply; the reasons for engine, names and times
   written by a newer version of storva, reconnect to update" message, and never crashes,
   writes or downgrades. Schema changes prefer additive steps (new optional fields or stores) so
   older code keeps working where possible.
-- **Naming:** stores are plural `snake_case` (`exercises`, `workouts`, `workout_sessions`, `meta`);
+- **Naming:** stores are plural `snake_case` (`exercises`, `workouts`, `workout_sessions`, `muscle_groups`, `meta`);
   fields are camelCase. IDs: `crypto.randomUUID()` (secure contexts only; the app is HTTPS-only).
 - **Timestamps:** every record but `meta` has `createdAt`/`updatedAt` (ISO 8601), set by Dexie
   `creating`/`updating` hooks in `/lib/db`, never at call sites (one exception, open:
@@ -169,6 +169,16 @@ input and imported files: the single source of truth for a valid record. The rea
   typed value on blur, before any action, on `Finish`, when the app goes to the background
   and when the screen is left (`workout-session` scope item 7).
 
+**`muscle_groups`** (`muscle-group-management`, Dexie `version(2)`)
+- `id`, `name` (1 to 40 characters, unique by `nameKey`), `createdAt`, `updatedAt`. Other
+  features refer to a group by `id`, never by name.
+- **Seeded once per database**: eleven default groups are written in the version-change
+  transaction, by `populate` for a database created fresh at version 2 and by the `version(2)`
+  `upgrade` for one coming from version 1 (one shared function, `seedDefaultMuscleGroups`).
+  Dexie runs the table's `creating` hook inside both, so timestamps still come from the hooks.
+  Seeded records are ordinary: deleting or renaming one is permanent, nothing re-creates it, and
+  an import replaces the store without seeding.
+
 **`meta`** (device-local key-value): last persistence result, undismissed session expiry notice;
 not built yet: `lastExportAt`, reminder dismissal. **Not exported, and not overwritten by import.**
 
@@ -196,7 +206,8 @@ Not built yet (`data-export-import`); full decision: ADR 0008. A JSON envelope
 (`format: "storva-export"`, `schemaVersion`, `exportedAt`, `appVersion`, `data`) whose
 `schemaVersion` is independent of the Dexie version, with forward-only export migrations in
 `/lib/backup`. Import is pure `/lib` code up to one transaction that replaces `exercises`,
-`workouts` and `workout_sessions` after confirmation; any failure leaves the data untouched,
+`workouts`, `workout_sessions` and `muscle_groups` (an empty list stays empty; defaults are never
+seeded by an import) after confirmation; any failure leaves the data untouched,
 and `meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and export).
 
 **[REVISIT: data-export-import]** Whether an *in-progress* session is exported (default: yes)

@@ -1,5 +1,6 @@
 import Dexie from "dexie";
 import { afterEach, describe, expect, it } from "vitest";
+import { DEFAULT_MUSCLE_GROUP_NAMES } from "@/lib/domain/muscleGroup";
 import { DATABASE_NAME, StorvaDatabase } from "./storvaDatabase";
 
 const TEST_DATABASE_NAME = "storva-test";
@@ -31,15 +32,16 @@ describe("StorvaDatabase", () => {
     expect(db.name).toBe(DATABASE_NAME);
   });
 
-  it("opens at schema version 1 with the four object stores", async () => {
+  it("opens at schema version 2 with the five object stores", async () => {
     const db = createTestDatabase();
 
     await db.open();
 
-    expect(db.verno).toBe(1);
+    expect(db.verno).toBe(2);
     expect(db.tables.map((table) => table.name).sort()).toEqual([
       "exercises",
       "meta",
+      "muscle_groups",
       "workout_sessions",
       "workouts",
     ]);
@@ -76,7 +78,15 @@ describe("StorvaDatabase", () => {
   );
 
   it("refreshes only updatedAt when a record is updated", async () => {
-    const db = createTestDatabase(fixedClock(CREATED_AT, UPDATED_AT));
+    // The clock hands out one instant per call and opening the database seeds
+    // the default muscle groups, one call each: they take the first instants.
+    const db = createTestDatabase(
+      fixedClock(
+        ...DEFAULT_MUSCLE_GROUP_NAMES.map(() => CREATED_AT),
+        CREATED_AT,
+        UPDATED_AT,
+      ),
+    );
     await db.exercises.add({ id: "a" } as never);
 
     await db.exercises.update("a", { name: "Bench press" } as never);

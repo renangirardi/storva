@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, KeyboardEvent, Ref } from "react";
 import {
   fieldStyle,
   inputStyle,
@@ -21,6 +21,9 @@ export interface TextFieldProps {
    */
   labelContext?: string;
   onBlur?: () => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
+  /** For moving focus to the field from outside. */
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 export default function TextField({
@@ -33,6 +36,8 @@ export default function TextField({
   autoComplete = "off",
   labelContext,
   onBlur,
+  onKeyDown,
+  inputRef,
 }: TextFieldProps) {
   const errorId = `${id}-error`;
   return (
@@ -49,6 +54,8 @@ export default function TextField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
+        onKeyDown={onKeyDown}
+        ref={inputRef}
         inputMode={inputMode}
         autoComplete={autoComplete}
         aria-invalid={error ? true : undefined}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MuscleGroupsLinkSection from "@/components/MuscleGroupsLinkSection";
 import ScreenNav from "@/components/ScreenNav";
 import StorageStatusSection from "@/components/StorageStatusSection";
 import { areaTitleStyle } from "@/styles/controls";
@@ -13,6 +14,7 @@ export default function SettingsPage() {
     <main>
       <ScreenNav links={[{ href: "/", label: "Home" }]} />
       <h1 style={areaTitleStyle(colors.accentSettings)}>Settings</h1>
+      <MuscleGroupsLinkSection />
       <StorageStatusSection />
     </main>
   );

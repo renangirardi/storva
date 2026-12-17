@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-17 by Artificer (finish-keeps-rest-default).
+> Updated 2026-12-17 by Artificer (muscle-group-management).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (68 source files), `lib/domain/` (57) and
-`lib/db/` (37).
+Main files only, in the flat folders `components/` (75 source files), `lib/domain/` (59) and
+`lib/db/` (42).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
   `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
@@ -121,6 +121,15 @@ Main files only, in the flat folders `components/` (68 source files), `lib/domai
 - `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
   `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
 - `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
+- `muscle-group-management` — `components/MuscleGroupsScreen.tsx`,
+  `components/MuscleGroupAddForm.tsx`, `components/MuscleGroupRow.tsx` (view and delete),
+  `components/MuscleGroupRowActions.tsx`, `components/MuscleGroupDeleteDialog.tsx`,
+  `components/MuscleGroupRenameForm.tsx`, `components/MuscleGroupsLinkSection.tsx` (on
+  `/settings`), `hooks/useMuscleGroupList.ts`, `hooks/useMuscleGroup{Add,Rename,Delete}.ts`,
+  `hooks/useGuardedAction.ts` (one async action at a time), `lib/domain/muscleGroup.ts` (schema, default
+  names), `lib/domain/validateMuscleGroupName.ts`, `lib/db/{create,rename,delete,list}MuscleGroup(s).ts`,
+  `lib/db/seedDefaultMuscleGroups.ts` (run once by the `version(2)` `upgrade` and `populate` in
+  `lib/db/storvaDatabase.ts`); `components/TextField.tsx` gained `inputRef` and `onKeyDown`
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
@@ -134,7 +143,8 @@ Main files only, in the flat folders `components/` (68 source files), `lib/domai
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/history/page.tsx` — `/history`, finished workouts (`?page=`); also `entry/page.tsx` (`?id=`)
 - `app/session/page.tsx` — `/session`, the workout in progress
-- `app/settings/page.tsx` — `/settings`, storage status
+- `app/settings/page.tsx` — `/settings`, link to muscle groups, storage status
+- `app/settings/muscle-groups/page.tsx` — `/settings/muscle-groups`, add, rename, delete groups
 - `app/not-found.tsx` — any unknown path
 - `app/manifest.ts` — `/manifest.webmanifest`: standalone display, icons, colors from tokens
 - `app/api/health/route.ts` — `/api/health`, for the uptime monitor
