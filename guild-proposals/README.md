@@ -51,3 +51,9 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [A Brief that seeds default records states when they are written and never
   return](2026-12-17-briefs-state-seed-lifecycle.md) — Product/Ideation, "Data and surfaces
   shared between features" — storva, 2026-12-17
+- [Ship verifies after the deploy when the host auto-deploys on
+  merge](2026-12-17-verify-after-auto-deploy-on-merge.md) — Ops/Infra, "What blocks a deploy";
+  AI/Agents, "Orchestration model" — storva, 2026-12-17
+- [Run the accessibility audit on production after a
+  ship](2026-12-17-lighthouse-on-production-after-ship.md) — Ops/Infra, "CI/CD pipeline";
+  UX/Frontend; Monitoring — storva, 2026-12-17
