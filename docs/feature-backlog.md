@@ -18,7 +18,7 @@ Each entry: one to two sentences, tagged with a status.
 Remaining slices of `rest-timer`, split at its `/quest-forge` size check (2026-12-16;
 `rest-timer-countdown` is done):
 
-- **rest-timer-beep** — `planned`
+- **rest-timer-beep** — `done`
   A Web Audio beep generated in code when the countdown reaches zero in the foreground, unlocked
   by the Start tap; no vibration (Quest Brief criterion 6).
 - **rest-timer-wake-lock** — `planned`
