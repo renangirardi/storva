@@ -37,9 +37,13 @@ the whole loop of a gym session:
   sets and exercises as done. Each set starts from the exercise's
   defaults and can be changed for that set alone: load and reps for a
   load-based exercise (for example 10 kg, 10 kg, then 12 kg on the third
-  set), or duration for a duration-based one. Rest time can also be
-  changed during the session. A rest timer beeps when the interval ends
-  and keeps the screen awake while it runs.
+  set), or duration for a duration-based one. Rest time is changed in
+  the exercise's edit screen, not during the session. A rest timer beeps
+  when the interval ends and keeps the screen awake while it runs.
+
+  *Amended at the `session-rest-read-only` Herald Checkpoint by the
+  developer's decision; it read "Rest time can also be changed during
+  the session".*
 - **Learn from the last session.** When a workout is finished, each
   exercise's defaults are updated from the sets marked done in that
   session. Load, reps and duration only ever go up:
@@ -136,7 +140,8 @@ Brief.
       - do the load-based exercise as three sets at 10, 10 and 12 kg,
         with different reps on at least one set;
       - do the duration-based exercise as sets with differing durations;
-      - change one exercise's rest time;
+      - before starting, change one exercise's rest time in its edit
+        screen (amended at the `session-rest-read-only` Herald Checkpoint);
       - mark sets and exercises as done along the way;
    4. run the rest timer to completion;
    5. finish the workout and see it in the history, set by set, with the
