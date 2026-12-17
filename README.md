@@ -12,13 +12,23 @@ As of the latest deploy, it can:
 - build workouts from those exercises, in order, with a number of sets each;
   Home and `/workouts` show each workout's exercise count, and `/workouts`
   shows one badge per exercise;
-- run a workout set by set and resume one left in progress: the current
-  exercise stands out and the screen moves to the next one when it is done;
-  sets and rest show as text, with a pencil to edit them, and each set's
-  `Done` is an icon toggle beside its pencil; on `Finish`, each
-  exercise's defaults move up to the best done set;
-- list finished workouts in `History`, open one to see every set as actually
-  done and how long it took, and delete an entry.
+- archive and unarchive workouts, so old ones stop piling up in Home's Start
+  list;
+- run a workout set by set and resume one left in progress: a progress bar
+  fills as sets are marked done, the current exercise stands out and the
+  screen moves to the next one when it is done; sets show as text, with a
+  pencil to edit them, and each set's `Done` is an icon toggle beside its
+  pencil; each exercise shows its rest as read-only text, changed only in
+  Edit exercise; on `Finish`, each exercise's load and rep (or duration)
+  defaults move up to the best done set, while its rest default stays as it
+  was (a corrupt stored rest value is repaired);
+- time rests during a session: a rest timer with a countdown, a beep when it
+  reaches zero (while the app is in the foreground) and the screen kept awake
+  while it runs, with a notice when the browser does not support or refuses
+  that;
+- list finished workouts in `History`, 20 per page with links to older and
+  newer pages, open one to see every set as actually done and how long it
+  took, and delete an entry.
 
 Screens use a warm palette with one accent colour per area, and icons on
 navigation, main actions and list rows. Everything is stored on the device.
