@@ -1,11 +1,13 @@
 # ADR 0011: Seed the default muscle groups once, in the version-change transaction
 
 ## Status
-Proposed
+Accepted
 
 Written by Artificer (fix pass for `muscle-group-management`), moved out of
 `docs/architecture.md` to keep that file at 300 lines. Decided in the Feature Brief
 `docs/features/muscle-group-management.md` (Herald Checkpoint, Q2, 2026-12-17).
+
+Confirmed by the developer at /quest-forge, Artificer Checkpoint (fix pass), 2026-12-17.
 
 ## Context
 The developer's eleven default muscle groups must exist on every device, whether the
