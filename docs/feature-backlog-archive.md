@@ -61,3 +61,21 @@ icons.
 - **workouts-exercise-badges** — `done`
   `/workouts` shows each workout's exercises as tags/badges instead of plain
   text, so the list is easier to scan.
+- **rest-timer-countdown** — `done`
+  A bar fixed to the bottom of `/session` shows the current exercise's rest as `m:ss` with one
+  Start/Stop button; the countdown runs from an end time and ends in "Rest over".
+- **session-set-row-icons** — `done`
+  On the in-progress session screen, each set row's Done becomes an icon button
+  next to Edit, and both show their on/off state clearly (filled or outlined
+  icon, or a background colour) so the user sees which is active.
+- **session-exercise-actions-icons** — `done`
+  On the in-progress session screen, Add set, Remove last set and Mark exercise
+  done get icons and colours, like the other action buttons.
+- **home-title-refresh** — `done`
+  Home shows a more professional app title and drops the "Your personal,
+  offline workout tracker." line.
+- **workout-form-item-actions-icons** — `done`
+  In the workout form (new and edit), each exercise's Move up, Move down and
+  Remove become icon buttons styled like the other actions.
+- **history-pagination** — `done`
+  Paginate `/history`, so a long history isn't one very long screen.
