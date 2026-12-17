@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T11:56:34.100Z",
+  "updatedAt": "2026-12-17T15:32:35.334Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -733,6 +733,36 @@
         "8 note: criterion 2 vi.getTimerCount() 0 not asserted after Rest over, Finish, Discard in SessionScreen.wakeLock.test.tsx:74-117; add. Sentinel.",
         "9 note: styles/restTimer.ts:15-18 REST_TIMER_BAR_HEIGHT comment says label + row; mention the Rest over line and the notice line. Artificer."
       ]
+    },
+    {
+      "slug": "session-rest-read-only",
+      "brief": "docs/features/session-rest-read-only.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T12:48:18.153Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T12:36:59Z",
+        "passing": 3185,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint approved 2026-12-17 with all defaults; Quest Brief amended (Train, criterion 2 step 3); finish-keeps-rest-default added to backlog (question 2). Artificer Checkpoint approved 2026-12-17 (3105 passing, 0 regressions; -80 rest-edit tests per Brief criterion 5; it.fails in createSessionEditor.test.ts retargeted 90->10; 1 stale eslint suppression entry (5 lines) pruned). Sentinel Checkpoint approved 2026-12-17 (3119 passing; +SessionScreen.rest-read-only.test.tsx 13, +1 SessionExerciseProgress; textMuted contrast already in styles/tokens.test.ts). Warden Checkpoint approved 2026-12-17 into fix cycle: fix 1-5 (1 and 5 via Herald Brief amendment); 6 corrected in this note; 7 handled at commit (feat/test types). Fix pass: Herald amended criterion 5 and status (findings 1, 5); Artificer fixed 2-4 (saving.test 1417, createSessionEditor.test 1108, helpers to testing/sessionFixtures.ts); Artificer fix Checkpoint approved 2026-12-17 (3119 passing). Sentinel fix Checkpoint approved 2026-12-17 (3119 passing; renames and helper moves only). Warden re-review: findings 1-5 resolved; Checkpoint approved 2026-12-17 into a second fix cycle for N1, N2. Second fix pass: Herald fixed N1 wording; Artificer renamed N2 leftovers; Artificer Checkpoint approved 2026-12-17 (3119 passing). Sentinel second fix Checkpoint approved 2026-12-17 (3119 passing). Warden second re-review: N1, N2 resolved; Checkpoint approved 2026-12-17. Accepted as-is: nit, Brief criterion 5 line 134 \"the findOpenField case\" is part of the reload test already named (true, redundant)."
     }
   ],
   "deploys": [
