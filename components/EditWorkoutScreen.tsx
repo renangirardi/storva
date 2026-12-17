@@ -12,7 +12,7 @@ import { workoutToFormValues } from "@/lib/domain/validateWorkoutForm";
 import type { WorkoutInput } from "@/lib/domain/workout";
 import { WORKOUT_IN_PROGRESS_NOTE } from "@/lib/domain/workoutDeleteBlockers";
 import { colors, radius, spacing } from "@/styles/tokens";
-import DeleteWorkoutSection from "./DeleteWorkoutSection";
+import WorkoutActionsSection from "./WorkoutActionsSection";
 import WorkoutForm, { type WorkoutSaveOutcome } from "./WorkoutForm";
 
 const LIST_PATH = "/workouts";
@@ -109,7 +109,7 @@ export default function EditWorkoutScreen() {
         currentId={current.id}
         onSave={handleSave}
       />
-      <DeleteWorkoutSection
+      <WorkoutActionsSection
         db={database}
         workout={current}
         onDeleted={leaveToList}

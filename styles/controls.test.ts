@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  actionRowStyle,
   alertBoxStyle,
+  archiveButtonStyle,
   areaNavLinkStyle,
   areaTitleStyle,
   badgeStyle,
@@ -155,5 +157,38 @@ describe("controls (workouts-exercise-badges)", () => {
 
   it("would not meet 3:1 with the plain border token, which is why badges use borderStrong (edge case)", () => {
     expect(contrastRatio(colors.border, colors.surface)).toBeLessThan(3);
+  });
+});
+
+describe("archive controls (workout-archive criteria 2 and 7)", () => {
+  it("letters the archive button in accentWorkouts at least 4.5:1 on background (criterion 7)", () => {
+    expect(archiveButtonStyle.color).toBe(colors.accentWorkouts);
+    expect(
+      contrastRatio(colors.accentWorkouts, colors.background),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("outlines the archive button at least 3:1 on background (criterion 7)", () => {
+    expect(archiveButtonStyle.border).toBe(
+      `1px solid ${colors.accentWorkouts}`,
+    );
+    expect(
+      contrastRatio(colors.accentWorkouts, colors.background),
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it("keeps the archive button transparent and at least the touch-target tall (criterion 2)", () => {
+    expect(archiveButtonStyle.backgroundColor).toBe("transparent");
+    expect(Number(archiveButtonStyle.minHeight)).toBeGreaterThanOrEqual(
+      sizing.touchTarget,
+    );
+  });
+
+  it("wraps the action row with a gap of spacing.md (criterion 2, 320px edge case)", () => {
+    expect(actionRowStyle).toMatchObject({
+      display: "flex",
+      flexWrap: "wrap",
+      gap: spacing.md,
+    });
   });
 });

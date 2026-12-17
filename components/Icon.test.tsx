@@ -11,7 +11,9 @@ import Icon, { type IconName } from "./Icon";
 // ui-icons-actions-lists, Scope item 1 and criterion 1: the union grows from
 // seven names to thirteen; the six action names are appended below.
 // home-title-refresh, criterion 5: `brand` is appended, making sixteen.
-// workout-form-item-actions-icons, criterion 1: `moveUp` and `moveDown` make eighteen; history-pagination `forward` makes nineteen (Brief Open question 7).
+// workout-form-item-actions-icons, criterion 1: `moveUp` and `moveDown` make eighteen.
+// workout-archive change request (button icon): `archive` and `unarchive` make twenty.
+// history-pagination `forward` (Brief Open question 7) makes twenty-one.
 const ICON_CLASSES = [
   ["home", "lucide-house"],
   ["back", "lucide-arrow-left"],
@@ -32,6 +34,8 @@ const ICON_CLASSES = [
   ["moveUp", "lucide-arrow-up"],
   ["moveDown", "lucide-arrow-down"],
   ["forward", "lucide-arrow-right"],
+  ["archive", "lucide-archive"],
+  ["unarchive", "lucide-archive-restore"],
 ] as const satisfies readonly (readonly [IconName, string])[];
 
 /** The single `svg` an `Icon` renders, failing if there is not exactly one. */
@@ -177,9 +181,9 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     expectTypeOf<"arrow-down">().not.toExtend<IconName>();
   });
 
-  it("runs the per-name checks for exactly the nineteen names of IconName", () => {
-    expect(ICON_CLASSES).toHaveLength(19);
-    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(19);
+  it("runs the per-name checks for exactly the twenty-one names of IconName", () => {
+    expect(ICON_CLASSES).toHaveLength(21);
+    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(21);
     expectTypeOf<(typeof ICON_CLASSES)[number][0]>().toEqualTypeOf<IconName>();
   });
 
@@ -195,11 +199,11 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     ]);
   });
 
-  it("gives each of the nineteen names a distinct lucide icon (edge case)", () => {
+  it("gives each of the twenty-one names a distinct lucide icon (edge case)", () => {
     const classes = ICON_CLASSES.map(([name]) =>
       renderIcon(<Icon name={name} />).getAttribute("class"),
     );
 
-    expect(new Set(classes).size).toBe(19);
+    expect(new Set(classes).size).toBe(21);
   });
 });

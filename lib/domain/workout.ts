@@ -82,8 +82,25 @@ export const workoutSchema = workoutInputSchema.extend({
   id: z.uuid(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
+  /**
+   * When the workout was archived (workout-archive). Absent means active; it
+   * is never `null` or empty, unarchiving removes the field.
+   */
+  archivedAt: z.iso.datetime().optional(),
 });
 
 export type Workout = z.infer<typeof workoutSchema>;
+
 export type WorkoutInput = z.infer<typeof workoutInputSchema>;
 export type WorkoutItem = z.infer<typeof workoutItemSchema>;
+
+/**
+ * Archived exactly when `archivedAt` is present. A malformed stored value
+ * still reads as archived: validating it belongs to
+ * `unreadable-workout-records`.
+ */
+export function isWorkoutArchived(
+  workout: Pick<Workout, "archivedAt">,
+): boolean {
+  return workout.archivedAt !== undefined;
+}

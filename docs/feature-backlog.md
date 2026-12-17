@@ -107,12 +107,6 @@ The next six entries are experience features requested on 2026-12-14.
 - **progress-dashboard** — `planned`
   A dashboard with how often the user trains and the average load increase,
   in %, per muscle group, so they see how each muscle group is progressing.
-- **workout-archive** — `planned`
-  Archive and unarchive workouts, so old ones stop piling up in Home's Start
-  list.
-- **session-progress-bar** — `planned`
-  A simple progress bar fixed at the top of the in-progress session screen that
-  fills with colour as each set is marked done.
 - **secondary-button-border-longhands** — `planned`
   Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
   button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,

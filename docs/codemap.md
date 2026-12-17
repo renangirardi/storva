@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-16 by Artificer (rest-timer-countdown).
+> of truth. Updated 2026-12-16 by Artificer (workout-archive, rest-timer-countdown).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (65 source files), `lib/domain/` (56) and
-`lib/db/` (36).
+Main files only, in the flat folders `components/` (69 source files), `lib/domain/` (57) and
+`lib/db/` (37).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
   `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
@@ -36,6 +36,14 @@ Main files only, in the flat folders `components/` (65 source files), `lib/domai
   `lib/domain/validateWorkoutForm.ts`, `lib/domain/workoutFormItems.ts`,
   `lib/db/createWorkout.ts`, `lib/db/updateWorkout.ts`, `lib/db/deleteWorkout.ts`,
   `lib/db/listWorkouts.ts`
+- `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
+  `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
+  Archive/Delete action row, slotted into `DeleteWorkoutSection`),
+  `components/NoStartableWorkouts.tsx` (Home, none to start), `lib/db/setWorkoutArchived.ts`,
+  `isWorkoutArchived` and `archivedAt` in `lib/domain/workout.ts`; filters in
+  `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`; `archive` and
+  `unarchive` icons in `components/Icon.tsx` (twenty names); `archiveButtonStyle` and
+  `actionRowStyle` in `styles/controls.ts`
 - `workout-session` — `components/HomeSessionSection.tsx`, `components/StartWorkoutSection.tsx`,
   `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
   `components/SessionEditorActions.tsx` (Finish, discard, dialog), `hooks/useFinishFlow.ts`,
@@ -64,6 +72,9 @@ Main files only, in the flat folders `components/` (65 source files), `lib/domai
   set value line in `components/SessionSetValues.tsx`); `done` icon in `components/Icon.tsx`;
   `iconToggleStyle` and `iconToggleColor` in `styles/controls.ts`, also used by
   `components/SessionRestValue.tsx`
+- `session-progress-bar` — `components/SessionProgressBar.tsx` (sticky band, rendered first by
+  `components/SessionEditorView.tsx`, which also sets `scroll-padding-top` on the document root
+  while shown), `lib/domain/sessionSetProgress.ts`
 - `session-exercise-actions-icons` — `components/SessionExerciseActions.tsx` (`Add set`,
   `Remove last set` and the done toggle with leading icons, used by
   `components/SessionExerciseSection.tsx`); `remove` icon in `components/Icon.tsx` (fifteen

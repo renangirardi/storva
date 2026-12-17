@@ -22,6 +22,7 @@ import { minutesSecondsInputId } from "./MinutesSecondsField";
 import RestTimerBar from "./RestTimerBar";
 import SessionEditorActions from "./SessionEditorActions";
 import SessionExerciseList from "./SessionExerciseList";
+import SessionProgressBar from "./SessionProgressBar";
 
 export interface SessionEditorViewProps {
   editor: SessionEditor;
@@ -60,6 +61,15 @@ export default function SessionEditorView({
     };
   }, [editor]);
 
+  // Keeps focus and scroll targets below the sticky progress band.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.scrollPaddingTop = `${spacing.xl}px`;
+    return () => {
+      root.style.removeProperty("scroll-padding-top");
+    };
+  }, []);
+
   const { drafts, errors, saveFailed, finishMessage } = snapshot;
   const fieldId = (key: string) => `${idPrefix}-${key}`;
 
@@ -73,6 +83,7 @@ export default function SessionEditorView({
 
   return (
     <>
+      <SessionProgressBar exercises={session.exercises} />
       <div style={restTimerContentStyle}>
         <h1
           style={{ ...areaTitleStyle(colors.accentWorkouts), ...wrapTextStyle }}
