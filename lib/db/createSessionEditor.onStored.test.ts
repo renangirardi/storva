@@ -94,8 +94,14 @@ describe("act's onStored (session-scroll-to-next-exercise)", () => {
   });
 
   it("is not called when a pending draft fails to save first (criterion 11)", async () => {
-    const { editor, exerciseId, markDone, stored, settle } = await setUp();
-    editor.typeText({ kind: "rest", exerciseId, text: "120" });
+    const { editor, exerciseId, session, markDone, stored, settle } =
+      await setUp();
+    editor.typeText({
+      kind: "load",
+      exerciseId,
+      setId: session.exercises[0].sets[1].id,
+      text: "120",
+    });
     spyOnStore(STORE, "put", () => true);
     const onStored = vi.fn();
 

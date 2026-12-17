@@ -4,7 +4,6 @@ import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { SessionExercise } from "@/lib/domain/workoutSession";
 import { loadSet } from "@/testing/sessionFixtures";
-import { openField } from "@/testing/sessionFields";
 import SessionExerciseSection from "./SessionExerciseSection";
 
 function entry(change: Partial<SessionExercise> = {}): SessionExercise {
@@ -120,19 +119,6 @@ describe("SessionExerciseSection", () => {
     expect(
       screen.queryByText("An exercise can have at most 20 sets."),
     ).toBeNull();
-  });
-
-  it("hands rest changes to onFieldInput", async () => {
-    const value = entry();
-    const { user, onFieldInput } = renderSection(value);
-
-    await user.type(openField("Rest (seconds) for Bench press"), "5");
-
-    expect(onFieldInput).toHaveBeenCalledWith({
-      kind: "rest",
-      exerciseId: value.exerciseId,
-      text: "905",
-    });
   });
 
   it("has no detectable accessibility violations", async () => {

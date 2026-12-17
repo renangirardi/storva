@@ -159,13 +159,14 @@ describe("SessionEditorView current exercise (session-current-exercise-focus)", 
 
   it("does not move the highlight for drafts or field errors on the current entry (edge case)", () => {
     const session = threeExercises();
-    const restKey = sessionFieldKey({
-      kind: "rest",
+    const load1Key = sessionFieldKey({
+      kind: "load",
       exerciseId: session.exercises[0].exerciseId,
+      setId: session.exercises[0].sets[0].id,
     });
     renderView(session, {
-      drafts: { [restKey]: { text: "abc" } },
-      errors: { [restKey]: { message: "Enter a whole number." } },
+      drafts: { [load1Key]: { text: "abc" } },
+      errors: { [load1Key]: { message: "Enter a whole number." } },
     });
 
     expect(region("Bench press").getAttribute("aria-current")).toBe("step");
@@ -220,7 +221,6 @@ describe("SessionEditorView current exercise (session-current-exercise-focus)", 
     const current = within(region("Bench press"));
     const dimmed = within(region("Overhead press"));
     const pairs = [
-      ["textbox", "Rest (seconds) for"],
       ["textbox", "Load (kg) for set 1 of"],
       ["checkbox", "Done, set 1 of"],
       ["button", "Add set,"],
@@ -230,19 +230,18 @@ describe("SessionEditorView current exercise (session-current-exercise-focus)", 
 
     for (const name of ["Bench press", "Overhead press"]) {
       openField(`Load (kg) for set 1 of ${name}`, region(name));
-      openField(`Rest (seconds) for ${name}`, region(name));
     }
     for (const [role, prefix] of pairs) {
       const a = current.getByRole(role, { name: `${prefix} Bench press` });
       const b = dimmed.getByRole(role, { name: `${prefix} Overhead press` });
       expect(b.style.cssText).toBe(a.style.cssText);
     }
-    const rest = shownField(
-      "Rest (seconds) for Overhead press",
+    const load = shownField(
+      "Load (kg) for set 1 of Overhead press",
       region("Overhead press"),
     );
-    expect(rest.style.color).toBe(toRgb(colors.text));
-    expect(rest.style.border).toBe(`1px solid ${toRgb(colors.borderStrong)}`);
+    expect(load.style.color).toBe(toRgb(colors.text));
+    expect(load.style.border).toBe(`1px solid ${toRgb(colors.borderStrong)}`);
   });
 
   it("criterion 8: keeps an unavailable button's style in a dimmed section", () => {
@@ -285,12 +284,13 @@ describe("SessionEditorView current exercise (session-current-exercise-focus)", 
 
   it("keeps a field error in a dimmed section on alertBoxStyle (edge case)", () => {
     const session = threeExercises();
-    const restKey = sessionFieldKey({
-      kind: "rest",
+    const errorKey = sessionFieldKey({
+      kind: "duration",
       exerciseId: session.exercises[1].exerciseId,
+      setId: session.exercises[1].sets[0].id,
     });
     renderView(session, {
-      errors: { [restKey]: { message: "Enter a whole number." } },
+      errors: { [errorKey]: { message: "Enter a whole number." } },
     });
 
     const alert = within(region("Running")).getByRole("alert");

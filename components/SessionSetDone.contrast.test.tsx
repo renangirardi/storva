@@ -1,12 +1,9 @@
-import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { iconToggleColor, iconToggleStyle } from "@/styles/controls";
 import { colors } from "@/styles/tokens";
 import { contrastRatio } from "@/testing/colors";
-import { renderRest } from "@/testing/sessionRestHarness";
 
-// session-set-row-icons criterion 4 (contrast, the rest pencil's look) and
-// criterion 5 (no control gets a disabling attribute). jsdom can't compute
+// session-set-row-icons criterion 4 (contrast). jsdom can't compute
 // contrast, so the ratios are checked on the tokens the styles use.
 
 const SURFACES = [
@@ -61,44 +58,5 @@ describe("icon toggle contrast (criterion 4)", () => {
       5.31,
       1,
     );
-  });
-});
-
-describe("rest pencil look (criterion 3)", () => {
-  it("shows the same off look as a set pencil: transparent with a borderStrong outline", () => {
-    renderRest();
-
-    const pencil = screen.getByRole("button", { name: /^Edit rest/ });
-    expect(pencil.style.backgroundColor).toBe("transparent");
-    expect(pencil.style.borderStyle).toBe("solid");
-    expect(pencil.style.outline).toBe("");
-    expect(pencil.querySelector("svg")?.getAttribute("stroke")).toBe(
-      colors.text,
-    );
-  });
-
-  it("shows the on look, a text fill with a background icon, while open", async () => {
-    const { user } = renderRest();
-    const pencil = screen.getByRole("button", { name: /^Edit rest/ });
-
-    await user.click(pencil);
-
-    expect(pencil.getAttribute("aria-expanded")).toBe("true");
-    expect(pencil.style.backgroundColor).not.toBe("transparent");
-    expect(pencil.querySelector("svg")?.getAttribute("stroke")).toBe(
-      colors.background,
-    );
-    expect(pencil.hasAttribute("aria-pressed")).toBe(false);
-  });
-});
-
-describe("no disabling attributes (criterion 5)", () => {
-  it("gives the rest pencil no disabled, aria-disabled, inert or tabindex", () => {
-    renderRest();
-
-    const pencil = screen.getByRole("button", { name: /^Edit rest/ });
-    for (const attr of ["disabled", "aria-disabled", "inert", "tabindex"]) {
-      expect(pencil.hasAttribute(attr)).toBe(false);
-    }
   });
 });

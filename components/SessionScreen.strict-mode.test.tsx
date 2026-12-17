@@ -48,11 +48,6 @@ describe("SessionScreen under StrictMode (S1)", () => {
       "Edit set 1 of Bench press",
       "Load (kg) for set 1 of Bench press",
     ],
-    [
-      "the rest pencil",
-      "Edit rest for Bench press",
-      "Rest (seconds) for Bench press",
-    ],
   ])(
     "keeps every typed character and the focus in the field opened by %s",
     async (_, pencil, name) => {
@@ -70,10 +65,7 @@ describe("SessionScreen under StrictMode (S1)", () => {
     },
   );
 
-  it.each([
-    ["a set pencil", "Edit set 1 of Bench press"],
-    ["the rest pencil", "Edit rest for Bench press"],
-  ])(
+  it.each([["a set pencil", "Edit set 1 of Bench press"]])(
     "keeps focus on Done after opening %s and leaving it untyped (W3)",
     async (_, pencil) => {
       const user = await renderStrict();

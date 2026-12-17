@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-17 by Artificer (rest-timer-wake-lock).
+> Updated 2026-12-17 by Artificer (session-rest-read-only).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (69 source files), `lib/domain/` (57) and
+Main files only, in the flat folders `components/` (68 source files), `lib/domain/` (57) and
 `lib/db/` (37).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
@@ -70,8 +70,7 @@ Main files only, in the flat folders `components/` (69 source files), `lib/domai
   `iconButtonStyle` in `styles/controls.ts`
 - `session-set-row-icons` — `components/SessionSetDone.tsx` (the `Done` icon checkbox, on the
   set value line in `components/SessionSetValues.tsx`); `done` icon in `components/Icon.tsx`;
-  `iconToggleStyle` and `iconToggleColor` in `styles/controls.ts`, also used by
-  `components/SessionRestValue.tsx`
+  `iconToggleStyle` and `iconToggleColor` in `styles/controls.ts`
 - `session-progress-bar` — `components/SessionProgressBar.tsx` (sticky band, rendered first by
   `components/SessionEditorView.tsx`, which also sets `scroll-padding-top` on the document root
   while shown), `lib/domain/sessionSetProgress.ts`
@@ -85,9 +84,10 @@ Main files only, in the flat folders `components/` (69 source files), `lib/domai
 - `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
   `Move down` and `Remove` buttons, used by `components/WorkoutItemRow.tsx`); `moveUp` and
   `moveDown` icons in `components/Icon.tsx` (eighteen names)
-- `session-edit-rest-on-demand` — `components/SessionRestValue.tsx` (`Rest <n>s` and its
-  pencil, used by `components/SessionExerciseSection.tsx`); `restFields` in
-  `lib/domain/onDemandFields.ts`; `formatSessionRest` in `lib/domain/formatRestSeconds.ts`
+- `session-rest-read-only` — read-only `Rest <n>s` (`formatSessionRest` in
+  `lib/domain/formatRestSeconds.ts`) on the line of `components/SessionExerciseProgress.tsx`;
+  replaces `session-edit-rest-on-demand` (no `SessionRestValue`, `rest` field kind or
+  `restFields`); `storeRestSec` and the `secondLoad` helpers in `testing/sessionFixtures.ts`
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored

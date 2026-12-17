@@ -170,11 +170,6 @@
       "count": 1
     }
   },
-  "lib/domain/parseSessionField.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "lib/domain/validateExerciseForm.test.ts": {
     "max-lines": {
       "count": 1

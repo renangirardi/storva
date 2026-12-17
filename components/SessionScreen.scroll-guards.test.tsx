@@ -92,9 +92,9 @@ describe("SessionScreen does not move on (session-scroll-to-next-exercise)", () 
     silenceSaveLogs();
     const { scrollIntoView } = spyOnScroll();
     const { user, stored } = await renderScrollScreen();
-    const rest = control("textbox", "Rest (seconds) for Bench press");
-    await user.clear(rest);
-    await user.type(rest, "120");
+    const firstLoad = control("textbox", "Load (kg) for set 1 of Bench press");
+    await user.clear(firstLoad);
+    await user.type(firstLoad, "120");
     spyOnStore(SESSIONS_STORE, "put", () => true);
     const button = control("button", "Mark exercise done, Bench press");
 
@@ -278,7 +278,7 @@ describe("SessionScreen does not move on (session-scroll-to-next-exercise)", () 
     const { user, stored } = await renderScrollScreen();
     const hold = await holdStore(SCROLL_DATABASE, SESSIONS_STORE);
     await user.click(control("button", "Mark exercise done, Bench press"));
-    const field = control("textbox", "Rest (seconds) for Running");
+    const field = control("textbox", "Minutes for set 1 of Running");
     await user.click(field);
 
     await hold.release();

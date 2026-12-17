@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { formatSessionRest } from "@/lib/domain/formatRestSeconds";
 import type { SessionExercise } from "@/lib/domain/workoutSession";
 import { colors, radius, spacing } from "@/styles/tokens";
 
@@ -19,8 +20,9 @@ function pillStyle(borderColor: string): CSSProperties {
 }
 
 /**
- * The line under an exercise's heading: how many sets are done, then the
- * `Current` and `Done` markers (docs/features/session-current-exercise-focus.md).
+ * The line under an exercise's heading: how many sets are done, its rest
+ * (read-only; Edit exercise changes it), then the `Current` and `Done`
+ * markers (docs/features/session-rest-read-only.md).
  */
 export default function SessionExerciseProgress({
   entry,
@@ -40,6 +42,9 @@ export default function SessionExerciseProgress({
     >
       <span>
         {doneCount} of {entry.sets.length} sets done
+      </span>
+      <span style={{ fontStyle: "italic", color: colors.textMuted }}>
+        {formatSessionRest(entry.restSec)}
       </span>
       {current && (
         <span

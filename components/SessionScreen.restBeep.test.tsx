@@ -9,7 +9,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withAppShell } from "@/testing/appShellContext";
 import { restBeeperWithReset } from "@/testing/pageBeeperReset";
-import { openField } from "@/testing/sessionFields";
+import { storeRestSec } from "@/testing/sessionFixtures";
 import {
   ENDS_AT,
   START,
@@ -45,13 +45,10 @@ describe("unlocked by the Start press (criterion 2)", () => {
   });
 
   it("creates no context when an unavailable Start is pressed", async () => {
-    const { user } = await renderScreen();
+    const { db, user } = await renderScreen();
     await markBenchDone(user);
     await waitFor(() => within(bar()).getByText("Rest for Running"));
-    const input = openField("Rest (seconds) for Running");
-    await user.clear(input);
-    await user.type(input, "0");
-    await user.click(document.body);
+    await storeRestSec(db, 1, 0);
     await waitFor(() => within(bar()).getByText("No rest for Running"));
 
     await user.click(startButton());

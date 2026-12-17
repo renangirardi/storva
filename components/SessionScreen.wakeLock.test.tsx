@@ -7,7 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FakeWakeLock } from "@/testing/fakeWakeLock";
-import { openField } from "@/testing/sessionFields";
+import { storeRestSec } from "@/testing/sessionFixtures";
 import {
   advance,
   markBenchDone,
@@ -45,15 +45,12 @@ async function startAndGrant(
 
 describe("held exactly while running (criterion 2)", () => {
   it("requests nothing at mount, idle or on an unavailable Start", async () => {
-    const { user } = await renderScreen();
+    const { db, user } = await renderScreen();
     expect(wake.requests).toHaveLength(0);
     await markBenchDone(user);
     await waitFor(() => within(bar()).getByText("Rest for Running"));
     expect(wake.requests).toHaveLength(0);
-    const input = openField("Rest (seconds) for Running");
-    await user.clear(input);
-    await user.type(input, "0");
-    await user.click(document.body);
+    await storeRestSec(db, 1, 0);
     await waitFor(() => within(bar()).getByText("No rest for Running"));
 
     await user.click(startButton());

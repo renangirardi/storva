@@ -24,8 +24,14 @@ const { workout, bench, running } = pushDay();
 const session = sessionOf(workout, [bench, running]);
 const [benchEntry, runningEntry] = session.exercises;
 
-function rest(text: string): SessionFieldInput {
-  return { kind: "rest", exerciseId: bench.id, text };
+/** A load field of the second Bench press set, standing in for another field. */
+function otherReps(text: string): SessionFieldInput {
+  return {
+    kind: "load",
+    exerciseId: bench.id,
+    setId: benchEntry.sets[1].id,
+    text,
+  };
 }
 
 function load(text: string, setId = benchEntry.sets[0].id): SessionFieldInput {
@@ -58,93 +64,106 @@ function outcome(
   );
 }
 
-const REST_KEY = sessionFieldKey(rest(""));
+/** The session with the second Bench press set holding the given load. */
+function withOtherLoad(loadKg: number) {
+  return withEntry(session, 0, {
+    sets: benchEntry.sets.map((set, index) =>
+      index === 1 ? { ...set, loadKg } : set,
+    ),
+  });
+}
+
+const OTHER_KEY = sessionFieldKey(otherReps(""));
 
 describe("withTypedDraft", () => {
   it("makes a pending draft that is being edited", () => {
-    const input = rest("120");
+    const input = otherReps("120");
 
     expect(typed(input)).toEqual({
-      [REST_KEY]: { input, status: "pending", editing: true },
+      [OTHER_KEY]: { input, status: "pending", editing: true },
     });
   });
 
   it("keeps a failed field failed while the new text is valid (criterion 5d)", () => {
-    const input = rest("120");
+    const input = otherReps("120");
 
     const drafts = withTypedDraft(
       outcome(typed(input), input, "failed"),
-      rest("130"),
+      otherReps("130"),
     );
 
     expect(hasFailedDraft(drafts)).toBe(true);
   });
 
   it("replaces a failed draft with an invalid text, whose own message applies", () => {
-    const input = rest("120");
+    const input = otherReps("120");
 
     const drafts = withTypedDraft(
       outcome(typed(input), input, "failed"),
-      rest("abc"),
+      otherReps("abc"),
     );
 
     expect(hasFailedDraft(drafts)).toBe(false);
-    expect(Object.keys(draftErrors(drafts))).toEqual([REST_KEY]);
+    expect(Object.keys(draftErrors(drafts))).toEqual([OTHER_KEY]);
   });
 
   it("makes a stored text pending again when retyped", () => {
-    const input = rest("120");
+    const input = otherReps("120");
 
     const drafts = withTypedDraft(
       outcome(typed(input), input, "saved"),
-      rest("120"),
+      otherReps("120"),
     );
 
-    expect(drafts[REST_KEY].status).toBe("pending");
+    expect(drafts[OTHER_KEY].status).toBe("pending");
   });
 
   it("leaves other fields alone", () => {
-    const drafts = typed(rest("120"));
+    const drafts = typed(otherReps("120"));
 
-    expect(withTypedDraft(drafts, load("12"))[REST_KEY]).toBe(drafts[REST_KEY]);
+    expect(withTypedDraft(drafts, load("12"))[OTHER_KEY]).toBe(
+      drafts[OTHER_KEY],
+    );
   });
 });
 
 describe("withSaveOutcome", () => {
   it.each(["saved", "failed"] as const)("marks the text %s", (result) => {
-    const input = rest("120");
+    const input = otherReps("120");
 
-    expect(outcome(typed(input), input, result)[REST_KEY].status).toBe(result);
+    expect(outcome(typed(input), input, result)[OTHER_KEY].status).toBe(result);
   });
 
   it("drops a field whose set is gone (criterion 5h)", () => {
     const input = load("12");
 
-    expect(outcome(typed(input, rest("120")), input, "gone")).toEqual(
-      typed(rest("120")),
+    expect(outcome(typed(input, otherReps("120")), input, "gone")).toEqual(
+      typed(otherReps("120")),
     );
   });
 
   it("keeps a text retyped while the older one was being saved", () => {
-    const older = rest("120");
-    const drafts = withTypedDraft(typed(older), rest("130"));
+    const older = otherReps("120");
+    const drafts = withTypedDraft(typed(older), otherReps("130"));
 
-    expect(outcome(drafts, older, "saved")[REST_KEY]).toEqual(drafts[REST_KEY]);
+    expect(outcome(drafts, older, "saved")[OTHER_KEY]).toEqual(
+      drafts[OTHER_KEY],
+    );
   });
 
   it("marks a retyped valid text failed when the older save failed", () => {
-    const older = rest("120");
-    const drafts = withTypedDraft(typed(older), rest("130"));
+    const older = otherReps("120");
+    const drafts = withTypedDraft(typed(older), otherReps("130"));
 
-    expect(outcome(drafts, older, "failed")[REST_KEY]).toMatchObject({
-      input: rest("130"),
+    expect(outcome(drafts, older, "failed")[OTHER_KEY]).toMatchObject({
+      input: otherReps("130"),
       status: "failed",
     });
   });
 
   it("does not mark a retyped invalid text failed", () => {
-    const older = rest("120");
-    const drafts = withTypedDraft(typed(older), rest("abc"));
+    const older = otherReps("120");
+    const drafts = withTypedDraft(typed(older), otherReps("abc"));
 
     expect(hasFailedDraft(outcome(drafts, older, "failed"))).toBe(false);
   });
@@ -152,28 +171,28 @@ describe("withSaveOutcome", () => {
   it.each(["saved", "failed", "gone"] as const)(
     "does not bring back a dropped draft (%s)",
     (result) => {
-      expect(outcome({}, rest("120"), result)).toEqual({});
+      expect(outcome({}, otherReps("120"), result)).toEqual({});
     },
   );
 });
 
 describe("withFieldLeft", () => {
   it("drops a stored text", () => {
-    const input = rest("120");
+    const input = otherReps("120");
 
     expect(
-      withFieldLeft(outcome(typed(input), input, "saved"), REST_KEY),
+      withFieldLeft(outcome(typed(input), input, "saved"), OTHER_KEY),
     ).toEqual({});
   });
 
   it.each([["pending"], ["failed"]])("keeps a %s draft's text", (status) => {
-    const input = rest("120");
+    const input = otherReps("120");
     const drafts =
       status === "failed"
         ? outcome(typed(input), input, "failed")
         : typed(input);
 
-    expect(withFieldLeft(drafts, REST_KEY)[REST_KEY]).toEqual({
+    expect(withFieldLeft(drafts, OTHER_KEY)[OTHER_KEY]).toEqual({
       input,
       status,
       editing: false,
@@ -181,7 +200,7 @@ describe("withFieldLeft", () => {
   });
 
   it("ignores a field with no draft", () => {
-    const drafts = typed(rest("120"));
+    const drafts = typed(otherReps("120"));
 
     expect(withFieldLeft(drafts, "load-x")).toBe(drafts);
   });
@@ -190,7 +209,7 @@ describe("withFieldLeft", () => {
 describe("withNewSession", () => {
   it("drops the drafts of sets and entries it no longer has (criterion 5h)", () => {
     const drafts = typed(
-      rest("120"),
+      otherReps("120"),
       load("x", benchEntry.sets[2].id),
       duration("1", "0"),
     );
@@ -198,19 +217,26 @@ describe("withNewSession", () => {
       exercises: [{ ...benchEntry, sets: benchEntry.sets.slice(0, 2) }],
     };
 
-    expect(Object.keys(withNewSession(drafts, next))).toEqual([REST_KEY]);
+    expect(Object.keys(withNewSession(drafts, next))).toEqual([OTHER_KEY]);
   });
 
   it("keeps unsaved drafts, left or not", () => {
-    const drafts = withFieldLeft(typed(rest("120"), load("abc")), REST_KEY);
+    const drafts = withFieldLeft(
+      typed(otherReps("120"), load("abc")),
+      OTHER_KEY,
+    );
 
     expect(withNewSession(drafts, session)).toEqual(drafts);
   });
 
   it("keeps a stored text still being edited, and drops one that was left", () => {
-    const input = rest("120");
+    const input = otherReps("120");
     const editing = outcome(typed(input), input, "saved");
-    const left = outcome(withFieldLeft(typed(input), REST_KEY), input, "saved");
+    const left = outcome(
+      withFieldLeft(typed(input), OTHER_KEY),
+      input,
+      "saved",
+    );
 
     expect(withNewSession(editing, session)).toEqual(editing);
     expect(withNewSession(left, session)).toEqual({});
@@ -218,17 +244,15 @@ describe("withNewSession", () => {
 });
 
 describe("withoutShownSaves", () => {
-  const input = rest("120");
-  const left = outcome(withFieldLeft(typed(input), REST_KEY), input, "saved");
+  const input = otherReps("120");
+  const left = outcome(withFieldLeft(typed(input), OTHER_KEY), input, "saved");
 
   it("keeps a stored text until the session shown has its value", () => {
     expect(withoutShownSaves(left, session)).toEqual(left);
   });
 
   it("drops it once the session shown has its value", () => {
-    expect(
-      withoutShownSaves(left, withEntry(session, 0, { restSec: 120 })),
-    ).toEqual({});
+    expect(withoutShownSaves(left, withOtherLoad(120))).toEqual({});
   });
 
   it("keeps unsaved drafts and texts being edited", () => {
@@ -237,23 +261,26 @@ describe("withoutShownSaves", () => {
       ...typed(load("10")),
     };
 
-    expect(
-      withoutShownSaves(drafts, withEntry(session, 0, { restSec: 120 })),
-    ).toEqual(drafts);
+    expect(withoutShownSaves(drafts, withOtherLoad(120))).toEqual(drafts);
   });
 });
 
 describe("draftsToSave", () => {
   it("lists valid drafts with their edits, in on-screen order", () => {
-    const drafts = typed(duration("1", "30"), load("12,5"), rest("120"));
+    const drafts = typed(duration("1", "30"), load("12,5"), otherReps("120"));
 
     expect(draftsToSave(drafts, session).map(({ edit }) => edit)).toEqual([
-      { type: "rest", exerciseId: bench.id, restSec: 120 },
       {
         type: "load",
         exerciseId: bench.id,
         setId: benchEntry.sets[0].id,
         loadKg: 12.5,
+      },
+      {
+        type: "load",
+        exerciseId: bench.id,
+        setId: benchEntry.sets[1].id,
+        loadKg: 120,
       },
       {
         type: "duration",
@@ -265,7 +292,7 @@ describe("draftsToSave", () => {
   });
 
   it("includes failed drafts, to retry them, and leaves out stored ones", () => {
-    const failed = rest("120");
+    const failed = otherReps("120");
     const saved = load("12");
     const drafts = outcome(
       outcome(typed(failed, saved), failed, "failed"),
@@ -274,12 +301,12 @@ describe("draftsToSave", () => {
     );
 
     expect(draftsToSave(drafts, session).map(({ key }) => key)).toEqual([
-      REST_KEY,
+      OTHER_KEY,
     ]);
   });
 
   it.each([
-    ["an empty text", rest("")],
+    ["an empty text", otherReps("")],
     ["letters", load("abc")],
     ["an out-of-range duration", duration("240", "1")],
   ])("leaves out %s", (_label, input) => {
@@ -303,19 +330,19 @@ describe("draftsToSave", () => {
 
 describe("draftTexts and draftErrors", () => {
   it("give every text as typed, and a message only for invalid ones", () => {
-    const drafts = typed(rest("1:30"), load("12,5"), duration("", "x"));
+    const drafts = typed(otherReps("1:30"), load("12,5"), duration("", "x"));
     const durationKey = sessionFieldKey(duration("", ""));
 
     expect(draftTexts(drafts)).toEqual({
-      [REST_KEY]: { text: "1:30" },
+      [OTHER_KEY]: { text: "1:30" },
       [sessionFieldKey(load(""))]: { text: "12,5" },
       [durationKey]: { minutes: "", seconds: "x" },
     });
     expect(Object.keys(draftErrors(drafts)).sort()).toEqual(
-      [REST_KEY, durationKey].sort(),
+      [OTHER_KEY, durationKey].sort(),
     );
-    expect(draftErrors(drafts)[REST_KEY].message).toBe(
-      "Rest must be a whole number of seconds.",
+    expect(draftErrors(drafts)[OTHER_KEY].message).toBe(
+      "Load must be a number.",
     );
   });
 });
@@ -323,6 +350,6 @@ describe("draftTexts and draftErrors", () => {
 describe("hasFailedDraft", () => {
   it("is false without drafts and with only pending ones", () => {
     expect(hasFailedDraft({})).toBe(false);
-    expect(hasFailedDraft(typed(rest("120")))).toBe(false);
+    expect(hasFailedDraft(typed(otherReps("120")))).toBe(false);
   });
 });

@@ -20,10 +20,6 @@ function repsResult(text: string) {
   return parseSessionField({ kind: "reps", exerciseId: EX, setId: SET, text });
 }
 
-function restResult(text: string) {
-  return parseSessionField({ kind: "rest", exerciseId: EX, text });
-}
-
 function durationResult(minutes: string, seconds: string) {
   return parseSessionField({
     kind: "duration",
@@ -66,13 +62,6 @@ describe("parseSessionField (criteria 5 and 6)", () => {
       });
     });
 
-    it("reads rest 120", () => {
-      expect(restResult("120")).toEqual({
-        ok: true,
-        edit: { type: "rest", exerciseId: EX, restSec: 120 },
-      });
-    });
-
     it.each([
       ["load 0", () => loadResult("0")],
       ["load 500", () => loadResult("500")],
@@ -80,8 +69,6 @@ describe("parseSessionField (criteria 5 and 6)", () => {
       ["reps 100", () => repsResult("100")],
       ["duration 0:01", () => durationResult("0", "1")],
       ["duration 4:00:00", () => durationResult("240", "0")],
-      ["rest 0", () => restResult("0")],
-      ["rest 1800", () => restResult("1800")],
     ])("accepts the boundary %s", (_label, parse) => {
       expect(parse().ok).toBe(true);
     });
@@ -127,39 +114,26 @@ describe("parseSessionField (criteria 5 and 6)", () => {
     ])("duration %j min %j s", (minutes, seconds, message) => {
       expect(messageOf(durationResult(minutes, seconds))).toBe(message);
     });
-
-    it.each([
-      ["", EXERCISE_MESSAGES.restRequired],
-      ["90.5", EXERCISE_MESSAGES.restNotWhole],
-      ["1:30", EXERCISE_MESSAGES.restNotWhole],
-      ["-1", EXERCISE_MESSAGES.restRange],
-      ["1801", EXERCISE_MESSAGES.restRange],
-    ])("rest %j", (text, message) => {
-      expect(messageOf(restResult(text))).toBe(message);
-    });
   });
 });
 
 describe("sessionFieldKey", () => {
-  it("keys a rest field by its exercise and a set field by its set", () => {
+  it("keys a set field by its set", () => {
     expect([
-      sessionFieldKey({ kind: "rest", exerciseId: EX }),
       sessionFieldKey({ kind: "load", exerciseId: EX, setId: SET }),
       sessionFieldKey({ kind: "reps", exerciseId: EX, setId: SET }),
-    ]).toEqual([`rest-${EX}`, `load-${SET}`, `reps-${SET}`]);
+    ]).toEqual([`load-${SET}`, `reps-${SET}`]);
   });
 });
 
 describe("sessionFieldOrder", () => {
-  it("lists every field top to bottom: rest, then each set's values, per exercise", () => {
+  it("lists every field top to bottom: each set's values, per exercise", () => {
     const { bench, running, workout } = pushDay();
     const session = sessionOf(workout, [bench, running]);
     const [b, r] = session.exercises;
 
     expect(sessionFieldOrder(session)).toEqual([
-      `rest-${b.exerciseId}`,
       ...b.sets.flatMap((s) => [`load-${s.id}`, `reps-${s.id}`]),
-      `rest-${r.exerciseId}`,
       ...r.sets.map((s) => `duration-${s.id}`),
     ]);
   });
@@ -187,7 +161,12 @@ describe("sessionFieldDraft", () => {
       }),
     ).toEqual({ minutes: "1.5", seconds: "" });
     expect(
-      sessionFieldDraft({ kind: "rest", exerciseId: EX, text: "9x" }),
+      sessionFieldDraft({
+        kind: "load",
+        exerciseId: EX,
+        setId: SET,
+        text: "9x",
+      }),
     ).toEqual({ text: "9x" });
   });
 });

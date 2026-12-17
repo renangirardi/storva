@@ -23,7 +23,6 @@ export type SessionEdit =
     }
   | { type: "set-done"; exerciseId: string; setId: string; done: boolean }
   | { type: "exercise-done"; exerciseId: string; done: boolean }
-  | { type: "rest"; exerciseId: string; restSec: number }
   | { type: "add-set"; exerciseId: string }
   | { type: "remove-last-set"; exerciseId: string };
 
@@ -102,8 +101,6 @@ function applyToEntry(
     }
     case "exercise-done":
       return { ...entry, done: edit.done };
-    case "rest":
-      return { ...entry, restSec: edit.restSec };
     case "add-set": {
       if (!canAddSet(entry)) {
         return null;

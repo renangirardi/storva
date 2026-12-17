@@ -10,13 +10,14 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { REST_TIMER_RESERVED_SPACE } from "@/styles/restTimer";
 import { withAppShell } from "@/testing/appShellContext";
+import { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation } from "@/testing/nextNavigation";
-import { openField } from "@/testing/sessionFields";
 import {
   addRawSessions,
   SAME_DAY,
   seedPushDaySession,
+  storeRestSec,
   unreadableRecord,
 } from "@/testing/sessionFixtures";
 import SessionScreen from "./SessionScreen";
@@ -90,15 +91,11 @@ function advance(ms: number) {
   });
 }
 
-async function storeRest(
-  user: ReturnType<typeof userEvent.setup>,
-  name: string,
-  value: string,
-) {
-  const input = openField(`Rest (seconds) for ${name}`);
-  await user.clear(input);
-  await user.type(input, value);
-  await user.click(document.body);
+const EXERCISES = ["Bench press", "Running"];
+
+/** Stores a rest the way Edit exercise would, outside the session screen. */
+async function storeRest(db: StorvaDatabase, name: string, value: number) {
+  await storeRestSec(db, EXERCISES.indexOf(name), value);
 }
 
 describe("the bar is shown only with a readable session in progress (criterion 2)", () => {
@@ -124,11 +121,11 @@ describe("the bar is shown only with a readable session in progress (criterion 2
 
 describe("edits during a run (criterion 3)", () => {
   it("keeps the time and the label when the running exercise's rest is stored as 120", async () => {
-    const { user } = await renderScreen();
+    const { db, user } = await renderScreen();
     await user.click(start());
     advance(1250);
 
-    await storeRest(user, "Bench press", "120");
+    await storeRest(db, "Bench press", 120);
 
     expect(timer().textContent).toBe("1:29");
     within(bar()).getByText("Rest for Bench press");
@@ -137,8 +134,8 @@ describe("edits during a run (criterion 3)", () => {
   });
 
   it("shows the largest rest, 1800 seconds, as 30:00", async () => {
-    const { user } = await renderScreen();
-    await storeRest(user, "Bench press", "1800");
+    const { db, user } = await renderScreen();
+    await storeRest(db, "Bench press", 1800);
 
     await waitFor(() => expect(timer().textContent).toBe("30:00"));
     await user.click(start());
@@ -149,27 +146,16 @@ describe("edits during a run (criterion 3)", () => {
     expect(status().textContent).toBe("Rest over");
   });
 
-  it("uses the stored rest, not an invalid draft, when Start is pressed", async () => {
-    const { user } = await renderScreen();
-    const input = openField("Rest (seconds) for Bench press");
-    await user.clear(input);
-    await user.type(input, "5000");
-
-    await user.click(start());
-
-    expect(timer().textContent).toBe("1:30");
-  });
-
   it("returns to idle when Start is pressed over an unavailable Rest over (Artificer's choice)", async () => {
-    const { user } = await renderScreen();
+    const { db, user } = await renderScreen();
     await user.click(
       screen.getByRole("button", { name: "Mark exercise done, Bench press" }),
     );
-    await storeRest(user, "Running", "1");
+    await storeRest(db, "Running", 1);
     await waitFor(() => expect(timer().textContent).toBe("0:01"));
     await user.click(start());
     advance(1000);
-    await storeRest(user, "Running", "0");
+    await storeRest(db, "Running", 0);
     await waitFor(() =>
       expect(start().getAttribute("aria-disabled")).toBe("true"),
     );

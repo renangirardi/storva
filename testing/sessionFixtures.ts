@@ -164,3 +164,46 @@ export async function addRawSessions(
 ): Promise<void> {
   await db.table(db.workoutSessions.name).bulkAdd(records);
 }
+
+/**
+ * Stores a new rest on one exercise of the stored session, as an edit made
+ * outside the session screen (Edit exercise cannot reach a started session).
+ */
+export async function storeRestSec(
+  db: StorvaDatabase,
+  exerciseIndex: number,
+  restSec: number,
+): Promise<void> {
+  const stored = await db.workoutSessions.toCollection().first();
+  if (!stored || stored.status !== "in-progress") {
+    throw new Error("No session in progress to change the rest of.");
+  }
+  await db.workoutSessions.put(withEntry(stored, exerciseIndex, { restSec }));
+}
+
+/** The load of the second Bench press set, a field the editor tests type into. */
+export function secondLoad(record: InProgressSession): number | undefined {
+  const set = record.exercises[0].sets[1];
+  return set?.kind === "load" ? set.loadKg : undefined;
+}
+
+/** The session with the second Bench press set holding `loadKg`. */
+export function withSecondLoad(session: InProgressSession, loadKg: number) {
+  return withEntry(session, 0, {
+    sets: session.exercises[0].sets.map((set, index) =>
+      index === 1 ? { ...set, loadKg } : set,
+    ),
+  });
+}
+
+/** The session with Running's first set lasting `minutes` minutes. */
+export function withRunningMinutes(
+  session: InProgressSession,
+  minutes: number,
+) {
+  return withEntry(session, 1, {
+    sets: session.exercises[1].sets.map((set, index) =>
+      index === 0 ? { ...set, durationSec: minutes * 60 } : set,
+    ),
+  });
+}
