@@ -25,6 +25,15 @@ Remaining slices of `rest-timer`, split at its `/quest-forge` size check (2026-1
   Keep the screen awake while the countdown runs, re-requested on return to the page, with a
   visible notice when unsupported or refused (Quest Brief criterion 7).
 
+Small UI adjustments to the in-progress session screen (2026-12-17):
+
+- **session-rest-read-only** — `planned`
+  Remove the in-session rest edit (rest is edited only in Edit exercise) and show the rest
+  seconds as discreet italic text right next to "N of M sets done" in the exercise header.
+- **rest-timer-bar-compact** — `planned`
+  Drop the exercise title from the rest timer bar and cut about 25% of its top and bottom
+  padding, so the timer and Start take less height.
+
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
 The next four entries are slices of `malformed-record-handling`, split at its
