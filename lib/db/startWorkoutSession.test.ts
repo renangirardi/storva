@@ -171,7 +171,7 @@ describe("startWorkoutSession", () => {
       throw new Error(`Expected a new session, got ${next.status}`);
     }
     const [bench, running] = next.session.exercises;
-    expect(bench.restSec).toBe(120);
+    expect(bench.restSec).toBe(90);
     expect(withoutIds(bench.sets)).toEqual(
       Array(3).fill({ kind: "load", loadKg: 12, reps: 8, done: false }),
     );
