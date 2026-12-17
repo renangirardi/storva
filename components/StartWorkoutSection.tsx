@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { useExerciseList } from "@/hooks/useExerciseList";
@@ -11,6 +10,7 @@ import {
 } from "@/lib/db/startWorkoutSession";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { formatExerciseCount } from "@/lib/domain/formatExerciseCount";
+import { isWorkoutArchived } from "@/lib/domain/workout";
 import { UNREADABLE_SESSION_MESSAGES } from "@/lib/domain/unreadableSessionMessages";
 import { SESSION_MESSAGES } from "@/lib/domain/workoutSession";
 import { logEvent } from "@/lib/platform/logEvent";
@@ -18,12 +18,12 @@ import {
   alertBoxStyle,
   hintTextStyle,
   primaryButtonStyle,
-  primaryLinkButtonStyle,
   sectionTitleStyle,
   wrapTextStyle,
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
 import Icon from "./Icon";
+import NoStartableWorkouts from "./NoStartableWorkouts";
 
 export const SESSION_PATH = "/session";
 
@@ -46,7 +46,7 @@ const REFUSALS: Record<
 };
 
 /**
- * Home's `Start a workout` (Feature Brief scope item 2): every workout, A-Z,
+ * Home's `Start a workout` (Feature Brief scope item 2): every active workout, A-Z,
  * each with its exercise count and a `Start` button. Starting needs no
  * confirmation; `Discard workout` undoes a mistaken start. It still waits on
  * the exercise list, so its loading and failure states keep their meaning.
@@ -99,6 +99,12 @@ export default function StartWorkoutSection({
     noUnreadableSession &&
     rowMessage?.message === UNREADABLE_SESSION_MESSAGES.startRefused;
 
+  // Archived workouts leave this list (workout-archive); the rest stay A-Z.
+  const startable =
+    workouts.status === "ready"
+      ? workouts.value.filter((workout) => !isWorkoutArchived(workout))
+      : [];
+
   let content;
   if (workouts.status === "failed" || exercises.status === "failed") {
     content = (
@@ -112,16 +118,8 @@ export default function StartWorkoutSection({
         Loading...
       </p>
     );
-  } else if (workouts.value.length === 0) {
-    content = (
-      <>
-        <p style={{ margin: 0, marginBottom: spacing.sm }}>No workouts yet.</p>
-        <Link href="/workouts/new" style={primaryLinkButtonStyle}>
-          <Icon name="add" />
-          New workout
-        </Link>
-      </>
-    );
+  } else if (startable.length === 0) {
+    content = <NoStartableWorkouts hasWorkouts={workouts.value.length > 0} />;
   } else {
     content = (
       <ul
@@ -134,7 +132,7 @@ export default function StartWorkoutSection({
           listStyle: "none",
         }}
       >
-        {workouts.value.map((workout) => (
+        {startable.map((workout) => (
           <li
             key={workout.id}
             style={{

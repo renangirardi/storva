@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fixtureId } from "@/testing/exerciseFixtures";
 import { storedWorkout } from "@/testing/workoutFixtures";
 import {
+  isWorkoutArchived,
   WORKOUT_MESSAGES,
   workoutInputSchema,
   workoutSchema,
@@ -144,5 +145,58 @@ describe("workoutInputSchema", () => {
     expect(result.success ? undefined : result.error.issues[0]?.message).toBe(
       WORKOUT_MESSAGES.nameRequired,
     );
+  });
+});
+
+describe("workoutSchema archivedAt (workout-archive criterion 1)", () => {
+  const archivedWorkout = {
+    ...workoutWithItems(1),
+    archivedAt: "2026-12-16T10:00:00.000Z",
+  };
+
+  it("accepts a stored workout with an ISO archivedAt and keeps it", () => {
+    expect(workoutSchema.parse(archivedWorkout)).toEqual(archivedWorkout);
+  });
+
+  it("accepts a stored workout without archivedAt (a pre-archive record)", () => {
+    const workout = workoutWithItems(1);
+
+    expect(workoutSchema.parse(workout)).toEqual(workout);
+    expect("archivedAt" in workoutSchema.parse(workout)).toBe(false);
+  });
+
+  it.each([
+    ["null", null],
+    ["an empty string", ""],
+    ["a date without a time", "2026-12-16"],
+    ["free text", "yesterday"],
+    ["a number", 1765879200000],
+    ["an offset datetime", "2026-12-16T10:00:00+01:00"],
+  ])("rejects archivedAt %s", (_label, archivedAt) => {
+    expect(
+      workoutSchema.safeParse({ ...archivedWorkout, archivedAt }).success,
+    ).toBe(false);
+  });
+});
+
+describe("isWorkoutArchived (workout-archive criterion 1)", () => {
+  it("is true when archivedAt is present", () => {
+    expect(isWorkoutArchived({ archivedAt: "2026-12-16T10:00:00.000Z" })).toBe(
+      true,
+    );
+  });
+
+  it("is false for a record with no archivedAt field", () => {
+    expect(isWorkoutArchived({})).toBe(false);
+  });
+
+  it("is false when archivedAt is explicitly undefined", () => {
+    expect(isWorkoutArchived({ archivedAt: undefined })).toBe(false);
+  });
+
+  it("is true for a malformed stored value (the user sees it archived and can unarchive)", () => {
+    expect(
+      isWorkoutArchived({ archivedAt: "garbage" } as { archivedAt: string }),
+    ).toBe(true);
   });
 });
