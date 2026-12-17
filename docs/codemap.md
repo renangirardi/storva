@@ -1,14 +1,13 @@
 # Codemap
 
-> Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-17 by Artificer (workout-archive, rest-timer-countdown,
-> rest-timer-beep, rest-timer-wake-lock).
+> Index of the codebase, not documentation of it: the code is the source of truth.
+> Updated 2026-12-17 by Artificer (rest-timer-wake-lock).
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Wraps storage, service worker, log, `matchMedia`, Web Audio, Screen Wake Lock | `lib/domain/` |
+| `lib/platform/` | Wraps browser APIs: storage, SW, log, audio, wake lock | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
 | `styles/` | Defines design tokens, shared control styles and feature layout styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
@@ -118,20 +117,15 @@ Main files only, in the flat folders `components/` (69 source files), `lib/domai
   remaining seconds, `m:ss`, idle state, `startRest`/`tickRest`/`isRestOverStale`
   transitions; uses `findCurrentExerciseIndex`), `styles/restTimer.ts`
   (bar height constant and layout); `typography.monoFontFamily` and `scale.timer` in
-  `styles/tokens.ts`. `rest-timer-wake-lock` extends this bar
+  `styles/tokens.ts`
 - `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
   `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
-- `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts` (adapter over `navigator.wakeLock`, warn
-  once), `lib/platform/wakeLockController.ts` (one lock at a time, hidden/lost handling),
-  `hooks/useWakeLock.ts` (returns the notice text), `shouldHoldWakeLock` and `wakeLockNotice` in
-  `lib/domain/restTimer.ts`, notice line in `components/RestTimerBar.tsx`, one more line in
-  `REST_TIMER_BAR_HEIGHT` (`styles/restTimer.ts`); test fake `testing/fakeWakeLock.ts`
+- `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
   `components/MinutesSecondsField.tsx`,
-  `lib/domain/normalizeName.ts`, `lib/domain/isNameTaken.ts`,
-  `lib/domain/resolveWorkoutItems.ts`, `lib/db/storvaDatabase.ts`
+  `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`, `lib/db/storvaDatabase.ts`
 
 ## Entry points
 - `app/layout.tsx` — root layout; mounts `components/AppShell.tsx` around every route

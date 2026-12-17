@@ -14,7 +14,8 @@ const TOP_EDGE = 1;
 
 /**
  * The bar's tallest height in pixels, safe area excluded: top edge, padding,
- * a label of the maximum lines, and the row holding the time and the button.
+ * a label of the maximum lines, the `Rest over` line, the row holding the
+ * time and the button, the wake lock notice line, and bottom padding.
  */
 export const REST_TIMER_BAR_HEIGHT =
   TOP_EDGE +

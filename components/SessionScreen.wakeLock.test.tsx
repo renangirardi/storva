@@ -20,7 +20,6 @@ import {
   tearDownWakeLockScreen,
   bar,
 } from "@/testing/wakeLockScreen";
-import { setSystemTimeFor } from "@/testing/restClock";
 import SessionScreen from "./SessionScreen";
 
 // rest-timer-wake-lock, criteria 2 to 4, against a real database.
@@ -186,7 +185,7 @@ describe("hidden and back (criterion 4)", () => {
     await startAndGrant(user);
     setVisibility("hidden");
     wake.sentinels[0].fire();
-    act(() => setSystemTimeFor(1_200_000));
+    act(() => vi.setSystemTime(1_200_000));
     setVisibility("visible");
     expect(screen.getByText("Rest over")).toBeTruthy();
     expect(wake.requests).toHaveLength(1);

@@ -203,7 +203,7 @@ and `meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and 
 and the exact size limit are that Brief's.
 
 ## 5. Browser capabilities (rest timer)
-Countdown, beep and wake lock built (`rest-timer-countdown`, `rest-timer-beep`, `rest-timer-wake-lock`); ADR 0009.
+Countdown, beep and wake lock built (rest-timer-*); ADR 0009.
 The countdown stores `endsAt` and computes `endsAt - now` in `/lib`; the end beep is a Web Audio
 oscillator whose `AudioContext` is created/resumed in the Start press; no Vibration API call
 anywhere (criterion 6); the Screen Wake Lock is held while the timer runs and re-acquired on
