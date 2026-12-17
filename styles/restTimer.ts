@@ -7,26 +7,22 @@ import { colors, sizing, spacing, typography } from "./tokens";
 const [labelFontSize, labelLineHeight] = typography.scale.sm;
 const [timerFontSize, timerLineHeight] = typography.scale.timer;
 
-/** The label wraps, but stops at this many lines, so the height is bounded. */
-export const REST_TIMER_LABEL_MAX_LINES = 2;
-
 const TOP_EDGE = 1;
 
 /**
  * The bar's tallest height in pixels, safe area excluded: top edge, padding,
- * a label of the maximum lines, the `Rest over` line, the row holding the
- * time and the button, the wake lock notice line, and bottom padding.
+ * the `Rest over` line, the row holding the time and the button, the wake
+ * lock notice line, and bottom padding.
  */
 export const REST_TIMER_BAR_HEIGHT =
   TOP_EDGE +
-  spacing.sm +
-  labelLineHeight * REST_TIMER_LABEL_MAX_LINES +
+  spacing.xs +
   // The `Rest over` line, always reserved so nothing moves when it appears.
   labelLineHeight +
   Math.max(sizing.touchTarget, timerLineHeight) +
   // The wake lock notice below the row, always reserved.
   labelLineHeight +
-  spacing.sm;
+  spacing.xs;
 
 export const SAFE_AREA_BOTTOM = "env(safe-area-inset-bottom)";
 
@@ -39,23 +35,12 @@ export const restTimerBarStyle: CSSProperties = {
   left: 0,
   right: 0,
   boxSizing: "border-box",
-  paddingTop: spacing.sm,
+  paddingTop: spacing.xs,
   paddingInline: spacing.sm,
-  paddingBottom: `calc(${spacing.sm}px + ${SAFE_AREA_BOTTOM})`,
+  paddingBottom: `calc(${spacing.xs}px + ${SAFE_AREA_BOTTOM})`,
   backgroundColor: colors.surface,
   borderTop: `${TOP_EDGE}px solid ${colors.borderStrong}`,
   color: colors.text,
-};
-
-export const restTimerLabelStyle: CSSProperties = {
-  margin: 0,
-  fontSize: labelFontSize,
-  lineHeight: `${labelLineHeight}px`,
-  overflowWrap: "anywhere",
-  overflow: "hidden",
-  display: "-webkit-box",
-  WebkitBoxOrient: "vertical",
-  WebkitLineClamp: REST_TIMER_LABEL_MAX_LINES,
 };
 
 export const restTimerStatusStyle: CSSProperties = {

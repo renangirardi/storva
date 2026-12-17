@@ -88,13 +88,12 @@ describe("progress line (criterion 1)", () => {
     expect(within(list as HTMLElement).queryByText(/Rest \d/)).toBeNull();
   });
 
-  it("shows Rest 0s and keeps the bar at No rest for the exercise", async () => {
+  it("shows Rest 0s and Start unavailable in the bar", async () => {
     const { db } = await renderScreen();
     await storeRestSec(db, 0, 0);
 
     expect(await screen.findByText("Rest 0s")).toBeTruthy();
     const bar = screen.getByRole("group", { name: "Rest timer" });
-    expect(within(bar).getByText("No rest for Bench press")).toBeTruthy();
     expect(
       within(bar)
         .getByRole("button", { name: "Start rest" })
@@ -135,9 +134,9 @@ describe("no in-session rest edit (criterion 2)", () => {
     await user.click(
       screen.getByRole("button", { name: "Mark exercise done, Running" }),
     );
-    await waitFor(() =>
-      expect(screen.getByText("All exercises done")).toBeTruthy(),
-    );
+    await screen.findByRole("button", {
+      name: "Mark exercise not done, Running",
+    });
 
     expectNoRestControl();
   });

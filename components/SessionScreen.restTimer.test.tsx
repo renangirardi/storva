@@ -59,7 +59,6 @@ const startButton = () =>
 const stopButton = () =>
   within(bar()).getByRole<HTMLButtonElement>("button", { name: "Stop rest" });
 const status = () => within(bar()).getByRole("status");
-const label = (text: string) => within(bar()).getByText(text);
 
 function advance(ms: number) {
   act(() => {
@@ -77,39 +76,35 @@ describe("the bar follows the current exercise (criterion 2)", () => {
   it("shows the current exercise's stored rest, then the next one", async () => {
     const { user } = await renderScreen();
 
-    label("Rest for Bench press");
     expect(timer().textContent).toBe("1:30");
     expect(startButton().getAttribute("aria-disabled")).toBeNull();
 
     await markBenchDone(user);
 
-    await waitFor(() => label("Rest for Running"));
-    expect(timer().textContent).toBe("1:00");
+    await waitFor(() => expect(timer().textContent).toBe("1:00"));
   });
 
   it("is unavailable with a rest of 0 and does nothing when pressed", async () => {
     const { db, user } = await renderScreen();
     await markBenchDone(user);
-    await waitFor(() => label("Rest for Running"));
+    await waitFor(() => expect(timer().textContent).toBe("1:00"));
     await storeRestSec(db, 1, 0);
 
-    await waitFor(() => label("No rest for Running"));
-    expect(timer().textContent).toBe("0:00");
+    await waitFor(() => expect(timer().textContent).toBe("0:00"));
     expect(startButton().getAttribute("aria-disabled")).toBe("true");
     await user.click(startButton());
     expect(timer().textContent).toBe("0:00");
     expect(status().textContent).toBe("");
   });
 
-  it("says all exercises are done, with Start unavailable", async () => {
+  it("shows 0:00 with Start unavailable when every exercise is done", async () => {
     const { user } = await renderScreen();
     await markBenchDone(user);
     await user.click(
       screen.getByRole("button", { name: "Mark exercise done, Running" }),
     );
 
-    await waitFor(() => label("All exercises done"));
-    expect(timer().textContent).toBe("0:00");
+    await waitFor(() => expect(timer().textContent).toBe("0:00"));
     expect(startButton().getAttribute("aria-disabled")).toBe("true");
   });
 });
@@ -128,7 +123,6 @@ describe("a run counts down from its end time (criterion 3)", () => {
 
     await markBenchDone(user);
     expect(timer().textContent).toBe("0:29");
-    label("Rest for Bench press");
   });
 
   it("shows Rest over at once when the page turns visible after a long gap", async () => {
@@ -188,15 +182,14 @@ describe("Stop and Rest over (criterion 4)", () => {
     advance(90_000);
     await markBenchDone(user);
 
-    await waitFor(() => label("Rest for Running"));
-    expect(timer().textContent).toBe("1:00");
+    await waitFor(() => expect(timer().textContent).toBe("1:00"));
     expect(status().textContent).toBe("");
   });
 
   it("keeps Rest over when the last exercise is done mid-run", async () => {
     const { user } = await renderScreen();
     await markBenchDone(user);
-    await waitFor(() => label("Rest for Running"));
+    await waitFor(() => expect(timer().textContent).toBe("1:00"));
     await user.click(startButton());
     await user.click(
       screen.getByRole("button", { name: "Mark exercise done, Running" }),
@@ -208,7 +201,6 @@ describe("Stop and Rest over (criterion 4)", () => {
     advance(60_000);
 
     expect(status().textContent).toBe("Rest over");
-    label("Rest for Running");
     expect(startButton().getAttribute("aria-disabled")).toBe("true");
   });
 });
@@ -299,7 +291,7 @@ describe("accessibility (criterion 6)", () => {
     await user.click(
       screen.getByRole("button", { name: "Mark exercise done, Running" }),
     );
-    await waitFor(() => label("All exercises done"));
+    await waitFor(() => expect(timer().textContent).toBe("0:00"));
     expect(await axe(container)).toHaveNoViolations();
   });
 });

@@ -120,7 +120,7 @@ describe("the bar is shown only with a readable session in progress (criterion 2
 });
 
 describe("edits during a run (criterion 3)", () => {
-  it("keeps the time and the label when the running exercise's rest is stored as 120", async () => {
+  it("keeps the time when the running exercise's rest is stored as 120", async () => {
     const { db, user } = await renderScreen();
     await user.click(start());
     advance(1250);
@@ -128,7 +128,6 @@ describe("edits during a run (criterion 3)", () => {
     await storeRest(db, "Bench press", 120);
 
     expect(timer().textContent).toBe("1:29");
-    within(bar()).getByText("Rest for Bench press");
     advance(89_000);
     expect(status().textContent).toBe("Rest over");
   });
@@ -164,7 +163,7 @@ describe("edits during a run (criterion 3)", () => {
     await user.click(start());
 
     expect(status().textContent).toBe("");
-    within(bar()).getByText("No rest for Running");
+    expect(timer().textContent).toBe("0:00");
   });
 });
 

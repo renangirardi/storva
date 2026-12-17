@@ -114,7 +114,7 @@ describe("RestTimerBar lifecycle", () => {
     expect(onStart).not.toHaveBeenCalled();
     expect(vi.getTimerCount()).toBe(0);
     expect(screen.getByRole("timer").textContent).toBe("0:00");
-    expect(screen.getByText("No rest for Bench press")).toBeTruthy();
+    expect(button.getAttribute("aria-disabled")).toBe("true");
   });
 
   it("follows a changed stored rest while idle and keeps the run's rest while running", () => {
@@ -133,15 +133,14 @@ describe("RestTimerBar lifecycle", () => {
     expect(screen.getByRole("timer").textContent).toBe("1:15");
   });
 
-  it("caps a very long exercise name at two lines and keeps the time and button", () => {
+  it("shows no exercise name, even a very long one, and keeps the time and button", () => {
     const name = "A very long exercise name ".repeat(12).trim();
     render(
       <RestTimerBar exercises={[{ ...exercises[0], exerciseName: name }]} />,
     );
 
-    const label = screen.getByText(`Rest for ${name}`);
-    expect(label.style.getPropertyValue("-webkit-line-clamp")).toBe("2");
-    expect(label.style.overflowWrap).toBe("anywhere");
+    expect(screen.queryByText(/A very long/)).toBeNull();
+    expect(screen.queryByText(/Rest for/)).toBeNull();
     expect(screen.getByRole("timer").textContent).toBe("0:05");
     expect(screen.getByRole("button", { name: "Start rest" })).toBeTruthy();
   });
