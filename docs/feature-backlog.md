@@ -110,7 +110,7 @@ The next six entries are experience features requested on 2026-12-14.
 `exercise-muscle-groups` needs `muscle-group-management`, and
 `progress-dashboard` needs both.
 
-- **muscle-group-management** — `in-progress`
+- **muscle-group-management** — `done`
   Create, edit, delete and list muscle groups on their own screen, reached from
   `/settings`, seeded with eleven default groups; the list exercises pick their
   muscle groups from.

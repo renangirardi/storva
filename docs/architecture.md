@@ -210,11 +210,11 @@ and the exact size limit are that Brief's.
 
 ## 5. Browser capabilities (rest timer)
 Built (rest-timer-*); ADR 0009. The countdown stores `endsAt` and computes `endsAt - now` in
-`/lib`; the end beep is a Web Audio oscillator whose `AudioContext` is created/resumed in the
-Start press; no Vibration API (criterion 6); the Screen Wake Lock is held while the timer runs and
-re-acquired on `visibilitychange`, with a notice if unsupported. Both adapters live in
-`/lib/platform` behind small interfaces (beep: `restBeeper.ts` via `hooks/useRestBeep.ts`; wake
-lock: `screenWakeLock.ts` via `hooks/useWakeLock.ts`).
+`/lib`; the end beep (only if the page was visible at the end) is a Web Audio oscillator whose
+`AudioContext` is created/resumed in the Start press; no Vibration API (criterion 6); the Screen
+Wake Lock is held while the timer runs and re-acquired on `visibilitychange`, with a notice if
+unsupported. Both adapters live in `/lib/platform` behind small interfaces (beep: `restBeeper.ts`
+via `hooks/useRestBeep.ts`; wake lock: `screenWakeLock.ts` via `hooks/useWakeLock.ts`).
 
 **Resolved (developer, `rest-timer-countdown`, 2026-12-16):** in v1 a running timer does not
 survive a reload or tab discard, and starts only from its Start button, not when a set is
