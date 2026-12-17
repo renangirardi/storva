@@ -23,6 +23,8 @@ export const REST_TIMER_BAR_HEIGHT =
   // The `Rest over` line, always reserved so nothing moves when it appears.
   labelLineHeight +
   Math.max(sizing.touchTarget, timerLineHeight) +
+  // The wake lock notice below the row, always reserved.
+  labelLineHeight +
   spacing.sm;
 
 export const SAFE_AREA_BOTTOM = "env(safe-area-inset-bottom)";
@@ -60,6 +62,20 @@ export const restTimerStatusStyle: CSSProperties = {
   minHeight: labelLineHeight,
   fontSize: labelFontSize,
   lineHeight: `${labelLineHeight}px`,
+};
+
+/** The wake lock notice: one line, so the reserved height holds. */
+export const restTimerNoticeStyle: CSSProperties = {
+  margin: 0,
+  minHeight: labelLineHeight,
+  fontSize: labelFontSize,
+  lineHeight: `${labelLineHeight}px`,
+  color: colors.textMuted,
+  overflowWrap: "anywhere",
+  overflow: "hidden",
+  display: "-webkit-box",
+  WebkitBoxOrient: "vertical",
+  WebkitLineClamp: 1,
 };
 
 export const restTimerRowStyle: CSSProperties = {

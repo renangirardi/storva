@@ -60,6 +60,7 @@ device, and the manual checks below.
 ## Manual screen-reader / keyboard spot checks
 | Date | Pattern tested | Tool | Outcome |
 |---|---|---|---|
+| - | Wake lock notice in the rest timer bar (`rest-timer-wake-lock`): `aria-live="polite"`, one line at 320 px, no extra `status` or `alert` | - | PENDING: no manual check done yet. |
 | - | Update banner (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
 | - | Blocking message (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
 | - | Confirmation dialog (`exercise-management`) | - | PENDING: no manual check done yet. |

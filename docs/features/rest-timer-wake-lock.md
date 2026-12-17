@@ -1,6 +1,6 @@
 # Feature Brief: rest-timer-wake-lock
 
-> Status: draft for Herald Checkpoint (2026-12-17).
+> Status: approved at Herald Checkpoint (2026-12-17); open questions at their defaults.
 
 Written by Herald (Feature Brief Mode) during `/quest-forge rest-timer-wake-lock`. Third and last
 slice of `rest-timer`, split at its size check on 2026-12-16; `rest-timer-countdown` and

@@ -132,3 +132,29 @@ export function shouldBeepAtEnd(
 ): boolean {
   return visibleNow && visibleSince <= endsAt;
 }
+
+/**
+ * Whether the screen wake lock should be held (docs/features/
+ * rest-timer-wake-lock.md, Scope item 2): a run before its end, page visible.
+ */
+export function shouldHoldWakeLock(
+  state: RestTimerState,
+  now: number,
+  visible: boolean,
+): boolean {
+  return state.phase === "running" && now < state.endsAt && visible;
+}
+
+export type WakeLockOutcome = "unsupported" | "refused" | "held" | "pending";
+
+export const WAKE_LOCK_UNSUPPORTED_NOTICE =
+  "Can't keep the screen on in this browser";
+export const WAKE_LOCK_REFUSED_NOTICE = "Can't keep the screen on right now";
+
+/** The notice for a lock outcome; empty when there is nothing to say. */
+export function wakeLockNotice(outcome: WakeLockOutcome): string {
+  if (outcome === "unsupported") {
+    return WAKE_LOCK_UNSUPPORTED_NOTICE;
+  }
+  return outcome === "refused" ? WAKE_LOCK_REFUSED_NOTICE : "";
+}
