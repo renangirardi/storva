@@ -48,6 +48,9 @@ async function renderScreen() {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
   const view = render(withAppShell(<SessionScreen />, { db }));
   await screen.findByRole("button", { name: "Finish workout" });
+  // findByRole can resolve before React runs the mount's passive effects
+  // (the scroll padding); flush them so the tests read a settled screen.
+  await act(async () => {});
   vi.setSystemTime(START);
   return { db, user, ...view, ...seeded };
 }

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T00:31:31.778Z",
+  "updatedAt": "2026-12-17T11:56:34.100Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -694,6 +694,45 @@
         }
       },
       "note": "Sentinel Checkpoint approved without a Discard test for criterion 3 (Finish and unmount covered). Possible pre-existing flake: components/SessionScreen.restTimer.test.tsx > is not shown on the summary after Finish."
+    },
+    {
+      "slug": "rest-timer-wake-lock",
+      "brief": "docs/features/rest-timer-wake-lock.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T09:02:13.194Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T08:56:11Z",
+        "passing": 3117,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Slice 3 of rest-timer (countdown and beep done). Herald Checkpoint approved 2026-12-17 with all open questions at their defaults. Artificer Checkpoint approved 2026-12-17 (3154 passing, 0 regressions; extra module lib/platform/wakeLockController.ts accepted; test-only race fix (await act flush) in SessionScreen.restBeep, restTimer, restTimerEdges tests, assertions unchanged, pre-existing on main). Sentinel Checkpoint approved 2026-12-17 (3185 passing; +wakeLockController.test.ts, wakeLockEdges test; 16x loop stable). Warden Checkpoint approved 2026-12-17 into fix cycle: fix 1-4, 6, 8, 9; accepted as-is: 5 (act flushes in three existing tests are hygiene), 7 (setRefusedRun during render; unused pending outcome). Log a guild proposal (timing-sync act flushes as test hygiene) and a process gap (guildhall check not run by Artificer/Sentinel). Warden re-review clean (fix pass 2510d6c..b341a2e): findings 1-4, 6, 8, 9 resolved; 2 notes (waitFor hygiene relies on pending act-flush proposal; codemap item lists fewer files).",
+      "fixFindings": [
+        "1 blocking: docs/codemap.md is 156/150 lines and line 11 (lib/platform/ row) is 115/100 chars; shorten the row and the new rest-timer-wake-lock Features item, back to <=150 lines. Artificer.",
+        "2 blocking: docs/architecture.md:206 is 114/100 chars and the file is at 300/300 lines; rewrite the line to fit without adding a line. Artificer.",
+        "3 should-fix: components/SessionScreen.wakeLock.test.tsx:48 claims an unavailable Start but never presses one; set rest 0, wait for No rest for Running, click Start, assert no request. Sentinel.",
+        "4 should-fix: components/SessionScreen.wakeLock.test.tsx:24,223 unused SessionScreen import kept with void; remove. Sentinel.",
+        "6 note: testing/restClock.ts is a 6-line wrapper with one caller; inline and delete (update its caller). Artificer.",
+        "8 note: criterion 2 vi.getTimerCount() 0 not asserted after Rest over, Finish, Discard in SessionScreen.wakeLock.test.tsx:74-117; add. Sentinel.",
+        "9 note: styles/restTimer.ts:15-18 REST_TIMER_BAR_HEIGHT comment says label + row; mention the Rest over line and the notice line. Artificer."
+      ]
     }
   ],
   "deploys": [

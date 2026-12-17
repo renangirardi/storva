@@ -39,3 +39,6 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Every code-writing Checkpoint runs every CI-blocking
   command](2026-12-16-checkpoints-run-every-ci-blocking-command.md) — Testing/QA,
   "Reporting at the Checkpoint"; Ops/Infra, "What blocks a deploy" — storva, 2026-12-16
+- [An `act` flush that changes no assertion counts as test
+  hygiene](2026-12-17-act-flushes-count-as-test-hygiene.md) — Testing/QA, "Hygiene-only
+  edits" — storva, 2026-12-17

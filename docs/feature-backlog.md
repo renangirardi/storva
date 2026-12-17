@@ -21,7 +21,7 @@ Remaining slices of `rest-timer`, split at its `/quest-forge` size check (2026-1
 - **rest-timer-beep** — `done`
   A Web Audio beep generated in code when the countdown reaches zero in the foreground, unlocked
   by the Start tap; no vibration (Quest Brief criterion 6).
-- **rest-timer-wake-lock** — `planned`
+- **rest-timer-wake-lock** — `done`
   Keep the screen awake while the countdown runs, re-requested on return to the page, with a
   visible notice when unsupported or refused (Quest Brief criterion 7).
 

@@ -1,14 +1,13 @@
 # Codemap
 
-> Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-16 by Artificer (workout-archive, rest-timer-countdown,
-> rest-timer-beep).
+> Index of the codebase, not documentation of it: the code is the source of truth.
+> Updated 2026-12-17 by Artificer (rest-timer-wake-lock).
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Wraps storage, service worker, log, `matchMedia`, Web Audio | `lib/domain/` |
+| `lib/platform/` | Wraps browser APIs: storage, SW, log, audio, wake lock | `lib/domain/` |
 | `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
 | `styles/` | Defines design tokens, shared control styles and feature layout styles | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
@@ -118,15 +117,15 @@ Main files only, in the flat folders `components/` (69 source files), `lib/domai
   remaining seconds, `m:ss`, idle state, `startRest`/`tickRest`/`isRestOverStale`
   transitions; uses `findCurrentExerciseIndex`), `styles/restTimer.ts`
   (bar height constant and layout); `typography.monoFontFamily` and `scale.timer` in
-  `styles/tokens.ts`. Next slice `rest-timer-wake-lock` extends this bar
+  `styles/tokens.ts`
 - `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
   `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
+- `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
   `components/MinutesSecondsField.tsx`,
-  `lib/domain/normalizeName.ts`, `lib/domain/isNameTaken.ts`,
-  `lib/domain/resolveWorkoutItems.ts`, `lib/db/storvaDatabase.ts`
+  `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`, `lib/db/storvaDatabase.ts`
 
 ## Entry points
 - `app/layout.tsx` — root layout; mounts `components/AppShell.tsx` around every route
@@ -146,5 +145,6 @@ Main files only, in the flat folders `components/` (69 source files), `lib/domai
 - `hooks/useLiveQuery.ts`, `hooks/useSessionActivity.ts` — Dexie live queries
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API
+- `lib/platform/screenWakeLock.ts` — `navigator.wakeLock` (Screen Wake Lock API)
 - `app/sw.ts` — Cache API and same-origin fetches
 - `components/Icon.tsx` — `lucide-react` icons, named imports only (the package's only importer)

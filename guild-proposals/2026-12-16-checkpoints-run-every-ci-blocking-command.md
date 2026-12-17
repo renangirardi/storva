@@ -18,7 +18,9 @@
   `max-lines` and Prettier; a second fix cycle) and `rest-timer-beep` (Warden found 6
   blocking failures across lint, `tsc`, Prettier and `guildhall check .` after both
   Checkpoints were approved; another fix cycle). See
-  `process-gaps/2026-12-16-no-pre-commit-lint-or-format.md`.
+  `process-gaps/2026-12-16-no-pre-commit-lint-or-format.md`. 2026-12-17:
+  `rest-timer-wake-lock` (`docs/codemap.md` 156/150 lines and `docs/architecture.md` a line over
+  100 characters; `guildhall check .` not run by Artificer or Sentinel; a fix cycle).
 - **Generalization test**: Yes. Any Quest with a CI that blocks on more than tests (every
   `web-app` and `api` Quest under the Ops/Infra Guild) loses a fix cycle each time an agent's
   Checkpoint omits one of those commands.

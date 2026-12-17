@@ -84,10 +84,9 @@ entry points and each feature's main files are in `docs/codemap.md`. Outside the
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
 codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
-**Not built yet:** export/import on `settings/`; the rest timer's wake lock; recent
-sessions and the backup reminder on Home; `/lib/backup` (export envelope, import parsing and
-validation, export-format migrations); the wake lock adapter in `/lib/platform` and
-`useWakeLock` in `/hooks` (section 5).
+**Not built yet:** export/import on `settings/`; recent sessions and the backup
+reminder on Home; `/lib/backup` (export envelope, import parsing and validation, export-format
+migrations).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (Code Style: one component per file, PascalCase). They stay thin: they
@@ -204,12 +203,13 @@ and `meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and 
 and the exact size limit are that Brief's.
 
 ## 5. Browser capabilities (rest timer)
-Countdown and beep built (`rest-timer-countdown`, `rest-timer-beep`); wake lock not yet; ADR 0009.
+Countdown, beep and wake lock built (rest-timer-*); ADR 0009.
 The countdown stores `endsAt` and computes `endsAt - now` in `/lib`; the end beep is a Web Audio
 oscillator whose `AudioContext` is created/resumed in the Start press; no Vibration API call
 anywhere (criterion 6); the Screen Wake Lock is held while the timer runs and re-acquired on
 `visibilitychange`, with a visible notice if unsupported. Both adapters live in `/lib/platform`
-behind small interfaces (beep: `restBeeper.ts` via `hooks/useRestBeep.ts`; visible-at-end only).
+behind small interfaces (beep: `restBeeper.ts` via `hooks/useRestBeep.ts`; visible-at-end only;
+wake lock: `screenWakeLock.ts` via `hooks/useWakeLock.ts`).
 
 **Resolved (developer, `rest-timer-countdown`, 2026-12-16):** in v1 a running timer does not
 survive a reload or tab discard (nothing stored), and it starts only from its Start button, not

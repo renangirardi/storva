@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRestBeep } from "@/hooks/useRestBeep";
 import { useRestTimer } from "@/hooks/useRestTimer";
+import { useWakeLock } from "@/hooks/useWakeLock";
 import {
   formatRestClock,
   restIdleState,
@@ -14,6 +15,7 @@ import {
   restTimerBarStyle,
   restTimerDigitsStyle,
   restTimerLabelStyle,
+  restTimerNoticeStyle,
   restTimerRowStyle,
   restTimerStatusStyle,
 } from "@/styles/restTimer";
@@ -69,6 +71,7 @@ export default function RestTimerBar({
   const idle = restIdleState(exercises);
   const beep = useRestBeep({ now, onStart, onEnd });
   const { state, seconds, toggle } = useRestTimer({ idle, now, ...beep });
+  const notice = useWakeLock(state, now);
   useScrollPaddingAboveBar();
 
   const running = state.phase === "running";
@@ -105,6 +108,9 @@ export default function RestTimerBar({
           onPress={toggle}
         />
       </div>
+      <p aria-live="polite" style={restTimerNoticeStyle}>
+        {notice}
+      </p>
     </div>
   );
 }
