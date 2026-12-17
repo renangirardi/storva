@@ -250,7 +250,9 @@ describe("SessionScreen progress bar", () => {
       await user.click(await screen.findByRole("button", { name: "Finish" }));
       await screen.findByText("Workout saved.");
 
-      expect(document.documentElement.style.scrollPaddingTop).toBe("");
+      await waitFor(() =>
+        expect(document.documentElement.style.scrollPaddingTop).toBe(""),
+      );
     });
 
     it("is removed after Discard workout is confirmed", async () => {
