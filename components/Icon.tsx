@@ -6,6 +6,7 @@ import {
   ArchiveRestore,
   ArrowDown,
   ArrowLeft,
+  ArrowRight,
   ArrowUp,
   Check,
   ClipboardList,
@@ -31,8 +32,9 @@ import { sizing } from "@/styles/tokens";
  * or remap these (docs/features/ui-icons-navigation.md, "Edge cases").
  * The action names come from docs/features/ui-icons-actions-lists.md;
  * `brand` from docs/features/home-title-refresh.md; `moveUp` and `moveDown`
- * from docs/features/workout-form-item-actions-icons.md; `archive` and
- * `unarchive` from docs/features/workout-archive.md.
+ * from docs/features/workout-form-item-actions-icons.md; `forward` from
+ * docs/features/history-pagination.md; `archive` and `unarchive` from
+ * docs/features/workout-archive.md.
  */
 export type IconName =
   | "home"
@@ -53,6 +55,7 @@ export type IconName =
   | "brand"
   | "moveUp"
   | "moveDown"
+  | "forward"
   | "archive"
   | "unarchive";
 
@@ -75,6 +78,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   brand: Activity,
   moveUp: ArrowUp,
   moveDown: ArrowDown,
+  forward: ArrowRight,
   archive: Archive,
   unarchive: ArchiveRestore,
 };

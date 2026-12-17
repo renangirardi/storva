@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-16T18:54:18.770Z",
+  "updatedAt": "2026-12-17T00:29:26.921Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -602,6 +602,37 @@
       },
       "note": "Herald checkpoint approved: developer confirmed open questions 1-10 with the Brief defaults and approved the Brief (including the two edge-case decisions: Start after a cross-window archive still starts; malformed archivedAt counts as archived). Artificer checkpoint: developer asked for an icon + more attractive colour (amber accentWorkouts outline, archive/unarchive icons), then for the archive button beside Delete and no hint; Herald amended the Brief (criterion 2 look/placement, criterion 7, OQ11). Developer approved as is: amber outline; DeleteWorkoutSection slot props; section keeps aria-label Delete; gap spacing.md; ArchiveWorkoutSection.tsx keeps its name while exporting useArchiveWorkout. Warden pass 1 checkpoint approved: developer chose to fix W1-W6. W7 (region aria-label Delete holds Archive) stays as developer-confirmed, covered by PENDING row 83. Warden pass 2 clean (W1-W6 resolved); developer chose to fix the two optional nits N1-N2. Warden pass 3 clean (N1-N2 resolved); developer approved. Feature done.",
       "completedAt": "2026-12-16T18:54:18.769Z"
+    },
+    {
+      "slug": "history-pagination",
+      "brief": "docs/features/history-pagination.md",
+      "status": "done",
+      "forgedAt": "2026-12-16T19:12:08.331Z",
+      "baseline": {
+        "recordedAt": "2026-12-16T19:06:48Z",
+        "passing": 2771,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint approved 2026-12-16 with all open questions 1-11 at their recommended defaults. Work on branch feat/history-pagination (session branch name refused by pre-push). Artificer Checkpoint approved 2026-12-16 (2832 passing, 0 regressions; Icon.test.tsx 18->19 change confirmed by the developer; focus to first readable link when row 1 is unreadable accepted). Sentinel Checkpoint approved 2026-12-16 (2847 passing, 0 regressions; no test for focus when first row is unreadable). Warden Checkpoint approved 2026-12-16 into fix cycle: fix W1-W4; W5 (two scenarios in one focus test) and W6 (pre-existing jsdom getContext noise) accepted as-is. Fix pass: Artificer fixed W1 (onNavigate) and W3; orchestrator fixed W2, W4 in the Brief; 2848 passing; Checkpoint approved. Fix pass: Sentinel re-test (2851 passing, +3 modifier-click tests) approved. Warden re-review: W1-W4 resolved; N1-N4 from Sentinel commit 7555d68 (max-lines, prettier, comment, title). Developer chose to fix N1-N4 (second fix cycle) and log the missing pre-commit lint/format gap. Process gap logged: process-gaps/2026-12-16-no-pre-commit-lint-or-format.md. Second fix pass: Artificer fixed N1-N4 (2851 passing, lint/format clean); Checkpoint approved. Second fix pass: Sentinel re-test (2851 passing, lint/format clean) approved. Warden final re-review clean (2851 passing; lint, format, tsc, depcruise clean); Checkpoint approved. Feature done. Pre-ship: PR CI (guildhall check, gitleaks), 360 px pager wrap, airplane-mode reload of /history?page=2, keyboard/screen-reader spot check, real back button.",
+      "completedAt": "2026-12-16T21:05:43.878Z"
     }
   ],
   "deploys": [

@@ -13,6 +13,7 @@ import Icon, { type IconName } from "./Icon";
 // home-title-refresh, criterion 5: `brand` is appended, making sixteen.
 // workout-form-item-actions-icons, criterion 1: `moveUp` and `moveDown` make eighteen.
 // workout-archive change request (button icon): `archive` and `unarchive` make twenty.
+// history-pagination `forward` (Brief Open question 7) makes twenty-one.
 const ICON_CLASSES = [
   ["home", "lucide-house"],
   ["back", "lucide-arrow-left"],
@@ -32,6 +33,7 @@ const ICON_CLASSES = [
   ["brand", "lucide-activity"],
   ["moveUp", "lucide-arrow-up"],
   ["moveDown", "lucide-arrow-down"],
+  ["forward", "lucide-arrow-right"],
   ["archive", "lucide-archive"],
   ["unarchive", "lucide-archive-restore"],
 ] as const satisfies readonly (readonly [IconName, string])[];
@@ -179,9 +181,9 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     expectTypeOf<"arrow-down">().not.toExtend<IconName>();
   });
 
-  it("runs the per-name checks for exactly the twenty names of IconName", () => {
-    expect(ICON_CLASSES).toHaveLength(20);
-    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(20);
+  it("runs the per-name checks for exactly the twenty-one names of IconName", () => {
+    expect(ICON_CLASSES).toHaveLength(21);
+    expect(new Set(ICON_CLASSES.map(([name]) => name)).size).toBe(21);
     expectTypeOf<(typeof ICON_CLASSES)[number][0]>().toEqualTypeOf<IconName>();
   });
 
@@ -197,11 +199,11 @@ describe("Icon action names (ui-icons-actions-lists criterion 1)", () => {
     ]);
   });
 
-  it("gives each of the twenty names a distinct lucide icon (edge case)", () => {
+  it("gives each of the twenty-one names a distinct lucide icon (edge case)", () => {
     const classes = ICON_CLASSES.map(([name]) =>
       renderIcon(<Icon name={name} />).getAttribute("class"),
     );
 
-    expect(new Set(classes).size).toBe(20);
+    expect(new Set(classes).size).toBe(21);
   });
 });
