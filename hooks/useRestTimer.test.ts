@@ -8,13 +8,11 @@ import { useRestTimer } from "./useRestTimer";
 const READY: RestIdleState = {
   kind: "ready",
   exerciseId: "bench",
-  exerciseName: "Bench press",
   restSec: 2,
 };
 const NO_REST: RestIdleState = {
   kind: "no-rest",
   exerciseId: "bench",
-  exerciseName: "Bench press",
 };
 
 let clock = 0;

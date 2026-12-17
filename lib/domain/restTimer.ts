@@ -33,15 +33,15 @@ export function formatRestClock(totalSeconds: number): string {
 }
 
 export type RestIdleState =
-  | { kind: "ready"; exerciseId: string; exerciseName: string; restSec: number }
-  | { kind: "no-rest"; exerciseId: string; exerciseName: string }
+  | { kind: "ready"; exerciseId: string; restSec: number }
+  | { kind: "no-rest"; exerciseId: string }
   | { kind: "all-done" };
 
 /** What the bar shows when no run is going, from the stored exercises. */
 export function restIdleState(
   exercises: readonly Pick<
     SessionExercise,
-    "done" | "exerciseId" | "exerciseName" | "restSec"
+    "done" | "exerciseId" | "restSec"
   >[],
 ): RestIdleState {
   const index = findCurrentExerciseIndex(exercises);
@@ -49,10 +49,10 @@ export function restIdleState(
   if (!current) {
     return { kind: "all-done" };
   }
-  const { exerciseId, exerciseName, restSec } = current;
+  const { exerciseId, restSec } = current;
   return restSec > 0
-    ? { kind: "ready", exerciseId, exerciseName, restSec }
-    : { kind: "no-rest", exerciseId, exerciseName };
+    ? { kind: "ready", exerciseId, restSec }
+    : { kind: "no-rest", exerciseId };
 }
 
 /** The current exercise's id, or `null` when every entry is done. */
@@ -60,19 +60,14 @@ export function restIdleExerciseId(state: RestIdleState): string | null {
   return state.kind === "all-done" ? null : state.exerciseId;
 }
 
-interface RunTarget {
-  exerciseId: string;
-  exerciseName: string;
-}
-
 export type RestTimerState =
   | { phase: "idle" }
-  | ({ phase: "running"; endsAt: number; restSec: number } & RunTarget)
-  | ({
+  | { phase: "running"; endsAt: number; restSec: number }
+  | {
       phase: "over";
       /** The current exercise when the run ended; a change clears "over". */
       currentId: string | null;
-    } & RunTarget);
+    };
 
 export const REST_IDLE: RestTimerState = { phase: "idle" };
 
@@ -85,8 +80,6 @@ export function startRest(idle: RestIdleState, now: number): RestTimerState {
     phase: "running",
     endsAt: restEndsAt(now, idle.restSec),
     restSec: idle.restSec,
-    exerciseId: idle.exerciseId,
-    exerciseName: idle.exerciseName,
   };
 }
 
@@ -105,12 +98,7 @@ export function tickRest(
   if (remainingRestSeconds(state.endsAt, now, state.restSec) > 0) {
     return state;
   }
-  return {
-    phase: "over",
-    exerciseId: state.exerciseId,
-    exerciseName: state.exerciseName,
-    currentId,
-  };
+  return { phase: "over", currentId };
 }
 
 /** "Rest over" ends when the current exercise changes. */

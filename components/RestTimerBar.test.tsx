@@ -135,9 +135,8 @@ describe("RestTimerBar lifecycle", () => {
 
   it("shows no exercise name, even a very long one, and keeps the time and button", () => {
     const name = "A very long exercise name ".repeat(12).trim();
-    render(
-      <RestTimerBar exercises={[{ ...exercises[0], exerciseName: name }]} />,
-    );
+    const longNamed = [{ ...exercises[0], exerciseName: name }];
+    render(<RestTimerBar exercises={longNamed} />);
 
     expect(screen.queryByText(/A very long/)).toBeNull();
     expect(screen.queryByText(/Rest for/)).toBeNull();
