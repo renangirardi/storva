@@ -33,8 +33,9 @@ function typeInto(
 ) {
   act(() =>
     shown?.editor.typeText({
-      kind: "rest",
+      kind: "load",
       exerciseId: session.exercises[0].exerciseId,
+      setId: session.exercises[0].sets[0].id,
       text: "abc",
     }),
   );
@@ -99,8 +100,9 @@ describe("useSessionEditor", () => {
     // The old editor no longer reaches the screen.
     act(() =>
       first.typeText({
-        kind: "rest",
+        kind: "load",
         exerciseId: session.exercises[0].exerciseId,
+        setId: session.exercises[0].sets[0].id,
         text: "1",
       }),
     );

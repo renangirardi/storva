@@ -33,9 +33,12 @@ import {
   loadSet,
   NEXT_DAY,
   SAME_DAY,
+  secondLoad,
   seedPushDaySession,
   setDeviceClock,
   withEntry,
+  withRunningMinutes,
+  withSecondLoad,
 } from "@/testing/sessionFixtures";
 // `textbox` presses the row's pencil when the field is hidden (criterion 6).
 import { openField as textbox, shownField } from "@/testing/sessionFields";
@@ -57,7 +60,8 @@ const ENDED =
 const LOAD = "Load (kg) for set 1 of Bench press";
 const LAST_LOAD = "Load (kg) for set 3 of Bench press";
 const REPS = "Reps for set 1 of Bench press";
-const REST = "Rest (seconds) for Bench press";
+// Another Bench press field, one the tests type into besides the first load.
+const SECOND_LOAD = "Load (kg) for set 2 of Bench press";
 const MINUTES = "Minutes for set 1 of Running";
 const SECONDS = "Seconds for set 1 of Running";
 
@@ -146,8 +150,8 @@ function finishedCopy(session: InProgressSession): WorkoutSession {
   };
 }
 
-function restIs(restSec: number) {
-  return (record: InProgressSession) => record.exercises[0].restSec === restSec;
+function secondLoadIs(loadKg: number) {
+  return (record: InProgressSession) => secondLoad(record) === loadKg;
 }
 
 function errorMessages(): string[] {
@@ -165,7 +169,7 @@ describe("saving on leaving a field (criterion 5a)", () => {
   it.each<[string, string, (s: InProgressSession) => unknown, number]>([
     [LOAD, "12", (s) => s.exercises[0].sets[0], 12],
     [REPS, "12", (s) => s.exercises[0].sets[0], 12],
-    [REST, "12", (s) => s.exercises[0].restSec, 12],
+    [SECOND_LOAD, "12", (s) => s.exercises[0].sets[1], 12],
     [MINUTES, "12", (s) => s.exercises[1].sets[0], 720],
   ])(
     "%s: no write per keystroke, one on leaving",
@@ -210,7 +214,7 @@ describe("saving on leaving a field (criterion 5a)", () => {
     expect(puts.calls).toBe(1);
   });
 
-  it.each([LOAD, REPS, REST, MINUTES])(
+  it.each([LOAD, REPS, SECOND_LOAD, MINUTES])(
     "writes nothing on entering and leaving %s",
     async (name) => {
       const { user, session } = await renderScreen();
@@ -235,40 +239,39 @@ describe("going to the background (criterion 5b)", () => {
     ["1", 1],
   ])("stores %s and keeps the text and focus", async (text, value) => {
     const { user, session } = await renderScreen();
-    await type(user, REST, text);
+    await type(user, SECOND_LOAD, text);
 
     goToBackground();
 
     await waitFor(async () =>
-      expect((await firstEntry(session.id)).restSec).toBe(value),
+      expect(secondLoad(await storedSession(session.id))).toBe(value),
     );
-    expect(textbox(REST).value).toBe(text);
-    expect(document.activeElement).toBe(shownField(REST));
+    expect(textbox(SECOND_LOAD).value).toBe(text);
+    expect(document.activeElement).toBe(shownField(SECOND_LOAD));
   });
 
   it("keeps the stored text on screen until the field is left (point 5)", async () => {
     const { user, session } = await renderScreen();
-    // Brief criterion 6, amended 2026-12-06: open rest fields before the scenario.
-    const running = textbox("Rest (seconds) for Running");
-    await type(user, REST, "120");
+    const running = textbox("Minutes for set 1 of Running");
+    await type(user, SECOND_LOAD, "120");
     goToBackground();
     await waitFor(async () =>
-      expect((await firstEntry(session.id)).restSec).toBe(120),
+      expect(secondLoad(await storedSession(session.id))).toBe(120),
     );
 
     await inOtherWindow().workoutSessions.put(
-      withEntry(withEntry(session, 0, { restSec: 45 }), 1, { restSec: 33 }),
+      withRunningMinutes(withSecondLoad(session, 45), 33),
     );
     await waitFor(() => expect(running.value).toBe("33"));
-    expect(textbox(REST).value).toBe("120");
+    expect(textbox(SECOND_LOAD).value).toBe("120");
     await leaveField(user);
 
-    await waitFor(() => expect(textbox(REST).value).toBe("45"));
+    await waitFor(() => expect(textbox(SECOND_LOAD).value).toBe("45"));
   });
 
   it("stores nothing for invalid text and keeps it with its message", async () => {
     const { user, session } = await renderScreen();
-    await type(user, REST, "1:30");
+    await type(user, SECOND_LOAD, "1:30");
 
     goToBackground();
     await user.click(button("Mark exercise done, Running"));
@@ -276,20 +279,20 @@ describe("going to the background (criterion 5b)", () => {
       expect((await storedSession(session.id)).exercises[1].done).toBe(true),
     );
 
-    expect((await firstEntry(session.id)).restSec).toBe(90);
-    expect(textbox(REST).value).toBe("1:30");
-    expect(textbox(REST).getAttribute("aria-invalid")).toBe("true");
+    expect(secondLoad(await storedSession(session.id))).toBe(10);
+    expect(textbox(SECOND_LOAD).value).toBe("1:30");
+    expect(textbox(SECOND_LOAD).getAttribute("aria-invalid")).toBe("true");
   });
 
   it("does nothing on coming back to the foreground", async () => {
     const { user } = await renderScreen();
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     const puts = spyOnStore(STORE, "put");
 
     act(() => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    const pending = textbox(REST).value;
+    const pending = textbox(SECOND_LOAD).value;
     await user.click(button("Mark exercise done, Running"));
     await screen.findByRole("button", {
       name: "Mark exercise not done, Running",
@@ -363,7 +366,7 @@ describe.each(ACTIONS)(
       async (how) => {
         const { user, session } = await renderScreen(change);
         await type(user, LOAD, "12");
-        await type(user, REST, "75");
+        await type(user, SECOND_LOAD, "75");
         await type(user, MINUTES, "20");
         const puts: InProgressSession[] = [];
         spyOnStore(STORE, "put", (record: InProgressSession) => {
@@ -382,7 +385,7 @@ describe.each(ACTIONS)(
         );
         const stored = await storedSession(session.id);
         expect(stored.exercises[0].sets[0]).toMatchObject({ loadKg: 12 });
-        expect(stored.exercises[0].restSec).toBe(75);
+        expect(secondLoad(stored)).toBe(75);
         expect(stored.exercises[1].sets[0]).toMatchObject({
           durationSec: 1200,
         });
@@ -396,8 +399,8 @@ describe.each(ACTIONS)(
 
     it("does not happen when the draft's save fails", async () => {
       const { user, session } = await renderScreen(change);
-      const puts = spyOnStore(STORE, "put", restIs(75));
-      await type(user, REST, "75");
+      const puts = spyOnStore(STORE, "put", secondLoadIs(75));
+      await type(user, SECOND_LOAD, "75");
 
       await user.click(controlElement());
 
@@ -406,7 +409,7 @@ describe.each(ACTIONS)(
       await waitFor(() => expect(puts.failures).toBe(2));
       vi.restoreAllMocks();
       // Anything the tap queued has run once this write is in.
-      await type(user, REST, "80");
+      await type(user, SECOND_LOAD, "80");
       await user.click(button("Mark exercise done, Running"));
       await waitFor(async () =>
         expect((await storedSession(session.id)).exercises[1].done).toBe(true),
@@ -417,15 +420,15 @@ describe.each(ACTIONS)(
 
     it("is not blocked by an invalid draft, which keeps its text", async () => {
       const { user, session } = await renderScreen(change);
-      await type(user, REST, "abc");
+      await type(user, SECOND_LOAD, "abc");
 
       await user.click(controlElement());
 
       await waitFor(async () =>
         expect(applied(await storedSession(session.id))).toBe(expected),
       );
-      expect((await firstEntry(session.id)).restSec).toBe(90);
-      expect(textbox(REST).value).toBe("abc");
+      expect(secondLoad(await storedSession(session.id))).toBe(10);
+      expect(textbox(SECOND_LOAD).value).toBe("abc");
     });
   },
 );
@@ -450,7 +453,7 @@ describe("failed saves (criterion 5d)", () => {
   it("keeps the text after leaving the field, with one alert and one log line", async () => {
     const { user, session } = await renderScreen();
     const puts = spyOnStore(STORE, "put", () => true);
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
 
     await leaveField(user);
 
@@ -460,20 +463,20 @@ describe("failed saves (criterion 5d)", () => {
     expect(screen.getAllByText(SAVE_FAILED)).toHaveLength(1);
     expect(puts.failures).toBe(1);
     expect(errorMessages()).toEqual(["Saving a workout session change failed"]);
-    expect(textbox(REST).value).toBe("120");
-    expect((await firstEntry(session.id)).restSec).toBe(90);
+    expect(textbox(SECOND_LOAD).value).toBe("120");
+    expect(secondLoad(await storedSession(session.id))).toBe(10);
   });
 
   it("keeps the message while one of two unsaved fields is saved, and drops it after both", async () => {
     const { user, session } = await renderScreen();
     let failing = (record: InProgressSession) => record !== undefined;
     spyOnStore(STORE, "put", (record: InProgressSession) => failing(record));
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     await type(user, LOAD, "12");
     await leaveField(user);
     await screen.findByText(SAVE_FAILED);
 
-    failing = restIs(120);
+    failing = secondLoadIs(120);
     await user.click(textbox(LOAD));
     await leaveField(user);
     await waitFor(async () =>
@@ -484,10 +487,10 @@ describe("failed saves (criterion 5d)", () => {
     expect(screen.getByText(SAVE_FAILED)).toBeTruthy();
 
     failing = () => false;
-    await user.click(textbox(REST));
+    await user.click(textbox(SECOND_LOAD));
     await leaveField(user);
     await waitFor(() => expect(screen.queryByText(SAVE_FAILED)).toBeNull());
-    expect((await firstEntry(session.id)).restSec).toBe(120);
+    expect(secondLoad(await storedSession(session.id))).toBe(120);
   });
 });
 
@@ -527,21 +530,21 @@ describe("leaving the screen (criterion 5e)", () => {
 
   it("stores a valid draft, and coming back shows it", async () => {
     const { user, session } = await renderApp();
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
 
     leave();
     await screen.findByRole("link", { name: "Resume" });
     fireEvent.click(button("Come back"));
 
     await screen.findByRole("button", { name: "Finish workout" });
-    await waitFor(() => expect(textbox(REST).value).toBe("120"));
-    expect((await firstEntry(session.id)).restSec).toBe(120);
+    await waitFor(() => expect(textbox(SECOND_LOAD).value).toBe("120"));
+    expect(secondLoad(await storedSession(session.id))).toBe(120);
   });
 
   it("does not store an invalid draft", async () => {
     const { user, session } = await renderApp();
     const puts = spyOnStore(STORE, "put");
-    await type(user, REST, "abc");
+    await type(user, SECOND_LOAD, "abc");
 
     leave();
     await screen.findByRole("link", { name: "Resume" });
@@ -553,7 +556,7 @@ describe("leaving the screen (criterion 5e)", () => {
   it("is not blocked by a failed save, which logs one line", async () => {
     const { user, session } = await renderApp();
     const puts = spyOnStore(STORE, "put", () => true);
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
 
     leave();
 
@@ -564,7 +567,7 @@ describe("leaving the screen (criterion 5e)", () => {
       ]),
     );
     expect(puts.failures).toBe(1);
-    expect((await firstEntry(session.id)).restSec).toBe(90);
+    expect(secondLoad(await storedSession(session.id))).toBe(10);
   });
 
   it("saves on a later date before Home's check ends the session (criterion 19h)", async () => {
@@ -619,10 +622,10 @@ describe("another session replaces the one shown (criterion 5f)", () => {
     "carries no draft, error or save message over (%s)",
     async (end) => {
       const { user, session } = await renderScreen(doneSet);
-      spyOnStore(STORE, "put", restIs(120));
+      spyOnStore(STORE, "put", secondLoadIs(120));
       await type(user, LOAD, "abc");
       await type(user, REPS, "7");
-      await type(user, REST, "120");
+      await type(user, SECOND_LOAD, "120");
       await leaveField(user);
       await screen.findByText(SAVE_FAILED);
       await waitFor(async () =>
@@ -635,7 +638,7 @@ describe("another session replaces the one shown (criterion 5f)", () => {
       const next = await replaceBy(before, end);
 
       expect(textbox(LOAD).value).toBe("10");
-      expect(textbox(REST).value).toBe("90");
+      expect(textbox(SECOND_LOAD).value).toBe("10");
       expect(screen.queryAllByRole("alert")).toEqual([]);
       expect(screen.queryByText(ENDED)).toBeNull();
       // A write made now touches only the new session.
@@ -722,7 +725,7 @@ describe("a session that ended elsewhere, live update held back (criterion 5g)",
 
   it.each(ENDS)("%s: a save is refused at once", async (_label, end) => {
     const { user, session } = await renderScreen();
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     await end(session);
     const before = await readRawDatabase(DATABASE_NAME);
 
@@ -836,7 +839,7 @@ describe("discarding with drafts (criterion 10a)", () => {
   ])("deletes and stores nothing with a %s draft", async (kind, text) => {
     const { user, session, unmount } = await renderScreen();
     spyOnStore(STORE, "put", () => kind === "failed");
-    await type(user, REST, text);
+    await type(user, SECOND_LOAD, text);
     await openDiscard(user);
     if (kind === "failed") {
       await screen.findByText(SAVE_FAILED);
@@ -861,11 +864,11 @@ describe("discarding with drafts (criterion 10a)", () => {
       const { user, session } = await renderScreen();
       const puts = spyOnStore(STORE, "put", () => how === "fails");
       const hold = await holdStore(DATABASE_NAME, STORE);
-      await type(user, REST, "120");
+      await type(user, SECOND_LOAD, "120");
       await openDiscard(user);
       await user.click(button("Discard"));
       // Point 9: nothing has been deleted yet, so the fields are still there.
-      expect(textbox(REST).value).toBe("120");
+      expect(textbox(SECOND_LOAD).value).toBe("120");
 
       await hold.release();
 
@@ -883,7 +886,7 @@ describe("discarding with drafts (criterion 10a)", () => {
     const { user } = await renderScreen();
     const puts = spyOnStore(STORE, "put", () => true);
     await type(user, LOAD, "abc");
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     await openDiscard(user);
     await screen.findByText(SAVE_FAILED);
 
@@ -892,7 +895,7 @@ describe("discarding with drafts (criterion 10a)", () => {
     expect(puts.failures).toBeGreaterThan(0);
     expect(textbox(LOAD).value).toBe("abc");
     expect(textbox(LOAD).getAttribute("aria-invalid")).toBe("true");
-    expect(textbox(REST).value).toBe("120");
+    expect(textbox(SECOND_LOAD).value).toBe("120");
     expect(screen.getByText(SAVE_FAILED)).toBeTruthy();
   });
 
@@ -949,7 +952,7 @@ describe("Finish with drafts (criteria 11, 11a and 11b)", () => {
     async (_label, change, loadText) => {
       const { db, user, session, bench, running } = await renderScreen(change);
       await type(user, LOAD, loadText);
-      await type(user, REST, "120");
+      await type(user, SECOND_LOAD, "120");
 
       fireEvent.click(button("Finish workout"));
 
@@ -958,7 +961,7 @@ describe("Finish with drafts (criteria 11, 11a and 11b)", () => {
           ? "Fix the highlighted fields before finishing."
           : "Mark at least one set done, or discard the workout.",
       );
-      expect((await firstEntry(session.id)).restSec).toBe(120);
+      expect(secondLoad(await storedSession(session.id))).toBe(120);
       expect((await firstEntry(session.id)).sets[0]).toMatchObject({
         loadKg: 10,
       });
@@ -1052,13 +1055,13 @@ describe("Finish with drafts (criteria 11, 11a and 11b)", () => {
     "shows nothing about the end while this window's %s completes after the live update (point 9)",
     async (how) => {
       const { db, user, session } = await renderScreen(doneSet);
-      const rest = textbox(REST);
+      const secondLoadField = textbox(SECOND_LOAD);
       await user.click(
         button(how === "Finish" ? "Finish workout" : "Discard workout"),
       );
       await screen.findByRole("dialog");
       if (how === "Discard")
-        fireEvent.change(rest, { target: { value: "120" } });
+        fireEvent.change(secondLoadField, { target: { value: "120" } });
       // The transaction commits, but its result reaches the screen late.
       let letThrough = () => {};
       const gate = new Promise<void>((resolve) => {
@@ -1188,7 +1191,7 @@ describe("messages with no session in progress (criteria 19h, 24, 24m and 24n)",
 
   it("puts the notice about the session shown above a refusal, then moves on as it is dismissed (24n)", async () => {
     const { db, user, session } = await renderScreen();
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     // Both writes held back from this window's live queries.
     await deleteRawRecord(DATABASE_NAME, STORE, session.id);
     await leaveField(user);
@@ -1249,7 +1252,7 @@ describe("messages with no session in progress (criteria 19h, 24, 24m and 24n)",
 
   it("says an unsaved valid draft was lost when the session ends elsewhere", async () => {
     const { user, session } = await renderScreen();
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
 
     await inOtherWindow().workoutSessions.delete(session.id);
 
@@ -1265,7 +1268,7 @@ describe("messages with no session in progress (criteria 19h, 24, 24m and 24n)",
     async (_label, text) => {
       const { user, session } = await renderScreen();
       if (text) {
-        await type(user, REST, text);
+        await type(user, SECOND_LOAD, text);
       }
 
       await inOtherWindow().workoutSessions.delete(session.id);
@@ -1306,7 +1309,7 @@ describe("messages with no session in progress (criteria 19h, 24, 24m and 24n)",
 
   it("says it couldn't save, not that it ended, when it becomes unreadable with a draft pending (point 6)", async () => {
     const { user, session } = await renderScreen();
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     const broken = { ...session, exercises: [] };
 
     await act(() => inOtherWindow().workoutSessions.put(broken));
@@ -1324,14 +1327,14 @@ describe("messages with no session in progress (criteria 19h, 24, 24m and 24n)",
 
   it("gives a session that comes back after its end a clean editor", async () => {
     const { user, session } = await renderScreen();
-    await type(user, REST, "abc");
+    await type(user, SECOND_LOAD, "abc");
     await inOtherWindow().workoutSessions.delete(session.id);
     await screen.findByText("No workout in progress.");
 
     await inOtherWindow().workoutSessions.add(session);
 
     await screen.findByRole("button", { name: "Finish workout" });
-    expect(textbox(REST).value).toBe("90");
+    expect(textbox(SECOND_LOAD).value).toBe("10");
     expect(screen.queryAllByRole("alert")).toEqual([]);
   });
 });
@@ -1347,17 +1350,17 @@ describe("StrictMode's double mount", () => {
     );
     await screen.findByRole("button", { name: "Finish workout" });
 
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
     await leaveField(user);
     await waitFor(async () =>
-      expect((await firstEntry(session.id)).restSec).toBe(120),
+      expect(secondLoad(await storedSession(session.id))).toBe(120),
     );
     expect(puts.calls).toBe(1);
 
-    await type(user, REST, "130");
+    await type(user, SECOND_LOAD, "130");
     unmount();
     await waitFor(async () =>
-      expect((await firstEntry(session.id)).restSec).toBe(130),
+      expect(secondLoad(await storedSession(session.id))).toBe(130),
     );
     expect(puts.calls).toBe(2);
   });
@@ -1369,12 +1372,12 @@ describe("StrictMode's double mount", () => {
     render(<StrictMode>{withAppShell(<SessionScreen />, { db })}</StrictMode>);
     await screen.findByRole("button", { name: "Finish workout" });
     const puts = spyOnStore(STORE, "put");
-    await type(user, REST, "120");
+    await type(user, SECOND_LOAD, "120");
 
     goToBackground();
 
     await waitFor(async () =>
-      expect((await firstEntry(session.id)).restSec).toBe(120),
+      expect(secondLoad(await storedSession(session.id))).toBe(120),
     );
     expect(puts.calls).toBe(1);
   });
@@ -1383,21 +1386,18 @@ describe("StrictMode's double mount", () => {
 describe("another field of the same session", () => {
   it("keeps a draft while another window changes other values", async () => {
     const { user, session } = await renderScreen();
-    // Brief criterion 6, amended 2026-12-06: open rest fields before the scenario.
-    const running = textbox("Rest (seconds) for Running");
-    await type(user, REST, "120");
+    const running = textbox("Minutes for set 1 of Running");
+    await type(user, SECOND_LOAD, "120");
 
-    await inOtherWindow().workoutSessions.put(
-      withEntry(session, 1, { restSec: 33 }),
-    );
+    await inOtherWindow().workoutSessions.put(withRunningMinutes(session, 33));
     await waitFor(() => expect(running.value).toBe("33"));
-    expect(textbox(REST).value).toBe("120");
+    expect(textbox(SECOND_LOAD).value).toBe("120");
     await leaveField(user);
 
     await waitFor(async () =>
       expect((await storedSession(session.id)).exercises).toMatchObject([
-        { restSec: 120 },
-        { restSec: 33 },
+        { sets: [{}, { loadKg: 120 }, {}] },
+        { sets: [{ durationSec: 1980 }, {}] },
       ]),
     );
   });

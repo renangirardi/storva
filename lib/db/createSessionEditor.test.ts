@@ -13,6 +13,7 @@ import {
 import {
   loadSet,
   SAME_DAY,
+  secondLoad,
   seedPushDaySession,
   withEntry,
 } from "@/testing/sessionFixtures";
@@ -42,23 +43,22 @@ async function setUp(
   await db.workoutSessions.put(session);
   const editor = createSessionEditor(db, session);
   const exerciseId = seeded.bench.id;
+  const typeLoad = (text: string, index = 0) =>
+    editor.typeText({
+      kind: "load",
+      exerciseId,
+      setId: session.exercises[0].sets[index].id,
+      text,
+    });
   return {
     db,
     ...seeded,
     session,
     editor,
     exerciseId,
-    restKey: `rest-${exerciseId}`,
+    load2Key: `load-${session.exercises[0].sets[1]?.id}`,
     loadKey: `load-${session.exercises[0].sets[0].id}`,
-    typeRest: (text: string) =>
-      editor.typeText({ kind: "rest", exerciseId, text }),
-    typeLoad: (text: string, index = 0) =>
-      editor.typeText({
-        kind: "load",
-        exerciseId,
-        setId: session.exercises[0].sets[index].id,
-        text,
-      }),
+    typeLoad,
     stored: () => storedSession(session.id),
     sync: async () => editor.sync(await storedSession(session.id)),
   };
@@ -101,27 +101,27 @@ const FINISH_LOG = "Finishing a workout session failed";
 
 describe("save points (criterion 5a)", () => {
   it("writes nothing while typing, then once on leaving the field", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
+    const { editor, typeLoad, load2Key, stored } = await setUp();
     const puts = spyOnStore(STORE, "put");
-    typeRest("1");
-    typeRest("12");
-    typeRest("120");
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "120" });
+    typeLoad("1", 1);
+    typeLoad("12", 1);
+    typeLoad("120", 1);
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "120" });
     expect(puts.calls).toBe(0);
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await allSaved(editor);
 
     expect(puts.calls).toBe(1);
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
   });
 
   it("writes nothing on leaving a field with no draft", async () => {
-    const { editor, restKey, typeLoad } = await setUp();
+    const { editor, load2Key, typeLoad } = await setUp();
     typeLoad("12");
     const puts = spyOnStore(STORE, "put");
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     // A write started by now would be ahead of this read.
     await readRawDatabase(DATABASE_NAME);
 
@@ -130,51 +130,51 @@ describe("save points (criterion 5a)", () => {
   });
 
   it("saves every valid draft of the session, and no invalid one", async () => {
-    const { editor, typeRest, typeLoad, restKey, loadKey, stored } =
+    const { editor, typeLoad, load2Key, loadKey, session, stored } =
       await setUp();
     typeLoad("12");
-    typeRest("abc");
+    typeLoad("abc", 1);
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await allSaved(editor);
 
     const entry = (await stored()).exercises[0];
     expect(entry.sets[0]).toMatchObject({ loadKg: 12 });
-    expect(entry.restSec).toBe(90);
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "abc" });
-    expect(editor.getSnapshot().errors[restKey]).toBeDefined();
+    expect(entry.sets[1]).toEqual(session.exercises[0].sets[1]);
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "abc" });
+    expect(editor.getSnapshot().errors[load2Key]).toBeDefined();
     expect(editor.getSnapshot().errors[loadKey]).toBeUndefined();
   });
 
   it("writes a text once for the blur and the tap that caused it", async () => {
-    const { editor, typeRest, restKey, exerciseId, stored } = await setUp();
+    const { editor, typeLoad, load2Key, exerciseId, stored } = await setUp();
     const puts = spyOnStore(STORE, "put");
-    typeRest("120");
+    typeLoad("120", 1);
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     editor.act({ type: "exercise-done", exerciseId, done: true });
     await settle(editor);
 
     // The text and the action.
     expect(puts.calls).toBe(2);
     expect((await stored()).exercises[0]).toMatchObject({
-      restSec: 120,
+      sets: [{}, { loadKg: 120 }, {}],
       done: true,
     });
   });
 
   it("stores a background save once and writes nothing more when the field is left (5b)", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
+    const { editor, typeLoad, load2Key, stored } = await setUp();
     const puts = spyOnStore(STORE, "put");
-    typeRest("120");
+    typeLoad("120", 1);
 
     editor.saveDrafts();
     await allSaved(editor);
     // Point 5: the text stays until the field is left.
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "120" });
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "120" });
     editor.sync(await stored());
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "120" });
-    editor.leaveField(restKey);
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "120" });
+    editor.leaveField(load2Key);
     await allSaved(editor);
 
     expect(puts.calls).toBe(1);
@@ -182,26 +182,26 @@ describe("save points (criterion 5a)", () => {
   });
 
   it("stores a partial value on going to the background, then the rest", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
-    typeRest("1");
+    const { editor, typeLoad, load2Key, stored } = await setUp();
+    typeLoad("1", 1);
     editor.saveDrafts();
     await allSaved(editor);
-    expect((await stored()).exercises[0].restSec).toBe(1);
+    expect(secondLoad(await stored())).toBe(1);
 
-    typeRest("12");
-    editor.leaveField(restKey);
+    typeLoad("12", 1);
+    editor.leaveField(load2Key);
     await allSaved(editor);
 
-    expect((await stored()).exercises[0].restSec).toBe(12);
+    expect(secondLoad(await stored())).toBe(12);
   });
 
   it("keeps showing a left field's text until the session shown has it", async () => {
-    const { editor, typeRest, restKey, sync } = await setUp();
-    typeRest("120");
-    editor.leaveField(restKey);
+    const { editor, typeLoad, load2Key, sync } = await setUp();
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await allSaved(editor);
 
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "120" });
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "120" });
     await sync();
     expect(editor.getSnapshot().drafts).toEqual({});
   });
@@ -209,34 +209,32 @@ describe("save points (criterion 5a)", () => {
 
 describe("ordering", () => {
   it("writes the text as of the blur when more is typed before the queue gets there (point 4)", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
+    const { editor, typeLoad, load2Key, stored } = await setUp();
     const hold = await holdStore(DATABASE_NAME, STORE);
-    typeRest("120");
-    editor.leaveField(restKey);
-    typeRest("130");
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
+    typeLoad("130", 1);
     await hold.release();
-    await vi.waitFor(async () =>
-      expect((await stored()).exercises[0].restSec).toBe(120),
-    );
+    await vi.waitFor(async () => expect(secondLoad(await stored())).toBe(120));
 
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "130" });
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "130" });
     expect(editor.getSnapshot().hasUnsavedDraft).toBe(true);
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await allSaved(editor);
-    expect((await stored()).exercises[0].restSec).toBe(130);
+    expect(secondLoad(await stored())).toBe(130);
   });
 
   it("keeps an invalid text typed while the older text was being saved", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
+    const { editor, typeLoad, load2Key, stored } = await setUp();
     const hold = await holdStore(DATABASE_NAME, STORE);
-    typeRest("120");
-    editor.leaveField(restKey);
-    typeRest("abc");
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
+    typeLoad("abc", 1);
     await hold.release();
     await settle(editor);
 
-    expect((await stored()).exercises[0].restSec).toBe(120);
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "abc" });
+    expect(secondLoad(await stored())).toBe(120);
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "abc" });
   });
 
   it("runs actions in the order they were made", async () => {
@@ -256,29 +254,30 @@ describe("ordering", () => {
   });
 
   it("writes a text again when it is retyped after another window changed the value", async () => {
-    const { db, session, editor, typeRest, restKey, exerciseId, stored } =
+    const { db, session, editor, typeLoad, load2Key, exerciseId, stored } =
       await setUp();
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await allSaved(editor);
     await editWorkoutSession(db, session.id, {
-      type: "rest",
+      type: "load",
       exerciseId,
-      restSec: 45,
+      setId: session.exercises[0].sets[1].id,
+      loadKg: 45,
     });
 
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await allSaved(editor);
 
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
   });
 
   it("keeps both values when two editors change different fields of one session", async () => {
-    const { db, session, editor, typeRest, restKey, loadKey, stored } =
+    const { db, session, editor, typeLoad, load2Key, loadKey, stored } =
       await setUp();
     const other = createSessionEditor(db, session);
-    typeRest("120");
+    typeLoad("120", 1);
     other.typeText({
       kind: "load",
       exerciseId: session.exercises[0].exerciseId,
@@ -286,43 +285,42 @@ describe("ordering", () => {
       text: "12",
     });
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     other.leaveField(loadKey);
     await Promise.all([settle(editor), settle(other)]);
 
     expect((await stored()).exercises[0]).toMatchObject({
-      restSec: 120,
-      sets: [{ loadKg: 12 }, {}, {}],
+      sets: [{ loadKg: 12 }, { loadKg: 120 }, {}],
     });
   });
 });
 
 describe("failed saves (criterion 5d)", () => {
   it("keeps the text after the blur, says so and logs one line", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
+    const { editor, typeLoad, load2Key, session, stored } = await setUp();
     const puts = spyOnStore(STORE, "put", () => true);
-    typeRest("120");
+    typeLoad("120", 1);
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await vi.waitFor(() =>
       expect(editor.getSnapshot().saveFailed).toBe("screen"),
     );
 
     expect(puts.failures).toBe(1);
     expect(errorLines()).toEqual([SAVE_LOG]);
-    expect(editor.getSnapshot().drafts[restKey]).toEqual({ text: "120" });
-    expect((await stored()).exercises[0].restSec).toBe(90);
+    expect(editor.getSnapshot().drafts[load2Key]).toEqual({ text: "120" });
+    expect(secondLoad(await stored())).toBe(secondLoad(session));
   });
 
-  it.each<[string, (editor: SessionEditor, id: string) => unknown]>([
-    ["leaving another edited field", (e, id) => e.leaveField(`rest-${id}`)],
+  it.each<[string, (e: SessionEditor, id: string, key: string) => unknown]>([
+    ["leaving another edited field", (e, _id, key) => e.leaveField(key)],
     ["an action", (e, id) => e.act({ type: "add-set", exerciseId: id })],
     ["the background", (e) => e.saveDrafts()],
     ["Finish", (e) => e.prepareFinish()],
     ["confirming Finish", (e) => e.confirmFinish(() => SAME_DAY)],
     ["leaving the screen", (e) => e.leaveScreen()],
   ])("is retried by %s", async (_label, savePoint) => {
-    const { editor, typeRest, typeLoad, loadKey, exerciseId, stored } =
+    const { editor, typeLoad, loadKey, load2Key, exerciseId, stored } =
       await setUp(doneSet);
     let failing = true;
     const puts = spyOnStore(STORE, "put", () => failing);
@@ -334,10 +332,10 @@ describe("failed saves (criterion 5d)", () => {
     expect(puts.failures).toBe(1);
     failing = false;
     if (_label.startsWith("leaving another")) {
-      typeRest("120");
+      typeLoad("120", 1);
     }
 
-    savePoint(editor, exerciseId);
+    savePoint(editor, exerciseId, load2Key);
 
     await vi.waitFor(async () =>
       expect((await stored()).exercises[0].sets[0]).toMatchObject({
@@ -348,18 +346,18 @@ describe("failed saves (criterion 5d)", () => {
   });
 
   it("keeps the message until every failed field is saved", async () => {
-    const { editor, typeRest, typeLoad, restKey } = await setUp();
+    const { editor, typeLoad, load2Key } = await setUp();
     let failing = (record: InProgressSession) => !!record;
     const puts = spyOnStore(STORE, "put", (record) => failing(record));
-    typeRest("120");
+    typeLoad("120", 1);
     typeLoad("12");
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await vi.waitFor(() =>
       expect(editor.getSnapshot().saveFailed).toBe("screen"),
     );
     expect(puts.failures).toBe(2);
 
-    failing = (record) => record.exercises[0].restSec === 120;
+    failing = (record) => secondLoad(record) === 120;
     await settle(editor);
     expect(editor.getSnapshot().saveFailed).toBe("finish");
     expect(
@@ -372,28 +370,28 @@ describe("failed saves (criterion 5d)", () => {
   });
 
   it("keeps the message while a failed field is retyped validly, and drops it for an invalid text", async () => {
-    const { editor, typeRest, restKey } = await setUp();
+    const { editor, typeLoad, load2Key } = await setUp();
     spyOnStore(STORE, "put", () => true);
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await vi.waitFor(() =>
       expect(editor.getSnapshot().saveFailed).toBe("screen"),
     );
 
-    typeRest("130");
+    typeLoad("130", 1);
     expect(editor.getSnapshot().saveFailed).toBe("screen");
-    typeRest("abc");
+    typeLoad("abc", 1);
     expect(editor.getSnapshot().saveFailed).toBeNull();
-    expect(editor.getSnapshot().errors[restKey]).toBeDefined();
+    expect(editor.getSnapshot().errors[load2Key]).toBeDefined();
   });
 
   it("logs one line per failed attempt, not per field (point 8)", async () => {
-    const { editor, typeRest, typeLoad, restKey } = await setUp();
+    const { editor, typeLoad, load2Key } = await setUp();
     const puts = spyOnStore(STORE, "put", () => true);
-    typeRest("120");
+    typeLoad("120", 1);
     typeLoad("12");
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await vi.waitFor(() => expect(errorLines()).toEqual([SAVE_LOG]));
     await settle(editor);
 
@@ -402,7 +400,7 @@ describe("failed saves (criterion 5d)", () => {
   });
 
   it("drops a failed draft with its set, without a message (criterion 5h)", async () => {
-    const { editor, typeLoad, session, restKey, sync } = await setUp();
+    const { editor, typeLoad, session, load2Key, sync } = await setUp();
     spyOnStore(STORE, "put", () => true);
     typeLoad("12", 2);
     editor.saveDrafts();
@@ -425,7 +423,7 @@ describe("failed saves (criterion 5d)", () => {
       drafts: NO_DRAFTS,
       hasUnsavedDraft: false,
     });
-    expect(restKey).toBeTruthy();
+    expect(load2Key).toBeTruthy();
   });
 
   it("treats a draft whose set another window removed as gone, not failed", async () => {
@@ -448,13 +446,13 @@ describe("failed saves (criterion 5d)", () => {
 
 describe("actions (criterion 5c)", () => {
   it("is stopped by a failed save, and says so", async () => {
-    const { editor, typeRest, exerciseId, stored } = await setUp();
+    const { editor, typeLoad, exerciseId, stored } = await setUp();
     const puts = spyOnStore(
       STORE,
       "put",
-      (record: InProgressSession) => record.exercises[0].restSec === 120,
+      (record: InProgressSession) => secondLoad(record) === 120,
     );
-    typeRest("120");
+    typeLoad("120", 1);
 
     editor.act({ type: "add-set", exerciseId });
     await settle(editor);
@@ -465,12 +463,12 @@ describe("actions (criterion 5c)", () => {
   });
 
   it("still says so when the failed text was replaced by an invalid one meanwhile", async () => {
-    const { editor, typeRest, exerciseId } = await setUp();
+    const { editor, typeLoad, load2Key, exerciseId } = await setUp();
     const hold = await holdStore(DATABASE_NAME, STORE);
     spyOnStore(STORE, "put", () => true);
-    typeRest("120");
+    typeLoad("120", 1);
     editor.act({ type: "add-set", exerciseId });
-    typeRest("abc");
+    typeLoad("abc", 1);
 
     await hold.release();
 
@@ -478,12 +476,12 @@ describe("actions (criterion 5c)", () => {
       expect(editor.getSnapshot().saveFailed).toBe("screen"),
     );
     expect(editor.getSnapshot().drafts).toMatchObject({
-      [`rest-${exerciseId}`]: { text: "abc" },
+      [load2Key]: { text: "abc" },
     });
   });
 
   it("shows and logs its own failure, until the next good write", async () => {
-    const { editor, typeRest, restKey, exerciseId, stored } = await setUp();
+    const { editor, typeLoad, load2Key, exerciseId, stored } = await setUp();
     let failing = true;
     const puts = spyOnStore(STORE, "put", () => failing);
     editor.act({ type: "add-set", exerciseId });
@@ -494,8 +492,8 @@ describe("actions (criterion 5c)", () => {
     expect(errorLines()).toEqual([SAVE_LOG]);
     failing = false;
 
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await vi.waitFor(() => expect(editor.getSnapshot().saveFailed).toBeNull());
 
     expect((await stored()).exercises[0].sets).toHaveLength(3);
@@ -541,12 +539,12 @@ describe("a session already ended (criterion 5g)", () => {
         putRawRecord(DATABASE_NAME, STORE, { ...session, ...FINISHED }),
     ],
   ])("refuses a save once %s, writing nothing", async (_label, end) => {
-    const { editor, typeRest, restKey, session } = await setUp();
-    typeRest("120");
+    const { editor, typeLoad, load2Key, session } = await setUp();
+    typeLoad("120", 1);
     await end(session.id, session);
     const before = await readRawDatabase(DATABASE_NAME);
 
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await vi.waitFor(() =>
       expect(editor.getSnapshot().changeRefused).toBe(true),
     );
@@ -561,14 +559,14 @@ describe("a session already ended (criterion 5g)", () => {
   });
 
   it("refuses an action, and every save and action queued behind it", async () => {
-    const { editor, typeRest, restKey, session, exerciseId } = await setUp();
+    const { editor, typeLoad, load2Key, session, exerciseId } = await setUp();
     await deleteRawRecord(DATABASE_NAME, STORE, session.id);
     const gets = spyOnStore(STORE, "get");
 
     editor.act({ type: "add-set", exerciseId });
     editor.act({ type: "add-set", exerciseId });
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await vi.waitFor(() =>
       expect(editor.getSnapshot().changeRefused).toBe(true),
     );
@@ -583,8 +581,8 @@ describe("a session already ended (criterion 5g)", () => {
   });
 
   it("says nothing new about a change refused only by leaving", async () => {
-    const { editor, typeRest, session } = await setUp();
-    typeRest("120");
+    const { editor, typeLoad, session } = await setUp();
+    typeLoad("120", 1);
     await deleteRawRecord(DATABASE_NAME, STORE, session.id);
 
     editor.leaveScreen();
@@ -598,22 +596,20 @@ describe("a session already ended (criterion 5g)", () => {
 
 describe("leaving the screen (criterion 5e)", () => {
   it("saves valid drafts only", async () => {
-    const { editor, typeRest, typeLoad, stored } = await setUp();
-    typeRest("120");
+    const { editor, typeLoad, stored } = await setUp();
+    typeLoad("120", 1);
     typeLoad("abc");
 
     editor.leaveScreen();
 
-    await vi.waitFor(async () =>
-      expect((await stored()).exercises[0].restSec).toBe(120),
-    );
+    await vi.waitFor(async () => expect(secondLoad(await stored())).toBe(120));
     expect((await stored()).exercises[0].sets[0]).toMatchObject({ loadKg: 10 });
   });
 
   it("logs one line when the save fails", async () => {
-    const { editor, typeRest, typeLoad } = await setUp();
+    const { editor, typeLoad } = await setUp();
     const puts = spyOnStore(STORE, "put", () => true);
-    typeRest("120");
+    typeLoad("120", 1);
     typeLoad("12");
 
     editor.leaveScreen();
@@ -623,11 +619,11 @@ describe("leaving the screen (criterion 5e)", () => {
   });
 
   it("starts its writes ahead of queued actions (point 7), which still apply", async () => {
-    const { editor, typeRest, exerciseId, stored } = await setUp();
+    const { editor, typeLoad, exerciseId, stored } = await setUp();
     const hold = await holdStore(DATABASE_NAME, STORE);
     editor.act({ type: "add-set", exerciseId });
     editor.act({ type: "add-set", exerciseId });
-    typeRest("120");
+    typeLoad("120", 1);
     editor.leaveScreen();
 
     await hold.release();
@@ -635,22 +631,24 @@ describe("leaving the screen (criterion 5e)", () => {
     await vi.waitFor(async () =>
       expect((await stored()).exercises[0].sets).toHaveLength(5),
     );
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
   });
 
   it("is not followed by an older text still in the queue", async () => {
-    const { editor, typeRest, restKey, stored, exerciseId } = await setUp();
+    const { editor, typeLoad, load2Key, stored, exerciseId } = await setUp();
     const hold = await holdStore(DATABASE_NAME, STORE);
     editor.act({ type: "add-set", exerciseId });
-    typeRest("120");
-    editor.leaveField(restKey);
-    typeRest("130");
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
+    typeLoad("130", 1);
     editor.leaveScreen();
 
     await hold.release();
     await settle(editor);
 
-    expect((await stored()).exercises[0]).toMatchObject({ restSec: 130 });
+    expect((await stored()).exercises[0]).toMatchObject({
+      sets: [{}, { loadKg: 130 }, {}, {}],
+    });
   });
 
   // KNOWN DEFECT, reported: remove `.fails` when it is fixed. The leaving
@@ -659,23 +657,23 @@ describe("leaving the screen (criterion 5e)", () => {
   it.fails(
     "is not followed by an older queued text when the newer one is the value shown",
     async () => {
-      const { editor, typeRest, restKey, stored, exerciseId } = await setUp();
+      const { editor, typeLoad, load2Key, stored, exerciseId } = await setUp();
       const hold = await holdStore(DATABASE_NAME, STORE);
       const action: SessionEdit = { type: "add-set", exerciseId };
       editor.act(action);
       editor.act(action);
       editor.act(action);
-      typeRest("120");
-      editor.leaveField(restKey);
-      typeRest("90");
-      editor.leaveField(restKey);
+      typeLoad("120", 1);
+      editor.leaveField(load2Key);
+      typeLoad("10", 1);
+      editor.leaveField(load2Key);
       editor.leaveScreen();
 
       await hold.release();
       await settle(editor);
 
       expect((await stored()).exercises[0].sets).toHaveLength(6);
-      expect((await stored()).exercises[0].restSec).toBe(90);
+      expect(secondLoad(await stored())).toBe(10);
     },
   );
 
@@ -693,17 +691,16 @@ describe("leaving the screen (criterion 5e)", () => {
 
 describe("prepareFinish (criteria 11 and 11a)", () => {
   it("saves drafts first, then is ready", async () => {
-    const { editor, typeRest, stored } = await setUp(doneSet);
-    typeRest("120");
+    const { editor, typeLoad, stored } = await setUp(doneSet);
+    typeLoad("120", 1);
 
     expect(await editor.prepareFinish()).toEqual({ status: "ready" });
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
   });
 
   it("names the first invalid field after saving the valid ones", async () => {
-    const { editor, typeRest, typeLoad, loadKey, stored } =
-      await setUp(doneSet);
-    typeRest("120");
+    const { editor, typeLoad, loadKey, stored } = await setUp(doneSet);
+    typeLoad("120", 1);
     typeLoad("abc");
 
     expect(await editor.prepareFinish()).toEqual({
@@ -713,7 +710,7 @@ describe("prepareFinish (criteria 11 and 11a)", () => {
     expect(editor.getSnapshot().finishMessage).toBe(
       "Fix the highlighted fields before finishing.",
     );
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
   });
 
   it("uses the stored record, so a set done in another window counts", async () => {
@@ -761,23 +758,23 @@ describe("prepareFinish (criteria 11 and 11a)", () => {
   });
 
   it("shows a failed save next to Finish (criterion 11b)", async () => {
-    const { editor, typeRest, stored } = await setUp(doneSet);
+    const { editor, typeLoad, load2Key } = await setUp(doneSet);
     const puts = spyOnStore(STORE, "put", () => true);
-    typeRest("120");
+    typeLoad("120", 1);
 
     expect(await editor.prepareFinish()).toEqual({ status: "not-ready" });
 
     expect(puts.failures).toBe(1);
     expect(editor.getSnapshot()).toMatchObject({
       saveFailed: "finish",
-      drafts: { [`rest-${(await stored()).exercises[0].exerciseId}`]: {} },
+      drafts: { [load2Key]: {} },
     });
   });
 
   it("writes a draft once for two taps in a row, and both are ready", async () => {
-    const { editor, typeRest } = await setUp(doneSet);
+    const { editor, typeLoad } = await setUp(doneSet);
     const puts = spyOnStore(STORE, "put");
-    typeRest("120");
+    typeLoad("120", 1);
 
     expect(
       await Promise.all([editor.prepareFinish(), editor.prepareFinish()]),
@@ -894,13 +891,13 @@ describe("confirmFinish (criteria 11b and 16)", () => {
   });
 
   it("writes nothing after it finished", async () => {
-    const { editor, typeRest, restKey, exerciseId, stored } =
+    const { editor, typeLoad, load2Key, exerciseId, stored } =
       await setUp(doneSet);
     await editor.confirmFinish(() => SAME_DAY);
     const finished = await stored();
 
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     editor.act({ type: "add-set", exerciseId });
     editor.leaveScreen();
     expect(await editor.prepareFinish()).toEqual({ status: "not-ready" });
@@ -931,8 +928,8 @@ describe("while this window ends the session (point 9)", () => {
 
 describe("discard (criterion 10a)", () => {
   it("deletes the record, drops drafts and saves nothing", async () => {
-    const { editor, typeRest, stored } = await setUp();
-    typeRest("120");
+    const { editor, typeLoad, stored } = await setUp();
+    typeLoad("120", 1);
     const puts = spyOnStore(STORE, "put");
 
     expect(await editor.discard()).toBe(true);
@@ -956,11 +953,11 @@ describe("discard (criterion 10a)", () => {
   ])(
     "is not undone or followed by a message when a save under way %s",
     async (_label, fails) => {
-      const { editor, typeRest, restKey, exerciseId, stored } = await setUp();
+      const { editor, typeLoad, load2Key, exerciseId, stored } = await setUp();
       const puts = spyOnStore(STORE, "put", fails);
       const hold = await holdStore(DATABASE_NAME, STORE);
-      typeRest("120");
-      editor.leaveField(restKey);
+      typeLoad("120", 1);
+      editor.leaveField(load2Key);
       editor.act({ type: "add-set", exerciseId });
       // The save's transaction is created first, then the discard's.
       await Promise.resolve();
@@ -984,29 +981,29 @@ describe("discard (criterion 10a)", () => {
   );
 
   it("keeps drafts when it fails (point 1), and a later save point stores them", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
-    typeRest("120");
+    const { editor, typeLoad, load2Key, stored } = await setUp();
+    typeLoad("120", 1);
     const deletes = spyOnStore(STORE, "delete", () => true);
 
     await expect(editor.discard()).rejects.toThrow();
 
     expect(deletes.failures).toBe(1);
     expect(editor.getSnapshot()).toMatchObject({
-      drafts: { [restKey]: { text: "120" } },
+      drafts: { [load2Key]: { text: "120" } },
       ending: false,
     });
-    editor.leaveField(restKey);
+    editor.leaveField(load2Key);
     await allSaved(editor);
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
   });
 
   it("stores a draft whose save finished during a discard that failed", async () => {
-    const { editor, typeRest, restKey, stored } = await setUp();
+    const { editor, typeLoad, load2Key, stored } = await setUp();
     const puts = spyOnStore(STORE, "put");
     spyOnStore(STORE, "delete", () => true);
     const hold = await holdStore(DATABASE_NAME, STORE);
-    typeRest("120");
-    editor.leaveField(restKey);
+    typeLoad("120", 1);
+    editor.leaveField(load2Key);
     await Promise.resolve();
     await Promise.resolve();
     const discarded = editor.discard();
@@ -1017,7 +1014,7 @@ describe("discard (criterion 10a)", () => {
 
     // Written once: the next save point joins the attempt already made.
     expect(puts.calls).toBe(1);
-    expect((await stored()).exercises[0].restSec).toBe(120);
+    expect(secondLoad(await stored())).toBe(120);
     expect(editor.getSnapshot().hasUnsavedDraft).toBe(false);
   });
 
@@ -1025,12 +1022,12 @@ describe("discard (criterion 10a)", () => {
   it.fails(
     "logs and shows a save that failed during a discard that failed too",
     async () => {
-      const { editor, typeRest, restKey } = await setUp();
+      const { editor, typeLoad, load2Key } = await setUp();
       spyOnStore(STORE, "put", () => true);
       spyOnStore(STORE, "delete", () => true);
       const hold = await holdStore(DATABASE_NAME, STORE);
-      typeRest("120");
-      editor.leaveField(restKey);
+      typeLoad("120", 1);
+      editor.leaveField(load2Key);
       await Promise.resolve();
       await Promise.resolve();
       const discarded = editor.discard();
@@ -1048,8 +1045,8 @@ describe("discard (criterion 10a)", () => {
   );
 
   it("reports false when the session had already ended", async () => {
-    const { editor, session, typeRest } = await setUp();
-    typeRest("120");
+    const { editor, session, typeLoad } = await setUp();
+    typeLoad("120", 1);
     await deleteRawRecord(DATABASE_NAME, STORE, session.id);
 
     expect(await editor.discard()).toBe(false);
@@ -1087,25 +1084,25 @@ describe("discard (criterion 10a)", () => {
 
 describe("subscribing", () => {
   it("tells listeners of each change, until they unsubscribe", async () => {
-    const { editor, typeRest } = await setUp();
+    const { editor, typeLoad } = await setUp();
     const listener = vi.fn();
     const unsubscribe = editor.subscribe(listener);
 
-    typeRest("1");
+    typeLoad("1", 1);
     expect(listener).toHaveBeenCalledTimes(1);
     unsubscribe();
-    typeRest("12");
+    typeLoad("12", 1);
 
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
   it("keeps one snapshot until something changes, also when the same session is delivered again", async () => {
-    const { editor, session, typeRest } = await setUp();
+    const { editor, session, typeLoad } = await setUp();
     const before = editor.getSnapshot();
 
     editor.sync(session);
     expect(editor.getSnapshot()).toBe(before);
-    typeRest("1");
+    typeLoad("1", 1);
     expect(editor.getSnapshot()).not.toBe(before);
   });
 });

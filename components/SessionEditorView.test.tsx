@@ -119,21 +119,22 @@ describe("SessionEditorView", () => {
   });
 
   it("passes typing, leaving a field and actions to the editor", async () => {
-    const { user, editor, bench } = renderView();
-    const rest = openField("Rest (seconds) for Bench press");
-
-    await user.type(rest, "5");
+    const { user, editor, bench, session } = renderView();
+    await user.type(openField("Load (kg) for set 1 of Bench press"), "5");
     expect(editor.typeText).toHaveBeenCalledWith({
-      kind: "rest",
+      kind: "load",
       exerciseId: bench.id,
-      text: "905",
+      setId: session.exercises[0].sets[0].id,
+      text: "105",
     });
     expect(editor.leaveField).not.toHaveBeenCalled();
 
     await user.click(
       screen.getByRole("button", { name: "Add set, Bench press" }),
     );
-    expect(editor.leaveField).toHaveBeenCalledWith(`rest-${bench.id}`);
+    expect(editor.leaveField).toHaveBeenCalledWith(
+      `load-${session.exercises[0].sets[0].id}`,
+    );
     expect(editor.act).toHaveBeenCalledWith({
       type: "add-set",
       exerciseId: bench.id,
@@ -215,13 +216,13 @@ describe("SessionEditorView", () => {
     });
 
     it("focuses the invalid field", async () => {
-      const key = `rest-${fixtureId()}`;
-      const { user, editor, bench } = renderView({
+      const key = `load-${fixtureId()}`;
+      const { user, editor, session } = renderView({
         prepare: { status: "invalid-field", key },
       });
       editor.prepareFinish.mockResolvedValue({
         status: "invalid-field",
-        key: `rest-${bench.id}`,
+        key: `load-${session.exercises[0].sets[0].id}`,
       });
 
       await user.click(finishButton());
@@ -229,7 +230,7 @@ describe("SessionEditorView", () => {
       await waitFor(() =>
         expect(document.activeElement).toBe(
           screen.getByRole("textbox", {
-            name: "Rest (seconds) for Bench press",
+            name: "Load (kg) for set 1 of Bench press",
           }),
         ),
       );

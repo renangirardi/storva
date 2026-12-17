@@ -13,7 +13,6 @@ import {
 } from "@/styles/controls";
 import SessionExerciseActions from "./SessionExerciseActions";
 import SessionExerciseProgress from "./SessionExerciseProgress";
-import SessionRestValue from "./SessionRestValue";
 import SessionSetRow from "./SessionSetRow";
 
 export interface SessionExerciseSectionProps {
@@ -64,16 +63,6 @@ export default function SessionExerciseSection({
         {exerciseName}
       </h2>
       <SessionExerciseProgress entry={entry} current={current} />
-      <SessionRestValue
-        exerciseId={exerciseId}
-        exerciseName={exerciseName}
-        restSec={entry.restSec}
-        fieldId={fieldId}
-        drafts={drafts}
-        errors={errors}
-        onFieldInput={onFieldInput}
-        onFieldBlur={onFieldBlur}
-      />
       <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
         {entry.sets.map((set, index) => (
           <SessionSetRow

@@ -67,7 +67,6 @@ describe("scrollTriggerExerciseId", () => {
     ],
     ["Add set", { type: "add-set", exerciseId: "bench" }],
     ["Remove last set", { type: "remove-last-set", exerciseId: "bench" }],
-    ["a typed rest", { type: "rest", exerciseId: "bench", restSec: 60 }],
     [
       "a typed load",
       { type: "load", exerciseId: "bench", setId: "s1", loadKg: 20 },

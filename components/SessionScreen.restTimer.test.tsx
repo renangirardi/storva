@@ -15,7 +15,7 @@ import { toRgb } from "@/testing/colors";
 import { withAppShell } from "@/testing/appShellContext";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation } from "@/testing/nextNavigation";
-import { openField } from "@/testing/sessionFields";
+import { storeRestSec } from "@/testing/sessionFixtures";
 import { SAME_DAY, seedPushDaySession } from "@/testing/sessionFixtures";
 import SessionScreen from "./SessionScreen";
 
@@ -87,30 +87,11 @@ describe("the bar follows the current exercise (criterion 2)", () => {
     expect(timer().textContent).toBe("1:00");
   });
 
-  it("shows a stored rest only, not a draft", async () => {
-    const { user } = await renderScreen();
-    await markBenchDone(user);
-    await waitFor(() => label("Rest for Running"));
-
-    const input = openField("Rest (seconds) for Running");
-    await user.clear(input);
-    await user.type(input, "120");
-    await user.click(document.body);
-    await waitFor(() => expect(timer().textContent).toBe("2:00"));
-
-    await user.clear(input);
-    await user.type(input, "150");
-    expect(timer().textContent).toBe("2:00");
-  });
-
   it("is unavailable with a rest of 0 and does nothing when pressed", async () => {
-    const { user } = await renderScreen();
+    const { db, user } = await renderScreen();
     await markBenchDone(user);
     await waitFor(() => label("Rest for Running"));
-    const input = openField("Rest (seconds) for Running");
-    await user.clear(input);
-    await user.type(input, "0");
-    await user.click(document.body);
+    await storeRestSec(db, 1, 0);
 
     await waitFor(() => label("No rest for Running"));
     expect(timer().textContent).toBe("0:00");

@@ -21,39 +21,44 @@ async function setUp() {
   const db = databases.open();
   const { session, bench } = await seedPushDaySession(db);
   const attempts = createDraftAttempts(db, session.id);
-  function restDraft(restSec: number): DraftToSave {
+  const setId = session.exercises[0].sets[0].id;
+  function loadDraft(loadKg: number): DraftToSave {
     const input: SessionFieldInput = {
-      kind: "rest",
+      kind: "load",
       exerciseId: bench.id,
-      text: String(restSec),
+      setId,
+      text: String(loadKg),
     };
     return {
-      key: `rest-${bench.id}`,
+      key: `load-${setId}`,
       input,
-      edit: { type: "rest", exerciseId: bench.id, restSec },
+      edit: { type: "load", exerciseId: bench.id, setId, loadKg },
     };
   }
-  const storedRest = async () =>
-    (await db.workoutSessions.get(session.id))?.exercises[0].restSec;
-  return { attempts, restDraft, storedRest };
+  const storedLoad = async () => {
+    const stored = await db.workoutSessions.get(session.id);
+    const set = stored?.exercises[0].sets[0];
+    return set?.kind === "load" ? set.loadKg : undefined;
+  };
+  return { attempts, loadDraft, storedLoad };
 }
 
 describe("createDraftAttempts", () => {
   it("stores a draft and remembers its typed value", async () => {
-    const { attempts, restDraft, storedRest } = await setUp();
-    const draft = restDraft(120);
+    const { attempts, loadDraft, storedLoad } = await setUp();
+    const draft = loadDraft(120);
     expect(attempts.has(draft.input)).toBe(false);
 
     const result = await attempts.attempt(draft);
 
     expect(result).toEqual({ status: "saved" });
     expect(attempts.has(draft.input)).toBe(true);
-    expect(await storedRest()).toBe(120);
+    expect(await storedLoad()).toBe(120);
   });
 
   it("joins a second save of the same typed value to the first write", async () => {
-    const { attempts, restDraft } = await setUp();
-    const draft = restDraft(120);
+    const { attempts, loadDraft } = await setUp();
+    const draft = loadDraft(120);
     const puts = spyOnStore(STORE, "put");
 
     const first = attempts.attempt(draft);
@@ -65,19 +70,19 @@ describe("createDraftAttempts", () => {
   });
 
   it("writes again for a different typed value", async () => {
-    const { attempts, restDraft, storedRest } = await setUp();
+    const { attempts, loadDraft, storedLoad } = await setUp();
     const puts = spyOnStore(STORE, "put");
 
-    await attempts.attempt(restDraft(120));
-    await attempts.attempt(restDraft(45));
+    await attempts.attempt(loadDraft(120));
+    await attempts.attempt(loadDraft(45));
 
     expect(puts.calls).toBe(2);
-    expect(await storedRest()).toBe(45);
+    expect(await storedLoad()).toBe(45);
   });
 
   it("forgets a failed write, so the next save point tries again", async () => {
-    const { attempts, restDraft, storedRest } = await setUp();
-    const draft = restDraft(120);
+    const { attempts, loadDraft, storedLoad } = await setUp();
+    const draft = loadDraft(120);
     let failing = true;
     spyOnStore(STORE, "put", () => failing);
 
@@ -88,6 +93,6 @@ describe("createDraftAttempts", () => {
     await expect(attempts.attempt(draft)).resolves.toEqual({
       status: "saved",
     });
-    expect(await storedRest()).toBe(120);
+    expect(await storedLoad()).toBe(120);
   });
 });

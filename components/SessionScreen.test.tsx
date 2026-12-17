@@ -195,7 +195,8 @@ describe("SessionScreen", () => {
         "Set 2",
         "Set 3",
       ]);
-      expect(textbox("Rest (seconds) for Bench press").value).toBe("90");
+      expect(bench.getByText("Rest 90s")).toBeTruthy();
+      expect(screen.queryByRole("textbox", { name: /^Rest/ })).toBeNull();
       expect(textbox("Load (kg) for set 2 of Bench press").value).toBe("10");
       expect(textbox("Reps for set 2 of Bench press").value).toBe("10");
       expect(textbox("Minutes for set 2 of Running").value).toBe("30");
@@ -209,10 +210,9 @@ describe("SessionScreen", () => {
         [
           "Load (kg) for set 1 of Bench press",
           "Reps for set 1 of Bench press",
-          "Rest (seconds) for Bench press",
           "Minutes for set 1 of Running",
         ].map((name) => textbox(name).getAttribute("inputmode")),
-      ).toEqual(["decimal", "numeric", "numeric", "numeric"]);
+      ).toEqual(["decimal", "numeric", "numeric"]);
     });
 
     it("gives every control an accessible name that starts with its visible label (WCAG 2.5.3)", async () => {
@@ -310,30 +310,27 @@ describe("SessionScreen", () => {
       );
     });
 
-    it("stores Bench press rest 120", async () => {
-      const { db, user, session } = await renderScreen();
-
-      await replaceText(user, textbox("Rest (seconds) for Bench press"), "120");
-      await leaveField(user);
-
-      await waitFor(async () =>
-        expect((await stored(db, session.id)).exercises[0].restSec).toBe(120),
-      );
-    });
-
     it("shows the stored values again after a reload", async () => {
       const { db, user, session, unmount } = await renderScreen();
-      await replaceText(user, textbox("Rest (seconds) for Bench press"), "120");
+      await replaceText(
+        user,
+        textbox("Load (kg) for set 2 of Bench press"),
+        "120",
+      );
       await leaveField(user);
       await waitFor(async () =>
-        expect((await stored(db, session.id)).exercises[0].restSec).toBe(120),
+        expect(
+          (await stored(db, session.id)).exercises[0].sets[1],
+        ).toMatchObject({
+          loadKg: 120,
+        }),
       );
 
       unmount();
       render(withAppShell(<SessionScreen />, { db }));
 
       expect(
-        (await findOpenField("Rest (seconds) for Bench press")).value,
+        (await findOpenField("Load (kg) for set 2 of Bench press")).value,
       ).toBe("120");
     });
   });
@@ -370,19 +367,6 @@ describe("SessionScreen", () => {
       ["Reps for set 1 of Bench press", "0", EXERCISE_MESSAGES.repsRange],
       ["Reps for set 1 of Bench press", "101", EXERCISE_MESSAGES.repsRange],
       ["Reps for set 1 of Bench press", "8.5", EXERCISE_MESSAGES.repsRange],
-      ["Rest (seconds) for Bench press", "", EXERCISE_MESSAGES.restRequired],
-      [
-        "Rest (seconds) for Bench press",
-        "90.5",
-        EXERCISE_MESSAGES.restNotWhole,
-      ],
-      [
-        "Rest (seconds) for Bench press",
-        "1:30",
-        EXERCISE_MESSAGES.restNotWhole,
-      ],
-      ["Rest (seconds) for Bench press", "-1", EXERCISE_MESSAGES.restRange],
-      ["Rest (seconds) for Bench press", "1801", EXERCISE_MESSAGES.restRange],
     ])(
       "%s = %j stores nothing and shows %j below the field",
       async (label, text, message) => {
@@ -510,8 +494,6 @@ describe("SessionScreen", () => {
       ["Load (kg) for set 1 of Bench press", "500", firstLoad],
       ["Reps for set 1 of Bench press", "1", firstReps],
       ["Reps for set 1 of Bench press", "100", firstReps],
-      ["Rest (seconds) for Bench press", "0", (s) => s.exercises[0].restSec],
-      ["Rest (seconds) for Bench press", "1800", (s) => s.exercises[0].restSec],
     ])("stores the boundary %s = %s", async (label, text, pick) => {
       const { db, user, session } = await renderScreen();
 
@@ -976,9 +958,7 @@ describe("SessionScreen", () => {
         }),
       });
 
-      await waitFor(() =>
-        expect(textbox("Rest (seconds) for Bench press").value).toBe("45"),
-      );
+      expect(await screen.findByText("Rest 45s")).toBeTruthy();
     });
   });
 
@@ -990,15 +970,23 @@ describe("SessionScreen", () => {
         new Error("Quota exceeded"),
       );
 
-      await replaceText(user, textbox("Rest (seconds) for Bench press"), "100");
+      await replaceText(
+        user,
+        textbox("Load (kg) for set 2 of Bench press"),
+        "100",
+      );
       await leaveField(user);
 
       expect(
         await screen.findByText("Couldn't save your last change. Try again."),
       ).toBeTruthy();
-      expect(textbox("Rest (seconds) for Bench press").value).toBe("100");
+      expect(textbox("Load (kg) for set 2 of Bench press").value).toBe("100");
 
-      await replaceText(user, textbox("Rest (seconds) for Bench press"), "110");
+      await replaceText(
+        user,
+        textbox("Load (kg) for set 2 of Bench press"),
+        "110",
+      );
       await leaveField(user);
 
       await waitFor(() =>
@@ -1027,7 +1015,11 @@ describe("SessionScreen", () => {
       const { db, user, session } = await renderScreen();
       const broken = await becomeUnreadable(session);
 
-      await replaceText(user, textbox("Rest (seconds) for Bench press"), "100");
+      await replaceText(
+        user,
+        textbox("Load (kg) for set 2 of Bench press"),
+        "100",
+      );
       await leaveField(user);
       expect(
         await screen.findByText("Couldn't save your last change. Try again."),

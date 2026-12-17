@@ -64,9 +64,10 @@ describe("editWorkoutSession", () => {
 
     await Promise.all([
       editWorkoutSession(db, session.id, {
-        type: "rest",
+        type: "load",
         exerciseId: bench.exerciseId,
-        restSec: 120,
+        setId: bench.sets[0].id,
+        loadKg: 120,
       }),
       editWorkoutSession(otherWindow, session.id, {
         type: "duration",
@@ -77,7 +78,7 @@ describe("editWorkoutSession", () => {
     ]);
 
     const stored = await db.workoutSessions.get(session.id);
-    expect(stored?.exercises[0].restSec).toBe(120);
+    expect(stored?.exercises[0].sets[0]).toMatchObject({ loadKg: 120 });
     const set = stored?.exercises[1].sets[1];
     expect(set?.kind === "duration" && set.durationSec).toBe(1500);
   });
@@ -111,9 +112,10 @@ describe("editWorkoutSession", () => {
 
     expect(
       await editWorkoutSession(db, session.id, {
-        type: "rest",
+        type: "load",
         exerciseId: bench.exerciseId,
-        restSec: 5,
+        setId: bench.sets[0].id,
+        loadKg: 5,
       }),
     ).toEqual({ status: "not-in-progress" });
     expect(await db.workoutSessions.get(session.id)).toEqual(before);
@@ -125,9 +127,10 @@ describe("editWorkoutSession", () => {
 
     expect(
       await editWorkoutSession(db, session.id, {
-        type: "rest",
+        type: "load",
         exerciseId: bench.exerciseId,
-        restSec: 5,
+        setId: bench.sets[0].id,
+        loadKg: 5,
       }),
     ).toEqual({ status: "not-in-progress" });
     expect(await db.workoutSessions.count()).toBe(0);
@@ -138,26 +141,29 @@ describe("editWorkoutSession", () => {
 
     await expect(
       editWorkoutSession(db, session.id, {
-        type: "rest",
+        type: "load",
         exerciseId: bench.exerciseId,
-        restSec: 1801,
+        setId: bench.sets[0].id,
+        loadKg: 501,
       }),
     ).rejects.toBeInstanceOf(ZodError);
     expect(await db.workoutSessions.get(session.id)).toEqual(session);
   });
 
-  it("stores a -0 rest as 0 (criterion 21)", async () => {
+  it("stores a -0 load as 0 (criterion 21)", async () => {
     const { db, session, bench } = await seeded();
 
     await editWorkoutSession(db, session.id, {
-      type: "rest",
+      type: "load",
       exerciseId: bench.exerciseId,
-      restSec: -0,
+      setId: bench.sets[0].id,
+      loadKg: -0,
     });
 
-    const rest = (await db.workoutSessions.get(session.id))?.exercises[0]
-      .restSec;
-    expect(Object.is(rest, -0)).toBe(false);
-    expect(rest).toBe(0);
+    const set = (await db.workoutSessions.get(session.id))?.exercises[0]
+      .sets[0];
+    const loadKg = set?.kind === "load" ? set.loadKg : undefined;
+    expect(Object.is(loadKg, -0)).toBe(false);
+    expect(loadKg).toBe(0);
   });
 });

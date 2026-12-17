@@ -92,28 +92,14 @@ describe("applySessionEdit", () => {
       ).toEqual([1800, 1500]);
     });
 
-    it("changes the exercise's rest", () => {
-      const session = started();
-
-      expect(
-        bench(
-          apply(session, {
-            type: "rest",
-            exerciseId: bench(session).exerciseId,
-            restSec: 120,
-          }),
-        ).restSec,
-      ).toBe(120);
-    });
-
     it("does not change the session it was given", () => {
       const session = started();
       const copy = structuredClone(session);
 
       apply(session, {
-        type: "rest",
+        type: "exercise-done",
         exerciseId: bench(session).exerciseId,
-        restSec: 120,
+        done: true,
       });
 
       expect(session).toEqual(copy);
@@ -318,7 +304,11 @@ describe("applySessionEdit", () => {
     it.each<[string, (s: InProgressSession) => SessionEdit]>([
       [
         "an unknown exercise",
-        () => ({ type: "rest", exerciseId: fixtureId(), restSec: 60 }),
+        () => ({
+          type: "exercise-done",
+          exerciseId: fixtureId(),
+          done: true,
+        }),
       ],
       [
         "a set removed in another window",

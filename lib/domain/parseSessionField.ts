@@ -3,14 +3,12 @@ import {
   parseDuration,
   parseLoad,
   parseReps,
-  parseRest,
   type ExerciseFieldError,
 } from "./validateExerciseForm";
 import type { InProgressSession } from "./workoutSession";
 
 /** What one session-screen field holds: the raw text typed into it. */
 export type SessionFieldInput =
-  | { kind: "rest"; exerciseId: string; text: string }
   | { kind: "load"; exerciseId: string; setId: string; text: string }
   | { kind: "reps"; exerciseId: string; setId: string; text: string }
   | {
@@ -26,15 +24,13 @@ export type SessionFieldKind = SessionFieldInput["kind"];
 export type SessionFieldResult =
   { ok: true; edit: SessionEdit } | { ok: false; error: ExerciseFieldError };
 
-/** A stable key per field: the rest of an exercise, or one value of a set. */
+/** A stable key per field: one value of a set. */
 export function sessionFieldKey(field: {
   kind: SessionFieldKind;
   exerciseId: string;
   setId?: string;
 }): string {
-  return field.kind === "rest"
-    ? `rest-${field.exerciseId}`
-    : `${field.kind}-${field.setId}`;
+  return `${field.kind}-${field.setId}`;
 }
 
 /**
@@ -47,15 +43,6 @@ export function parseSessionField(
 ): SessionFieldResult {
   const { exerciseId } = input;
   switch (input.kind) {
-    case "rest": {
-      const parsed = parseRest(input.text);
-      return parsed.ok
-        ? {
-            ok: true,
-            edit: { type: "rest", exerciseId, restSec: parsed.value },
-          }
-        : parsed;
-    }
     case "load": {
       const parsed = parseLoad(input.text);
       return parsed.ok
@@ -102,14 +89,13 @@ export function parseSessionField(
 }
 
 /**
- * Every field key in on-screen order, top to bottom: each exercise's rest,
- * then its sets' values. Focus goes to the first invalid one on `Finish`.
+ * Every field key in on-screen order, top to bottom: each exercise's sets'
+ * values. Focus goes to the first invalid one on `Finish`.
  */
 export function sessionFieldOrder(
   session: Pick<InProgressSession, "exercises">,
 ): string[] {
   return session.exercises.flatMap((entry) => [
-    sessionFieldKey({ kind: "rest", exerciseId: entry.exerciseId }),
     ...entry.sets.flatMap((set) =>
       set.kind === "load"
         ? [
