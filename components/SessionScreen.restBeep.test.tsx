@@ -47,9 +47,13 @@ describe("unlocked by the Start press (criterion 2)", () => {
   it("creates no context when an unavailable Start is pressed", async () => {
     const { db, user } = await renderScreen();
     await markBenchDone(user);
-    await waitFor(() => within(bar()).getByText("Rest for Running"));
+    await waitFor(() =>
+      expect(within(bar()).getByRole("timer").textContent).toBe("1:00"),
+    );
     await storeRestSec(db, 1, 0);
-    await waitFor(() => within(bar()).getByText("No rest for Running"));
+    await waitFor(() =>
+      expect(within(bar()).getByRole("timer").textContent).toBe("0:00"),
+    );
 
     await user.click(startButton());
 

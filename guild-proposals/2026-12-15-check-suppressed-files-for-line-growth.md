@@ -19,6 +19,11 @@
   2026-12-15: `session-exercise-actions-icons` Warden review raised it again as a recurring
   checklist gap; 2026-12-16: `rest-timer-countdown` Warden finding 1 (blocking) grew
   `components/SessionEditorView.tsx` 118 → 124 counted function lines, a third fix cycle.
+  2026-12-17: `session-rest-read-only` Warden finding 2 (blocking) grew two listed test files
+  (1417 → 1438, 1111 → 1125), a fourth fix cycle. The rule gives no command for "longest
+  function"; Warden measured it with `eslint --rule 'max-lines-per-function: [error, 1]'` on
+  the base content (`--stdin`) and the working tree, taking the largest count. That method,
+  or a script running it, would make the check repeatable.
 - **Generalization test**: Yes. Any Quest with a violation baseline (every adopted project,
   and any Quest that suppresses size rules) hits it the first time an approved edit touches a
   listed file.

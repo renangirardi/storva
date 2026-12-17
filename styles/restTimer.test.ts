@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  REST_TIMER_BAR_HEIGHT,
-  REST_TIMER_LABEL_MAX_LINES,
-  restTimerNoticeStyle,
-} from "./restTimer";
+import { REST_TIMER_BAR_HEIGHT, restTimerNoticeStyle } from "./restTimer";
 import { colors, sizing, spacing, typography } from "./tokens";
 
 // rest-timer-wake-lock, criterion 6: the notice line and the bar's height.
@@ -11,15 +7,15 @@ import { colors, sizing, spacing, typography } from "./tokens";
 const [noticeSize, noticeLine] = typography.scale.sm;
 
 describe("the bar's height", () => {
-  it("is the earlier height plus one small line for the notice", () => {
-    const earlier =
+  it("is the top edge, padding, the Rest over and notice lines and the row", () => {
+    const sum =
       1 +
-      spacing.sm +
-      noticeLine * REST_TIMER_LABEL_MAX_LINES +
-      noticeLine +
+      spacing.xs +
+      noticeLine * 2 +
       Math.max(sizing.touchTarget, typography.scale.timer[1]) +
-      spacing.sm;
-    expect(REST_TIMER_BAR_HEIGHT).toBe(earlier + typography.scale.sm[1]);
+      spacing.xs;
+    expect(REST_TIMER_BAR_HEIGHT).toBe(sum);
+    expect(REST_TIMER_BAR_HEIGHT).toBe(97);
   });
 });
 

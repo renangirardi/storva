@@ -48,10 +48,14 @@ describe("held exactly while running (criterion 2)", () => {
     const { db, user } = await renderScreen();
     expect(wake.requests).toHaveLength(0);
     await markBenchDone(user);
-    await waitFor(() => within(bar()).getByText("Rest for Running"));
+    await waitFor(() =>
+      expect(within(bar()).getByRole("timer").textContent).toBe("1:00"),
+    );
     expect(wake.requests).toHaveLength(0);
     await storeRestSec(db, 1, 0);
-    await waitFor(() => within(bar()).getByText("No rest for Running"));
+    await waitFor(() =>
+      expect(within(bar()).getByRole("timer").textContent).toBe("0:00"),
+    );
 
     await user.click(startButton());
 
