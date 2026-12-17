@@ -25,8 +25,8 @@ export interface UseRestTimerOptions {
   now?: () => number;
   /** Called synchronously inside the Start press, e.g. to unlock audio. */
   onStart?: () => void;
-  /** Called once when a run reaches zero. */
-  onEnd?: () => void;
+  /** Called once when a run reaches zero, with the run's end time. */
+  onEnd?: (endsAt: number) => void;
 }
 
 export interface RestTimer {
@@ -40,7 +40,7 @@ export interface RestTimer {
 interface Latest {
   stored: RestTimerState;
   now: () => number;
-  onEnd?: () => void;
+  onEnd?: (endsAt: number) => void;
   currentId: string | null;
 }
 
@@ -88,7 +88,7 @@ function tickRun(
   // A second tick before the next render must not end the run again.
   latest.stored = REST_IDLE;
   setStored(next);
-  onEnd?.();
+  onEnd?.(stored.endsAt);
 }
 
 export function useRestTimer({
