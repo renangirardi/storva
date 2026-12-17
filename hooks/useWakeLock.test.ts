@@ -11,8 +11,6 @@ const running = (endsAt: number): RestTimerState => ({
   phase: "running",
   endsAt,
   restSec: 90,
-  exerciseId: "bench",
-  exerciseName: "Bench press",
 });
 
 let wake: FakeWakeLock;

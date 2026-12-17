@@ -12,13 +12,9 @@ const running: RestTimerState = {
   phase: "running",
   endsAt: 1_090_000,
   restSec: 90,
-  exerciseId: "bench",
-  exerciseName: "Bench press",
 };
 const over: RestTimerState = {
   phase: "over",
-  exerciseId: "bench",
-  exerciseName: "Bench press",
   currentId: "bench",
 };
 

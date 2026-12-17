@@ -20,7 +20,7 @@ import RestTimerButton from "./RestTimerButton";
 export interface RestTimerBarProps {
   exercises: readonly Pick<
     SessionExercise,
-    "done" | "exerciseId" | "exerciseName" | "restSec"
+    "done" | "exerciseId" | "restSec"
   >[];
   /** Epoch milliseconds; defaults to `Date.now`. */
   now?: () => number;

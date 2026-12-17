@@ -60,7 +60,6 @@ describe("restIdleState", () => {
     ).toEqual({
       kind: "ready",
       exerciseId: "a",
-      exerciseName: "Name a",
       restSec: 90,
     });
   });
@@ -71,7 +70,6 @@ describe("restIdleState", () => {
     ).toEqual({
       kind: "ready",
       exerciseId: "b",
-      exerciseName: "Name b",
       restSec: 60,
     });
   });
@@ -80,7 +78,6 @@ describe("restIdleState", () => {
     expect(restIdleState([entry("a", 0, false)])).toEqual({
       kind: "no-rest",
       exerciseId: "a",
-      exerciseName: "Name a",
     });
   });
 
@@ -122,7 +119,6 @@ describe("restTimer boundaries", () => {
     expect(state).toEqual({
       kind: "no-rest",
       exerciseId: "b",
-      exerciseName: "Name b",
     });
   });
 
@@ -142,8 +138,6 @@ describe("rest transitions", () => {
       phase: "running",
       endsAt: 91_000,
       restSec: 90,
-      exerciseId: "a",
-      exerciseName: "Name a",
     });
     expect(startRest(restIdleState([entry("a", 0, false)]), 0)).toBe(REST_IDLE);
     expect(startRest({ kind: "all-done" }, 0)).toBe(REST_IDLE);
@@ -153,8 +147,6 @@ describe("rest transitions", () => {
     expect(tickRest(running, 90_999, "a")).toBe(running);
     expect(tickRest(running, 91_000, "b")).toEqual({
       phase: "over",
-      exerciseId: "a",
-      exerciseName: "Name a",
       currentId: "b",
     });
   });
@@ -162,8 +154,6 @@ describe("rest transitions", () => {
   it("leaves idle and over states unchanged on a tick", () => {
     const over: RestTimerState = {
       phase: "over",
-      exerciseId: "a",
-      exerciseName: "Name a",
       currentId: "a",
     };
     expect(tickRest(REST_IDLE, 0, "a")).toBe(REST_IDLE);
@@ -177,5 +167,12 @@ describe("rest transitions", () => {
     expect(isRestOverStale(over, null)).toBe(true);
     expect(isRestOverStale(running, "b")).toBe(false);
     expect(isRestOverStale(REST_IDLE, "b")).toBe(false);
+  });
+
+  it("keeps rest over while every exercise is done (currentId null)", () => {
+    const over = tickRest(running, 91_000, null);
+    expect(over).toEqual({ phase: "over", currentId: null });
+    expect(isRestOverStale(over, null)).toBe(false);
+    expect(isRestOverStale(over, "a")).toBe(true);
   });
 });
