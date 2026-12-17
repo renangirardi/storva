@@ -223,6 +223,7 @@ describe("Stop and Rest over (criterion 4)", () => {
     await screen.findByRole("button", {
       name: "Mark exercise not done, Running",
     });
+    await act(async () => {});
     advance(60_000);
 
     expect(status().textContent).toBe("Rest over");
