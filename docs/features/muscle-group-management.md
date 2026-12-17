@@ -1,7 +1,6 @@
 # Feature Brief: muscle-group-management
 
-> Status: draft, revised after Herald's Checkpoint (developer answers of 2026-12-17);
-> awaiting approval.
+> Status: approved (Herald Checkpoint, developer answers of 2026-12-17).
 
 Written by Herald (Feature Brief Mode) during `/quest-forge muscle-group-management`. Backlog
 entry: `docs/feature-backlog.md`, **muscle-group-management**, one of the six experience

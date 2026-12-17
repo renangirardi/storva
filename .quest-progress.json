@@ -871,18 +871,23 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "approved"
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Backlog entry storage-persistence-investigation removed on 2026-12-17 at the developer's request (the not-persistent warning no longer shows). Herald Checkpoint approved 2026-12-17 with two changes, applied in a Herald revision pass: Q1 dedicated screen (/settings/muscle-groups, linked from /settings); Q2 seed the developer's eleven Portuguese default groups once (populate + version(2) upgrade), never re-created. Q3-Q6 as proposed. Q11 (Portuguese seed names vs English-only UI rule): Herald default taken, names are developer-chosen user data seeded as written, UI labels stay English. Artificer done 2026-12-17: 3196 passing, 0 regressions; changed tests: storvaDatabase.test.ts schema-version (Brief criterion 1), same file 'refreshes only updatedAt' clock setup only (not in Brief, flagged for Warden), testing/rawIndexedDb.ts newer version 3 (criterion 1), testing/exerciseFixtures.ts dispose awaits open() (test infra, not in Brief). Artificer Checkpoint approved 2026-12-17. Sentinel done 2026-12-17: 3212 passing, 0 regressions; +MuscleGroupsScreenEdgeCases.test.tsx, +1 in muscleGroupSeed.test.ts; AppShell.test.tsx a11y test gained one await line (teardown race with seeding, no assertion changed, no Brief line). Sentinel Checkpoint approved 2026-12-17. Warden pass 1 done 2026-12-17: not clean; blocking F1 guildhall check fails (codemap 160 lines/2 long lines, architecture 311 lines/1 long line), F2 AppShell.test.tsx (baseline-listed) grew; non-blocking F3 hygiene edits inside feat commit, F4 new lib files without co-located tests, F5 Brief header stale, F6 MuscleGroupsScreen.test.tsx near limit."
+      "note": "Backlog entry storage-persistence-investigation removed on 2026-12-17 at the developer's request (the not-persistent warning no longer shows). Herald Checkpoint approved 2026-12-17 with two changes, applied in a Herald revision pass: Q1 dedicated screen (/settings/muscle-groups, linked from /settings); Q2 seed the developer's eleven Portuguese default groups once (populate + version(2) upgrade), never re-created. Q3-Q6 as proposed. Q11 (Portuguese seed names vs English-only UI rule): Herald default taken, names are developer-chosen user data seeded as written, UI labels stay English. Artificer done 2026-12-17: 3196 passing, 0 regressions; changed tests: storvaDatabase.test.ts schema-version (Brief criterion 1), same file 'refreshes only updatedAt' clock setup only (not in Brief, flagged for Warden), testing/rawIndexedDb.ts newer version 3 (criterion 1), testing/exerciseFixtures.ts dispose awaits open() (test infra, not in Brief). Artificer Checkpoint approved 2026-12-17. Sentinel done 2026-12-17: 3212 passing, 0 regressions; +MuscleGroupsScreenEdgeCases.test.tsx, +1 in muscleGroupSeed.test.ts; AppShell.test.tsx a11y test gained one await line (teardown race with seeding, no assertion changed, no Brief line). Sentinel Checkpoint approved 2026-12-17. Warden pass 1 done 2026-12-17: not clean; blocking F1 guildhall check fails (codemap 160 lines/2 long lines, architecture 311 lines/1 long line), F2 AppShell.test.tsx (baseline-listed) grew; non-blocking F3 hygiene edits inside feat commit, F4 new lib files without co-located tests, F5 Brief header stale, F6 MuscleGroupsScreen.test.tsx near limit. Warden Checkpoint 2026-12-17: developer chose to fix F1, F2, F5; F3 (hygiene edits inside feat commit), F4 (aggregate lib tests instead of one per module) and F6 (test file near limit) accepted as-is. Artificer fix pass done 2026-12-17: guildhall check clean (codemap 150, architecture 300, ADR 0011 Proposed); AppShell.test.tsx no net counted growth; Brief status approved.",
+      "fixFindings": [
+        "F1 (blocking): guildhall check fails on markdown size limits. docs/codemap.md is 160 lines (max 150) and lines 129-130 exceed 100 chars: shorten the muscle-group-management Features item to the main files to open first, drop brace-expansion paths. docs/architecture.md is 311 lines (max 300) and line 133 is 116 chars: rewrap, and bring to <=300 lines without dropping content (e.g. move the seeding-lifecycle paragraph ~lines 172-180 to a short Proposed ADR linked in one line, or tighten wording).",
+        "F2 (blocking): components/AppShell.test.tsx is listed in the violation baseline (max-lines suppression) and grew from 382 to 383 ESLint-counted lines (raw 467 to 470) via `await screen.findByText(\"Screen content\")`. Keep the teardown wait without net growth: settle the pending first open in a shared teardown through a testing/ helper, or remove one counted line elsewhere in the same test: commit. Report before/after counts.",
+        "F5: docs/features/muscle-group-management.md line 3 still says draft/awaiting approval; update the status line to approved."
+      ]
     }
   ],
   "deploys": [

@@ -27,8 +27,7 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
   `components/NewExerciseScreen.tsx`, `components/EditExerciseScreen.tsx`,
   `components/DeleteExerciseSection.tsx`, `lib/domain/exercise.ts`,
   `lib/domain/validateExerciseForm.ts`, `lib/domain/exerciseDeleteBlockers.ts`,
-  `lib/db/createExercise.ts`, `lib/db/updateExercise.ts`, `lib/db/deleteExercise.ts`,
-  `lib/db/listExercises.ts`
+  `lib/db/{create,update,delete,list}Exercise(s).ts`
 - `workout-management` — `components/WorkoutList.tsx`, `components/WorkoutForm.tsx`,
   `components/WorkoutItemRow.tsx`, `components/ExercisePicker.tsx`,
   `components/NewWorkoutScreen.tsx`, `components/EditWorkoutScreen.tsx`,
@@ -78,9 +77,8 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
   `Remove last set` and the done toggle with leading icons, used by
   `components/SessionExerciseSection.tsx`); `remove` icon in `components/Icon.tsx` (fifteen
   names); `sessionActionStyle` in `styles/controls.ts`
-- `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: decorative brand mark tile plus
-  the `storva` wordmark, used by `app/page.tsx`); `brand` icon in `components/Icon.tsx` (sixteen
-  names)
+- `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: brand mark tile and wordmark,
+  used by `app/page.tsx`); `brand` icon in `components/Icon.tsx` (sixteen names)
 - `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
   `Move down` and `Remove` buttons, used by `components/WorkoutItemRow.tsx`); `moveUp` and
   `moveDown` icons in `components/Icon.tsx` (eighteen names)
@@ -91,8 +89,8 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
-- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line,
-  used by `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`)
+- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line, used by
+  `components/StartWorkoutSection.tsx`, `components/WorkoutList.tsx`)
 - `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges,
   used by `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
 - `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
@@ -100,10 +98,9 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
   `components/HistoryExerciseSection.tsx`, `components/HistoryDeletedNotice.tsx`,
   `components/DeleteHistoryEntrySection.tsx`, `components/UnreadableHistoryItem.tsx`,
   `components/UnreadableHistoryDetail.tsx`, `hooks/useHistoryEntries.ts`,
-  `hooks/useHistoryEntry.ts`, `hooks/useHistoryEntryDelete.ts`,
-  `hooks/useHistoryDeletedNotice.ts`, `lib/domain/historyEntry.ts`,
-  `lib/domain/formatHistoryEntry.ts`, `lib/db/listHistoryEntries.ts`,
-  `lib/db/getHistoryEntry.ts`, `lib/db/deleteHistoryEntry.ts`; reads finished
+  `hooks/useHistoryEntry.ts`, `hooks/useHistoryEntryDelete.ts`, `hooks/useHistoryDeletedNotice.ts`,
+  `lib/domain/{historyEntry,formatHistoryEntry}.ts`, `lib/db/{list,get,delete}HistoryEntr*.ts`;
+  reads finished
   `workout_sessions` records through `finishedSessionSchema` in `lib/domain/workoutSession.ts`;
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules,
@@ -114,34 +111,27 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
 - `rest-timer-countdown` — `components/RestTimerBar.tsx` (fixed bottom bar, rendered by
   `components/SessionEditorView.tsx`), `components/RestTimerButton.tsx`, `hooks/useRestTimer.ts`
   (state `idle`, `running`, `over`; `onStart`, `onEnd`), `lib/domain/restTimer.ts` (end time,
-  remaining seconds, `m:ss`, idle state, `startRest`/`tickRest`/`isRestOverStale`
-  transitions; uses `findCurrentExerciseIndex`), `styles/restTimer.ts`
-  (bar height constant and layout); `typography.monoFontFamily` and `scale.timer` in
-  `styles/tokens.ts`
+  remaining seconds, `m:ss`, `startRest`/`tickRest`/`isRestOverStale`; uses
+  `findCurrentExerciseIndex`), `styles/restTimer.ts`; `monoFontFamily`, `scale.timer` in tokens
 - `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
   `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
 - `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
-- `muscle-group-management` — `components/MuscleGroupsScreen.tsx`,
-  `components/MuscleGroupAddForm.tsx`, `components/MuscleGroupRow.tsx` (view and delete),
-  `components/MuscleGroupRowActions.tsx`, `components/MuscleGroupDeleteDialog.tsx`,
-  `components/MuscleGroupRenameForm.tsx`, `components/MuscleGroupsLinkSection.tsx` (on
-  `/settings`), `hooks/useMuscleGroupList.ts`, `hooks/useMuscleGroup{Add,Rename,Delete}.ts`,
-  `hooks/useGuardedAction.ts` (one async action at a time), `lib/domain/muscleGroup.ts` (schema, default
-  names), `lib/domain/validateMuscleGroupName.ts`, `lib/db/{create,rename,delete,list}MuscleGroup(s).ts`,
-  `lib/db/seedDefaultMuscleGroups.ts` (run once by the `version(2)` `upgrade` and `populate` in
-  `lib/db/storvaDatabase.ts`); `components/TextField.tsx` gained `inputRef` and `onKeyDown`
+- `muscle-group-management` — `components/MuscleGroupsScreen.tsx` (rows, add, rename and
+  delete parts beside it), `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`,
+  `lib/db/*MuscleGroup*.ts`, `lib/db/seedDefaultMuscleGroups.ts` (run by the `version(2)`
+  `upgrade` and `populate` in `lib/db/storvaDatabase.ts`)
 - (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
   `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
-  `components/MinutesSecondsField.tsx`,
-  `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`, `lib/db/storvaDatabase.ts`
+  `components/MinutesSecondsField.tsx`, `lib/db/storvaDatabase.ts`,
+  `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`
 
 ## Entry points
 - `app/layout.tsx` — root layout; mounts `components/AppShell.tsx` around every route
 - `app/page.tsx` — `/`, home: start or resume a workout, storage warning
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
-- `app/history/page.tsx` — `/history`, finished workouts (`?page=`); also `entry/page.tsx` (`?id=`)
+- `app/history/page.tsx` — `/history`, finished workouts (`?page=`); `entry/page.tsx` (`?id=`)
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, link to muscle groups, storage status
 - `app/settings/muscle-groups/page.tsx` — `/settings/muscle-groups`, add, rename, delete groups
