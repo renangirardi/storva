@@ -3,11 +3,11 @@ import {
   defaultRestSecSchema,
   durationMeasurementSchema,
   EXERCISE_MESSAGES,
-  exerciseInputSchema,
   exerciseNameSchema,
+  exerciseSaveInputSchema,
   loadMeasurementSchema,
   type Exercise,
-  type ExerciseInput,
+  type ExerciseSaveInput,
   type MeasurementKind,
 } from "./exercise";
 import { isExerciseNameTaken } from "./isExerciseNameTaken";
@@ -21,9 +21,12 @@ export interface ExerciseFormValues {
   durationMinutes: string;
   durationSeconds: string;
   rest: string;
+  /** The ids of the checked muscle groups. */
+  muscleGroupIds: string[];
 }
 
-export type ExerciseFormField = "name" | "load" | "reps" | "duration" | "rest";
+export type ExerciseFormField =
+  "name" | "load" | "reps" | "duration" | "rest" | "muscleGroups";
 
 export type TimePart = "minutes" | "seconds";
 
@@ -38,7 +41,7 @@ export type ExerciseFormErrors = Partial<
 >;
 
 export type ExerciseFormResult =
-  | { ok: true; input: ExerciseInput }
+  | { ok: true; input: ExerciseSaveInput }
   | { ok: false; errors: ExerciseFormErrors };
 
 export interface ExerciseFormContext {
@@ -55,6 +58,7 @@ export const EXERCISE_FORM_FIELDS: readonly ExerciseFormField[] = [
   "reps",
   "duration",
   "rest",
+  "muscleGroups",
 ];
 
 const BOTH_PARTS: readonly TimePart[] = ["minutes", "seconds"];
@@ -73,6 +77,7 @@ export function createExerciseFormValues(): ExerciseFormValues {
     durationMinutes: "",
     durationSeconds: "",
     rest: "90",
+    muscleGroupIds: [],
   };
 }
 
@@ -93,6 +98,7 @@ export function exerciseToFormValues(exercise: Exercise): ExerciseFormValues {
       load: String(measurement.defaultLoadKg),
       reps: String(measurement.defaultReps),
       rest: String(exercise.defaultRestSec),
+      muscleGroupIds: [...(exercise.muscleGroupIds ?? [])],
     };
   }
   const [durationMinutes, durationSeconds] = splitSeconds(
@@ -106,6 +112,7 @@ export function exerciseToFormValues(exercise: Exercise): ExerciseFormValues {
     durationMinutes,
     durationSeconds,
     rest: String(exercise.defaultRestSec),
+    muscleGroupIds: [...(exercise.muscleGroupIds ?? [])],
   };
 }
 
@@ -247,8 +254,42 @@ function parseName(
   return parsed;
 }
 
+/** The selected kind's measurement; its field errors go into `errors`. */
+function parseMeasurement(
+  values: ExerciseFormValues,
+  errors: ExerciseFormErrors,
+): ExerciseSaveInput["measurement"] | undefined {
+  if (values.kind === "load") {
+    const load = parseLoad(values.load);
+    const reps = parseReps(values.reps);
+    if (!load.ok) {
+      errors.load = load.error;
+    }
+    if (!reps.ok) {
+      errors.reps = reps.error;
+    }
+    if (!load.ok || !reps.ok) {
+      return undefined;
+    }
+    return {
+      kind: "load",
+      defaultLoadKg: load.value,
+      defaultReps: reps.value,
+    };
+  }
+  const duration = parseDuration(
+    values.durationMinutes,
+    values.durationSeconds,
+  );
+  if (!duration.ok) {
+    errors.duration = duration.error;
+    return undefined;
+  }
+  return { kind: "duration", defaultDurationSec: duration.value };
+}
+
 /**
- * Turns the form's text into a valid `ExerciseInput`, or one error per
+ * Turns the form's text into a valid `ExerciseSaveInput`, or one error per
  * invalid field. Only the selected kind's fields are checked, so text left
  * in the other kind's fields never blocks a save.
  */
@@ -263,50 +304,28 @@ export function validateExerciseForm(
     errors.name = name.error;
   }
 
-  let measurement: ExerciseInput["measurement"] | undefined;
-  if (values.kind === "load") {
-    const load = parseLoad(values.load);
-    const reps = parseReps(values.reps);
-    if (!load.ok) {
-      errors.load = load.error;
-    }
-    if (!reps.ok) {
-      errors.reps = reps.error;
-    }
-    if (load.ok && reps.ok) {
-      measurement = {
-        kind: "load",
-        defaultLoadKg: load.value,
-        defaultReps: reps.value,
-      };
-    }
-  } else {
-    const duration = parseDuration(
-      values.durationMinutes,
-      values.durationSeconds,
-    );
-    if (duration.ok) {
-      measurement = { kind: "duration", defaultDurationSec: duration.value };
-    } else {
-      errors.duration = duration.error;
-    }
-  }
+  const measurement = parseMeasurement(values, errors);
 
   const rest = parseRest(values.rest);
   if (!rest.ok) {
     errors.rest = rest.error;
   }
 
-  if (!name.ok || !rest.ok || measurement === undefined) {
+  if (values.muscleGroupIds.length === 0) {
+    errors.muscleGroups = { message: EXERCISE_MESSAGES.muscleGroupsRequired };
+  }
+
+  if (Object.keys(errors).length > 0 || !name.ok || !rest.ok || !measurement) {
     return { ok: false, errors };
   }
 
   // Every part already passed its own schema; this re-check through the
   // whole-record schema keeps that schema the single gate for a save.
-  const input = exerciseInputSchema.parse({
+  const input = exerciseSaveInputSchema.parse({
     name: name.value,
     measurement,
     defaultRestSec: rest.value,
+    muscleGroupIds: values.muscleGroupIds,
   });
   return { ok: true, input };
 }

@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import {
   EXERCISE_MESSAGES,
   type Exercise,
-  type ExerciseInput,
+  type ExerciseSaveInput,
   type MeasurementKind,
 } from "@/lib/domain/exercise";
 import {
@@ -15,21 +15,22 @@ import {
   type ExerciseFormValues,
 } from "@/lib/domain/validateExerciseForm";
 import { logEvent } from "@/lib/platform/logEvent";
-import {
-  alertBoxStyle,
-  fieldStyle,
-  labelStyle,
-  primaryButtonStyle,
-} from "@/styles/controls";
-import { colors, sizing, spacing } from "@/styles/tokens";
+import type { MuscleGroup } from "@/lib/domain/muscleGroup";
+import { alertBoxStyle, primaryButtonStyle } from "@/styles/controls";
+import { spacing } from "@/styles/tokens";
 import Icon from "./Icon";
+import MeasurementKindField from "./MeasurementKindField";
 import MinutesSecondsField, {
   minutesSecondsInputId,
 } from "./MinutesSecondsField";
+import MuscleGroupPicker, {
+  muscleGroupPickerFocusId,
+} from "./MuscleGroupPicker";
 import TextField from "./TextField";
 
 /** What a save attempt came to; `saved` hands control back to the screen. */
-export type ExerciseSaveOutcome = "saved" | "duplicate-name" | "not-found";
+export type ExerciseSaveOutcome =
+  "saved" | "duplicate-name" | "not-found" | "missing-muscle-group";
 
 export interface ExerciseFormProps {
   initialValues: ExerciseFormValues;
@@ -39,13 +40,10 @@ export interface ExerciseFormProps {
   existingExercises: readonly Pick<Exercise, "id" | "name">[];
   /** The exercise being edited, so it is not a duplicate of itself. */
   currentId?: string;
-  onSave: (input: ExerciseInput) => Promise<ExerciseSaveOutcome>;
+  /** The live list of muscle groups, for the picker. */
+  muscleGroups: readonly MuscleGroup[];
+  onSave: (input: ExerciseSaveInput) => Promise<ExerciseSaveOutcome>;
 }
-
-const MEASUREMENT_LABELS: Record<MeasurementKind, string> = {
-  load: "Load (kg and reps)",
-  duration: "Duration (time)",
-};
 
 const SAVE_FAILED_MESSAGE = "Couldn't save the exercise. Try again.";
 
@@ -55,6 +53,7 @@ export default function ExerciseForm({
   fixedKind,
   existingExercises,
   currentId,
+  muscleGroups,
   onSave,
 }: ExerciseFormProps) {
   const idPrefix = useId();
@@ -64,6 +63,7 @@ export default function ExerciseForm({
     reps: `${idPrefix}-reps`,
     duration: `${idPrefix}-duration`,
     rest: `${idPrefix}-rest`,
+    muscleGroups: `${idPrefix}-groups`,
   };
 
   const [values, setValues] = useState(initialValues);
@@ -75,10 +75,23 @@ export default function ExerciseForm({
   const savingRef = useRef(false);
 
   const kind = fixedKind ?? values.kind;
+  // A group deleted meanwhile (or never there) is not shown and not saved.
+  const chosenGroupIds = values.muscleGroupIds.filter((id) =>
+    muscleGroups.some((group) => group.id === id),
+  );
 
-  function update(field: keyof ExerciseFormValues) {
+  function update(field: Exclude<keyof ExerciseFormValues, "muscleGroupIds">) {
     return (value: string) =>
       setValues((current) => ({ ...current, [field]: value }));
+  }
+
+  function toggleGroup(groupId: string) {
+    setValues((current) => ({
+      ...current,
+      muscleGroupIds: current.muscleGroupIds.includes(groupId)
+        ? current.muscleGroupIds.filter((id) => id !== groupId)
+        : [...current.muscleGroupIds, groupId],
+    }));
   }
 
   function focusField(
@@ -89,6 +102,9 @@ export default function ExerciseForm({
     if (field === "duration") {
       const part = fieldErrors.duration?.parts?.[0] ?? "minutes";
       targetId = minutesSecondsInputId(ids[field], part);
+    }
+    if (field === "muscleGroups") {
+      targetId = muscleGroupPickerFocusId(ids.muscleGroups);
     }
     document.getElementById(targetId)?.focus();
   }
@@ -108,7 +124,7 @@ export default function ExerciseForm({
     }
     setSaveFailed(false);
     const result = validateExerciseForm(
-      { ...values, kind },
+      { ...values, kind, muscleGroupIds: chosenGroupIds },
       { existing: existingExercises, currentId },
     );
     if (!result.ok) {
@@ -123,6 +139,10 @@ export default function ExerciseForm({
       outcome = await onSave(result.input);
       if (outcome === "duplicate-name") {
         showErrors({ name: { message: EXERCISE_MESSAGES.nameTaken } });
+      } else if (outcome === "missing-muscle-group") {
+        showErrors({
+          muscleGroups: { message: EXERCISE_MESSAGES.muscleGroupMissing },
+        });
       }
     } catch (error) {
       logEvent("error", "Saving an exercise failed", {
@@ -149,43 +169,14 @@ export default function ExerciseForm({
         error={errors.name?.message}
       />
 
-      {fixedKind ? (
-        <dl style={{ ...fieldStyle, marginTop: 0 }}>
-          <dt style={labelStyle}>Measurement</dt>
-          <dd style={{ margin: 0, color: colors.textMuted }}>
-            {MEASUREMENT_LABELS[fixedKind]}
-          </dd>
-        </dl>
-      ) : (
-        <fieldset
-          style={{ ...fieldStyle, border: "none", padding: 0, marginInline: 0 }}
-        >
-          <legend style={{ ...labelStyle, padding: 0 }}>Measurement</legend>
-          {(["load", "duration"] as const).map((option) => (
-            <label
-              key={option}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: spacing.sm,
-                minHeight: sizing.touchTarget,
-              }}
-            >
-              <input
-                type="radio"
-                name={`${idPrefix}-kind`}
-                value={option}
-                checked={values.kind === option}
-                onChange={() =>
-                  setValues((current) => ({ ...current, kind: option }))
-                }
-                style={{ margin: 0, width: spacing.lg, height: spacing.lg }}
-              />
-              {MEASUREMENT_LABELS[option]}
-            </label>
-          ))}
-        </fieldset>
-      )}
+      <MeasurementKindField
+        name={`${idPrefix}-kind`}
+        kind={kind}
+        fixed={fixedKind !== undefined}
+        onChange={(option) =>
+          setValues((current) => ({ ...current, kind: option }))
+        }
+      />
 
       {kind === "load" ? (
         <>
@@ -225,6 +216,14 @@ export default function ExerciseForm({
         onChange={update("rest")}
         inputMode="numeric"
         error={errors.rest?.message}
+      />
+
+      <MuscleGroupPicker
+        id={ids.muscleGroups}
+        groups={muscleGroups}
+        checkedIds={chosenGroupIds}
+        onToggle={toggleGroup}
+        error={errors.muscleGroups?.message}
       />
 
       {saveFailed && (

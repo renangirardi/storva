@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   durationExercise,
+  FIXTURE_MUSCLE_GROUP_ID,
   loadExercise,
   validDurationFormValues,
   validLoadFormValues,
@@ -60,12 +61,14 @@ describe("createExerciseFormValues (criterion 7)", () => {
       durationMinutes: "",
       durationSeconds: "",
       rest: "90",
+      muscleGroupIds: [],
     });
   });
 
-  it("is invalid as is, because name and load must be entered on purpose", () => {
+  it("is invalid as is, because name, load and a muscle group must be chosen on purpose", () => {
     expect(Object.keys(errorsOf(createExerciseFormValues())).sort()).toEqual([
       "load",
+      "muscleGroups",
       "name",
     ]);
   });
@@ -78,6 +81,7 @@ describe("validateExerciseForm", () => {
         name: "Bench press",
         measurement: { kind: "load", defaultLoadKg: 10, defaultReps: 10 },
         defaultRestSec: 90,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
       });
     });
 
@@ -86,6 +90,7 @@ describe("validateExerciseForm", () => {
         name: "Running",
         measurement: { kind: "duration", defaultDurationSec: 1800 },
         defaultRestSec: 60,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
       });
     });
 
@@ -413,6 +418,7 @@ describe("exerciseToFormValues", () => {
       durationMinutes: "",
       durationSeconds: "",
       rest: "120",
+      muscleGroupIds: [],
     });
   });
 
@@ -429,6 +435,7 @@ describe("exerciseToFormValues", () => {
       durationMinutes: "1",
       durationSeconds: "35",
       rest: "30",
+      muscleGroupIds: [],
     });
   });
 
@@ -444,8 +451,21 @@ describe("exerciseToFormValues", () => {
   });
 
   it.each([
-    ["load-based", loadExercise("Bench press", { loadKg: 0.25, reps: 1 })],
-    ["duration-based", durationExercise("Running", { durationSec: 3725 })],
+    [
+      "load-based",
+      loadExercise("Bench press", {
+        loadKg: 0.25,
+        reps: 1,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
+      }),
+    ],
+    [
+      "duration-based",
+      durationExercise("Running", {
+        durationSec: 3725,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
+      }),
+    ],
   ])(
     "round-trips a %s exercise back to the same input when saved unchanged",
     (_label, exercise) => {
@@ -458,6 +478,7 @@ describe("exerciseToFormValues", () => {
         name: exercise.name,
         measurement: exercise.measurement,
         defaultRestSec: exercise.defaultRestSec,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
       });
     },
   );

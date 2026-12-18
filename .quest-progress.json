@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T23:55:00.000Z",
+  "updatedAt": "2026-12-18T00:25:17.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -883,6 +883,36 @@
         }
       },
       "note": "Backlog entry storage-persistence-investigation removed on 2026-12-17 at the developer's request (the not-persistent warning no longer shows). Herald Checkpoint approved 2026-12-17 with two changes, applied in a Herald revision pass: Q1 dedicated screen (/settings/muscle-groups, linked from /settings); Q2 seed the developer's eleven Portuguese default groups once (populate + version(2) upgrade), never re-created. Q3-Q6 as proposed. Q11 (Portuguese seed names vs English-only UI rule): Herald default taken, names are developer-chosen user data seeded as written, UI labels stay English. Artificer done 2026-12-17: 3196 passing, 0 regressions; changed tests: storvaDatabase.test.ts schema-version (Brief criterion 1), same file 'refreshes only updatedAt' clock setup only (not in Brief, flagged for Warden), testing/rawIndexedDb.ts newer version 3 (criterion 1), testing/exerciseFixtures.ts dispose awaits open() (test infra, not in Brief). Artificer Checkpoint approved 2026-12-17. Sentinel done 2026-12-17: 3212 passing, 0 regressions; +MuscleGroupsScreenEdgeCases.test.tsx, +1 in muscleGroupSeed.test.ts; AppShell.test.tsx a11y test gained one await line (teardown race with seeding, no assertion changed, no Brief line). Sentinel Checkpoint approved 2026-12-17. Warden pass 1 done 2026-12-17: not clean; blocking F1 guildhall check fails (codemap 160 lines/2 long lines, architecture 311 lines/1 long line), F2 AppShell.test.tsx (baseline-listed) grew; non-blocking F3 hygiene edits inside feat commit, F4 new lib files without co-located tests, F5 Brief header stale, F6 MuscleGroupsScreen.test.tsx near limit. Warden Checkpoint 2026-12-17: developer chose to fix F1, F2, F5; F3 (hygiene edits inside feat commit), F4 (aggregate lib tests instead of one per module) and F6 (test file near limit) accepted as-is. Artificer fix pass done 2026-12-17: guildhall check clean (codemap 150, architecture 300, ADR 0011 Proposed); AppShell.test.tsx no net counted growth; Brief status approved. Artificer fix-pass Checkpoint approved 2026-12-17; ADR 0011 Accepted. Sentinel fix pass done 2026-12-17: 3212 passing, no test changes; AppShell.test.tsx 5/5 green, full suite 2/2 green. Sentinel fix-pass Checkpoint approved 2026-12-17. Warden fix-pass re-review done 2026-12-17: clean, F1/F2/F5 resolved; non-blocking N1 (architecture.md section 5 lost the beep 'only if visible at the end' rule, kept in rest-timer-beep Brief and ADR-less), N2 (codemap uses non-glob 'Exercise(s)' and brace forms). Warden re-review Checkpoint approved 2026-12-17: N1 fixed directly in docs/architecture.md section 5 (beep only if visible at the end), no fix cycle; N2 accepted as-is."
+    },
+    {
+      "slug": "exercise-muscle-groups",
+      "brief": "docs/features/exercise-muscle-groups.md",
+      "status": "done",
+      "forgedAt": "2026-12-18T00:25:17.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-18T00:19:44Z",
+        "passing": 3212,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint approved 2026-12-18: Q1 default (existing exercises show 'No muscle groups'; their next save needs at least one group), Q2 default (no muscle-group snapshot in history; progress-dashboard uses each exercise's current groups), Q3-Q11 defaults. Artificer done 2026-12-18: 3257 passing, 0 regressions; unlisted changes: validateExerciseForm.test.ts 'invalid as is' + exerciseToFormValues equalities, createExercise.test.ts duration result (criterion 3), MuscleGroupsScreen*.test.tsx getBy->await findBy (timing only); baselined ExerciseForm.test.tsx +20 and validateExerciseForm.test.ts +27 lines. Artificer Checkpoint approved 2026-12-18, including the timing-only test edits, the three criterion-3 assertion edits and the growth of ExerciseForm.test.tsx (+20) and validateExerciseForm.test.ts (+27) as accepted exceptions. Sentinel done 2026-12-18: 3269 passing, 0 regressions; +ExerciseMuscleGroupsEdgeCases.test.tsx, +MuscleGroupsScreenInUseEdgeCases.test.tsx; no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden pass 1 done 2026-12-18: not clean; B1 EditExerciseScreen.tsx (baseline-listed) grew 84->96 counted lines; non-blocking N1 NewExerciseScreen blank on group-list load failure, N2 un-itemized test setup edits, N3 picker/measurement components without own tests, N4 stale doc comment validateExerciseForm.ts:292, N5 duplicated muscleGroupIds schema in exercise.ts:124, N6 updateExercise.test.ts:216 test name/assertion. Warden Checkpoint 2026-12-18: developer chose to fix B1, N1, N4, N5, N6; N2 (un-itemized test setup edits, no assertion changed, justified by Scope 3/criterion 2) and N3 (picker and measurement components tested through parents) accepted as-is. Artificer fix pass done 2026-12-18: 3270 passing; EditExerciseScreen.tsx 84->82 counted lines (messages moved to components/LoadMessages.tsx); NewExerciseScreen load-failed alert + test; N4, N5, N6 fixed. Artificer fix-pass Checkpoint approved 2026-12-18. Sentinel fix pass done 2026-12-18: 3274 passing; +components/LoadMessages.test.tsx (4 tests). Sentinel fix-pass Checkpoint approved 2026-12-18. Warden fix-pass re-review done 2026-12-18: clean; B1 (EditExerciseScreen 82 counted, longest fn 68), N1, N4, N5, N6 resolved; non-blocking N7 codemap.md:19 says components/ has 79 source files, now 80. Warden re-review Checkpoint approved 2026-12-18: N7 fixed directly in docs/codemap.md (80 source files), no fix cycle."
     }
   ],
   "deploys": [

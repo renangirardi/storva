@@ -199,7 +199,7 @@ describe("MuscleGroupsScreen delete edge cases", () => {
     await user.click(screen.getByRole("button", { name: "Delete Peito" }));
     // What a browser fires on Escape in a modal dialog (jsdom has none).
     fireEvent(
-      screen.getByRole("dialog"),
+      await screen.findByRole("dialog"),
       new Event("cancel", { cancelable: true }),
     );
 
@@ -216,7 +216,7 @@ describe("MuscleGroupsScreen delete edge cases", () => {
     const remove = vi.spyOn(db.muscleGroups, "delete");
 
     await user.click(screen.getByRole("button", { name: "Delete Peito" }));
-    const confirm = screen.getByRole("button", { name: "Delete" });
+    const confirm = await screen.findByRole("button", { name: "Delete" });
     fireEvent.click(confirm);
     fireEvent.click(confirm);
 
@@ -227,9 +227,10 @@ describe("MuscleGroupsScreen delete edge cases", () => {
   it("says the group no longer exists when it was deleted meanwhile", async () => {
     const { db, user } = await setup(["Peito"]);
     await user.click(screen.getByRole("button", { name: "Delete Peito" }));
+    const confirm = await screen.findByRole("button", { name: "Delete" });
     vi.spyOn(db.muscleGroups, "get").mockResolvedValueOnce(undefined);
 
-    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await user.click(confirm);
 
     expect(
       await screen.findByText("This muscle group no longer exists."),

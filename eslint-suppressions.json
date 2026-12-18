@@ -175,11 +175,6 @@
       "count": 1
     }
   },
-  "lib/domain/validateExerciseForm.ts": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "lib/platform/createServiceWorkerUpdater.ts": {
     "max-lines-per-function": {
       "count": 1

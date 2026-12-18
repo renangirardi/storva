@@ -258,7 +258,7 @@ describe("MuscleGroupsScreen delete", () => {
 
     await user.click(screen.getByRole("button", { name: "Delete Peito" }));
     expect(
-      screen.getByText(`Delete "Peito"? This can't be undone.`),
+      await screen.findByText(`Delete "Peito"? This can't be undone.`),
     ).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Cancel" }));
 
@@ -274,7 +274,7 @@ describe("MuscleGroupsScreen delete", () => {
     const { db, user } = await setup(["Peito", "Costas"]);
 
     await user.click(screen.getByRole("button", { name: "Delete Peito" }));
-    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
 
     await waitFor(() => expect(visibleNames()).toEqual(["Costas"]));
     expect(await db.muscleGroups.count()).toBe(1);
@@ -288,7 +288,7 @@ describe("MuscleGroupsScreen delete", () => {
     vi.spyOn(db.muscleGroups, "delete").mockRejectedValue(new Error("boom"));
 
     await user.click(screen.getByRole("button", { name: "Delete Peito" }));
-    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(
       "Couldn't delete the muscle group. Try again.",

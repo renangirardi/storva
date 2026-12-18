@@ -109,14 +109,13 @@ Home; `/lib/backup` (export envelope, import parsing and validation, format migr
 storva **needs persistence**: exercises, workouts, defaults and history must survive restarts
 (criterion 3), so the Data Guild applies. **IndexedDB on the device, through Dexie, instead of
 Vercel Postgres + Prisma**, because the Brief rules out a backend: all data stays on the device,
-everything works offline, also after a restart in airplane mode (criteria 2 and 3), and requests
-go only to the own origin, none while offline (criterion 8). A server database satisfies none of
-these. The Data annex `client-side-persistence.md` (written later) covers it. Context and the
-rejected alternatives (localStorage, raw IndexedDB or `idb`, SQLite-WASM over OPFS): ADR 0001.
-**Dexie**, in one sentence (Security Guild): declared, versioned schema upgrades, atomic
-multi-store transactions and live queries with little code, covering the Brief's migration
-and atomic-import needs. `hooks/useLiveQuery.ts` wraps Dexie's `liveQuery`;
-`dexie-react-hooks` is not used.
+everything works offline, also after a restart in airplane mode (criteria 2 and 3), and requests go
+only to the own origin, none while offline (criterion 8). A server database satisfies none of these.
+The Data annex `client-side-persistence.md` (written later) covers it. Context and the rejected
+alternatives (localStorage, raw IndexedDB or `idb`, SQLite-WASM over OPFS): ADR 0001. **Dexie**, in
+one sentence (Security Guild): declared, versioned schema upgrades, atomic multi-store transactions
+and live queries with little code, covering the Brief's migration and atomic-import needs.
+`hooks/useLiveQuery.ts` wraps Dexie's `liveQuery`; `dexie-react-hooks` is not used.
 
 ### 4.2 How each Data Guild rule maps
 The annex's on-device equivalents apply; the reasons for engine, names and timestamps: ADR 0001.
@@ -150,6 +149,7 @@ input and imported files: the single source of truth for a valid record. The rea
 - `measurement`, a **discriminated union on `kind`**: `{ kind: "load", defaultLoadKg,
   defaultReps }` or `{ kind: "duration", defaultDurationSec }`. Units are in field names
   (`Kg`, `Sec`); durations are integer seconds. Only these two kinds exist in v1.
+- `muscleGroupIds?`: `muscle_groups` `id`s, none twice; absent or `[]` = none; create/edit need 1+
 
 **`workouts`**
 - `id`, `name`, `createdAt`, `updatedAt`

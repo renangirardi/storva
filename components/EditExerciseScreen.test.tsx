@@ -8,6 +8,7 @@ import {
   durationExercise,
   FIXTURE_CREATED_AT,
   loadExercise,
+  seededGroupId,
   testDatabaseFactory,
 } from "@/testing/exerciseFixtures";
 import {
@@ -45,6 +46,12 @@ async function replaceText(
 
 async function renderScreen(query: string, ...exercises: Exercise[]) {
   const db = databases.open(() => EDITED_AT);
+  // Setup only: every exercise is linked to the seeded `Peito` group, set on
+  // the fixture itself so a test can compare against it.
+  const peito = await seededGroupId(db);
+  for (const exercise of exercises) {
+    exercise.muscleGroupIds = [peito];
+  }
   await db.exercises.bulkAdd(exercises);
   setSearchParams(query);
   const user = userEvent.setup();
@@ -113,6 +120,7 @@ describe("EditExerciseScreen", () => {
       name: "Bench Press (flat)",
       measurement: { kind: "load", defaultLoadKg: 12, defaultReps: 10 },
       defaultRestSec: 120,
+      muscleGroupIds: bench.muscleGroupIds,
       createdAt: FIXTURE_CREATED_AT,
       updatedAt: EDITED_AT.toISOString(),
     });

@@ -1,17 +1,19 @@
 import {
-  exerciseInputSchema,
+  exerciseSaveInputSchema,
   type Exercise,
-  type ExerciseInput,
+  type ExerciseSaveInput,
   type Measurement,
 } from "@/lib/domain/exercise";
 import { isExerciseNameTaken } from "@/lib/domain/isExerciseNameTaken";
+import { findMissingMuscleGroupIds } from "./findMissingMuscleGroupIds";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type UpdateExerciseResult =
   | { status: "updated"; exercise: Exercise }
   | { status: "not-found" }
   | { status: "duplicate-name" }
-  | { status: "kind-changed" };
+  | { status: "kind-changed" }
+  | { status: "missing-muscle-group" };
 
 function isSameMeasurement(a: Measurement, b: Measurement): boolean {
   if (a.kind === "load" && b.kind === "load") {
@@ -25,21 +27,29 @@ function isSameMeasurement(a: Measurement, b: Measurement): boolean {
   return false;
 }
 
+function isSameGroupSet(stored: unknown, chosen: readonly string[]): boolean {
+  return (
+    Array.isArray(stored) &&
+    stored.length === chosen.length &&
+    chosen.every((id) => stored.includes(id))
+  );
+}
+
 /**
- * Validates `input` with the domain schema (throwing a `ZodError` if it is
- * invalid) and replaces the exercise's name, defaults and rest. `id`,
+ * Validates `input` with the domain save rule (throwing a `ZodError` if it is
+ * invalid) and replaces the exercise's name, defaults, rest and muscle groups. `id`,
  * `createdAt` and the measurement kind never change; a different kind is
  * refused (`kind-changed`), because the kind is fixed at creation. A save
- * with nothing changed writes nothing, so `updatedAt` stays put.
+ * with nothing changed (groups compared as a set) writes nothing, so `updatedAt` stays put.
  */
 export async function updateExercise(
   db: StorvaDatabase,
   id: string,
-  input: ExerciseInput,
+  input: ExerciseSaveInput,
 ): Promise<UpdateExerciseResult> {
-  const valid = exerciseInputSchema.parse(input);
+  const valid = exerciseSaveInputSchema.parse(input);
 
-  return db.transaction("rw", db.exercises, async () => {
+  return db.transaction("rw", db.exercises, db.muscleGroups, async () => {
     const current = await db.exercises.get(id);
     if (!current) {
       return { status: "not-found" } as const;
@@ -51,15 +61,22 @@ export async function updateExercise(
     if (isExerciseNameTaken(existing, valid.name, id)) {
       return { status: "duplicate-name" } as const;
     }
+    if (
+      (await findMissingMuscleGroupIds(db, valid.muscleGroupIds)).length > 0
+    ) {
+      return { status: "missing-muscle-group" } as const;
+    }
     const unchanged =
       current.name === valid.name &&
       current.defaultRestSec === valid.defaultRestSec &&
+      isSameGroupSet(current.muscleGroupIds, valid.muscleGroupIds) &&
       isSameMeasurement(current.measurement, valid.measurement);
     if (!unchanged) {
       await db.exercises.update(id, {
         name: valid.name,
         measurement: valid.measurement,
         defaultRestSec: valid.defaultRestSec,
+        muscleGroupIds: valid.muscleGroupIds,
       });
     }
     const exercise = await db.exercises.get(id);
