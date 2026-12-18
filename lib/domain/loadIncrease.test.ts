@@ -95,6 +95,9 @@ describe("computeLoadIncrease (progress-load-increase criterion 1)", () => {
     });
     expect(summary(result.rows)).toContainEqual(["Costas", -4, 1]);
     expect(result.rows.map(({ group }) => group.name)).not.toContain("Glúteos");
+    expect(result.rows.map(({ group }) => group.name)).not.toContain(
+      "Quadríceps",
+    );
   });
 
   it("returns no rows and groupsExist false without groups", async () => {
@@ -220,7 +223,7 @@ describe("computeLoadIncrease formula (criterion 2)", () => {
     expect(rows.map(({ group }) => group.id)).toEqual([first.id, second.id]);
   });
 
-  it("ignores duration entries and sets not done", () => {
+  it("ignores sets not done", () => {
     const exercise = loadExercise("Lift", { muscleGroupIds: [GROUP.id] });
     const { rows } = computeLoadIncrease({
       now: PROGRESS_NOW,

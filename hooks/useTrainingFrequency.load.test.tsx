@@ -41,8 +41,19 @@ describe("useTrainingFrequency load (progress-load-increase criterion 3)", () =>
       ["Glúteos", -4],
       ["Quadríceps", -4],
     ]);
+    expect(result.current.status).toBe("ready");
     if (result.current.status === "ready") {
       expect(result.current.value.overall).toBe(1);
+      expect(
+        result.current.value.rows.map((row) => [row.group.name, row.count]),
+      ).toEqual([
+        ["Abdômen (Core)", 1],
+        ["Bíceps", 1],
+        ["Glúteos", 1],
+        ["Peito", 1],
+        ["Quadríceps", 1],
+        ["Tríceps", 1],
+      ]);
       expect(result.current.value.notCounted).toBe(1);
     }
     expect(db.verno).toBe(2);

@@ -214,7 +214,7 @@ describe("load increase exclusions and picks (criterion 2 and Brief edge cases)"
   });
 
   it("averages unrounded changes of mixed signs and rounds once", () => {
-    // +1/3 % ... exercise A: 300 -> 301 (+0.333..%), B: 100 -> 99 (-1%): mean -0.333..% -> 0
+    // A: 300 -> 301 (+0.333..%), B: 100 -> 99 (-1%): the mean is -0.333..%, which rounds to 0.
     const a = loadExercise("A", { muscleGroupIds: [GROUP.id] });
     const b = loadExercise("B", { muscleGroupIds: [GROUP.id] });
     const rows = run(
@@ -234,19 +234,20 @@ describe("load increase exclusions and picks (criterion 2 and Brief edge cases)"
   });
 
   it("does not round each exercise before averaging", () => {
-    // +0.4% and +0.4% each round to 0 alone; +0.4 and +1.2 average 0.8 -> 1.
+    // A: +0.6% (rounds to 1) and B: +1.6% (rounds to 2) average 1.1 -> 1;
+    // rounding each first would average 1.5 -> 2.
     const a = loadExercise("A", { muscleGroupIds: [GROUP.id] });
     const b = loadExercise("B", { muscleGroupIds: [GROUP.id] });
     expect(
       run(
         [
           loadSession("2026-11-01T10:00:00.000Z", [
-            [a, [[250, 1]]],
-            [b, [[250, 1]]],
+            [a, [[500, 1]]],
+            [b, [[500, 1]]],
           ]),
           loadSession(LATER, [
-            [a, [[251, 1]]],
-            [b, [[253, 1]]],
+            [a, [[503, 1]]],
+            [b, [[508, 1]]],
           ]),
         ],
         [a, b],
