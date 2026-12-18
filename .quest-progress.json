@@ -961,10 +961,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -972,7 +972,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks. Artificer done 2026-12-18: 3363 passing, 0 regressions; only ProgressScreen.test.tsx assertions per criterion 6 changed; codemap 150 lines. Artificer Checkpoint approved 2026-12-18 (e1RM sub-defaults confirmed). Sentinel done 2026-12-18: 3384 passing, 0 regressions; +3 test files (edges, slice-1 helpers, note order); no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden review 2026-12-18: clean of blocking findings, 7 non-blocking (N1-N7). Warden Checkpoint 2026-12-18: developer chose to fix all N1-N7.",
+      "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks. Artificer done 2026-12-18: 3363 passing, 0 regressions; only ProgressScreen.test.tsx assertions per criterion 6 changed; codemap 150 lines. Artificer Checkpoint approved 2026-12-18 (e1RM sub-defaults confirmed). Sentinel done 2026-12-18: 3384 passing, 0 regressions; +3 test files (edges, slice-1 helpers, note order); no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden review 2026-12-18: clean of blocking findings, 7 non-blocking (N1-N7). Warden Checkpoint 2026-12-18: developer chose to fix all N1-N7. Artificer fix-pass Checkpoint approved 2026-12-18.",
       "fixFindings": [
         "N1 docs/codemap.md:54-109: restore one bullet per feature (8 merged pairs); trim secondary detail (icon-count parentheticals, style-constant names) to stay within 150 lines and 100 chars.",
         "N2 docs/codemap.md:134: /progress entry point lost 'overall'; e.g. '/progress: 4-week workouts overall and by group, 12-week load increase'.",
