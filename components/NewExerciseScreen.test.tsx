@@ -49,6 +49,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "Bench press");
     await user.type(field("Default load (kg)"), "10");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/exercises"));
@@ -58,6 +59,7 @@ describe("NewExerciseScreen", () => {
       name: "Bench press",
       measurement: { kind: "load", defaultLoadKg: 10, defaultReps: 10 },
       defaultRestSec: 90,
+      muscleGroupIds: [expect.stringMatching(UUID_PATTERN)],
       createdAt: NOW.toISOString(),
       updatedAt: NOW.toISOString(),
     });
@@ -73,6 +75,7 @@ describe("NewExerciseScreen", () => {
     await user.clear(field("Rest (seconds)"));
     await user.type(field("Rest (seconds)"), "60");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/exercises"));
@@ -89,6 +92,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "Bench press");
     await user.type(field("Default load (kg)"), "12,5");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(routerPush).toHaveBeenCalled());
@@ -102,6 +106,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "  Bench   press  ");
     await user.type(field("Default load (kg)"), "10");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(routerPush).toHaveBeenCalled());
@@ -114,6 +119,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "BENCH PRESS");
     await user.type(field("Default load (kg)"), "10");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(
@@ -128,6 +134,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "Bench press");
     await user.type(field("Default load (kg)"), "10.1");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(
@@ -146,6 +153,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "bench press");
     await user.type(field("Default load (kg)"), "10");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(
@@ -160,6 +168,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Name"), "Bench press");
     await user.type(field("Default load (kg)"), "10");
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.dblClick(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(routerPush).toHaveBeenCalled());
@@ -173,6 +182,7 @@ describe("NewExerciseScreen", () => {
     await user.type(field("Default load (kg)"), "10");
     db.close();
 
+    await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(

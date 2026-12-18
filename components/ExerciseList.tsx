@@ -1,28 +1,25 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useState } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
 import { useExerciseList } from "@/hooks/useExerciseList";
 import { filterExercisesByName } from "@/lib/domain/filterExercisesByName";
-import { formatExerciseSummary } from "@/lib/domain/formatExerciseSummary";
-import { hintTextStyle, iconNameLineStyle } from "@/styles/controls";
-import { colors, radius, sizing, spacing } from "@/styles/tokens";
-import Icon from "./Icon";
+import { useMuscleGroupList } from "@/hooks/useMuscleGroupList";
+import { colors, spacing } from "@/styles/tokens";
+import ExerciseListItem, { exerciseEditHref } from "./ExerciseListItem";
 import TextField from "./TextField";
 
-export function exerciseEditHref(id: string): string {
-  return `/exercises/edit?id=${encodeURIComponent(id)}`;
-}
+export { exerciseEditHref };
 
 /** The exercise library, A-Z, with a name filter. Updates live. */
 export default function ExerciseList() {
   const { db } = useAppShell();
   const exercises = useExerciseList(db);
+  const muscleGroups = useMuscleGroupList(db);
   const [filter, setFilter] = useState("");
   const filterId = useId();
 
-  if (exercises.status === "loading") {
+  if (exercises.status === "loading" || muscleGroups.status === "loading") {
     return (
       <p role="status" style={{ margin: 0, color: colors.textMuted }}>
         Loading...
@@ -66,29 +63,13 @@ export default function ExerciseList() {
           }}
         >
           {visible.map((exercise) => (
-            <li key={exercise.id}>
-              <Link
-                href={exerciseEditHref(exercise.id)}
-                style={{
-                  display: "block",
-                  minHeight: sizing.touchTarget,
-                  padding: spacing.sm,
-                  boxSizing: "border-box",
-                  borderRadius: radius.surface,
-                  backgroundColor: colors.surface,
-                  color: colors.text,
-                  textDecoration: "none",
-                }}
-              >
-                <span style={iconNameLineStyle}>
-                  <Icon name="exercises" color={colors.accentExercises} />
-                  {exercise.name}
-                </span>
-                <span style={{ ...hintTextStyle, display: "block" }}>
-                  {formatExerciseSummary(exercise)}
-                </span>
-              </Link>
-            </li>
+            <ExerciseListItem
+              key={exercise.id}
+              exercise={exercise}
+              muscleGroups={
+                muscleGroups.status === "ready" ? muscleGroups.value : undefined
+              }
+            />
           ))}
         </ul>
       )}

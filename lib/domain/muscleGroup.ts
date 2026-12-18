@@ -15,6 +15,13 @@ export const MUSCLE_GROUP_MESSAGES = {
   gone: "This muscle group no longer exists.",
 } as const;
 
+/** Shown when a delete meets exercises linked to the group (names A-Z). */
+export function muscleGroupInUseMessage(
+  exerciseNames: readonly string[],
+): string {
+  return `This muscle group is used by these exercises: ${exerciseNames.join(", ")}. Remove it from them first.`;
+}
+
 /**
  * The groups a database starts with, in the order they are written. These are
  * names the developer chose (user data, shown as written), not UI text.

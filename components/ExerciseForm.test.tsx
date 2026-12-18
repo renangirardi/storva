@@ -12,7 +12,10 @@ import {
   createExerciseFormValues,
   type ExerciseFormValues,
 } from "@/lib/domain/validateExerciseForm";
+import type { MuscleGroup } from "@/lib/domain/muscleGroup";
 import {
+  FIXTURE_CREATED_AT,
+  FIXTURE_MUSCLE_GROUP_ID,
   loadExercise,
   validDurationFormValues,
   validLoadFormValues,
@@ -24,7 +27,16 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+/** Setup only: the form now needs the muscle group list to render. */
+const CHEST: MuscleGroup = {
+  id: FIXTURE_MUSCLE_GROUP_ID,
+  name: "Peito",
+  createdAt: FIXTURE_CREATED_AT,
+  updatedAt: FIXTURE_CREATED_AT,
+};
+
 interface RenderOptions {
+  muscleGroups?: MuscleGroup[];
   initialValues?: ExerciseFormValues;
   fixedKind?: MeasurementKind;
   existing?: Exercise[];
@@ -37,6 +49,7 @@ function renderForm({
   fixedKind,
   existing = [],
   currentId,
+  muscleGroups = [CHEST],
   onSave = vi.fn(async () => "saved" as const),
 }: RenderOptions = {}) {
   const user = userEvent.setup();
@@ -46,6 +59,7 @@ function renderForm({
       fixedKind={fixedKind}
       existingExercises={existing}
       currentId={currentId}
+      muscleGroups={muscleGroups}
       onSave={onSave}
     />,
   );
@@ -196,6 +210,7 @@ describe("ExerciseForm", () => {
       const { user, onSave } = renderForm();
       await user.type(input("Name"), "Bench press");
       await user.type(input("Default load (kg)"), "10");
+      await user.click(screen.getByRole("checkbox", { name: "Peito" }));
 
       await user.click(saveButton());
 
@@ -203,6 +218,7 @@ describe("ExerciseForm", () => {
         name: "Bench press",
         measurement: { kind: "load", defaultLoadKg: 10, defaultReps: 10 },
         defaultRestSec: 90,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
       });
     });
 
@@ -210,6 +226,7 @@ describe("ExerciseForm", () => {
       const { user, onSave } = renderForm();
       await user.type(input("Name"), "Bench press");
       await user.type(input("Default load (kg)"), "12,5");
+      await user.click(screen.getByRole("checkbox", { name: "Peito" }));
 
       await user.click(saveButton());
 
@@ -224,6 +241,7 @@ describe("ExerciseForm", () => {
       const { user, onSave } = renderForm();
       await user.type(input("Name"), "  Bench   press  ");
       await user.type(input("Default load (kg)"), "10");
+      await user.click(screen.getByRole("checkbox", { name: "Peito" }));
 
       await user.click(saveButton());
 
@@ -239,6 +257,7 @@ describe("ExerciseForm", () => {
       await user.click(screen.getByRole("radio", { name: "Duration (time)" }));
       await user.type(input("Minutes"), "30");
       await replaceText(user, "Rest (seconds)", "60");
+      await user.click(screen.getByRole("checkbox", { name: "Peito" }));
 
       await user.click(saveButton());
 
@@ -246,6 +265,7 @@ describe("ExerciseForm", () => {
         name: "Running",
         measurement: { kind: "duration", defaultDurationSec: 1800 },
         defaultRestSec: 60,
+        muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
       });
     });
 

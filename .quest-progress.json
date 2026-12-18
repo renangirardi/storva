@@ -897,10 +897,10 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -911,7 +911,8 @@
           "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "note": "Herald Checkpoint approved 2026-12-18: Q1 default (existing exercises show 'No muscle groups'; their next save needs at least one group), Q2 default (no muscle-group snapshot in history; progress-dashboard uses each exercise's current groups), Q3-Q11 defaults. Artificer done 2026-12-18: 3257 passing, 0 regressions; unlisted changes: validateExerciseForm.test.ts 'invalid as is' + exerciseToFormValues equalities, createExercise.test.ts duration result (criterion 3), MuscleGroupsScreen*.test.tsx getBy->await findBy (timing only); baselined ExerciseForm.test.tsx +20 and validateExerciseForm.test.ts +27 lines."
     }
   ],
   "deploys": [

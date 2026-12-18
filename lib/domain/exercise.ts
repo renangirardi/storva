@@ -31,6 +31,9 @@ export const EXERCISE_MESSAGES = {
   restRequired: "Enter a rest time in seconds.",
   restNotWhole: "Rest must be a whole number of seconds.",
   restRange: `Rest must be between ${REST_MIN_SEC} and ${REST_MAX_SEC} seconds.`,
+  muscleGroupsRequired: "Choose at least one muscle group.",
+  muscleGroupMissing:
+    "A chosen muscle group no longer exists. Check your choice and save again.",
   // Duration only: rest is a single seconds field.
   wholeMinutesSeconds: "Minutes and seconds must be whole numbers.",
   secondsRange: "Seconds must be from 0 to 59.",
@@ -96,11 +99,32 @@ export const defaultRestSecSchema = z
   .max(REST_MAX_SEC, { error: EXERCISE_MESSAGES.restRange })
   .overwrite(withoutNegativeZero);
 
-/** The fields a user (or a write-back, or an import) supplies. */
+function hasNoDuplicates(ids: readonly string[]): boolean {
+  return new Set(ids).size === ids.length;
+}
+
+/** Muscle group ids, each once. Order carries no meaning. */
+const muscleGroupIdsSchema = z.array(z.uuid()).refine(hasNoDuplicates);
+
+/**
+ * The fields a user (or a write-back, or an import) supplies. Absent and `[]`
+ * both mean "no muscle groups", so exercises stored before
+ * `exercise-muscle-groups` stay valid; `exerciseSaveInputSchema` is the rule
+ * for a create or an edit.
+ */
 export const exerciseInputSchema = z.object({
   name: exerciseNameSchema,
   measurement: measurementSchema,
   defaultRestSec: defaultRestSecSchema,
+  muscleGroupIds: muscleGroupIdsSchema.optional(),
+});
+
+/** What a create or an edit must carry: at least one muscle group id. */
+export const exerciseSaveInputSchema = exerciseInputSchema.extend({
+  muscleGroupIds: z
+    .array(z.uuid())
+    .min(1, { error: EXERCISE_MESSAGES.muscleGroupsRequired })
+    .refine(hasNoDuplicates),
 });
 
 /**
@@ -116,5 +140,6 @@ export const exerciseSchema = exerciseInputSchema.extend({
 
 export type Exercise = z.infer<typeof exerciseSchema>;
 export type ExerciseInput = z.infer<typeof exerciseInputSchema>;
+export type ExerciseSaveInput = z.infer<typeof exerciseSaveInputSchema>;
 export type Measurement = z.infer<typeof measurementSchema>;
 export type MeasurementKind = Measurement["kind"];

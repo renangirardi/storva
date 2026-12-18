@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-17 by Artificer (muscle-group-management).
+> Updated 2026-12-18 by Artificer (exercise-muscle-groups).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (75 source files), `lib/domain/` (59) and
-`lib/db/` (42).
+Main files only, in the flat folders `components/` (79 source files), `lib/domain/` (60) and
+`lib/db/` (44).
 - `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
   `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
   `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
@@ -27,14 +27,15 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
   `components/NewExerciseScreen.tsx`, `components/EditExerciseScreen.tsx`,
   `components/DeleteExerciseSection.tsx`, `lib/domain/exercise.ts`,
   `lib/domain/validateExerciseForm.ts`, `lib/domain/exerciseDeleteBlockers.ts`,
-  `lib/db/{create,update,delete,list}Exercise(s).ts`
+  `lib/db/{create,update,delete,list}Exercise(s).ts`, `components/ExerciseListItem.tsx`
+- `exercise-muscle-groups` — `components/{MuscleGroupPicker,ExerciseMuscleGroupBadges}.tsx`,
+  `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
 - `workout-management` — `components/WorkoutList.tsx`, `components/WorkoutForm.tsx`,
   `components/WorkoutItemRow.tsx`, `components/ExercisePicker.tsx`,
   `components/NewWorkoutScreen.tsx`, `components/EditWorkoutScreen.tsx`,
   `components/DeleteWorkoutSection.tsx`, `lib/domain/workout.ts`,
-  `lib/domain/validateWorkoutForm.ts`, `lib/domain/workoutFormItems.ts`,
-  `lib/db/createWorkout.ts`, `lib/db/updateWorkout.ts`, `lib/db/deleteWorkout.ts`,
-  `lib/db/listWorkouts.ts`
+  `lib/domain/validateWorkoutForm.ts`, `lib/domain/workoutFormItems.ts`, `lib/db/createWorkout.ts`,
+  `lib/db/updateWorkout.ts`, `lib/db/deleteWorkout.ts`, `lib/db/listWorkouts.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
@@ -100,8 +101,7 @@ Main files only, in the flat folders `components/` (75 source files), `lib/domai
   `components/UnreadableHistoryDetail.tsx`, `hooks/useHistoryEntries.ts`,
   `hooks/useHistoryEntry.ts`, `hooks/useHistoryEntryDelete.ts`, `hooks/useHistoryDeletedNotice.ts`,
   `lib/domain/{historyEntry,formatHistoryEntry}.ts`, `lib/db/{list,get,delete}HistoryEntr*.ts`;
-  reads finished
-  `workout_sessions` records through `finishedSessionSchema` in `lib/domain/workoutSession.ts`;
+  reads finished `workout_sessions` via `finishedSessionSchema` (`lib/domain/workoutSession.ts`);
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules,
   slice, paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a

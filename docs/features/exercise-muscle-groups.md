@@ -1,6 +1,6 @@
 # Feature Brief: exercise-muscle-groups
 
-> Status: awaiting Herald's Checkpoint.
+> Status: approved (Herald Checkpoint, 2026-12-18: Q1 and Q2 defaults, all other defaults).
 
 Written by Herald (Feature Brief Mode) during `/quest-forge exercise-muscle-groups`. Backlog
 entry: `docs/feature-backlog.md`, **exercise-muscle-groups**, one of the six experience features

@@ -74,7 +74,7 @@ export default function MuscleGroupRow({
           renameRef={renameButtonRef}
           deleteRef={deleteButtonRef}
           onRename={onStartRename}
-          onDelete={remove.ask}
+          onDelete={() => void remove.ask()}
         />
       )}
       <MuscleGroupDeleteDialog

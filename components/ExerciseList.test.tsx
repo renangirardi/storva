@@ -68,9 +68,9 @@ describe("ExerciseList", () => {
     );
 
     expect(await rowTexts()).toEqual([
-      ["bench press", "12.5 kg x 10 reps · rest 90s"],
-      ["Running", "30:00 · rest 60s"],
-      ["Squat", "20 kg x 1 rep · rest 180s"],
+      ["bench press", "12.5 kg x 10 reps · rest 90s", "No muscle groups"],
+      ["Running", "30:00 · rest 60s", "No muscle groups"],
+      ["Squat", "20 kg x 1 rep · rest 180s", "No muscle groups"],
     ]);
   });
 
@@ -265,12 +265,14 @@ describe("ExerciseList row icons (ui-icons-actions-lists criterion 4)", () => {
     await renderList(bench);
 
     const link = await screen.findByRole("link", {
-      name: "Bench press 12.5 kg x 10 reps · rest 90s",
+      name: "Bench press 12.5 kg x 10 reps · rest 90s No muscle groups",
     });
-    expect(link.textContent).toBe("Bench press12.5 kg x 10 reps · rest 90s");
+    expect(link.textContent).toBe(
+      "Bench press12.5 kg x 10 reps · rest 90sNo muscle groups",
+    );
     expect(link.getAttribute("href")).toBe(`/exercises/edit?id=${bench.id}`);
     expect(await rowTexts()).toEqual([
-      ["Bench press", "12.5 kg x 10 reps · rest 90s"],
+      ["Bench press", "12.5 kg x 10 reps · rest 90s", "No muscle groups"],
     ]);
   });
 

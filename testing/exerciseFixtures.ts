@@ -16,6 +16,9 @@ export const NO_DELETE_BLOCKERS: ExerciseDeleteBlockers = Object.freeze({
 export const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** A muscle group id the valid form fixtures below have checked. */
+export const FIXTURE_MUSCLE_GROUP_ID = "00000000-0000-4000-8000-00000000fff1";
+
 let fixtureCount = 0;
 
 /** A deterministic, schema-valid UUID for seeded records. */
@@ -35,13 +38,21 @@ export function loadExercise(
     reps = 10,
     restSec = 90,
     id = fixtureId(),
-  }: { loadKg?: number; reps?: number; restSec?: number; id?: string } = {},
+    muscleGroupIds,
+  }: {
+    loadKg?: number;
+    reps?: number;
+    restSec?: number;
+    id?: string;
+    muscleGroupIds?: string[];
+  } = {},
 ): Exercise {
   return {
     id,
     name,
     measurement: { kind: "load", defaultLoadKg: loadKg, defaultReps: reps },
     defaultRestSec: restSec,
+    ...(muscleGroupIds && { muscleGroupIds }),
     createdAt: FIXTURE_CREATED_AT,
     updatedAt: FIXTURE_CREATED_AT,
   };
@@ -57,19 +68,26 @@ export function durationExercise(
     durationSec = 1800,
     restSec = 60,
     id = fixtureId(),
-  }: { durationSec?: number; restSec?: number; id?: string } = {},
+    muscleGroupIds,
+  }: {
+    durationSec?: number;
+    restSec?: number;
+    id?: string;
+    muscleGroupIds?: string[];
+  } = {},
 ): Exercise {
   return {
     id,
     name,
     measurement: { kind: "duration", defaultDurationSec: durationSec },
     defaultRestSec: restSec,
+    ...(muscleGroupIds && { muscleGroupIds }),
     createdAt: FIXTURE_CREATED_AT,
     updatedAt: FIXTURE_CREATED_AT,
   };
 }
 
-/** A valid load-based create-form state; override the field under test. */
+/** A valid load-based create-form state (one muscle group checked); override the field under test. */
 export function validLoadFormValues(
   overrides: Partial<ExerciseFormValues> = {},
 ): ExerciseFormValues {
@@ -81,6 +99,7 @@ export function validLoadFormValues(
     durationMinutes: "",
     durationSeconds: "",
     rest: "90",
+    muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
     ...overrides,
   };
 }
@@ -97,6 +116,7 @@ export function validDurationFormValues(
     durationMinutes: "30",
     durationSeconds: "0",
     rest: "60",
+    muscleGroupIds: [FIXTURE_MUSCLE_GROUP_ID],
     ...overrides,
   };
 }
@@ -144,4 +164,16 @@ export function sessionRecord(
   exerciseIds: readonly string[],
 ) {
   return { id, status, exerciseIds: [...exerciseIds] } as never;
+}
+
+/** The `id` of a seeded default muscle group (`Peito` unless named). */
+export async function seededGroupId(
+  db: StorvaDatabase,
+  name = "Peito",
+): Promise<string> {
+  const group = (await db.muscleGroups.toArray()).find((g) => g.name === name);
+  if (!group) {
+    throw new Error(`No seeded muscle group named ${name}`);
+  }
+  return group.id;
 }
