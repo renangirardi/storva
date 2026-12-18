@@ -281,10 +281,11 @@ counted 2 (`Plank`, `Row`); unreadable 1.
    (above violet's 6.4/5.6, the lowest today). Any other hue only needs criterion 3's
    contrast test to pass and must differ from the four existing accents. Icon: lucide
    `TrendingUp` (Herald, unchanged).
-7. **Groups at 0 are hidden; rows go by count, highest first.** The developer's words: "Os
-   treinos aparecem por ordem de vezes que foram feitos e nao alfabetica" and "Grupos com 0
-   ficam escondidos". Herald's tie-break: A-Z by `compareNames`, then `id`. Herald's wording
-   when groups exist but all are at 0: `No muscle groups trained in the last 4 weeks.`
+7. **Groups at 0 are hidden; rows go by count, highest first.** The developer's words
+   (translated): "Workouts appear in order of how many times they were done, not
+   alphabetically" and "Groups at 0 stay hidden". Herald's tie-break: A-Z by `compareNames`,
+   then `id`. Herald's wording when groups exist but all are at 0:
+   `No muscle groups trained in the last 4 weeks.`
 
 **Herald's assumptions, written into the Brief above** (not changed at the Checkpoint):
 5. **Which timestamp dates a workout.** `startedAt` (expiry can push `finishedAt` days later).

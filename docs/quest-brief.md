@@ -88,7 +88,7 @@ the whole loop of a gym session:
   the Guild defaults applied. Progress was added to the list of areas at
   the `progress-dashboard` Herald Checkpoint (`/quest-forge
   progress-dashboard`, Herald, 2026-12-18) by the developer's decision
-  ("Precisamos de uma nova cor para o Progress"); the list read
+  ("We need a new colour for Progress", translated); the list read
   "(Workouts, Exercises, History, Settings)". See
   `docs/features/progress-dashboard.md`, Open question 4.*
 

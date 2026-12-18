@@ -1,10 +1,10 @@
-import type { Exercise } from "@/lib/domain/exercise";
 import {
   classifyHistoryRecord,
   isFinishedRecord,
 } from "@/lib/domain/historyEntry";
 import type { MuscleGroup } from "@/lib/domain/muscleGroup";
 import { sortByName } from "@/lib/domain/sortByName";
+import type { StoredExerciseLinks } from "@/lib/domain/trainingFrequency";
 import type { FinishedSession } from "@/lib/domain/workoutSession";
 import { logUnreadableSession } from "./logUnreadableSession";
 import type { StorvaDatabase } from "./storvaDatabase";
@@ -14,7 +14,7 @@ export interface TrainingFrequencyRecords {
   sessions: FinishedSession[];
   unreadable: number;
   /** As stored: a malformed record is read for `id` and `muscleGroupIds` only. */
-  exercises: Exercise[];
+  exercises: StoredExerciseLinks[];
   groups: MuscleGroup[];
 }
 
