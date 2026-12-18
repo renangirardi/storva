@@ -23,6 +23,7 @@ export const colors = {
   accentWorkouts: "#fbbf24",
   accentExercises: "#34d399",
   accentHistory: "#38bdf8",
+  accentProgress: "#f472b6",
   accentSettings: "#a78bfa",
 } as const;
 

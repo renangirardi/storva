@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-18T00:25:17.000Z",
+  "updatedAt": "2026-12-18T11:43:45.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -913,6 +913,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-18: Q1 default (existing exercises show 'No muscle groups'; their next save needs at least one group), Q2 default (no muscle-group snapshot in history; progress-dashboard uses each exercise's current groups), Q3-Q11 defaults. Artificer done 2026-12-18: 3257 passing, 0 regressions; unlisted changes: validateExerciseForm.test.ts 'invalid as is' + exerciseToFormValues equalities, createExercise.test.ts duration result (criterion 3), MuscleGroupsScreen*.test.tsx getBy->await findBy (timing only); baselined ExerciseForm.test.tsx +20 and validateExerciseForm.test.ts +27 lines. Artificer Checkpoint approved 2026-12-18, including the timing-only test edits, the three criterion-3 assertion edits and the growth of ExerciseForm.test.tsx (+20) and validateExerciseForm.test.ts (+27) as accepted exceptions. Sentinel done 2026-12-18: 3269 passing, 0 regressions; +ExerciseMuscleGroupsEdgeCases.test.tsx, +MuscleGroupsScreenInUseEdgeCases.test.tsx; no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden pass 1 done 2026-12-18: not clean; B1 EditExerciseScreen.tsx (baseline-listed) grew 84->96 counted lines; non-blocking N1 NewExerciseScreen blank on group-list load failure, N2 un-itemized test setup edits, N3 picker/measurement components without own tests, N4 stale doc comment validateExerciseForm.ts:292, N5 duplicated muscleGroupIds schema in exercise.ts:124, N6 updateExercise.test.ts:216 test name/assertion. Warden Checkpoint 2026-12-18: developer chose to fix B1, N1, N4, N5, N6; N2 (un-itemized test setup edits, no assertion changed, justified by Scope 3/criterion 2) and N3 (picker and measurement components tested through parents) accepted as-is. Artificer fix pass done 2026-12-18: 3270 passing; EditExerciseScreen.tsx 84->82 counted lines (messages moved to components/LoadMessages.tsx); NewExerciseScreen load-failed alert + test; N4, N5, N6 fixed. Artificer fix-pass Checkpoint approved 2026-12-18. Sentinel fix pass done 2026-12-18: 3274 passing; +components/LoadMessages.test.tsx (4 tests). Sentinel fix-pass Checkpoint approved 2026-12-18. Warden fix-pass re-review done 2026-12-18: clean; B1 (EditExerciseScreen 82 counted, longest fn 68), N1, N4, N5, N6 resolved; non-blocking N7 codemap.md:19 says components/ has 79 source files, now 80. Warden re-review Checkpoint approved 2026-12-18: N7 fixed directly in docs/codemap.md (80 source files), no fix cycle."
+    },
+    {
+      "slug": "progress-dashboard",
+      "brief": "docs/features/progress-dashboard.md",
+      "status": "done",
+      "forgedAt": "2026-12-18T11:43:45.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-18T11:26:32Z",
+        "passing": 3274,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald split proposal approved 2026-12-18 (slice 1 progress-dashboard: training frequency on /progress; slice 2 progress-load-increase planned). Developer answers: Q1 amend Quest Brief (numbers only, charts stay out), Q2 count workouts, Q3 last 4 weeks. Herald Checkpoint approved 2026-12-18 after a revision pass for the developer's changes: group rows ordered by count (ties A-Z, then id), new accentProgress #f472b6 (Quest Brief Look amended), groups at 0 hidden with an all-at-0 message; other defaults accepted. Artificer done 2026-12-18: 3314 passing, 0 regressions; existing tests changed only per Brief criterion 3 (tokens, Home page, Icon); codemap 149 lines. Artificer Checkpoint approved 2026-12-18. Sentinel done 2026-12-18: 3331 passing, 0 regressions; +3 *.edge.test.* files (17 tests); no existing test changed by Sentinel. Sentinel Checkpoint approved 2026-12-18. Warden pass 1 done 2026-12-18: not clean; blocking F1 Portuguese developer quotes in docs/features/progress-dashboard.md:284-286 and docs/quest-brief.md:91 (translate, mark translated); non-blocking F2 tie test doesn't exercise case-insensitivity, F3 log test title/criterion-2 log assertion, F4 six scenarios in one test, F5 reader exercises typed Exercise[] unvalidated, F6 codemap 149/150, F7 jsdom canvas noise. Warden Checkpoint 2026-12-18: developer chose to fix F1-F5; F6 (codemap 149/150, make room before progress-load-increase) and F7 (pre-existing jsdom canvas noise, separate change) accepted as-is. Artificer fix pass done 2026-12-18: 3336 passing; F1 quotes translated (other briefs had none), F2-F4 test-only, F5 type only. Artificer fix-pass Checkpoint approved 2026-12-18. Sentinel fix pass done 2026-12-18: 3336 passing, no test changes; F2 tie test confirmed to fail with a code-point compare. Sentinel fix-pass Checkpoint approved 2026-12-18. Warden fix-pass re-review done 2026-12-18: clean, F1-F5 resolved, no new findings. Warden re-review Checkpoint approved 2026-12-18; feature done."
     }
   ],
   "deploys": [

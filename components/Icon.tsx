@@ -21,6 +21,7 @@ import {
   Save,
   Settings,
   Trash2,
+  TrendingUp,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -34,7 +35,8 @@ import { sizing } from "@/styles/tokens";
  * `brand` from docs/features/home-title-refresh.md; `moveUp` and `moveDown`
  * from docs/features/workout-form-item-actions-icons.md; `forward` from
  * docs/features/history-pagination.md; `archive` and `unarchive` from
- * docs/features/workout-archive.md.
+ * docs/features/workout-archive.md; `progress` from
+ * docs/features/progress-dashboard.md.
  */
 export type IconName =
   | "home"
@@ -57,7 +59,8 @@ export type IconName =
   | "moveDown"
   | "forward"
   | "archive"
-  | "unarchive";
+  | "unarchive"
+  | "progress";
 
 const ICONS: Record<IconName, LucideIcon> = {
   home: House,
@@ -81,6 +84,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   forward: ArrowRight,
   archive: Archive,
   unarchive: ArchiveRestore,
+  progress: TrendingUp,
 };
 
 export interface IconProps {

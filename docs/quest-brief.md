@@ -79,13 +79,18 @@ the whole loop of a gym session:
   Guild's default palette (annex `default-tokens.md`, "Deviation"): the
   app stays dark-only, uses warm greys instead of cool ones, a deep orange
   primary, and one accent colour per area (Workouts, Exercises, History,
-  Settings), every pair used meeting WCAG AA. The values live in
+  Progress, Settings), every pair used meeting WCAG AA. The values live in
   `styles/tokens.ts`; see `docs/features/ui-palette-refresh.md`.
   *Added at the `ui-visual-refresh` Herald Checkpoint (`/quest-forge
   ui-visual-refresh`, Herald, 2026-12-05) by the developer's decision, in
   their words: "more inviting and friendly; today it is harsh/stiff". It
   replaces no earlier wording: the Brief stated no visual identity, so
-  the Guild defaults applied.*
+  the Guild defaults applied. Progress was added to the list of areas at
+  the `progress-dashboard` Herald Checkpoint (`/quest-forge
+  progress-dashboard`, Herald, 2026-12-18) by the developer's decision
+  ("We need a new colour for Progress", translated); the list read
+  "(Workouts, Exercises, History, Settings)". See
+  `docs/features/progress-dashboard.md`, Open question 4.*
 
 The app is hosted on Vercel only so it can be installed and updated.
 After installation, every capability above works fully offline. New
@@ -104,7 +109,11 @@ Non-goals the developer stated (deliberate choices, not deferrals):
   example Strava, Google Fit, or wearables).
 
 Left out of v1 by the developer (may be revisited in a later iteration):
-- Charts, graphs, or progress visualizations of the history.
+- Charts, graphs, or other graphical visualizations of the history. Progress
+  shown as text and numbers only is in scope (`progress-dashboard`).
+  *Amended at the `progress-dashboard` Herald Checkpoint (`/quest-forge
+  progress-dashboard`, Herald, 2026-12-18) by the developer's decision; it
+  read "Charts, graphs, or progress visualizations of the history".*
 - Gamification (streaks, badges, points, and similar).
 - Notifications, including push notifications and system notifications
   for the rest timer.

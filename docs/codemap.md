@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-18 by Artificer (exercise-muscle-groups).
+> Updated 2026-12-18 by Artificer (progress-dashboard).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,26 +16,22 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only, in the flat folders `components/` (80 source files), `lib/domain/` (60) and
-`lib/db/` (44).
-- `pwa-offline-shell` — `components/AppShell.tsx`, `components/UpdateBanner.tsx`,
-  `components/DatabaseBlockedMessage.tsx`, `components/StorageStatusSection.tsx`,
-  `components/PersistenceWarning.tsx`, `lib/domain/shouldShowUpdateBanner.ts`,
-  `lib/domain/storagePersistenceState.ts`, `lib/db/openStorvaDatabase.ts`,
-  `lib/db/classifyDatabaseOpenError.ts`, `lib/db/saveStoragePersistence.ts`
-- `exercise-management` — `components/ExerciseList.tsx`, `components/ExerciseForm.tsx`,
-  `components/NewExerciseScreen.tsx`, `components/EditExerciseScreen.tsx`,
-  `components/DeleteExerciseSection.tsx`, `lib/domain/exercise.ts`,
-  `lib/domain/validateExerciseForm.ts`, `lib/domain/exerciseDeleteBlockers.ts`,
-  `lib/db/{create,update,delete,list}Exercise(s).ts`, `components/ExerciseListItem.tsx`
+Main files only, in the flat folders `components/` (82 source files), `lib/domain/` (61) and
+`lib/db/` (45).
+- `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
+  `components/{StorageStatusSection,PersistenceWarning}.tsx`,
+  `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`,
+  `lib/db/{openStorvaDatabase,classifyDatabaseOpenError,saveStoragePersistence}.ts`
+- `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
+  `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
+  `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
+  `lib/db/{create,update,delete}Exercise.ts`, `lib/db/listExercises.ts`
 - `exercise-muscle-groups` — `components/{MuscleGroupPicker,ExerciseMuscleGroupBadges}.tsx`,
   `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
-- `workout-management` — `components/WorkoutList.tsx`, `components/WorkoutForm.tsx`,
-  `components/WorkoutItemRow.tsx`, `components/ExercisePicker.tsx`,
-  `components/NewWorkoutScreen.tsx`, `components/EditWorkoutScreen.tsx`,
-  `components/DeleteWorkoutSection.tsx`, `lib/domain/workout.ts`,
-  `lib/domain/validateWorkoutForm.ts`, `lib/domain/workoutFormItems.ts`, `lib/db/createWorkout.ts`,
-  `lib/db/updateWorkout.ts`, `lib/db/deleteWorkout.ts`, `lib/db/listWorkouts.ts`
+- `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
+  `components/{NewWorkoutScreen,EditWorkoutScreen,DeleteWorkoutSection}.tsx`,
+  `lib/domain/{workout,validateWorkoutForm,workoutFormItems}.ts`,
+  `lib/db/{create,update,delete}Workout.ts`, `lib/db/listWorkouts.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
@@ -90,16 +86,14 @@ Main files only, in the flat folders `components/` (80 source files), `lib/domai
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
-- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line, used by
-  `components/StartWorkoutSection.tsx`, `components/WorkoutList.tsx`)
+- `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line) in
+  `components/{StartWorkoutSection,WorkoutList}.tsx`
 - `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges,
   used by `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
-- `workout-history` — `components/HistoryList.tsx`, `components/HistoryListItem.tsx`,
-  `components/HistoryEntryScreen.tsx`, `components/HistorySessionDetail.tsx`,
-  `components/HistoryExerciseSection.tsx`, `components/HistoryDeletedNotice.tsx`,
-  `components/DeleteHistoryEntrySection.tsx`, `components/UnreadableHistoryItem.tsx`,
-  `components/UnreadableHistoryDetail.tsx`, `hooks/useHistoryEntries.ts`,
-  `hooks/useHistoryEntry.ts`, `hooks/useHistoryEntryDelete.ts`, `hooks/useHistoryDeletedNotice.ts`,
+- `workout-history` — `components/{HistoryList,HistoryListItem,HistoryEntryScreen}.tsx`,
+  `components/{HistorySessionDetail,HistoryExerciseSection,HistoryDeletedNotice}.tsx`,
+  `components/{DeleteHistoryEntrySection,UnreadableHistoryItem,UnreadableHistoryDetail}.tsx`,
+  `hooks/{useHistoryEntries,useHistoryEntry,useHistoryEntryDelete,useHistoryDeletedNotice}.ts`,
   `lib/domain/{historyEntry,formatHistoryEntry}.ts`, `lib/db/{list,get,delete}HistoryEntr*.ts`;
   reads finished `workout_sessions` via `finishedSessionSchema` (`lib/domain/workoutSession.ts`);
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
@@ -116,6 +110,10 @@ Main files only, in the flat folders `components/` (80 source files), `lib/domai
 - `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
   `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
 - `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
+- `progress-dashboard` — `components/ProgressScreen.tsx`, `components/ProgressGroupsSection.tsx`,
+  `hooks/useTrainingFrequency.ts`, `lib/db/readTrainingFrequencyInputs.ts`,
+  `lib/domain/trainingFrequency.ts` (rules, reused by `progress-load-increase`); `progress`
+  icon in `components/Icon.tsx` (twenty-two names); `accentProgress` in `styles/tokens.ts`
 - `muscle-group-management` — `components/MuscleGroupsScreen.tsx` (rows, add, rename and
   delete parts beside it), `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`,
   `lib/db/*MuscleGroup*.ts`, `lib/db/seedDefaultMuscleGroups.ts` (run by the `version(2)`
@@ -132,6 +130,7 @@ Main files only, in the flat folders `components/` (80 source files), `lib/domai
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/history/page.tsx` — `/history`, finished workouts (`?page=`); `entry/page.tsx` (`?id=`)
+- `app/progress/page.tsx` — `/progress`, workouts of the last 4 weeks, overall and per group
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, link to muscle groups, storage status
 - `app/settings/muscle-groups/page.tsx` — `/settings/muscle-groups`, add, rename, delete groups
