@@ -93,7 +93,7 @@ The next six entries are experience features requested on 2026-12-14.
 - **progress-dashboard** — `done`
   A `/progress` screen with how often the user trains, overall and per muscle group, over the
   last 4 weeks, as text and numbers. Slice 1 of the 2026-12-18 split.
-- **progress-load-increase** — `in-progress`
+- **progress-load-increase** — `done`
   Add each muscle group's average load increase, in %, to `/progress`, over the last 12 weeks,
   using an estimated one-rep max and `progress-dashboard`'s window mechanics and group-matching
   rules.
