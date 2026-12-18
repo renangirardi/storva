@@ -1,7 +1,7 @@
 # Feature Brief: progress-load-increase
 
 > Status: approved (Herald Checkpoint, 2026-12-18; Q1 (b), Q2 12 weeks, Q3 own section).
-> (Open questions 1-3); the details of answer 1 are Herald's defaults, listed as assumptions.
+> The details of answer 1 are Herald's defaults, listed as assumptions.
 
 Written by Herald (Feature Brief Mode) during `/quest-forge progress-load-increase`. Backlog
 entry: `docs/feature-backlog.md`, **progress-load-increase** ("Add each muscle group's average
