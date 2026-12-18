@@ -927,10 +927,10 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -942,7 +942,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald split proposal approved 2026-12-18 (slice 1 progress-dashboard: training frequency on /progress; slice 2 progress-load-increase planned). Developer answers: Q1 amend Quest Brief (numbers only, charts stay out), Q2 count workouts, Q3 last 4 weeks."
+      "note": "Herald split proposal approved 2026-12-18 (slice 1 progress-dashboard: training frequency on /progress; slice 2 progress-load-increase planned). Developer answers: Q1 amend Quest Brief (numbers only, charts stay out), Q2 count workouts, Q3 last 4 weeks. Herald Checkpoint approved 2026-12-18 after a revision pass for the developer's changes: group rows ordered by count (ties A-Z, then id), new accentProgress #f472b6 (Quest Brief Look amended), groups at 0 hidden with an all-at-0 message; other defaults accepted. Artificer done 2026-12-18: 3314 passing, 0 regressions; existing tests changed only per Brief criterion 3 (tokens, Home page, Icon); codemap 149 lines."
     }
   ],
   "deploys": [

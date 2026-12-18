@@ -12,7 +12,7 @@ import HomePage from "./page";
 
 describe("HomePage", () => {
   describe("area accents on the Main nav (ui-palette-refresh criterion 4)", () => {
-    it("keeps the four links in order with their hrefs, each named by its label alone", () => {
+    it("keeps the five links in order with their hrefs, each named by its label alone", () => {
       render(<HomePage />);
 
       const links = within(
@@ -25,9 +25,16 @@ describe("HomePage", () => {
         ["Workouts", "/workouts"],
         ["Exercises", "/exercises"],
         ["History", "/history"],
+        ["Progress", "/progress"],
         ["Settings", "/settings"],
       ]);
-      for (const label of ["Workouts", "Exercises", "History", "Settings"]) {
+      for (const label of [
+        "Workouts",
+        "Exercises",
+        "History",
+        "Progress",
+        "Settings",
+      ]) {
         expect(screen.getByRole("link", { name: label })).toBeTruthy();
       }
     });
@@ -36,6 +43,7 @@ describe("HomePage", () => {
       ["Workouts", colors.accentWorkouts],
       ["Exercises", colors.accentExercises],
       ["History", colors.accentHistory],
+      ["Progress", colors.accentProgress],
       ["Settings", colors.accentSettings],
     ])(
       "draws %s as a surface row with its area accent on the left edge",
@@ -62,7 +70,7 @@ describe("HomePage", () => {
         .getAllByRole("link")
         .map((link) => link.style.borderLeftColor);
 
-      expect(new Set(edges).size).toBe(4);
+      expect(new Set(edges).size).toBe(5);
     });
   });
 
@@ -71,6 +79,7 @@ describe("HomePage", () => {
       ["Workouts", "lucide-clipboard-list", colors.accentWorkouts],
       ["Exercises", "lucide-dumbbell", colors.accentExercises],
       ["History", "lucide-history", colors.accentHistory],
+      ["Progress", "lucide-trending-up", colors.accentProgress],
       ["Settings", "lucide-settings", colors.accentSettings],
     ])(
       "shows one %s icon (%s) in its area accent before the label",
@@ -100,6 +109,7 @@ describe("HomePage", () => {
         "Workouts",
         "Exercises",
         "History",
+        "Progress",
         "Settings",
       ]);
       for (const link of links) {
@@ -129,7 +139,7 @@ describe("HomePage", () => {
         .getAllByRole("link")
         .map((link) => link.querySelector("svg")!.getAttribute("class"));
 
-      expect(new Set(classes).size).toBe(4);
+      expect(new Set(classes).size).toBe(5);
     });
   });
 
@@ -177,7 +187,7 @@ describe("HomePage", () => {
   });
 
   // Order changed by the workout-history Feature Brief criterion 1.
-  it("lists Workouts, then Exercises, then History, then Settings in the Main navigation (workout-management criterion 1)", () => {
+  it("lists Workouts, then Exercises, then History, then Progress, then Settings in the Main navigation (workout-management criterion 1)", () => {
     render(<HomePage />);
 
     const nav = screen.getByRole("navigation", { name: "Main" });
@@ -186,7 +196,7 @@ describe("HomePage", () => {
       within(nav)
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(["Workouts", "Exercises", "History", "Settings"]);
+    ).toEqual(["Workouts", "Exercises", "History", "Progress", "Settings"]);
     expect(
       within(nav).getByRole("link", { name: "History" }).getAttribute("href"),
     ).toBe("/history");

@@ -3,7 +3,7 @@ import { contrastRatio } from "@/testing/colors";
 import { colors, sizing, typography } from "./tokens";
 
 describe("tokens (ui-palette-refresh)", () => {
-  it("has exactly the fourteen palette colours of the Brief, and no other key (criterion 1)", () => {
+  it("has exactly the fifteen palette colours of the Brief, and no other key (criterion 1)", () => {
     expect(colors).toStrictEqual({
       background: "#1c1917",
       surface: "#292524",
@@ -18,6 +18,7 @@ describe("tokens (ui-palette-refresh)", () => {
       accentWorkouts: "#fbbf24",
       accentExercises: "#34d399",
       accentHistory: "#38bdf8",
+      accentProgress: "#f472b6",
       accentSettings: "#a78bfa",
     });
   });
@@ -57,6 +58,8 @@ describe("contrast of the palette (ui-palette-refresh criterion 2)", () => {
     ["accentExercises", "surface", TEXT],
     ["accentHistory", "background", TEXT],
     ["accentHistory", "surface", TEXT],
+    ["accentProgress", "background", TEXT],
+    ["accentProgress", "surface", TEXT],
     ["accentSettings", "background", TEXT],
     ["accentSettings", "surface", TEXT],
     ["text", "primary", TEXT],

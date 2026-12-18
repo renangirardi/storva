@@ -1,6 +1,6 @@
 # Feature Brief: progress-dashboard
 
-> Status: draft, revised after the Herald Checkpoint (2026-12-18); awaiting confirmation.
+> Status: approved (Herald Checkpoint, 2026-12-18, after the revision pass).
 
 Written by Herald (Feature Brief Mode) during `/quest-forge progress-dashboard`. Backlog entry:
 `docs/feature-backlog.md`, **progress-dashboard** ("A dashboard with how often the user trains

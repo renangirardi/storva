@@ -27,6 +27,12 @@ const NAV_LINKS = [
     accent: colors.accentHistory,
   },
   {
+    href: "/progress",
+    label: "Progress",
+    icon: "progress",
+    accent: colors.accentProgress,
+  },
+  {
     href: "/settings",
     label: "Settings",
     icon: "settings",
