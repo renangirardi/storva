@@ -5,20 +5,12 @@ import {
   type TrainingFrequency,
 } from "@/lib/domain/trainingFrequency";
 import {
+  listStyle,
   secondaryButtonStyle,
   sectionTitleStyle,
   wrapTextStyle,
 } from "@/styles/controls";
 import { colors, spacing } from "@/styles/tokens";
-
-const listStyle = {
-  display: "flex",
-  flexDirection: "column",
-  gap: spacing.sm,
-  margin: 0,
-  padding: 0,
-  listStyle: "none",
-} as const;
 
 function GroupsBody({ figures }: { figures: TrainingFrequency }) {
   if (!figures.groupsExist) {

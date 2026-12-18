@@ -4,6 +4,10 @@ import { useCallback } from "react";
 import { readTrainingFrequencyInputs } from "@/lib/db/readTrainingFrequencyInputs";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import {
+  computeLoadIncrease,
+  type LoadIncrease,
+} from "@/lib/domain/loadIncrease";
+import {
   computeTrainingFrequency,
   type TrainingFrequency,
 } from "@/lib/domain/trainingFrequency";
@@ -13,6 +17,8 @@ export interface ProgressFigures extends TrainingFrequency {
   /** Readable finished sessions exist, in the window or not. */
   hasFinished: boolean;
   unreadable: number;
+  /** Load increase over the last 12 weeks (progress-load-increase). */
+  load: LoadIncrease;
 }
 
 /**
@@ -28,8 +34,10 @@ export function useTrainingFrequency(
       throw new Error("No database");
     }
     const records = await readTrainingFrequencyInputs(db);
+    const at = now();
     return {
-      ...computeTrainingFrequency({ ...records, now: now() }),
+      ...computeTrainingFrequency({ ...records, now: at }),
+      load: computeLoadIncrease({ ...records, now: at }),
       hasFinished: records.sessions.length > 0,
       unreadable: records.unreadable,
     };
