@@ -901,10 +901,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -912,7 +912,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-18: Q1 default (existing exercises show 'No muscle groups'; their next save needs at least one group), Q2 default (no muscle-group snapshot in history; progress-dashboard uses each exercise's current groups), Q3-Q11 defaults. Artificer done 2026-12-18: 3257 passing, 0 regressions; unlisted changes: validateExerciseForm.test.ts 'invalid as is' + exerciseToFormValues equalities, createExercise.test.ts duration result (criterion 3), MuscleGroupsScreen*.test.tsx getBy->await findBy (timing only); baselined ExerciseForm.test.tsx +20 and validateExerciseForm.test.ts +27 lines."
+      "note": "Herald Checkpoint approved 2026-12-18: Q1 default (existing exercises show 'No muscle groups'; their next save needs at least one group), Q2 default (no muscle-group snapshot in history; progress-dashboard uses each exercise's current groups), Q3-Q11 defaults. Artificer done 2026-12-18: 3257 passing, 0 regressions; unlisted changes: validateExerciseForm.test.ts 'invalid as is' + exerciseToFormValues equalities, createExercise.test.ts duration result (criterion 3), MuscleGroupsScreen*.test.tsx getBy->await findBy (timing only); baselined ExerciseForm.test.tsx +20 and validateExerciseForm.test.ts +27 lines. Artificer Checkpoint approved 2026-12-18, including the timing-only test edits, the three criterion-3 assertion edits and the growth of ExerciseForm.test.tsx (+20) and validateExerciseForm.test.ts (+27) as accepted exceptions. Sentinel done 2026-12-18: 3269 passing, 0 regressions; +ExerciseMuscleGroupsEdgeCases.test.tsx, +MuscleGroupsScreenInUseEdgeCases.test.tsx; no existing test changed."
     }
   ],
   "deploys": [
