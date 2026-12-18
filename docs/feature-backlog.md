@@ -88,7 +88,7 @@ The next six entries are experience features requested on 2026-12-14.
   Create, edit, delete and list muscle groups on their own screen, reached from
   `/settings`, seeded with eleven default groups; the list exercises pick their
   muscle groups from.
-- **exercise-muscle-groups** — `planned`
+- **exercise-muscle-groups** — `in-progress`
   Each exercise is linked to one or more muscle groups chosen from that list.
 - **progress-dashboard** — `planned`
   A dashboard with how often the user trains and the average load increase,
