@@ -24,3 +24,17 @@
 - **rest-timer-drop-exercise-name** — `done` (low priority)
   Remove `exerciseName` from the rest timer state (`lib/domain/restTimer.ts`, `restIdleState`):
   nothing reads it since `rest-timer-bar-compact` dropped the bar's title (Warden note 3).
+- **muscle-group-management** — `done`
+  Create, edit, delete and list muscle groups on their own screen, reached from
+  `/settings`, seeded with eleven default groups; the list exercises pick their
+  muscle groups from.
+- **exercise-muscle-groups** — `done`
+  Each exercise is linked to one or more muscle groups chosen from that list.
+- **progress-dashboard** — `done`
+  A `/progress` screen with how often the user trains, overall and per muscle group, over the
+  last 4 weeks, as text and numbers. Slice 1 of the 2026-12-18 split.
+- **progress-load-increase** — `done`
+  Add each muscle group's average load increase, in %, to `/progress`, over the last 12 weeks,
+  using an estimated one-rep max and `progress-dashboard`'s window mechanics and group-matching
+  rules.
+  Slice 2 of the 2026-12-18 split.

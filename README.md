@@ -8,7 +8,11 @@ As of the latest deploy, it can:
   with a banner when a new version is ready and a warning when the browser has
   not granted persistent storage (`/settings` shows the storage status);
 - manage an exercise library: each exercise is load-based (kg and reps) or
-  duration-based, with defaults that pre-fill every session using it;
+  duration-based, with defaults that pre-fill every session using it, and
+  is linked to the muscle groups it trains (shown on `/exercises`);
+- manage muscle groups on `/settings/muscle-groups` (reached from
+  `/settings`): eleven default groups to add, rename and delete; a group
+  an exercise uses cannot be deleted;
 - build workouts from those exercises, in order, with a number of sets each;
   Home and `/workouts` show each workout's exercise count, and `/workouts`
   shows one badge per exercise;
@@ -28,7 +32,10 @@ As of the latest deploy, it can:
   that;
 - list finished workouts in `History`, 20 per page with links to older and
   newer pages, open one to see every set as actually done and how long it
-  took, and delete an entry.
+  took, and delete an entry;
+- show progress on `/progress` (linked from Home): workouts done in the last
+  4 weeks, overall and per muscle group, and each group's average load
+  increase over the last 12 weeks, as text and numbers.
 
 Screens use a warm palette with one accent colour per area, and icons on
 navigation, main actions and list rows. Everything is stored on the device.
