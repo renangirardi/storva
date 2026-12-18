@@ -121,10 +121,9 @@ export const exerciseInputSchema = z.object({
 
 /** What a create or an edit must carry: at least one muscle group id. */
 export const exerciseSaveInputSchema = exerciseInputSchema.extend({
-  muscleGroupIds: z
-    .array(z.uuid())
-    .min(1, { error: EXERCISE_MESSAGES.muscleGroupsRequired })
-    .refine(hasNoDuplicates),
+  muscleGroupIds: muscleGroupIdsSchema.min(1, {
+    error: EXERCISE_MESSAGES.muscleGroupsRequired,
+  }),
 });
 
 /**

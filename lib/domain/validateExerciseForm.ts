@@ -289,7 +289,7 @@ function parseMeasurement(
 }
 
 /**
- * Turns the form's text into a valid `ExerciseInput`, or one error per
+ * Turns the form's text into a valid `ExerciseSaveInput`, or one error per
  * invalid field. Only the selected kind's fields are checked, so text left
  * in the other kind's fields never blocks a save.
  */

@@ -9,27 +9,11 @@ import { useMuscleGroupList } from "@/hooks/useMuscleGroupList";
 import { updateExercise } from "@/lib/db/updateExercise";
 import type { ExerciseSaveInput } from "@/lib/domain/exercise";
 import { exerciseToFormValues } from "@/lib/domain/validateExerciseForm";
-import { colors } from "@/styles/tokens";
 import DeleteExerciseSection from "./DeleteExerciseSection";
 import ExerciseForm, { type ExerciseSaveOutcome } from "./ExerciseForm";
+import { LoadFailedMessage, LoadingMessage } from "./LoadMessages";
 
 const LIST_PATH = "/exercises";
-
-function LoadingMessage() {
-  return (
-    <p role="status" style={{ margin: 0, color: colors.textMuted }}>
-      Loading...
-    </p>
-  );
-}
-
-function LoadFailedMessage() {
-  return (
-    <p role="alert" style={{ margin: 0 }}>
-      {"Couldn't load this exercise. Reload storva to try again."}
-    </p>
-  );
-}
 
 /**
  * Reads the exercise id from `?id=` (a static route, architecture 2.1), so it
@@ -56,7 +40,7 @@ export default function EditExerciseScreen() {
     return <LoadingMessage />;
   }
   if (exercise.status === "failed" || muscleGroups.status === "failed") {
-    return <LoadFailedMessage />;
+    return <LoadFailedMessage what="this exercise" />;
   }
 
   const current = exercise.value;

@@ -8,6 +8,7 @@ import { createExercise } from "@/lib/db/createExercise";
 import type { ExerciseSaveInput } from "@/lib/domain/exercise";
 import { createExerciseFormValues } from "@/lib/domain/validateExerciseForm";
 import ExerciseForm, { type ExerciseSaveOutcome } from "./ExerciseForm";
+import { LoadFailedMessage } from "./LoadMessages";
 
 export default function NewExerciseScreen() {
   const { db } = useAppShell();
@@ -15,7 +16,13 @@ export default function NewExerciseScreen() {
   const exercises = useExerciseList(db);
   const muscleGroups = useMuscleGroupList(db);
 
-  if (!db || muscleGroups.status !== "ready") {
+  if (!db) {
+    return null;
+  }
+  if (muscleGroups.status === "failed") {
+    return <LoadFailedMessage what="the muscle groups" />;
+  }
+  if (muscleGroups.status !== "ready") {
     return null;
   }
   const database = db;
