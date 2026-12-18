@@ -1,7 +1,9 @@
 import Dexie, { type Table } from "dexie";
 import type { Exercise } from "@/lib/domain/exercise";
+import type { MuscleGroup } from "@/lib/domain/muscleGroup";
 import type { Workout } from "@/lib/domain/workout";
 import type { WorkoutSession } from "@/lib/domain/workoutSession";
+import { seedDefaultMuscleGroups } from "./seedDefaultMuscleGroups";
 
 export const DATABASE_NAME = "storva";
 
@@ -51,6 +53,19 @@ function declareVersions(db: Dexie): void {
     workout_sessions: "id, startedAt, *exerciseIds",
     meta: "key",
   });
+  // Adds `muscle_groups` and seeds the default groups once: `populate` for a
+  // database created fresh at version 2, `upgrade` for one coming from
+  // version 1. Both run inside the version-change transaction, so a failed
+  // open leaves nothing seeded. The table's `creating` hook (installed by the
+  // constructor) stamps the timestamps.
+  db.version(2)
+    .stores({ muscle_groups: "id" })
+    .upgrade((transaction) =>
+      seedDefaultMuscleGroups(transaction.table("muscle_groups")),
+    );
+  db.on("populate", (transaction) =>
+    seedDefaultMuscleGroups(transaction.table("muscle_groups")),
+  );
 }
 
 function installTimestampHooks<T extends StoredRecord>(
@@ -75,6 +90,7 @@ export class StorvaDatabase extends Dexie {
     string,
     Insertable<WorkoutSession>
   >;
+  readonly muscleGroups: Table<MuscleGroup, string, Insertable<MuscleGroup>>;
   readonly meta: Table<MetaEntry, string>;
 
   constructor({
@@ -87,10 +103,12 @@ export class StorvaDatabase extends Dexie {
     this.exercises = this.table("exercises");
     this.workouts = this.table("workouts");
     this.workoutSessions = this.table("workout_sessions");
+    this.muscleGroups = this.table("muscle_groups");
     this.meta = this.table("meta");
 
     installTimestampHooks(this.exercises, clock);
     installTimestampHooks(this.workouts, clock);
     installTimestampHooks(this.workoutSessions, clock);
+    installTimestampHooks(this.muscleGroups, clock);
   }
 }

@@ -84,9 +84,8 @@ entry points and each feature's main files are in `docs/codemap.md`. Outside the
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
 codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
-**Not built yet:** export/import on `settings/`; recent sessions and the backup
-reminder on Home; `/lib/backup` (export envelope, import parsing and validation, export-format
-migrations).
+**Not built yet:** export/import on `settings/`; recent sessions and the backup reminder on
+Home; `/lib/backup` (export envelope, import parsing and validation, format migrations).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (Code Style: one component per file, PascalCase). They stay thin: they
@@ -130,8 +129,9 @@ The annex's on-device equivalents apply; the reasons for engine, names and times
   written by a newer version of storva, reconnect to update" message, and never crashes,
   writes or downgrades. Schema changes prefer additive steps (new optional fields or stores) so
   older code keeps working where possible.
-- **Naming:** stores are plural `snake_case` (`exercises`, `workouts`, `workout_sessions`, `meta`);
-  fields are camelCase. IDs: `crypto.randomUUID()` (secure contexts only; the app is HTTPS-only).
+- **Naming:** stores are plural `snake_case` (`exercises`, `workouts`, `workout_sessions`,
+  `muscle_groups`, `meta`); fields are camelCase. IDs: `crypto.randomUUID()` (secure
+  contexts only; the app is HTTPS-only).
 - **Timestamps:** every record but `meta` has `createdAt`/`updatedAt` (ISO 8601), set by Dexie
   `creating`/`updating` hooks in `/lib/db`, never at call sites (one exception, open:
   `session-timestamps-from-hooks` in the backlog).
@@ -169,6 +169,12 @@ input and imported files: the single source of truth for a valid record. The rea
   typed value on blur, before any action, on `Finish`, when the app goes to the background
   and when the screen is left (`workout-session` scope item 7).
 
+**`muscle_groups`** (`muscle-group-management`, Dexie `version(2)`)
+- `id`, `name` (1 to 40 characters, unique by `nameKey`), `createdAt`, `updatedAt`. Other
+  features refer to a group by `id`, never by name.
+- **Seeded once**: eleven default groups, in the version-change transaction; seeded records
+  are ordinary and never re-created (ADR 0011).
+
 **`meta`** (device-local key-value): last persistence result, undismissed session expiry notice;
 not built yet: `lastExportAt`, reminder dismissal. **Not exported, and not overwritten by import.**
 
@@ -183,37 +189,36 @@ Full decision: ADR 0007. On every start the app calls `navigator.storage.persist
 and Home a banner. An export reminder (not built yet; proposed: after **14 days**, or **3 days**
 if not persisted) appears on Home when finished sessions are newer than the last export.
 
-**[REVISIT: data-export-import]** Thresholds, wording, and whether the reminder can be disabled are
-that Brief's. The structural commitment: `meta` holds `lastExportAt` and the persistence state, and
-the reminder is a pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
+**[REVISIT: data-export-import]** Thresholds, wording and disabling the reminder are that
+Brief's. Commitment: `meta` holds `lastExportAt` and the persistence state; the reminder is a
+pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
 
-**[REVISIT: pwa-offline-shell]** If Chrome does not grant persistence to the installed PWA on
-the developer's device, criterion 5 fails although the warning works as designed: a product
-decision for that feature's Checkpoint, not an architecture change.
+**[REVISIT: pwa-offline-shell]** If Chrome does not grant persistence to the installed PWA,
+criterion 5 fails though the warning works as designed: a product decision, not architecture.
 
 ### 4.5 Export / import format and versioning
 Not built yet (`data-export-import`); full decision: ADR 0008. A JSON envelope
 (`format: "storva-export"`, `schemaVersion`, `exportedAt`, `appVersion`, `data`) whose
 `schemaVersion` is independent of the Dexie version, with forward-only export migrations in
 `/lib/backup`. Import is pure `/lib` code up to one transaction that replaces `exercises`,
-`workouts` and `workout_sessions` after confirmation; any failure leaves the data untouched,
-and `meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and export).
+`workouts`, `workout_sessions` and `muscle_groups` (an empty list stays empty; defaults are
+never seeded by an import) after confirmation; any failure leaves the data untouched, and
+`meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and export).
 
 **[REVISIT: data-export-import]** Whether an *in-progress* session is exported (default: yes)
 and the exact size limit are that Brief's.
 
 ## 5. Browser capabilities (rest timer)
-Countdown, beep and wake lock built (rest-timer-*); ADR 0009.
-The countdown stores `endsAt` and computes `endsAt - now` in `/lib`; the end beep is a Web Audio
-oscillator whose `AudioContext` is created/resumed in the Start press; no Vibration API call
-anywhere (criterion 6); the Screen Wake Lock is held while the timer runs and re-acquired on
-`visibilitychange`, with a visible notice if unsupported. Both adapters live in `/lib/platform`
-behind small interfaces (beep: `restBeeper.ts` via `hooks/useRestBeep.ts`; visible-at-end only;
-wake lock: `screenWakeLock.ts` via `hooks/useWakeLock.ts`).
+Built (rest-timer-*); ADR 0009. The countdown stores `endsAt` and computes `endsAt - now` in
+`/lib`; the end beep (only if the page was visible at the end) is a Web Audio oscillator whose
+`AudioContext` is created/resumed in the Start press; no Vibration API (criterion 6); the Screen
+Wake Lock is held while the timer runs and re-acquired on `visibilitychange`, with a notice if
+unsupported. Both adapters live in `/lib/platform` behind small interfaces (beep: `restBeeper.ts`
+via `hooks/useRestBeep.ts`; wake lock: `screenWakeLock.ts` via `hooks/useWakeLock.ts`).
 
 **Resolved (developer, `rest-timer-countdown`, 2026-12-16):** in v1 a running timer does not
-survive a reload or tab discard (nothing stored), and it starts only from its Start button, not
-when a set is marked done. Either can come back as its own backlog entry.
+survive a reload or tab discard, and starts only from its Start button, not when a set is
+marked done. Either can come back as its own backlog entry.
 
 ## 6. Security
 - **Input validation:** Zod (`/lib/domain`) validates every form submission and imported file before
@@ -235,12 +240,11 @@ when a set is marked done. Either can come back as its own backlog entry.
   `resolve.tsconfigPaths` (Vite) and an explicit `afterEach(cleanup)`; co-located tests;
   `vitest-axe` assertions in component tests (UX/Frontend). Line coverage on `/lib`: floor 80%,
   committed threshold 99, error and edge cases required; `autoUpdate` rounds down (Ops/Infra).
-- **Quest-specific tests:** Dexie upgrade and repository tests against `fake-indexeddb` (a
-  true external boundary: jsdom has no IndexedDB, and the data layer is the riskiest code);
-  export → import round trips in `/lib/backup` (criterion 4); an `/api/health` route test.
+- **Quest-specific tests:** Dexie upgrade and repository tests against `fake-indexeddb` (jsdom
+  has no IndexedDB; the data layer is the riskiest code); export → import round trips in
+  `/lib/backup` (criterion 4); an `/api/health` route test.
 - **End-to-end:** a Testing/QA Guild gap. Criteria 1-7 (airplane mode, install, Wake Lock,
-  beep, persistence) depend on a real Android device and are verified **manually on it**, per
-  the Brief's own acceptance wording. No Playwright.
+  beep, persistence) are verified **manually on a real Android device**. No Playwright.
 - **CI:** `.github/workflows/ci.yml` (the Ops/Infra Guild's steps, in order, commented there)
   and `accessibility.yml` (Lighthouse CI on each Vercel Preview, threshold in
   `lighthouserc.cjs`; home page only, scores in `docs/accessibility.md`). `npm run build` is
@@ -250,23 +254,20 @@ when a set is marked done. Either can come back as its own backlog entry.
   circular imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks` importing
   `/components` or `/app`; it has no baseline.
 - **Pre-push hook** (`.husky/pre-push`): branch name (not on `main`), then the full suite.
-- **Pull requests** from 2026-12-03, by the developer's decision: the default in Ops/Infra's
-  "Committing directly to `main`" (annex `pipeline-cases.md`). Earlier features were committed
-  directly to `main` (notes in `.quest-progress.json`).
+- **Pull requests** from 2026-12-03 (Ops/Infra's "Committing directly to `main`", annex
+  `pipeline-cases.md`); earlier features went directly to `main` (`.quest-progress.json`).
 - **Deploy:** Vercel, a preview per PR, `main` to production, rollback by promotion, with
   `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`). A deploy reaches the phone
-  after the service-worker update cycle (2.1); a rollback meets the newer-database handling (4.2).
+  after the service-worker update cycle (2.1); a rollback meets 4.2's newer-database handling.
 
 ## 8. Monitoring
 
 - **`/api/health`** returns `{ status: "ok" }`, is excluded from the service worker, and is for
   the uptime monitor (developer signup, not set up yet), not the app: criterion 8 is unaffected.
 - **`@vercel/analytics` and `@vercel/speed-insights` are not installed** and not rendered: the
-  Monitoring Guild's "Metrics" exception (ADR 0002 predates it). Reasons (criterion 8, the
-  no-data-exchange non-goal, "all data stays on the device"): ADR 0002. Vercel's dashboard
-  metrics for the static deploy and `/api/health` remain.
-- **Logging:** client-side errors use `console.error` in the Guild's JSON shape, for remote
-  debugging only; never shipped.
+  Monitoring Guild's "Metrics" exception; reasons: ADR 0002. Vercel's dashboard metrics for
+  the static deploy and `/api/health` remain.
+- **Logging:** client errors use `console.error` in the Guild's JSON shape; never shipped.
 
 ## 9. Deviations from Guild defaults
 
@@ -278,18 +279,17 @@ deviation: D1-D3 match the Data annex `client-side-persistence.md`, and D4 is th
 deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs/conformance.md`.
 
 **Additions no Guild covers:** `/lib/backup` (not built yet) and the `connect-src 'self'` CSP.
-
 ## 10. Decisions that may need revisiting (extensibility risks)
 
 - **Static routes + precached RSC payloads (2.1)**: a Next.js or Serwist upgrade. Works today
   (ADR 0003) but depends on Next.js's RSC request conventions. Fallback: single-route shell.
 - **Measurement as a two-variant union (4.3)**: **exercise-management**. Mixed measurements or
   reps-only fit as a new variant; a *combined* kind also needs a migration (ADR 0010).
-- **Timer state not persisted across reload (5)**: kept in v1; an additive optional field later.
-- **In-progress session exported; reminder 14/3 days (4.4, 4.5)**: **data-export-import**, product.
+- **Timer not persisted across reload (5)**: kept in v1; an additive optional field later.
+- **In-progress session exported; reminder 14/3 days (4.4, 4.5)**: **data-export-import**.
 - **History as embedded sets with an `exerciseIds` index (4.3)**: held for **workout-history**;
   heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.
-- **No Vercel Analytics (D4)**: any later need for usage metrics. Would need an offline-safe,
+- **No Vercel Analytics (D4)**: any later need for usage metrics needs an offline-safe,
   same-origin-only design first.
 - **Flat `components/`, `lib/domain/`, `lib/db/` (3)**: each feature grows codemap "Features".
 

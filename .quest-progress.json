@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-17T21:42:18.260Z",
+  "updatedAt": "2026-12-17T23:55:00.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -853,6 +853,36 @@
           "checkpoint": "approved"
         }
       }
+    },
+    {
+      "slug": "muscle-group-management",
+      "brief": "docs/features/muscle-group-management.md",
+      "status": "done",
+      "forgedAt": "2026-12-17T20:31:48.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-17T20:27:43Z",
+        "passing": 3143,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Backlog entry storage-persistence-investigation removed on 2026-12-17 at the developer's request (the not-persistent warning no longer shows). Herald Checkpoint approved 2026-12-17 with two changes, applied in a Herald revision pass: Q1 dedicated screen (/settings/muscle-groups, linked from /settings); Q2 seed the developer's eleven Portuguese default groups once (populate + version(2) upgrade), never re-created. Q3-Q6 as proposed. Q11 (Portuguese seed names vs English-only UI rule): Herald default taken, names are developer-chosen user data seeded as written, UI labels stay English. Artificer done 2026-12-17: 3196 passing, 0 regressions; changed tests: storvaDatabase.test.ts schema-version (Brief criterion 1), same file 'refreshes only updatedAt' clock setup only (not in Brief, flagged for Warden), testing/rawIndexedDb.ts newer version 3 (criterion 1), testing/exerciseFixtures.ts dispose awaits open() (test infra, not in Brief). Artificer Checkpoint approved 2026-12-17. Sentinel done 2026-12-17: 3212 passing, 0 regressions; +MuscleGroupsScreenEdgeCases.test.tsx, +1 in muscleGroupSeed.test.ts; AppShell.test.tsx a11y test gained one await line (teardown race with seeding, no assertion changed, no Brief line). Sentinel Checkpoint approved 2026-12-17. Warden pass 1 done 2026-12-17: not clean; blocking F1 guildhall check fails (codemap 160 lines/2 long lines, architecture 311 lines/1 long line), F2 AppShell.test.tsx (baseline-listed) grew; non-blocking F3 hygiene edits inside feat commit, F4 new lib files without co-located tests, F5 Brief header stale, F6 MuscleGroupsScreen.test.tsx near limit. Warden Checkpoint 2026-12-17: developer chose to fix F1, F2, F5; F3 (hygiene edits inside feat commit), F4 (aggregate lib tests instead of one per module) and F6 (test file near limit) accepted as-is. Artificer fix pass done 2026-12-17: guildhall check clean (codemap 150, architecture 300, ADR 0011 Proposed); AppShell.test.tsx no net counted growth; Brief status approved. Artificer fix-pass Checkpoint approved 2026-12-17; ADR 0011 Accepted. Sentinel fix pass done 2026-12-17: 3212 passing, no test changes; AppShell.test.tsx 5/5 green, full suite 2/2 green. Sentinel fix-pass Checkpoint approved 2026-12-17. Warden fix-pass re-review done 2026-12-17: clean, F1/F2/F5 resolved; non-blocking N1 (architecture.md section 5 lost the beep 'only if visible at the end' rule, kept in rest-timer-beep Brief and ADR-less), N2 (codemap uses non-glob 'Exercise(s)' and brace forms). Warden re-review Checkpoint approved 2026-12-17: N1 fixed directly in docs/architecture.md section 5 (beep only if visible at the end), no fix cycle; N2 accepted as-is."
     }
   ],
   "deploys": [

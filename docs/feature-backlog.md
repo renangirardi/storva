@@ -63,11 +63,6 @@ feature.
   `next build`, but the adapter moves prerendered pages to
   `.next/server/route-cache/` and copies `public/` before `sw.js` exists
   (2026-12-04).
-- **storage-persistence-investigation** — `planned`
-  Find out why `/settings` keeps showing "Storage not persistent" on the
-  installed app in Chrome on Android, where data survived manual tests
-  (2026-12-04). Chrome grants persistence on its own heuristics, so the cause
-  may be the grant, not the check.
 - **exercise-list-long-name-wrap** — `planned` (low priority)
   Let a long unbroken exercise name wrap in `/exercises` rows (`wrapTextStyle`),
   as `WorkoutList` and history rows already do (Warden, `ui-icons-actions-lists`).
@@ -89,9 +84,10 @@ The next six entries are experience features requested on 2026-12-14.
 `exercise-muscle-groups` needs `muscle-group-management`, and
 `progress-dashboard` needs both.
 
-- **muscle-group-management** — `planned`
-  Create, edit, delete and list muscle groups in `/settings`, the list
-  exercises pick their muscle groups from.
+- **muscle-group-management** — `done`
+  Create, edit, delete and list muscle groups on their own screen, reached from
+  `/settings`, seeded with eleven default groups; the list exercises pick their
+  muscle groups from.
 - **exercise-muscle-groups** — `planned`
   Each exercise is linked to one or more muscle groups chosen from that list.
 - **progress-dashboard** — `planned`

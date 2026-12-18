@@ -48,6 +48,9 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Test helpers are renamed when their target
   changes](2026-12-17-retargeted-test-helpers-are-renamed.md) — Code Style, "Naming" — storva,
   2026-12-17
+- [A Brief that seeds default records states when they are written and never
+  return](2026-12-17-briefs-state-seed-lifecycle.md) — Product/Ideation, "Data and surfaces
+  shared between features" — storva, 2026-12-17
 - [Ship verifies after the deploy when the host auto-deploys on
   merge](2026-12-17-verify-after-auto-deploy-on-merge.md) — Ops/Infra, "What blocks a deploy";
   AI/Agents, "Orchestration model" — storva, 2026-12-17

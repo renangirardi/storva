@@ -135,9 +135,10 @@ describe("AppShell", () => {
     });
 
     it("has no detectable accessibility violations", async () => {
-      const { container } = renderShell();
-
-      expect(await axe(container)).toHaveNoViolations();
+      expect(await axe(renderShell().container)).toHaveNoViolations();
+      // Teardown only: let the first open (which seeds the default muscle
+      // groups) finish before the database is deleted under it.
+      await screen.findByText("Screen content");
     });
   });
 
