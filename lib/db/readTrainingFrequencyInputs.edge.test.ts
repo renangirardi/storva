@@ -45,15 +45,18 @@ describe("readTrainingFrequencyInputs edge cases (progress-dashboard criterion 2
     expect(records.exercises).toHaveLength(5);
   });
 
-  it("logs the unreadable finished record once, with paths only", async () => {
+  it("logs the unreadable finished record once across repeated reads, with paths only", async () => {
     const db = databases.open();
     await seedWorkedExample(db);
+    const logged = () =>
+      warn.mock.calls.filter((call) =>
+        String(call.join(" ")).includes("Finished workout can't be read"),
+      );
     await readTrainingFrequencyInputs(db);
+    expect(logged()).toHaveLength(1);
     await readTrainingFrequencyInputs(db);
-    const messages = warn.mock.calls.filter((call) =>
-      String(call.join(" ")).includes("Finished workout can't be read"),
-    );
-    expect(messages.length).toBeGreaterThanOrEqual(1);
+    const messages = logged();
+    expect(messages).toHaveLength(1);
     expect(JSON.stringify(messages)).not.toContain("Bench");
   });
 });

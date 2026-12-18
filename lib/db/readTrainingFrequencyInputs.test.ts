@@ -1,12 +1,22 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type MockInstance,
+} from "vitest";
 import { seedWorkedExample } from "@/testing/progressFixtures";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { readTrainingFrequencyInputs } from "./readTrainingFrequencyInputs";
 
 const databases = testDatabaseFactory("storva-read-frequency-test");
 
+let warn: MockInstance<typeof console.warn>;
+
 beforeEach(() => {
-  vi.spyOn(console, "warn").mockImplementation(() => {});
+  warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 });
 
 afterEach(async () => {
@@ -23,6 +33,11 @@ describe("readTrainingFrequencyInputs (progress-dashboard criterion 2)", () => {
       example.finished.map(({ id }) => id).sort(),
     );
     expect(records.unreadable).toBe(1);
+    expect(
+      warn.mock.calls.filter((call) =>
+        String(call.join(" ")).includes("Finished workout can't be read"),
+      ),
+    ).toHaveLength(1);
     expect(records.exercises).toHaveLength(4);
     expect(records.groups).toHaveLength(11);
     expect(records.groups.map(({ name }) => name)[0]).toBe("Abdômen (Core)");

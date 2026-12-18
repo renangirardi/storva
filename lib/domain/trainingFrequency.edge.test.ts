@@ -40,14 +40,19 @@ describe("trainingFrequency edge cases (progress-dashboard criterion 1)", () => 
     expect(FREQUENCY_WINDOW_MS).toBe(2_419_200_000);
   });
 
-  it("counts a session starting exactly at the window start and now, not 1 ms outside", () => {
-    expect(frequencyOf([-FREQUENCY_WINDOW_MS]).overall).toBe(1);
-    expect(frequencyOf([-FREQUENCY_WINDOW_MS - 1]).overall).toBe(0);
-    expect(frequencyOf([-FREQUENCY_WINDOW_MS + 1]).overall).toBe(1);
-    expect(frequencyOf([0]).overall).toBe(1);
-    expect(frequencyOf([1]).overall).toBe(0);
-    expect(frequencyOf([-1]).overall).toBe(1);
-  });
+  it.each([
+    [-FREQUENCY_WINDOW_MS, 1],
+    [-FREQUENCY_WINDOW_MS - 1, 0],
+    [-FREQUENCY_WINDOW_MS + 1, 1],
+    [0, 1],
+    [1, 0],
+    [-1, 1],
+  ])(
+    "counts a session starting at offset %i from now as %i (window edges)",
+    (offset, expected) => {
+      expect(frequencyOf([offset]).overall).toBe(expected);
+    },
+  );
 
   it("dates a workout by startedAt, not finishedAt", () => {
     const bench = loadExercise("Bench", { muscleGroupIds: [ID(1)] });
@@ -71,12 +76,12 @@ describe("trainingFrequency edge cases (progress-dashboard criterion 1)", () => 
     expect(result).toMatchObject({ overall: 0, rows: [], notCounted: 0 });
   });
 
-  it("orders equal counts A-Z ignoring case, and higher counts first", () => {
+  it("orders equal counts A-Z ignoring case (costas before Peito), and higher counts first", () => {
     const bench = loadExercise("Bench", {
       muscleGroupIds: [ID(1), ID(2), ID(3)],
     });
     const other = loadExercise("Other", { muscleGroupIds: [ID(3)] });
-    const groups = [group(1, "costas"), group(2, "Braços"), group(3, "Zeta")];
+    const groups = [group(1, "costas"), group(2, "Peito"), group(3, "Zeta")];
     const result = computeTrainingFrequency({
       now: PROGRESS_NOW,
       sessions: [
@@ -88,8 +93,8 @@ describe("trainingFrequency edge cases (progress-dashboard criterion 1)", () => 
     });
     expect(result.rows.map((r) => [r.group.name, r.count])).toEqual([
       ["Zeta", 2],
-      ["Braços", 1],
       ["costas", 1],
+      ["Peito", 1],
     ]);
   });
 
