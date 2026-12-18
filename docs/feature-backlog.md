@@ -90,7 +90,7 @@ The next six entries are experience features requested on 2026-12-14.
   muscle groups from.
 - **exercise-muscle-groups** — `done`
   Each exercise is linked to one or more muscle groups chosen from that list.
-- **progress-dashboard** — `in-progress`
+- **progress-dashboard** — `done`
   A `/progress` screen with how often the user trains, overall and per muscle group, over the
   last 4 weeks, as text and numbers. Slice 1 of the 2026-12-18 split.
 - **progress-load-increase** — `planned`
