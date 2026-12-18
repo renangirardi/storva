@@ -276,7 +276,9 @@ describe("SessionScreen progress bar", () => {
       });
 
       await screen.findByText("No workout in progress.");
-      expect(document.documentElement.style.scrollPaddingTop).toBe("");
+      await waitFor(() =>
+        expect(document.documentElement.style.scrollPaddingTop).toBe(""),
+      );
     });
 
     it("is never set on No workout in progress.", async () => {
