@@ -57,3 +57,6 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Run the accessibility audit on production after a
   ship](2026-12-17-lighthouse-on-production-after-ship.md) — Ops/Infra, "CI/CD pipeline";
   UX/Frontend; Monitoring — storva, 2026-12-17
+- [A Brief that shows a computed figure defines it fully, with a worked
+  example](2026-12-18-briefs-define-computed-metrics-fully.md) — Product/Ideation, "Feature
+  Brief format" — storva, 2026-12-18

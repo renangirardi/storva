@@ -104,7 +104,11 @@ Non-goals the developer stated (deliberate choices, not deferrals):
   example Strava, Google Fit, or wearables).
 
 Left out of v1 by the developer (may be revisited in a later iteration):
-- Charts, graphs, or progress visualizations of the history.
+- Charts, graphs, or other graphical visualizations of the history. Progress
+  shown as text and numbers only is in scope (`progress-dashboard`).
+  *Amended at the `progress-dashboard` Herald Checkpoint (`/quest-forge
+  progress-dashboard`, Herald, 2026-12-18) by the developer's decision; it
+  read "Charts, graphs, or progress visualizations of the history".*
 - Gamification (streaks, badges, points, and similar).
 - Notifications, including push notifications and system notifications
   for the rest timer.

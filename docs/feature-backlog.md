@@ -90,9 +90,12 @@ The next six entries are experience features requested on 2026-12-14.
   muscle groups from.
 - **exercise-muscle-groups** — `done`
   Each exercise is linked to one or more muscle groups chosen from that list.
-- **progress-dashboard** — `planned`
-  A dashboard with how often the user trains and the average load increase,
-  in %, per muscle group, so they see how each muscle group is progressing.
+- **progress-dashboard** — `in-progress`
+  A `/progress` screen with how often the user trains, overall and per muscle group, over the
+  last 4 weeks, as text and numbers. Slice 1 of the 2026-12-18 split.
+- **progress-load-increase** — `planned`
+  Add each muscle group's average load increase, in %, to `/progress`, reusing
+  `progress-dashboard`'s window and group-matching rules. Slice 2 of the 2026-12-18 split.
 - **secondary-button-border-longhands** — `planned`
   Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
   button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
