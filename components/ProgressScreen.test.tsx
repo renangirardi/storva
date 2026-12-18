@@ -41,8 +41,13 @@ describe("ProgressScreen with data (progress-dashboard criterion 4)", () => {
     ).toBeTruthy();
     expect(
       screen.getAllByRole("heading").map((heading) => heading.textContent),
-    ).toEqual(["All workouts", "By muscle group"]);
-    const rows = within(screen.getByRole("list")).getAllByRole("listitem");
+    ).toEqual([
+      "All workouts",
+      "By muscle group",
+      "Load increase by muscle group",
+    ]);
+    const groups = screen.getByRole("region", { name: "By muscle group" });
+    const rows = within(groups).getAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual([
       "Peito3 in the last 4 weeks · 0.8 per week",
       "Tríceps3 in the last 4 weeks · 0.8 per week",
@@ -163,6 +168,6 @@ describe("ProgressScreen other states (progress-dashboard criterion 5)", () => {
     await db.muscleGroups.update(peito.id, { name: "<b>Chest</b>" });
     await db.exercises.update(example.bench.id, { muscleGroupIds: [peito.id] });
     renderScreen(db);
-    expect(await screen.findByText("<b>Chest</b>")).toBeTruthy();
+    expect(await screen.findAllByText("<b>Chest</b>")).toHaveLength(2);
   });
 });

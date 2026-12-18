@@ -44,9 +44,14 @@ export interface TrainingFrequencyInput {
   groups: readonly MuscleGroup[];
 }
 
-function isInWindow(session: FinishedSession, now: number): boolean {
+/** Dated by `startedAt`, both edges inclusive: `now − windowMs ≤ startedAt ≤ now`. */
+export function isStartedWithin(
+  session: FinishedSession,
+  now: number,
+  windowMs: number,
+): boolean {
   const startedAt = Date.parse(session.startedAt);
-  return startedAt >= now - FREQUENCY_WINDOW_MS && startedAt <= now;
+  return startedAt >= now - windowMs && startedAt <= now;
 }
 
 function doneExerciseIds(session: FinishedSession): Set<string> {
@@ -59,15 +64,23 @@ function doneExerciseIds(session: FinishedSession): Set<string> {
   return ids;
 }
 
+/** Name A-Z, then `id`: the tie-break of both progress sections. */
+export function compareGroupsByNameThenId(
+  a: MuscleGroup,
+  b: MuscleGroup,
+): number {
+  const byName = compareNames(a.name, b.name);
+  if (byName !== 0) {
+    return byName;
+  }
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
 function compareRows(a: GroupFrequency, b: GroupFrequency): number {
   if (a.count !== b.count) {
     return b.count - a.count;
   }
-  const byName = compareNames(a.group.name, b.group.name);
-  if (byName !== 0) {
-    return byName;
-  }
-  return a.group.id < b.group.id ? -1 : a.group.id > b.group.id ? 1 : 0;
+  return compareGroupsByNameThenId(a.group, b.group);
 }
 
 /** The workouts of the last 4 weeks, overall and per muscle group. */
@@ -88,7 +101,7 @@ export function computeTrainingFrequency({
   const notCounted = new Set<string>();
   let overall = 0;
   for (const session of sessions) {
-    if (!isInWindow(session, now)) {
+    if (!isStartedWithin(session, now, FREQUENCY_WINDOW_MS)) {
       continue;
     }
     overall += 1;

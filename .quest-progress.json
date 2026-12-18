@@ -960,7 +960,7 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -972,7 +972,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks."
+      "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks. Artificer done 2026-12-18: 3363 passing, 0 regressions; only ProgressScreen.test.tsx assertions per criterion 6 changed; codemap 150 lines."
     }
   ],
   "deploys": [

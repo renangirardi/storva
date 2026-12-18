@@ -14,6 +14,7 @@ import {
 import { sectionTitleStyle } from "@/styles/controls";
 import { colors, spacing } from "@/styles/tokens";
 import ProgressGroupsSection from "./ProgressGroupsSection";
+import ProgressLoadSection from "./ProgressLoadSection";
 
 const noteStyle = { margin: 0, marginBottom: spacing.sm } as const;
 
@@ -44,6 +45,7 @@ function ProgressBody({ figures }: { figures: ProgressFigures }) {
       {figures.notCounted > 0 && (
         <p style={noteStyle}>{notCountedMessage(figures.notCounted)}</p>
       )}
+      {figures.load.groupsExist && <ProgressLoadSection load={figures.load} />}
       {unreadable}
     </>
   );
