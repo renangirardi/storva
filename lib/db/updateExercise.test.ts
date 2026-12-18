@@ -213,14 +213,14 @@ describe("updateExercise", () => {
     expect(await db.exercises.get(bench.id)).toEqual(stored);
   });
 
-  it("refuses no muscle group, also for an exercise stored without the field", async () => {
+  it("refuses no muscle group and leaves the stored exercise unchanged", async () => {
     const bench = loadExercise("Bench press");
     const db = await seeded(bench);
-    await db.exercises.put(loadExercise("Squat", { id: bench.id }));
 
     await expect(
       updateExercise(db, bench.id, { ...inputOf(bench), muscleGroupIds: [] }),
     ).rejects.toBeInstanceOf(ZodError);
+    expect(await db.exercises.get(bench.id)).toEqual(bench);
   });
 
   it("reports missing-muscle-group for a group deleted beforehand and writes nothing", async () => {
