@@ -51,42 +51,42 @@ Main files only; flat folders `components/` (83 source files), `lib/domain/` (62
   `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`),
   `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
   `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
-- `ui-palette-refresh` — `styles/tokens.ts` (warm palette, `borderStrong`, one accent per area);
-  `ui-icons-navigation` — `components/Icon.tsx`, `components/ScreenNav.tsx` (both shared), Home's
+- `ui-palette-refresh` — `styles/tokens.ts` (warm palette, `borderStrong`, one accent per area)
+- `ui-icons-navigation` — `components/Icon.tsx`, `components/ScreenNav.tsx` (both shared), Home's
   nav in `app/page.tsx`; `iconNavLinkStyle` in `styles/controls.ts`
 - `ui-icons-actions-lists` — `Icon` on action buttons and on the rows of
   `components/ExerciseList.tsx`, `components/WorkoutList.tsx`, `components/HistoryListItem.tsx`;
-  `iconNameLineStyle` in `styles/controls.ts`; `session-edit-sets-on-demand` —
-  `components/SessionSetValues.tsx` (set value and pencil, used by `components/SessionSetRow.tsx`),
-  `components/SessionLoadFields.tsx`, `components/SessionDurationField.tsx`,
-  `hooks/useOnDemandFields.ts`, `lib/domain/onDemandFields.ts`, `lib/platform/revealField.ts`
-  (`revealAndFocus`, used by `components/SessionEditorView.tsx`); `formatSetValue` from
-  `lib/domain/formatHistoryEntry.ts`; `iconButtonStyle` in `styles/controls.ts`
+  `iconNameLineStyle` in `styles/controls.ts`
+- `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used by
+  `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
+  `components/SessionDurationField.tsx`, `hooks/useOnDemandFields.ts`,
+  `lib/domain/onDemandFields.ts`, `lib/platform/revealField.ts` (`revealAndFocus`, used by
+  `components/SessionEditorView.tsx`); `formatSetValue` from `lib/domain/formatHistoryEntry.ts`;
+  `iconButtonStyle` in `styles/controls.ts`
 - `session-set-row-icons` — `components/SessionSetDone.tsx` (the `Done` icon checkbox, on the set
-  value line in `components/SessionSetValues.tsx`); `done` icon in `components/Icon.tsx`;
-  `iconToggleStyle` and `iconToggleColor` in `styles/controls.ts`; `session-progress-bar` —
-  `components/SessionProgressBar.tsx` (sticky band, rendered first by
+  value line in `components/SessionSetValues.tsx`); `iconToggleStyle`, `iconToggleColor` in
+  `styles/controls.ts`
+- `session-progress-bar` — `components/SessionProgressBar.tsx` (sticky band, rendered first by
   `components/SessionEditorView.tsx`, which also sets `scroll-padding-top` on the document root
-  while shown), `lib/domain/sessionSetProgress.ts`; `session-exercise-actions-icons` —
-  `components/SessionExerciseActions.tsx` (`Add set`, `Remove last set` and the done toggle with
-  leading icons, used by `components/SessionExerciseSection.tsx`); `remove` icon in
-  `components/Icon.tsx` (fifteen names); `sessionActionStyle` in `styles/controls.ts`
+  while shown), `lib/domain/sessionSetProgress.ts`
+- `session-exercise-actions-icons` — `components/SessionExerciseActions.tsx` (`Add set`,
+  `Remove last set`, done toggle with icons, used by `components/SessionExerciseSection.tsx`);
+  `sessionActionStyle` in `styles/controls.ts`
 - `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: brand mark tile and wordmark, used
-  by `app/page.tsx`); `brand` icon in `components/Icon.tsx` (sixteen names);
-  `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
-  `Move down`, `Remove` buttons, used by `components/WorkoutItemRow.tsx`); `moveUp`, `moveDown`
-  icons in `components/Icon.tsx` (eighteen names)
+  by `app/page.tsx`)
+- `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
+  `Move down`, `Remove` buttons, used by `components/WorkoutItemRow.tsx`)
 - `session-rest-read-only` — read-only `Rest <n>s` (`formatSessionRest` in
   `lib/domain/formatRestSeconds.ts`) on the line of `components/SessionExerciseProgress.tsx`;
   replaces `session-edit-rest-on-demand` (no `SessionRestValue`, `rest` field kind or `restFields`);
-  `storeRestSec` and the `secondLoad` helpers in `testing/sessionFixtures.ts`;
-  `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
+  `storeRestSec` and the `secondLoad` helpers in `testing/sessionFixtures.ts`
+- `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
 - `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line) in
-  `components/{StartWorkoutSection,WorkoutList}.tsx`; `workouts-exercise-badges` —
-  `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges, used by
-  `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
+  `components/{StartWorkoutSection,WorkoutList}.tsx`
+- `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges, used
+  by `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
 - `workout-history` — `components/{HistoryList,HistoryListItem,HistoryEntryScreen}.tsx`,
   `components/{HistorySessionDetail,HistoryExerciseSection,HistoryDeletedNotice}.tsx`,
   `components/{DeleteHistoryEntrySection,UnreadableHistoryItem,UnreadableHistoryDetail}.tsx`,
@@ -97,20 +97,19 @@ Main files only; flat folders `components/` (83 source files), `lib/domain/` (62
 - `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules, slice,
   paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a pager link),
   `components/HistoryPager.tsx`, `components/HistoryLoading.tsx` (also the `Suspense` fallback in
-  `app/history/page.tsx`); `forward` icon in `components/Icon.tsx` (nineteen names);
-  `components/HistoryList.tsx` now only picks the state
+  `app/history/page.tsx`); `components/HistoryList.tsx` now only picks the state
 - `rest-timer-countdown` — `components/RestTimerBar.tsx` (fixed bottom bar, rendered by
   `components/SessionEditorView.tsx`), `components/RestTimerButton.tsx`, `hooks/useRestTimer.ts`
   (state `idle`, `running`, `over`; `onStart`, `onEnd`), `lib/domain/restTimer.ts` (end time,
   remaining seconds, `m:ss`, `startRest`/`tickRest`/`isRestOverStale`; uses
-  `findCurrentExerciseIndex`), `styles/restTimer.ts`; `monoFontFamily`, `scale.timer` in tokens;
-  `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
-  `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`;
-  `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
+  `findCurrentExerciseIndex`), `styles/restTimer.ts`; `monoFontFamily`, `scale.timer` in tokens
+- `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
+  `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
+- `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
 - `progress-dashboard` — `components/ProgressScreen.tsx`, `components/ProgressGroupsSection.tsx`,
   `hooks/useTrainingFrequency.ts`, `lib/db/readTrainingFrequencyInputs.ts`,
   `lib/domain/trainingFrequency.ts` (rules, reused by `progress-load-increase`); `progress` icon in
-  `components/Icon.tsx` (twenty-two names); `accentProgress` in `styles/tokens.ts`
+  `components/Icon.tsx`; `accentProgress` in `styles/tokens.ts`
 - `progress-load-increase` — `components/ProgressLoadSection.tsx` (third `/progress` section),
   `lib/domain/loadIncrease.ts` (12-week estimated one-rep max change per group, texts);
   `isStartedWithin`, `compareGroupsByNameThenId` exported from `lib/domain/trainingFrequency.ts`;
@@ -131,7 +130,7 @@ Main files only; flat folders `components/` (83 source files), `lib/domain/` (62
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/history/page.tsx` — `/history`, finished workouts (`?page=`); `entry/page.tsx` (`?id=`)
-- `app/progress/page.tsx` — `/progress`: 4-week workouts by group, 12-week load increase
+- `app/progress/page.tsx` — `/progress`: 4-week workouts overall and by group, 12-week load increase
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, link to muscle groups, storage status
 - `app/settings/muscle-groups/page.tsx` — `/settings/muscle-groups`, add, rename, delete groups

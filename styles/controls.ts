@@ -363,3 +363,13 @@ export function iconToggleStyle(
 export function iconToggleColor(on: boolean): string {
   return on ? colors.background : colors.text;
 }
+
+/** A plain vertical list of rows, without markers (`/progress` sections). */
+export const listStyle = {
+  display: "flex",
+  flexDirection: "column",
+  gap: spacing.sm,
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+} as const;

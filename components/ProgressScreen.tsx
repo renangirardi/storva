@@ -51,7 +51,10 @@ function ProgressBody({ figures }: { figures: ProgressFigures }) {
   );
 }
 
-/** `/progress`: training frequency over the last 4 weeks (progress-dashboard). */
+/**
+ * `/progress`: training frequency over the last 4 weeks (progress-dashboard) and the 12-week load
+ * increase (progress-load-increase).
+ */
 export default function ProgressScreen() {
   const { db } = useAppShell();
   const figures = useTrainingFrequency(db);

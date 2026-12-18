@@ -3,17 +3,8 @@ import {
   LOAD_MESSAGES,
   type LoadIncrease,
 } from "@/lib/domain/loadIncrease";
-import { sectionTitleStyle, wrapTextStyle } from "@/styles/controls";
+import { listStyle, sectionTitleStyle, wrapTextStyle } from "@/styles/controls";
 import { colors, spacing } from "@/styles/tokens";
-
-const listStyle = {
-  display: "flex",
-  flexDirection: "column",
-  gap: spacing.sm,
-  margin: 0,
-  padding: 0,
-  listStyle: "none",
-} as const;
 
 /** The `Load increase by muscle group` section of `/progress` (progress-load-increase scope 3). */
 export default function ProgressLoadSection({ load }: { load: LoadIncrease }) {

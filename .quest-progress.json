@@ -961,18 +961,27 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "approved"
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks. Artificer done 2026-12-18: 3363 passing, 0 regressions; only ProgressScreen.test.tsx assertions per criterion 6 changed; codemap 150 lines. Artificer Checkpoint approved 2026-12-18 (e1RM sub-defaults confirmed). Sentinel done 2026-12-18: 3384 passing, 0 regressions; +3 test files (edges, slice-1 helpers, note order); no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden review 2026-12-18: clean of blocking findings, 7 non-blocking (N1-N7)."
+      "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks. Artificer done 2026-12-18: 3363 passing, 0 regressions; only ProgressScreen.test.tsx assertions per criterion 6 changed; codemap 150 lines. Artificer Checkpoint approved 2026-12-18 (e1RM sub-defaults confirmed). Sentinel done 2026-12-18: 3384 passing, 0 regressions; +3 test files (edges, slice-1 helpers, note order); no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden review 2026-12-18: clean of blocking findings, 7 non-blocking (N1-N7). Warden Checkpoint 2026-12-18: developer chose to fix all N1-N7.",
+      "fixFindings": [
+        "N1 docs/codemap.md:54-109: restore one bullet per feature (8 merged pairs); trim secondary detail (icon-count parentheticals, style-constant names) to stay within 150 lines and 100 chars.",
+        "N2 docs/codemap.md:134: /progress entry point lost 'overall'; e.g. '/progress: 4-week workouts overall and by group, 12-week load increase'.",
+        "N3 components/ProgressScreen.tsx:54: doc comment mentions only 4-week frequency; mention the 12-week load-increase section.",
+        "N4 lib/domain/loadIncrease.edges.test.ts:236-255 'does not round each exercise before averaging' does not distinguish the methods and its comment math is wrong; use inputs where the methods differ. Line 217 comment starts with a garbled fragment. lib/domain/loadIncrease.test.ts:223 title claims duration entries but only tests sets not done; rename.",
+        "N5 lib/domain/loadIncrease.test.ts:96-97: also assert Quadr\u00edceps absent (or compare full rows). hooks/useTrainingFrequency.load.test.tsx:44-47: assert status first instead of if, then check slice-1 rows too.",
+        "N6 components/ProgressLoadSection.tsx:9-16: listStyle duplicates ProgressGroupsSection.tsx:14-21; move to styles/controls.ts.",
+        "N7 docs/feature-backlog.md progress-load-increase entry: say \"progress-dashboard's window mechanics and group-matching rules\" so it is not read as the 4-week window."
+      ]
     }
   ],
   "deploys": [
