@@ -10,10 +10,15 @@ checked for this Quest.
 - **Component tests**: `vitest-axe` assertions (`toHaveNoViolations`) in
   component test files. jsdom cannot compute colour contrast, so contrast is
   covered by the token pairs below and by Lighthouse.
-- **Lighthouse CI**: Accessibility category, minimum score 90, on each
-  successful Vercel Preview deployment (`deployment_status` events,
-  `.github/workflows/accessibility.yml`, threshold in `lighthouserc.cjs`). It
-  audits only the preview's home page (`/`), in one automated run; no other
+- **Lighthouse CI**: Accessibility category, minimum score 90, with two
+  triggers in `.github/workflows/accessibility.yml` (threshold in
+  `lighthouserc.cjs`): each successful Vercel Preview deployment
+  (`deployment_status` events), and a manual `workflow_dispatch` run with the
+  staged production deployment's `url` and `commit`, started at `/quest-ship`
+  before promotion (procedure in `docs/architecture.md` section 7). A
+  `Production` `deployment_status` run shown as skipped is not an audit. It
+  audits only the home page (`/`) of the preview, or of the staged deployment
+  for a dispatched run, in one automated run; no other
   route is audited by CI. Each run's report is kept as the `lighthouse-report`
   workflow artifact, with the Vercel bypass secret redacted; the artifact was
   present for the runs on PR #6, PR #7 and PR #10.

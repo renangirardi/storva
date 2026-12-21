@@ -1,6 +1,7 @@
 # Ops/Infra Guild, "CI/CD pipeline", steps 1-10. Step 11 (Lighthouse CI
-# accessibility audit) runs in accessibility.yml, triggered once Vercel's
-# Preview deployment for the commit succeeds.
+# accessibility audit) runs in accessibility.yml: on each Vercel Preview
+# deployment (deployment_status) and, at /quest-ship, on the staged production
+# deployment (workflow_dispatch).
 name: CI
 
 on:

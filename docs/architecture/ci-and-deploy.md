@@ -1,0 +1,20 @@
+# Architecture annex: CI, pre-push and deploy
+
+Detail of `docs/architecture.md` section 7, moved here to keep that file within 300 lines.
+The accessibility audit before promotion stays in section 7.
+
+- **CI:** `.github/workflows/ci.yml` (the Ops/Infra Guild's steps, in order, commented there)
+  and `accessibility.yml` (Lighthouse CI on each Vercel Preview and, by dispatch, on the staged
+  production deployment; threshold in `lighthouserc.cjs`; home page only; scores in
+  `docs/accessibility.md`). `npm run build` is `next build` then `serwist build` (2.1). No
+  `prisma migrate deploy` job (4.2).
+- **Size and boundaries:** ESLint limits files to 300 lines and functions to 50 (not in tests);
+  older violations are in `eslint-suppressions.json`. `.dependency-cruiser.cjs` forbids circular
+  imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks` importing
+  `/components` or `/app`; it has no baseline.
+- **Pre-push hook** (`.husky/pre-push`): branch name (not on `main`), then the full suite.
+- **Pull requests** since 2026-12-03 (Ops/Infra, `pipeline-cases.md`); earlier, direct to `main`.
+- **Deploy:** Vercel: a preview per PR; each merge to `main` is a staged production deployment,
+  promoted by Quartermaster at `/quest-ship` once every check passes (Ops/Infra). Rollback by
+  promotion (4.2: newer database). The phone gets a deploy after the service-worker update cycle
+  (2.1); `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`).

@@ -1,10 +1,31 @@
-# Ops/Infra Guild, "CI/CD pipeline", step 11: Lighthouse CI against the Vercel
-# Preview deployment. The threshold (Accessibility >= 90) is owned by the
-# UX/Frontend Guild and lives in lighthouserc.cjs.
+# Ops/Infra Guild, "CI/CD pipeline", step 11: Lighthouse CI accessibility audit.
+# Two triggers, both using lighthouserc.cjs (threshold Accessibility >= 90,
+# owned by the UX/Frontend Guild):
+# - deployment_status: audits each Vercel Preview deployment.
+# - workflow_dispatch: audits a staged production deployment before promotion
+#   (docs/architecture.md section 7, the /quest-ship procedure). The inputs are
+#   checked before any step that holds the bypass secret, and when the check
+#   fails, no later step (redaction, summary, upload) runs.
+# A skipped run triggered by a Production deployment_status event is not an audit.
 name: Accessibility
+
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch'
+  && format('Accessibility: staged {0} {1}', inputs.commit, inputs.url)
+  || 'Accessibility' }}
 
 on:
   deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Staged deployment URL, https://storva-<x>-renan-7e40.vercel.app"
+        required: true
+        type: string
+      commit:
+        description: "Commit the deployment was built from (7 to 40 lowercase hex)"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -50,4 +71,77 @@ jobs:
           # upload.outputDir in lighthouserc.cjs: a folder that is not hidden,
           # which upload-artifact keeps with its defaults. LHCI's own
           # .lighthouseci/ (raw results, secret included) is never uploaded.
+          path: lighthouse-report/
+
+  # Audit of a staged production deployment, started by Quartermaster at
+  # /quest-ship. Inputs reach the shell only through env:, and are validated
+  # before any step that has the bypass secret. Redaction, summary and upload
+  # run after a failed Lighthouse step (always()), but never after a failed
+  # input check.
+  lighthouse-staged:
+    name: Lighthouse accessibility (staged deployment)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the inputs
+        id: check
+        env:
+          STAGED_URL: ${{ inputs.url }}
+          STAGED_COMMIT: ${{ inputs.commit }}
+        run: |
+          ok=true
+          if ! [[ "$STAGED_URL" =~ ^https://storva-[a-z0-9]+-renan-7e40\.vercel\.app/?$ ]]; then
+            echo "::error::Input 'url' must be https://storva-<x>-renan-7e40.vercel.app (the production alias is not accepted)"
+            ok=false
+          fi
+          if ! [[ "$STAGED_COMMIT" =~ ^[0-9a-f]{7,40}$ ]]; then
+            echo "::error::Input 'commit' must be 7 to 40 lowercase hexadecimal characters"
+            ok=false
+          fi
+          [ "$ok" = true ]
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Run Lighthouse CI
+        env:
+          STAGED_URL: ${{ inputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: npx --yes @lhci/cli@0.16.1 autorun --collect.url="$STAGED_URL"
+      # See the Preview job: the report holds the bypass secret.
+      - name: Remove the bypass secret from the report
+        id: redact
+        if: always() && steps.check.outcome == 'success'
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          [ -d lighthouse-report ] || exit 0
+          [ -n "$VERCEL_AUTOMATION_BYPASS_SECRET" ] || exit 0
+          grep -rlF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" lighthouse-report \
+            | xargs -r perl -pi -e 's/\Q$ENV{VERCEL_AUTOMATION_BYPASS_SECRET}\E/[redacted]/g'
+          ! grep -rqF -- "$VERCEL_AUTOMATION_BYPASS_SECRET" lighthouse-report
+      - name: Write the result to the job summary
+        if: always() && steps.check.outcome == 'success' && steps.redact.outcome == 'success'
+        env:
+          STAGED_URL: ${{ inputs.url }}
+          STAGED_COMMIT: ${{ inputs.commit }}
+        run: |
+          score=$(node -e '
+            const m = JSON.parse(require("fs").readFileSync("lighthouse-report/manifest.json", "utf8"));
+            const r = m.find((x) => x.isRepresentativeRun) || m[0];
+            const a = r.summary.accessibility;
+            if (typeof a !== "number" || !Number.isFinite(a)) throw new Error("no score");
+            process.stdout.write(String(Math.round(a * 100)));
+          ' 2>/dev/null || echo "not available")
+          {
+            echo "### Accessibility audit of a staged deployment"
+            echo "- URL: $STAGED_URL"
+            echo "- Commit: $STAGED_COMMIT"
+            echo "- Accessibility score: $score (minimum 90)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the Lighthouse report
+        if: always() && steps.check.outcome == 'success' && steps.redact.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-report
           path: lighthouse-report/
