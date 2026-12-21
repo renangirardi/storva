@@ -5,6 +5,15 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.16** (2026-12-21) — Quartermaster promotes the verified staged
+  deployment (`vercel promote --yes`, CLI login or scoped `VERCEL_TOKEN`;
+  the developer promotes when there is no login); `vercel ls
+  --environment production` replaces `--prod`. ADR 0014.
+- **0.1.15** (2026-12-21) — "Environment strategy": staged production;
+  production changes only when the developer promotes at `/quest-ship`.
+  `vercel-preset.md`: "Staged production deployments". `pipeline-cases.md`:
+  deploy on merge becomes the exception; "Accessibility audit before
+  promotion". ADR 0013.
 - **0.1.14** (2026-12-20) — `pipeline-cases.md`: "A host that deploys on
   merge" (`/quest-ship` verifies after the fact) and "Accessibility audit
   after a ship" (Lighthouse on production). From storva.

@@ -5,6 +5,12 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.29** (2026-12-21) — `orchestration.md`: Quartermaster promotes the
+  staged deployment; the `/quest-ship` "Next step" example follows. ADR 0014.
+- **0.1.28** (2026-12-21) — `orchestration.md`: the "Next step" line ends
+  every final Checkpoint and any that needs the developer to act; the
+  orchestration model says the developer promotes the staged deployment.
+  ADR 0013.
 - **0.1.27** (2026-12-14) — "Size limits": `docs/integration-contract/<op>.md`,
   200 lines. From quest-ledger.
 - **0.1.26** (2026-12-14) — `quest-progress-schema.md`: a `/quest-forge`
