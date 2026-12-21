@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-21T16:35:01.106Z",
+  "updatedAt": "2026-12-21T18:02:08.662Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1139,6 +1139,25 @@
         "progress-load-increase"
       ],
       "note": "Scope approved 2026-12-18. PRs #31-#34 merged; main d6733c2; Vercel auto-deployed main to production, deployment 8669977191 success at 2026-12-18T17:27:55Z (storva-p13a85009-renan-7e40.vercel.app). Quartermaster: suite 3384 passed/0 failed/3 expected-fail; 9 CI checks green, Lighthouse/commitlint/branch name skipped on push; Dexie v2 upgrade (ADR 0011) verified backward-safe by code and tests. Unverified: live HTTP health and served assets (proxy refused vercel.app), Lighthouse accessibility, runtime logs. No incident. Quartermaster Checkpoint approved. Scribe updated README.md (latest-deploy list: muscle groups on exercises, /settings/muscle-groups, /progress), added 3 PENDING rows to docs/accessibility.md, moved the 4 done entries to docs/feature-backlog-archive.md; guildhall check clean. Scribe Checkpoint approved."
+    },
+    {
+      "deployedAt": "2026-12-21T17:57:52Z",
+      "checkpoint": "approved",
+      "steps": {
+        "quartermaster": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "scribe": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "commit": "30f8606",
+      "featuresIncluded": [
+        "lighthouse-on-staged-deployment"
+      ],
+      "note": "Scope approved 2026-12-21: PR #40 merged as 30f8606; staged deployment storva-oao91azs5-renan-7e40.vercel.app; production alias on 095165f (docs-only after d6733c2). Quartermaster: suite 3431 passed/3 expected-fail/0 failing, coverage lines 99.22%; CI run 50860973279 success; dispatched staged audit run 50863232618 success, accessibility 100; staged URL behind Deployment Protection, existing bypass secret worked; deployment_status run 50861032622 skipped for the staged deployment; /, /api/health, manifest, sw.js 200 via vercel curl; promoted dpl_4HPv8sM886vcpENvjrez5JkFznpx, storva-jet.vercel.app serves 30f8606, health ok after promotion. No incident. docs/accessibility.md score row added (uncommitted). Flaky: DeleteExerciseSection re-check test failed once on bd15f26 CI. Scribe updated README.md (Deployment: staged production deployment, audited before promotion), moved the done entry to docs/feature-backlog-archive.md; orchestrator added the deployment_status environment (Production, GitHub deployment 8734407263) to the docs/accessibility.md row for Brief criterion 6b; guildhall check clean. Scribe Checkpoint approved."
     }
   ],
   "upgrades": [
