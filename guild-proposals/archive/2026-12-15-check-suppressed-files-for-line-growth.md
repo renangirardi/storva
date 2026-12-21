@@ -27,4 +27,6 @@
 - **Generalization test**: Yes. Any Quest with a violation baseline (every adopted project,
   and any Quest that suppresses size rules) hits it the first time an approved edit touches a
   listed file.
-- **Status**: open
+- **Status**: accepted in part — guildhall 0.1.50 (2026-12-20). Code Style "Violation
+  baseline": every editing agent reports counted lines and longest function, measured with a
+  stated `eslint --stdin` command. No `guildhall check` step yet.

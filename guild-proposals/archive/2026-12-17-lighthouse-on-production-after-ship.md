@@ -18,4 +18,5 @@
   deploy both show the Accessibility workflow `skipped` on the production deployment.
 - **Generalization test**: Yes. Any web-app Quest whose accessibility audit is tied to
   preview deployments hits it on every ship.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.53, agent templates 0.1.24 (2026-12-20). Ops/Infra
+  "Accessibility audit after a ship".

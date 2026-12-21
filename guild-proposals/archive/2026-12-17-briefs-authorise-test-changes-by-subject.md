@@ -20,4 +20,4 @@
   N1 (criterion 5 named Finish tests that never changed and misnamed two retargeted cases).
 - **Generalization test**: Yes. Any Quest that removes or replaces a behaviour already covered
   by tests hits it, whatever the domain.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.50, agent templates 0.1.23 (2026-12-20).

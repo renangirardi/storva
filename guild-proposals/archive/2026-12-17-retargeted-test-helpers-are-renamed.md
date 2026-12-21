@@ -15,4 +15,4 @@
   left after the first rename pass, one naming set 2 for set 1). Each took a fix cycle.
 - **Generalization test**: Yes. Any Quest that retargets existing tests during a refactor or
   removal hits it, whatever the language or domain.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.50 (2026-12-20).

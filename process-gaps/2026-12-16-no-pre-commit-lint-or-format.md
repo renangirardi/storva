@@ -28,3 +28,5 @@
   Checkpoint. Then consider a Guild proposal: "every agent run that edits code ends with the
   same lint and format checks CI runs".
 - **Status**: reviewed 2026-12-16; backlog entry `pre-commit-lint-format`.
+  2026-12-20: the agent-side rule is now Guild (guildhall 0.1.50, Testing/QA "Reporting at
+  the Checkpoint"); the repo hook and a `check:ci` script are still this backlog entry.

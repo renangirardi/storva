@@ -14,4 +14,5 @@
 - **Evidence**: storva, 2026-12-16, `rest-timer-countdown` (Scope item 8, criterion 5).
 - **Generalization test**: Yes. Any web Quest with a fixed header, bottom navigation, cookie
   bar or player bar hits the same covered-content and obscured-focus problems.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.51 (2026-12-20). Merged with
+  `2026-12-15-sticky-bars-reserve-scroll-padding.md` into UX/Frontend "Fixed and sticky bars".
