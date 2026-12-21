@@ -1,6 +1,6 @@
 {
-  "guildhallVersion": "0.1.55",
-  "agentTemplatesVersion": "0.1.26",
+  "guildhallVersion": "0.1.56",
+  "agentTemplatesVersion": "0.1.27",
   "questType": "web-app",
   "installedGuilds": [
     "architecture",
