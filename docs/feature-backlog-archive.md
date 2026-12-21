@@ -38,3 +38,9 @@
   using an estimated one-rep max and `progress-dashboard`'s window mechanics and group-matching
   rules.
   Slice 2 of the 2026-12-18 split.
+- **lighthouse-on-staged-deployment** — `done`
+  At `/quest-ship`, run the Lighthouse accessibility audit on the staged production
+  deployment's URL before promotion (`accessibility.yml` audits Previews only). First ship:
+  check whether that URL is behind Deployment Protection (then Protection Bypass for
+  Automation) and whether Vercel sends `deployment_status` for it (Ops/Infra Guild,
+  `vercel-preset.md`, "Staged production deployments", Guilds 0.1.54).

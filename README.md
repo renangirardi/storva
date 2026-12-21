@@ -83,7 +83,9 @@ Production: https://storva-jet.vercel.app
 
 Vercel deploys through its Git integration: `main` goes to production, every
 pull request gets its own preview deployment, and a rollback is done by
-promoting an earlier deployment in Vercel. A deploy or a rollback reaches an
+promoting an earlier deployment in Vercel. A production deployment is staged
+first, and a Lighthouse accessibility audit of it must pass before it is
+promoted (procedure: `docs/architecture.md`, section 7). A deploy or a rollback reaches an
 installed phone only after the service worker's update cycle
 ([`docs/architecture.md`](docs/architecture.md), section 2.1).
 
