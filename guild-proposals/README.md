@@ -24,4 +24,7 @@ Entry format:
 
 Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
-None.
+- [Secret steps gated on the input check](2026-12-21-gate-secret-steps-on-input-check-outcome.md)
+  — Security, Ops/Infra — storva, 2026-12-21
+- [Limits cover architecture annexes](2026-12-21-size-limits-for-architecture-annexes.md)
+  — Architecture, Code Style — storva, 2026-12-21
