@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-20T23:25:47.000Z",
+  "updatedAt": "2026-12-21T16:35:01.106Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -973,6 +973,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-18: Q1 alternative (b) estimated one-rep max (Herald revision pass: Epley, best done set by e1RM per session, reps=1 means e1RM=load, no rep cap), Q2 12-week window, Q3 own section; other defaults accepted. Backlog entry reworded for 12 weeks. Artificer done 2026-12-18: 3363 passing, 0 regressions; only ProgressScreen.test.tsx assertions per criterion 6 changed; codemap 150 lines. Artificer Checkpoint approved 2026-12-18 (e1RM sub-defaults confirmed). Sentinel done 2026-12-18: 3384 passing, 0 regressions; +3 test files (edges, slice-1 helpers, note order); no existing test changed. Sentinel Checkpoint approved 2026-12-18. Warden review 2026-12-18: clean of blocking findings, 7 non-blocking (N1-N7). Warden Checkpoint 2026-12-18: developer chose to fix all N1-N7. Artificer fix-pass Checkpoint approved 2026-12-18. Sentinel fix-pass Checkpoint approved 2026-12-18. Warden re-review 2026-12-18: clean; O1 (icon names trimmed from codemap) non-blocking note. Warden re-review Checkpoint approved 2026-12-18; O1 accepted as-is. Feature done."
+    },
+    {
+      "slug": "lighthouse-on-staged-deployment",
+      "brief": "docs/features/lighthouse-on-staged-deployment.md",
+      "status": "done",
+      "forgedAt": "2026-12-21T13:19:48Z",
+      "baseline": {
+        "recordedAt": "2026-12-21T13:19:48Z",
+        "passing": 3384,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Sentinel Checkpoint approved 2026-12-21; developer asked to add js-yaml and @types/js-yaml as explicit devDependencies (orchestrator did it; helper now imports js-yaml). Pre-existing test components/SessionScreen.rest-read-only.test.tsx > reaches no rest control when tabbing timed out (5s) only with 4 parallel shards; its shard alone passes. Warden pass 1: developer chose to fix findings 1-5 and accepted 6 (run-name titles Preview runs Accessibility), 7 (rejected inputs visible in run title, not a shell context) and 8 (dispatch limited to write access) as-is. Warden pass 2 clean (findings 1-5 fixed; suite 3431 passed/3 expected-fail/0 failing). Two non-blocking findings fixed directly by the orchestrator at the developer's request, without another cycle: annex docs/architecture/ci-and-deploy.md title and 140-char line 3 (annex not covered by guildhall check), and docs/architecture.md sections 9-10 restored to main wording. Feature tests 47/47 and guildhall check clean afterwards. CI unverified until pushed; workflow_dispatch only testable after merge."
     }
   ],
   "deploys": [

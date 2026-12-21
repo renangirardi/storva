@@ -226,47 +226,43 @@ marked done. Either can come back as its own backlog entry.
 - **No app secrets** (gitleaks still runs). **Imported strings render only as React text**: no
   `dangerouslySetInnerHTML`.
 - **The `connect-src 'self'` CSP** (2.1) mechanically enforces criterion 8.
-- **New dependencies:** `dexie`, `@serwist/next` + `serwist`, `zod`, `fake-indexeddb` (dev)
-  (justified in 2, 4.1 and 7) and `lucide-react` (justified below). The Testing and Code Style
-  Guilds justify their own defaults. Dependabot is enabled (Security Guild). `lucide-react` provides
-  tree-shakable icons as React components that render inline `svg` after hydration (no prerendered
-  HTML holds one). Client JS carries lucide's small base and, on routes rendering `Icon`, the path
-  data of its 18 icons (about 3 kB gzip per route in all, inside the precached JS), with no icon
-  font, no image asset, no network request and no hand-drawn SVG paths to maintain.
+- **New dependencies:** `dexie`, `@serwist/next` + `serwist`, `zod`, `fake-indexeddb` (dev),
+  `js-yaml` and `@types/js-yaml` (dev: already installed transitively via eslint and commitlint,
+  now explicit to parse the workflow YAML in tests) (justified in 2, 4.1 and 7) and `lucide-react`
+  (justified below). The Testing and Code Style Guilds justify their own defaults. Dependabot is
+  enabled (Security Guild). `lucide-react` provides tree-shakable icons as React components that
+  render inline `svg` after hydration (no prerendered HTML holds one). Client JS carries lucide's
+  small base and, on routes rendering `Icon`, the path data of its 18 icons (about 3 kB gzip per
+  route in all, inside the precached JS), with no icon font, no image asset, no network request
+  and no hand-drawn SVG paths to maintain.
 
 ## 7. Testing, CI and deploy
 
-- **Testing/QA Guild defaults:** Vitest, Testing Library and `user-event`;
-  `resolve.tsconfigPaths` (Vite) and an explicit `afterEach(cleanup)`; co-located tests;
-  `vitest-axe` assertions in component tests (UX/Frontend). Line coverage on `/lib`: floor 80%,
-  committed threshold 99, error and edge cases required; `autoUpdate` rounds down (Ops/Infra).
-- **Quest-specific tests:** Dexie upgrade and repository tests against `fake-indexeddb` (jsdom
-  has no IndexedDB; the data layer is the riskiest code); export → import round trips in
+- **Testing/QA Guild defaults:** Vitest, Testing Library and `user-event`; `resolve.tsconfigPaths`
+  (Vite) and an explicit `afterEach(cleanup)`; co-located tests; `vitest-axe` assertions in
+  component tests (UX/Frontend). Line coverage on `/lib`: floor 80%, committed threshold 99, error
+  and edge cases required; `autoUpdate` rounds down (Ops/Infra).
+- **Quest-specific tests:** Dexie upgrade and repository tests against `fake-indexeddb` (jsdom has
+  no IndexedDB; the data layer is the riskiest code); export → import round trips in
   `/lib/backup` (criterion 4); an `/api/health` route test.
-- **End-to-end:** a Testing/QA Guild gap. Criteria 1-7 (airplane mode, install, Wake Lock,
-  beep, persistence) are verified **manually on a real Android device**. No Playwright.
-- **CI:** `.github/workflows/ci.yml` (the Ops/Infra Guild's steps, in order, commented there)
-  and `accessibility.yml` (Lighthouse CI on each Vercel Preview, threshold in
-  `lighthouserc.cjs`; home page only, scores in `docs/accessibility.md`). `npm run build` is
-  `next build` then `serwist build` (2.1). No `prisma migrate deploy` job (4.2).
-- **Size and boundaries:** ESLint limits files to 300 lines and functions to 50 (not in
-  tests); older violations are in `eslint-suppressions.json`. `.dependency-cruiser.cjs` forbids
-  circular imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks` importing
-  `/components` or `/app`; it has no baseline.
-- **Pre-push hook** (`.husky/pre-push`): branch name (not on `main`), then the full suite.
-- **Pull requests** since 2026-12-03 (Ops/Infra, `pipeline-cases.md`); earlier, direct to `main`.
-- **Deploy:** Vercel: a preview per PR; each merge to `main` is a staged production deployment,
-  promoted by Quartermaster at `/quest-ship` once every check passes (Ops/Infra).
-  Rollback by promotion (4.2: newer database). The phone gets a deploy after the service-worker
-  update cycle (2.1); `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`).
+- **End-to-end:** a Testing/QA Guild gap. Criteria 1-7 (airplane mode, install, Wake Lock, beep,
+  persistence) are verified **manually on a real Android device**. No Playwright.
+- **CI, size limits, pre-push hook, pull requests and deploy:** annex
+  `docs/architecture/ci-and-deploy.md`.
+- **Accessibility audit before promotion** (`/quest-ship`, Quartermaster's Task step 2): find
+  the staged deployment of the shipped commit (`vercel ls --environment production`), run
+  `gh workflow run accessibility.yml --ref main -f url=<its URL> -f commit=<sha>` and cite the run
+  ID and score in the ship report (the production alias is refused). Promote only if the run
+  concluded `success`; `failure` blocks promotion; a run that can't start or finish (no `gh`
+  login, cancelled, timed out) is `unverified`: Quartermaster stops for the developer.
 
 ## 8. Monitoring
 
 - **`/api/health`** returns `{ status: "ok" }`, is excluded from the service worker, and is for
   the uptime monitor (developer signup, not set up yet), not the app: criterion 8 is unaffected.
 - **`@vercel/analytics` and `@vercel/speed-insights` are not installed** and not rendered: the
-  Monitoring Guild's "Metrics" exception; reasons: ADR 0002. Vercel's dashboard metrics for
-  the static deploy and `/api/health` remain.
+  Monitoring Guild's "Metrics" exception; reasons: ADR 0002. Vercel's dashboard metrics for the
+  static deploy and `/api/health` remain.
 - **Logging:** client errors use `console.error` in the Guild's JSON shape; never shipped.
 
 ## 9. Deviations from Guild defaults
@@ -279,6 +275,7 @@ deviation: D1-D3 match the Data annex `client-side-persistence.md`, and D4 is th
 deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs/conformance.md`.
 
 **Additions no Guild covers:** `/lib/backup` (not built yet) and the `connect-src 'self'` CSP.
+
 ## 10. Decisions that may need revisiting (extensibility risks)
 
 - **Static routes + precached RSC payloads (2.1)**: a Next.js or Serwist upgrade. Works today
