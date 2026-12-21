@@ -21,4 +21,4 @@
   2026-12-16: `rest-timer-countdown` (a flaky no-`console.error` check from the same race).
 - **Generalization test**: Yes. Any React Quest tested with React Testing Library hits it
   once effects own timers, listeners or document styles.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.50 (2026-12-20).

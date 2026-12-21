@@ -24,4 +24,4 @@
 - **Generalization test**: Yes. Any Quest with a CI that blocks on more than tests (every
   `web-app` and `api` Quest under the Ops/Infra Guild) loses a fix cycle each time an agent's
   Checkpoint omits one of those commands.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.50, agent templates 0.1.23 (2026-12-20).

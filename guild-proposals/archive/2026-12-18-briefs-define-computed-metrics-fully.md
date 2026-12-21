@@ -29,4 +29,4 @@ statistic faces the same choices; leaving any of the five unstated lets the impl
 silently, and a test written afterwards only freezes that pick. The rule does not depend on
 storva's data or scale.
 
-**Status**: open
+**Status**: accepted — guildhall 0.1.52 (2026-12-20).

@@ -10,3 +10,7 @@
   delta against a stated budget.
 - **Evidence**: storva `docs/features/ui-icons-navigation.md`, Scope 2, criteria 1, 2, 5.
 - **Generalization test**: Yes. Any web UI Quest that adopts an icon library.
+- **Status**: accepted in part — guildhall 0.1.51 (2026-12-20). UX/Frontend "Icons":
+  `aria-hidden`, name on the control, one wrapper with named imports. Not adopted: the closed
+  role union, the import test and the per-PR bundle figure (size budget stays with the
+  Architecture Guild).

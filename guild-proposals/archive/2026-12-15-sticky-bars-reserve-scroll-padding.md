@@ -16,4 +16,6 @@
 - **Generalization test**: Yes. Sticky headers, toolbars, progress bars and banners are common
   in any web or mobile-web Quest, and the overlap appears the first time one is added to a
   screen that scrolls or moves focus programmatically.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.51 (2026-12-20). Merged with
+  `2026-12-16-fixed-bars-reserve-space-and-scroll-padding.md` into UX/Frontend "Fixed and
+  sticky bars".

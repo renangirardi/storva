@@ -20,4 +20,5 @@
   same ("Vercel auto-deployed main").
 - **Generalization test**: Yes. Any web-app Quest on a host with deploy-on-merge (Vercel,
   Netlify, Render, Cloudflare Pages) hits it.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.53, agent templates 0.1.24 (2026-12-20). Ops/Infra "A
+  host that deploys on merge".

@@ -17,4 +17,4 @@
   Herald's Checkpoint; the Brief had to define all five points before Artificer could start.
 - **Generalization test**: Yes. Any Quest with default categories, tags, templates or
   settings stored as records hits the same choices, whatever the domain or storage.
-- **Status**: open
+- **Status**: accepted — guildhall 0.1.52 (2026-12-20).
