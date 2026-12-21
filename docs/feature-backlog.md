@@ -98,7 +98,9 @@ The next six entries are experience features requested on 2026-12-14.
   `process-gaps/2026-12-16-no-pre-commit-lint-or-format.md`. Add an
   `npm run check:ci` script running every CI-blocking command, which agents run before each
   Checkpoint (Testing/QA Guild, "Reporting at the Checkpoint", Guilds 0.1.50).
-- **lighthouse-on-production** — `planned`
-  Run the Lighthouse accessibility audit on the production deployment after each ship
-  (`accessibility.yml` audits Previews only), or declare Preview-only audits in
-  `docs/architecture.md` (Ops/Infra Guild, "Accessibility audit after a ship", Guilds 0.1.53).
+- **lighthouse-on-staged-deployment** — `planned`
+  At `/quest-ship`, run the Lighthouse accessibility audit on the staged production
+  deployment's URL before promotion (`accessibility.yml` audits Previews only). First ship:
+  check whether that URL is behind Deployment Protection (then Protection Bypass for
+  Automation) and whether Vercel sends `deployment_status` for it (Ops/Infra Guild,
+  `vercel-preset.md`, "Staged production deployments", Guilds 0.1.54).

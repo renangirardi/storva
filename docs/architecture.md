@@ -255,8 +255,8 @@ marked done. Either can come back as its own backlog entry.
   `/components` or `/app`; it has no baseline.
 - **Pre-push hook** (`.husky/pre-push`): branch name (not on `main`), then the full suite.
 - **Pull requests** since 2026-12-03 (Ops/Infra, `pipeline-cases.md`); earlier, direct to `main`.
-- **Deploy:** Vercel: a preview per PR; `main` reaches production on every merge, gated by PR CI
-  and Warden, verified afterwards by `/quest-ship` (Ops/Infra, "A host that deploys on merge").
+- **Deploy:** Vercel: a preview per PR; each merge to `main` is a staged production deployment,
+  promoted by the developer at `/quest-ship` once Quartermaster verifies it (Ops/Infra).
   Rollback by promotion (4.2: newer database). The phone gets a deploy after the service-worker
   update cycle (2.1); `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`).
 
