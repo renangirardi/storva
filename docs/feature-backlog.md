@@ -95,4 +95,10 @@ The next six entries are experience features requested on 2026-12-14.
 - **pre-commit-lint-format** — `planned`
   Run `eslint` and `prettier --check` on staged files before each commit (or in `pre-push`),
   so lint and format failures stop locally instead of in PR CI. See
-  `process-gaps/2026-12-16-no-pre-commit-lint-or-format.md`.
+  `process-gaps/2026-12-16-no-pre-commit-lint-or-format.md`. Add an
+  `npm run check:ci` script running every CI-blocking command, which agents run before each
+  Checkpoint (Testing/QA Guild, "Reporting at the Checkpoint", Guilds 0.1.50).
+- **lighthouse-on-production** — `planned`
+  Run the Lighthouse accessibility audit on the production deployment after each ship
+  (`accessibility.yml` audits Previews only), or declare Preview-only audits in
+  `docs/architecture.md` (Ops/Infra Guild, "Accessibility audit after a ship", Guilds 0.1.53).
