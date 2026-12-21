@@ -254,11 +254,11 @@ marked done. Either can come back as its own backlog entry.
   circular imports, `/lib` importing `/components`, `/app` or `/hooks`, and `/hooks` importing
   `/components` or `/app`; it has no baseline.
 - **Pre-push hook** (`.husky/pre-push`): branch name (not on `main`), then the full suite.
-- **Pull requests** from 2026-12-03 (Ops/Infra's "Committing directly to `main`", annex
-  `pipeline-cases.md`); earlier features went directly to `main` (`.quest-progress.json`).
-- **Deploy:** Vercel, a preview per PR, `main` to production, rollback by promotion, with
-  `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`). A deploy reaches the phone
-  after the service-worker update cycle (2.1); a rollback meets 4.2's newer-database handling.
+- **Pull requests** since 2026-12-03 (Ops/Infra, `pipeline-cases.md`); earlier, direct to `main`.
+- **Deploy:** Vercel: a preview per PR; `main` reaches production on every merge, gated by PR CI
+  and Warden, verified afterwards by `/quest-ship` (Ops/Infra, "A host that deploys on merge").
+  Rollback by promotion (4.2: newer database). The phone gets a deploy after the service-worker
+  update cycle (2.1); `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`).
 
 ## 8. Monitoring
 
