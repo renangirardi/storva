@@ -40,8 +40,8 @@ not a new one. "proposed" means the developer has not decided yet.
 | 40 | Testing, "File organization" (`/lib`) | note 40 | Artificer | backlog |
 | 41 | Testing, the two test-existence scripts | note 41 | Artificer | tooling |
 | 42 | Monitoring, "Incident response" (log window) | note 42 | Artificer | done |
-| 43 | Testing, "Effect cleanup" (stack recipe) | note 43 | Warden | backlog |
-| 44 | Testing, "Clock and time zones" (stack recipe) | note 44 | Warden | backlog |
+| 43 | Testing, "Effect cleanup" (stack recipe) | note 43 | Warden | done |
+| 44 | Testing, "Clock and time zones" (stack recipe) | note 44 | Warden | done |
 | 45 | UX, "Fixed and sticky bars" | note 45 | Warden | backlog |
 | 46 | Product, "Feature size: one Artificer pass" | note 46 | Warden | accept |
 | 47 | Documentation, stale record | note 47 | Warden | done |
@@ -134,12 +134,13 @@ not a new one. "proposed" means the developer has not decided yet.
     Why tooling: script and CI only. It would fail on rows 39 and 40 today, so it needs those
     done first, or their files listed as known.
 42. Done 2026-12-22: 1 hour on Vercel Hobby, recorded in `docs/architecture/ci-and-deploy.md`.
-43. Two tests fail now and then: `SessionScreen.progress-bar.test.tsx` (239; once at b35a19a, with
-    coverage) and `DeleteExerciseSection.test.tsx` ("re-checks on confirm"; CI on `main`, bd15f26).
-    Likely cause, not reproduced on demand: they assert on an effect right after a DOM wait. To do:
-    flush effects first. Why backlog: it changes tests; do it early, as it can turn CI red.
-44. New wording since 0.1.40. `lib/domain/isSessionExpired.test.ts` (14) restores the zone with
-    `delete process.env.TZ`, which on Windows keeps the last zone. Its tests pass. Do it with 43.
+43. Done 2026-12-22 (`intermittent-effect-tests`): `SessionScreen.progress-bar.test.tsx` and
+    `DeleteExerciseSection.test.tsx` flush effects first. With effects forced to run after the DOM
+    wait, each test failed 40 of 40 runs without the flush and passed 40 of 40 with it. Each file
+    then passed 100 runs, and the suite 3 with coverage. The cause of the two original failures
+    (progress bar, b35a19a; delete, CI at bd15f26) stays likely.
+44. Done 2026-12-22, with 43: `isSessionExpired.test.ts` restores the resolved zone and never
+    deletes `TZ`. Accepted by reading; not run on Windows.
 45. New since 0.1.40. `UpdateBanner.tsx` (23) is sticky at the bottom, can grow by wrapping, and
     sets no `scroll-padding-bottom`, so it may cover the focused control. Read, not seen in a
     browser.

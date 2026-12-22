@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-22T15:40:29.702Z",
+  "updatedAt": "2026-12-22T17:28:59.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1003,6 +1003,36 @@
         }
       },
       "note": "Sentinel Checkpoint approved 2026-12-21; developer asked to add js-yaml and @types/js-yaml as explicit devDependencies (orchestrator did it; helper now imports js-yaml). Pre-existing test components/SessionScreen.rest-read-only.test.tsx > reaches no rest control when tabbing timed out (5s) only with 4 parallel shards; its shard alone passes. Warden pass 1: developer chose to fix findings 1-5 and accepted 6 (run-name titles Preview runs Accessibility), 7 (rejected inputs visible in run title, not a shell context) and 8 (dispatch limited to write access) as-is. Warden pass 2 clean (findings 1-5 fixed; suite 3431 passed/3 expected-fail/0 failing). Two non-blocking findings fixed directly by the orchestrator at the developer's request, without another cycle: annex docs/architecture/ci-and-deploy.md title and 140-char line 3 (annex not covered by guildhall check), and docs/architecture.md sections 9-10 restored to main wording. Feature tests 47/47 and guildhall check clean afterwards. CI unverified until pushed; workflow_dispatch only testable after merge."
+    },
+    {
+      "slug": "intermittent-effect-tests",
+      "brief": "docs/features/intermittent-effect-tests.md",
+      "status": "done",
+      "forgedAt": "2026-12-22T16:05:25.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-22T16:02:41Z",
+        "passing": 3431,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint approved 2026-12-22 with all defaults: test-timezone-restore delivered here; same pattern in other files goes to a new backlog entry; Windows fix accepted by reading. Sentinel: forced-order probe 40/40 failed without the flush and 40/40 passed with it; 100/100 runs per file; suite with coverage 3/3. Warden pass 1: no blocking finding; two wording findings (guild proposal and conformance note 43 on the likely cause) fixed directly by the orchestrator at the developer's request, without another cycle. CI unverified until the PR is open; time zone fix not run on Windows."
     }
   ],
   "deploys": [

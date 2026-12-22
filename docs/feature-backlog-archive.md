@@ -44,3 +44,12 @@
   check whether that URL is behind Deployment Protection (then Protection Bypass for
   Automation) and whether Vercel sends `deployment_status` for it (Ops/Infra Guild,
   `vercel-preset.md`, "Staged production deployments", Guilds 0.1.54).
+- **intermittent-effect-tests** — `done` (high priority)
+  Flush effects before asserting on them in `SessionScreen.progress-bar.test.tsx` and
+  `DeleteExerciseSection.test.tsx`, which fail now and then and turned CI on `main` red on
+  2026-12-21. Do it with `test-timezone-restore` (`docs/conformance.md`, rows 43-44).
+- **test-timezone-restore** — `done` (low priority)
+  Delivered in `intermittent-effect-tests` (`docs/features/intermittent-effect-tests.md`).
+  Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
+  before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and
+  teardown only; no assertion changes.

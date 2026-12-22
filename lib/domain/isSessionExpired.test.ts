@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { localTime } from "@/testing/sessionFixtures";
 import {
   isSessionExpired,
@@ -6,15 +6,17 @@ import {
   sessionExpiryOutcome,
 } from "./isSessionExpired";
 
-const ORIGINAL_TZ = process.env.TZ;
+let zoneBefore: string;
+
+beforeEach(() => {
+  zoneBefore =
+    process.env.TZ ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+});
 
 afterEach(() => {
   // Node reads TZ again on change, so each test can pin its own zone.
-  if (ORIGINAL_TZ === undefined) {
-    delete process.env.TZ;
-  } else {
-    process.env.TZ = ORIGINAL_TZ;
-  }
+  // Never delete TZ: Windows would keep the last zone set.
+  process.env.TZ = zoneBefore;
 });
 
 function startedAt(date: Date): string {
