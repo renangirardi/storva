@@ -34,7 +34,7 @@ scope; criteria 8 and 9).
 - **Framework:** Next.js (App Router) + TypeScript, `strict: true`. Architecture Guild default.
 - **Deploy:** Vercel, committed `vercel.json` with `{"framework": "nextjs"}`. Ops/Infra default.
 - **Offline / installability:** service worker built with **Serwist** (`@serwist/next` +
-  `serwist`); manifest via Next's `app/manifest.ts`. Architecture, annex `offline-pwa.md` (2.1).
+  `serwist`); manifest via Next's `app/manifest.ts`. Stack profile, `offline-pwa.md` (2.1).
 - **Local persistence:** **IndexedDB via Dexie**. Data Guild, annex
   `client-side-persistence.md` (section 4; open points in `docs/feature-backlog.md`).
 - **Validation:** Zod, for form input, import files, and as the source of persisted record
@@ -51,7 +51,7 @@ The default stack still fits: **no stack deviation** (why, and the alternatives:
 
 ### 2.1 How Next.js is used in an offline, client-only app
 Structural rules from the offline requirement (context and alternatives: ADR 0006). Rules 1
-and 3 are also Guild rules (annex `offline-pwa.md`).
+and 3 are also Guild rules (stack profile, `offline-pwa.md`).
 
 1. **Every route is static.** No dynamic segments (`[id]`) for user data: IDs are created on
    the device. Detail and edit screens read the record ID from the query string (for example
@@ -74,7 +74,7 @@ and 3 are also Guild rules (annex `offline-pwa.md`).
 Serwist runs in configurator mode (`serwist build` after `next build`), so the default
 Turbopack build works. If a Next.js or Serwist upgrade breaks offline navigation, the fallback
 is a **single static route** (`/`) with client-side view switching; only `/app` changes. The
-offline check (annex `offline-pwa.md`) runs again after any such upgrade.
+offline check (stack profile, `offline-pwa.md`) runs again after any such upgrade.
 
 ## 3. Folder structure
 
