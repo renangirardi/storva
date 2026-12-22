@@ -28,3 +28,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Security, Ops/Infra — storva, 2026-12-21
 - [Limits cover architecture annexes](2026-12-21-size-limits-for-architecture-annexes.md)
   — Architecture, Code Style — storva, 2026-12-21
+- [Prove a flaky-test fix](2026-12-22-prove-a-flaky-test-fix.md)
+  — Testing/QA — storva, 2026-12-22
