@@ -1,6 +1,6 @@
 # Feature Brief: secondary-button-border-longhands
 
-> Status: draft, awaiting the Herald Checkpoint (2026-12-22).
+> Status: approved at the Herald Checkpoint (2026-12-22), with all defaults.
 
 Written by Herald (Feature Brief Mode) during `/quest-forge secondary-button-border-longhands`.
 Backlog entry: `docs/feature-backlog.md`, **secondary-button-border-longhands**. Source:
