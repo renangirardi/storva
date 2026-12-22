@@ -14,9 +14,9 @@ is not on the PATH of PowerShell on this machine (`ENOENT`, 24 failures there; i
 Row numbers continue from the earlier runs. Open rows are carried with their notes; rows done or
 closed are in git at b0ddb7a (10, resolved by `ui-palette-refresh`, and 23, done) and, for older
 ones, at c329254 and f1c184c. Architecture and Data, this run: rows 1-3 were checked again at
-b0ddb7a; 37 and 38 are new. Most changes in both Guilds since 0.1.40 moved Next.js, Prisma and Dexie
-rules to the stack profile (`guilds/stack/`); a moved rule is not a new one. "proposed" means the
-developer has not decided yet.
+b0ddb7a; 37 and 38 are new; 39-42 are from Artificer (57806f7). Most changes in both Guilds since
+0.1.40 moved Next.js, Prisma and Dexie rules to the stack profile (`guilds/stack/`); a moved rule is
+not a new one. "proposed" means the developer has not decided yet.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ developer has not decided yet.
 | 2 | Data, "Records that fail their schema on read" | note 2 | Loremaster | backlog |
 | 3 | Data, "Modeling" (timestamps) | note 3 | Loremaster | backlog |
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
-| 9 | Code Style, "Function size" | 30 in 27 files | Artificer | baseline |
+| 9 | Code Style, "Function size" | 26 in 23 files | Artificer | baseline |
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
@@ -35,7 +35,11 @@ developer has not decided yet.
 | 33 | Product, "Feature size: one Artificer pass" (slice) | note 33 | Warden | backlog |
 | 34 | AI/Agents, `features[]` and baseline (paused forge) | note 34 | Warden | accept |
 | 37 | Data, "Records that fail their schema on read" | note 37 | Loremaster | backlog |
-| 38 | Stack profile, "Pure folders: globals too" | note 38 | Loremaster | tooling |
+| 38 | Stack profile, "Pure folders: globals too" | note 38 | Loremaster | done |
+| 39 | Testing, "Which files need a test" | note 39 | Artificer | backlog |
+| 40 | Testing, "File organization" (`/lib`) | note 40 | Artificer | backlog |
+| 41 | Testing, the two test-existence scripts | note 41 | Artificer | tooling |
+| 42 | Monitoring, "Incident response" (log window) | note 42 | Artificer | done |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` (line 76) but not `close`;
    `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at b0ddb7a. The rule
@@ -63,17 +67,17 @@ developer has not decided yet.
    The `workout-session` Brief says the hooks set them. Decision: low priority.
    Still so at b0ddb7a; `muscle_groups`, new since, gets its timestamps from the hooks.
    Backlog entry: `session-timestamps-from-hooks` (`planned`, low priority).
-8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (333 lines) and
-   `createSessionEditor.ts` (342). Splitting them changes source or tests.
-9. Same file. Longest: `WorkoutForm` (273), `createSessionEditor` (268),
-   `ExerciseForm` (173). 39 files in all have a row 8 or 9 violation.
-11. The hook passed from PowerShell (full run). `git hook run pre-push` from Git
-    Bash at `/f/Repos/storva` failed: all 150 files. The developer reports that in
-    another session a single test file passed in Git Bash from the same path, where
-    Node saw `F:` (uppercase); the full suite and the hook were not run there. So it
-    depends on the drive-letter case Node sees (`process-gaps.md`); why is unknown.
-    To do: find why the suite sometimes fails from Git Bash on a lowercase drive letter, so the
-    pre-push hook works from every shell.
+8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (336 lines) and
+   `createSessionEditor.ts` (337). Splitting them changes source or tests.
+9. Same file, no test file among them. Longest: `WorkoutForm` (275), `createSessionEditor`
+   (261), `ExerciseForm` (172). 35 files in all have a row 8 or 9 violation. Counted at
+   57806f7; no rule added by this upgrade has a violation, so the baseline is unchanged.
+11. The pre-push hook runs the suite, which fails on a lowercase drive letter: all 150 files
+    from Git Bash at `/f/Repos/storva` in an earlier run. Reproduced at 57806f7 (Vitest 5.1.2):
+    one test file fails from `f:\` and passes from `F:\`. The process gap was closed with no
+    guildhall action, as an environment or Vitest issue (`process-gaps/archive/`, 2026-12-14),
+    so the row is still needed here. `README.md` documents the workaround.
+    To do: find why, so the pre-push hook works from every shell.
 14. Audited on PR #6 and PR #7 (`docs/accessibility.md`, score 100, home page only); the
     redacted report artifact was kept. Ops 0.1.12: the report now goes to `lighthouse-report/`
     (`upload.outputDir` in `lighthouserc.cjs`), is redacted there and uploaded without
@@ -81,10 +85,12 @@ developer has not decided yet.
     100, artifact kept, bypass header `[redacted]`). Still open: no Preview has failed, so it
     is not seen that the gate goes red on a failing one, nor that its check is not green before
     the audit ends. To do: when a Preview fails, record that it blocked and whether
-    `lhci autorun` still uploaded the report after the failed assertion.
-15. No script scans for hardcoded values. A manual search of `app`, `components`
-    and `styles/controls.ts` found only `1px` border widths. To do: add a check that finds
-    hardcoded style values that should use design tokens.
+    `lhci autorun` still uploaded the report after the failed assertion. On 2026-12-22, the
+    listed workflow runs had 112 successes, 38 skips and no failure.
+15. No script scans for hardcoded values. `styles/tokens.test.ts` and `boundaries.test.ts`
+    check the palette and where one token is used, not literals. A search of `app`,
+    `components` and `styles/` at 57806f7 found no hex colour and no size over `1px` outside
+    `styles/tokens.ts`. To do: add a check that finds hardcoded values that should be tokens.
 18. `ExerciseForm.tsx` (235) and `WorkoutForm.tsx` (350) set native `disabled` on the focused
     `Save`; a failed write does not move focus. The delete buttons in
     `DeleteExerciseSection.tsx` (108) and `DeleteWorkoutSection.tsx` (106) do the same while
@@ -114,11 +120,30 @@ developer has not decided yet.
     message (`createMuscleGroup.ts`, 29; `renameMuscleGroup.ts`, 33). An object as `name` would
     break the whole screen when rendered. Found by reading the code, not reproduced. The
     `muscle-group-management` Brief leaves this to the "sibling slices" of
-    `unreadable-exercise-records`, but none of the four covers this store. Proposed: a new
+    `unreadable-exercise-records`, but none of the four covers this store. Decided 2026-12-22: a new
     backlog entry, `unreadable-muscle-group-records`, before `data-export-import`, like the
     others. Why: it changes source, and only DevTools or a faulty import can cause it today.
 38. New in `guilds/stack/lint-config.md` since 0.1.40, with no changelog entry; it backs
-    Architecture, "Separation of concerns". `eslint.config.mjs` has no `no-restricted-globals` or
-    `no-restricted-imports` for `process` in `lib/`. No non-test file in `lib/` uses `process`
-    today, so only the guard is missing. Proposed: tooling. Why: it is lint config only, and no
-    source file has to change. To do: add the override from the profile.
+    Architecture, "Separation of concerns". Decided 2026-12-22: tooling. Why: it is lint config
+    only, and no source file has to change. Done the same day: `eslint.config.mjs` bans the
+    `process` global and the `process` and `node:process` imports in non-test `lib/` files. A
+    temporary file there got all three errors and still got the size-rule error; a temporary
+    test file got none. No violation in the code, so the baseline is unchanged.
+39. Not a new rule (it was in the Testing/QA Guild at 0.1.40), and not recorded before. These
+    `components/` files have state or an `on*` prop and no test file of their own:
+    `HistoryPager`, `MeasurementKindField`, `MuscleGroupPicker`, `MuscleGroupRenameForm`,
+    `MuscleGroupRow`, `MuscleGroupRowActions`, `RestTimerButton`, `SessionDurationField`,
+    `SessionEditorActions`, `SessionLoadFields`, `WorkoutActionsSection`, `WorkoutItemActions`,
+    `useArchiveWorkout`. Some may be exercised through a parent's test; not checked one by one.
+    `/hooks` is agent-reviewed and was not assessed. Why backlog: it adds tests.
+40. Not a new rule either. No same-named test file for `createMuscleGroup`, `deleteMuscleGroup`,
+    `findMissingMuscleGroupIds`, `findMuscleGroupExerciseNames`, `listMuscleGroups`,
+    `renameMuscleGroup`, `seedDefaultMuscleGroups` (`lib/db/`), `exerciseMuscleGroups` and
+    `validateMuscleGroupName` (`lib/domain/`). Suites named by behaviour sit beside them, and
+    `/lib` line coverage is 99%. Why backlog: it moves or adds tests.
+41. No script checks that `/lib` files and components with state or handlers have a test file.
+    Why tooling: script and CI only. It would fail on rows 39 and 40 today, so it needs those
+    done first, or their files listed as known.
+42. New since 0.1.40. No Quest doc recorded how long the host keeps runtime logs, which decides
+    how fast an incident's logs must be saved. Decided 2026-12-22 (fix now) and done the same
+    day: Vercel Hobby keeps them 1 hour, recorded in `docs/architecture/ci-and-deploy.md`.
