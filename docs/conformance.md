@@ -44,7 +44,7 @@ not a new one. "proposed" means the developer has not decided yet.
 | 44 | Testing, "Clock and time zones" (stack recipe) | note 44 | Warden | backlog |
 | 45 | UX, "Fixed and sticky bars" | note 45 | Warden | backlog |
 | 46 | Product, "Feature size: one Artificer pass" | note 46 | Warden | accept |
-| 47 | Documentation, stale record | note 47 | Warden | fix now |
+| 47 | Documentation, stale record | note 47 | Warden | done |
 
 1. `lib/db/openStorvaDatabase.ts` handles `versionchange` (line 76) but not `close`;
    `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at b0ddb7a. The rule
@@ -145,5 +145,5 @@ not a new one. "proposed" means the developer has not decided yet.
     browser.
 46. Seven Briefs since 0.1.40 have 7 to 19 criteria; only `workout-form-item-actions-icons` was
     found to record the choice to stay whole. Why accept: the features are already built.
-47. `docs/accessibility.md` (34) says the `home-title-refresh` audit is pending, but 30f8606,
-    audited on 2026-12-21 with score 100, includes it (8c20095). Why fix now: one line of docs.
+47. Done 2026-12-22: the `home-title-refresh` Lighthouse row in `docs/accessibility.md` now
+    points to the 2026-12-21 run on `30f8606` (100), which includes 8c20095.
