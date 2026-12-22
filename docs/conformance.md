@@ -137,7 +137,8 @@ not a new one. "proposed" means the developer has not decided yet.
 43. Done 2026-12-22 (`intermittent-effect-tests`): `SessionScreen.progress-bar.test.tsx` and
     `DeleteExerciseSection.test.tsx` flush effects first. With effects forced to run after the DOM
     wait, each test failed 40 of 40 runs without the flush and passed 40 of 40 with it. Each file
-    then passed 100 runs, and the suite 3 with coverage. The CI failures' cause stays likely.
+    then passed 100 runs, and the suite 3 with coverage. The cause of the two original failures
+    (progress bar, b35a19a; delete, CI at bd15f26) stays likely.
 44. Done 2026-12-22, with 43: `isSessionExpired.test.ts` restores the resolved zone and never
     deletes `TZ`. Accepted by reading; not run on Windows.
 45. New since 0.1.40. `UpdateBanner.tsx` (23) is sticky at the bottom, can grow by wrapping, and

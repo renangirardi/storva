@@ -74,10 +74,6 @@ feature.
   Replace the local colour helpers in `UpdateBanner.test.tsx` and
   `ConfirmDialog.test.tsx` with `testing/colors.ts` (Warden F3,
   `ui-palette-refresh`). Helper moves only; no assertion changes.
-- **intermittent-effect-tests** — `in-progress` (high priority)
-  Flush effects before asserting on them in `SessionScreen.progress-bar.test.tsx` and
-  `DeleteExerciseSection.test.tsx`, which fail now and then and turned CI on `main` red on
-  2026-12-21. Do it with `test-timezone-restore` (`docs/conformance.md`, rows 43-44).
 - **effect-flush-other-tests** — `planned` (low priority)
   Check and flush effects in `ConfirmedDiscardButton.test.tsx`, `MuscleGroupsScreen.test.tsx`
   and `HomeSessionSection.test.tsx`, which may share the race of `intermittent-effect-tests`
@@ -88,11 +84,6 @@ feature.
 - **update-banner-focus-clearance** — `planned`
   Keep the sticky update banner from covering the focused control near the bottom edge, also when
   its text wraps. Confirm it in a browser first (`docs/conformance.md`, row 45).
-- **test-timezone-restore** — `in-progress` (low priority)
-  Being delivered in `intermittent-effect-tests` (`docs/features/intermittent-effect-tests.md`).
-  Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
-  before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and
-  teardown only; no assertion changes.
 - **scroll-test-teardown-order** — `planned` (low priority)
   Make `endScrollTest` in `testing/sessionScrollScreen.tsx` unmount the screen before removing
   `scrollIntoView` and disposing the DB, so a late scroll can't leak into the next test (Warden W4,

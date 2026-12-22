@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-22T17:18:28.000Z",
+  "updatedAt": "2026-12-22T17:28:59.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1007,7 +1007,7 @@
     {
       "slug": "intermittent-effect-tests",
       "brief": "docs/features/intermittent-effect-tests.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-22T16:05:25.000Z",
       "baseline": {
         "recordedAt": "2026-12-22T16:02:41Z",
@@ -1029,10 +1029,10 @@
         },
         "warden": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-22 with all defaults: test-timezone-restore delivered here; same pattern in other files goes to a new backlog entry; Windows fix accepted by reading."
+      "note": "Herald Checkpoint approved 2026-12-22 with all defaults: test-timezone-restore delivered here; same pattern in other files goes to a new backlog entry; Windows fix accepted by reading. Sentinel: forced-order probe 40/40 failed without the flush and 40/40 passed with it; 100/100 runs per file; suite with coverage 3/3. Warden pass 1: no blocking finding; two wording findings (guild proposal and conformance note 43 on the likely cause) fixed directly by the orchestrator at the developer's request, without another cycle. CI unverified until the PR is open; time zone fix not run on Windows."
     }
   ],
   "deploys": [
