@@ -3,10 +3,11 @@
 Written by Loremaster (Architect) at `/quest-embark`, after Herald's Checkpoint approved
 `docs/quest-brief.md` (location: AI/Agents Guild, "Standard agent output locations"). The
 design came before any Feature Brief. Stale parts were updated at the `/quest-adopt` upgrades
-to Guilds 0.1.33, 0.1.35 (2026-12-03) and 0.1.40 (2026-12-05). This file holds the current
-design only: modules and each feature's files are in `docs/codemap.md`, confirmed decisions
-with their context and alternatives are ADRs in `docs/adr/`, deviations found later are in
-`docs/conformance.md`, and CI detail is in `.github/workflows/`.
+to Guilds 0.1.33, 0.1.35 (2026-12-03), 0.1.40 (2026-12-05) and 0.1.57 (2026-12-22). This file
+holds the current design only: modules and each feature's files are in `docs/codemap.md`,
+confirmed decisions with their context and alternatives are ADRs in `docs/adr/`, deviations found
+later are in `docs/conformance.md`, and CI detail is in `.github/workflows/`. "Stack profile" is
+`guilds/stack/` (Next.js on Vercel), which holds the tools behind the Guilds' principles.
 
 Per the Architecture Guild's "Extensibility over premature optimization at `/quest-embark`",
 a decision that may need another look once a backlog entry is forged is marked
@@ -31,27 +32,27 @@ scope; criteria 8 and 9).
 
 ## 2. Stack
 
-- **Framework:** Next.js (App Router) + TypeScript, `strict: true`. Architecture Guild default.
-- **Deploy:** Vercel, committed `vercel.json` with `{"framework": "nextjs"}`. Ops/Infra default.
+- **Framework:** Next.js (App Router) + TypeScript, `strict: true`. Stack profile, `build.md`.
+- **Deploy:** Vercel, committed `vercel.json` with `{"framework": "nextjs"}`. Stack profile.
 - **Offline / installability:** service worker built with **Serwist** (`@serwist/next` +
   `serwist`); manifest via Next's `app/manifest.ts`. Stack profile, `offline-pwa.md` (2.1).
-- **Local persistence:** **IndexedDB via Dexie**. Data Guild, annex
-  `client-side-persistence.md` (section 4; open points in `docs/feature-backlog.md`).
+- **Local persistence:** **IndexedDB via Dexie**. Data annex `client-side-persistence.md`, engine
+  in the stack profile, `device-storage.md` (section 4; open points in `docs/feature-backlog.md`).
 - **Validation:** Zod, for form input, import files, and as the source of persisted record
   types. Security Guild default.
 - **State management:** no library. React state plus Dexie live queries; session drafts live
   outside React state (ADR 0005). The Architecture Guild leaves this open; none is needed.
 - **Tests:** Vitest + Testing Library + `vitest-axe`; `fake-indexeddb` (dev only) for `/lib/db`
-  tests. Testing/QA Guild default, plus one dev dependency (section 7).
-- **Lint / format:** `eslint-config-next` + `eslint-config-prettier`, the Guild Prettier
-  config, `dependency-cruiser` (section 7). Code Style Guild default.
+  tests. Stack profile, `test.md`, plus one dev dependency (section 7).
+- **Lint / format:** `eslint-config-next` + `eslint-config-prettier`, the profile's Prettier
+  config, `dependency-cruiser` (section 7). Stack profile, `build.md` and `lint-config.md`.
 - **Analytics / Speed Insights:** **not installed**. Monitoring Guild, "Metrics" exception (8).
 
 The default stack still fits: **no stack deviation** (why, and the alternatives: ADR 0006).
 
 ### 2.1 How Next.js is used in an offline, client-only app
 Structural rules from the offline requirement (context and alternatives: ADR 0006). Rules 1
-and 3 are also Guild rules (stack profile, `offline-pwa.md`).
+to 3 are also in the stack profile (1 and 3 in `offline-pwa.md`, 2 in `build.md`).
 
 1. **Every route is static.** No dynamic segments (`[id]`) for user data: IDs are created on
    the device. Detail and edit screens read the record ID from the query string (for example
@@ -78,7 +79,7 @@ offline check (stack profile, `offline-pwa.md`) runs again after any such upgrad
 
 ## 3. Folder structure
 
-The Architecture Guild default (`/app`, `/components`, `/lib`, `/hooks`, `/testing`, co-located
+The stack profile's folders (`/app`, `/components`, `/lib`, `/hooks`, `/testing`, co-located
 tests) plus the UX/Frontend Guild's `/styles/tokens.ts`. Modules, responsibilities, dependencies,
 entry points and each feature's main files are in `docs/codemap.md`. Outside the modules: `/public`
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
@@ -88,8 +89,8 @@ codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs 
 Home; `/lib/backup` (export envelope, import parsing and validation, format migrations).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
-  not components either (Code Style: one component per file, PascalCase). They stay thin: they
-  call `/lib` and hold no business rules (Guild, "Folder structure").
+  not components either (one component per file, PascalCase). They stay thin: they call `/lib` and
+  hold no business rules (stack profile, `build.md`, "Folders" and "Naming").
 - **`/lib/db` and `/lib/platform` are data-access/adapter code inside `/lib`**, as the Guild allows.
   Both are tested at the true external boundary (`fake-indexeddb`; stubbed `navigator.wakeLock`,
   `AudioContext`, `navigator.storage`) and count toward the `/lib` coverage threshold (section 7).
@@ -97,9 +98,9 @@ Home; `/lib/backup` (export envelope, import parsing and validation, format migr
   validation, import/export, migrations, timer arithmetic) is pure logic; `/app` and
   `/components` should only wire and render. Every `/lib` function that depends on time takes `now`
   as a parameter (Testing/QA Guild, "Deterministic").
-- **`components/`, `lib/domain/` and `lib/db/` are flat**, not split by feature. Each has more
-  than 20 source files, so the codemap lists each feature's main files (Architecture annex
-  `codemap.md`, "Features").
+- **`components/`, `lib/domain/`, `lib/db/` and `hooks/` are flat**, not split by feature. Each
+  has more than 20 source files, so the codemap lists each feature's main files (Architecture
+  annex `codemap.md`, "Features").
 - **No `mocks/` or `docs/integration-contract.md`:** Herald's intake flagged no external
   dependency, and the Brief excludes all external services.
 
@@ -108,7 +109,7 @@ Home; `/lib/backup` (export envelope, import parsing and validation, format migr
 ### 4.1 Decision
 storva **needs persistence**: exercises, workouts, defaults and history must survive restarts
 (criterion 3), so the Data Guild applies. **IndexedDB on the device, through Dexie, instead of
-Vercel Postgres + Prisma**, because the Brief rules out a backend: all data stays on the device,
+a server-side Postgres**, because the Brief rules out a backend: all data stays on the device,
 everything works offline, also after a restart in airplane mode (criteria 2 and 3), and requests go
 only to the own origin, none while offline (criterion 8). A server database satisfies none of these.
 The Data annex `client-side-persistence.md` (written later) covers it. Context and the rejected
@@ -152,7 +153,7 @@ input and imported files: the single source of truth for a valid record. The rea
 - `muscleGroupIds?`: `muscle_groups` `id`s, none twice; absent or `[]` = none; create/edit need 1+
 
 **`workouts`**
-- `id`, `name`, `createdAt`, `updatedAt`
+- `id`, `name`, `createdAt`, `updatedAt`, `archivedAt?` (`workout-archive`; absent = active)
 - `items`: an **ordered array embedded in the record**, each `{ id, exerciseId, plannedSets }`
   (`plannedSets` added by `workout-management`).
 
@@ -232,16 +233,16 @@ marked done. Either can come back as its own backlog entry.
   (justified below). The Testing and Code Style Guilds justify their own defaults. Dependabot is
   enabled (Security Guild). `lucide-react` provides tree-shakable icons as React components that
   render inline `svg` after hydration (no prerendered HTML holds one). Client JS carries lucide's
-  small base and, on routes rendering `Icon`, the path data of its 18 icons (about 3 kB gzip per
-  route in all, inside the precached JS), with no icon font, no image asset, no network request
-  and no hand-drawn SVG paths to maintain.
+  small base and, on routes rendering `Icon`, the path data of its 22 icons (about 3 kB gzip per
+  route in all when it had 18, inside the precached JS), with no icon font, no image asset, no
+  network request and no hand-drawn SVG paths to maintain.
 
 ## 7. Testing, CI and deploy
 
-- **Testing/QA Guild defaults:** Vitest, Testing Library and `user-event`; `resolve.tsconfigPaths`
-  (Vite) and an explicit `afterEach(cleanup)`; co-located tests; `vitest-axe` assertions in
-  component tests (UX/Frontend). Line coverage on `/lib`: floor 80%, committed threshold 99, error
-  and edge cases required; `autoUpdate` rounds down (Ops/Infra).
+- **Stack profile defaults (`test.md`):** Vitest, Testing Library and `user-event`;
+  `resolve.tsconfigPaths` (Vite) and an explicit `afterEach(cleanup)`; co-located tests;
+  `vitest-axe` assertions in component tests (UX/Frontend). Line coverage on `/lib`: floor 80%
+  (Testing/QA), committed threshold 99, error and edge cases required; `autoUpdate` rounds down.
 - **Quest-specific tests:** Dexie upgrade and repository tests against `fake-indexeddb` (jsdom has
   no IndexedDB; the data layer is the riskiest code); export → import round trips in
   `/lib/backup` (criterion 4); an `/api/health` route test.
@@ -261,7 +262,8 @@ marked done. Either can come back as its own backlog entry.
 - **`/api/health`** returns `{ status: "ok" }`, is excluded from the service worker, and is for
   the uptime monitor (developer signup, not set up yet), not the app: criterion 8 is unaffected.
 - **`@vercel/analytics` and `@vercel/speed-insights` are not installed** and not rendered: the
-  Monitoring Guild's "Metrics" exception; reasons: ADR 0002. Vercel's dashboard metrics for the
+  Monitoring Guild's "Metrics" exception, as the Brief allows no requests while offline and keeps
+  all data on the device (ADR 0002). Vercel's dashboard metrics for the
   static deploy and `/api/health` remain.
 - **Logging:** client errors use `console.error` in the Guild's JSON shape; never shipped.
 
@@ -269,10 +271,11 @@ marked done. Either can come back as its own backlog entry.
 
 Confirmed by the developer at `/quest-embark`: **D1** IndexedDB via Dexie instead of Vercel Postgres
 and Prisma, **D2** camelCase record fields, **D3** timestamps from Dexie hooks (all ADR 0001),
-**D4** no Vercel Analytics or Speed Insights (ADR 0002). Under Guilds 0.1.40 none is still a
-deviation: D1-D3 match the Data annex `client-side-persistence.md`, and D4 is the Monitoring Guild's
-"Metrics" exception. They are not the D1-D3 of `workout-session`'s "Known limitations". Deviations
-deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs/conformance.md`.
+**D4** no Vercel Analytics or Speed Insights (ADR 0002). Under Guilds 0.1.57 none is still a
+deviation: D1-D3 match the Data annex and the profile's `device-storage.md`, and D4 is the
+Monitoring Guild's "Metrics" exception. They are not the D1-D3 of `workout-session`'s "Known
+limitations". Deviations deferred to later work are in `docs/feature-backlog.md`, "tooling" ones
+in `docs/conformance.md`.
 
 **Additions no Guild covers:** `/lib/backup` (not built yet) and the `connect-src 'self'` CSP.
 
@@ -288,7 +291,7 @@ deferred to later work are in `docs/feature-backlog.md`, "tooling" ones in `docs
   heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.
 - **No Vercel Analytics (D4)**: any later need for usage metrics needs an offline-safe,
   same-origin-only design first.
-- **Flat `components/`, `lib/domain/`, `lib/db/` (3)**: each feature grows codemap "Features".
+- **Flat `components/`, `lib/domain/`, `lib/db/`, `hooks/` (3)**: each feature grows the codemap.
 
 Resolved: update UX and Serwist build (`pwa-offline-shell`); set count per workout item and one
 occurrence of an exercise per workout (`workout-management`); deleting a referenced exercise is
