@@ -31,7 +31,7 @@ checked for this Quest.
 | 2026-12-05 | PR #10 (Guildhall 0.1.40) / `1a07c1f` | 100 | Home page only, automated. First run with the report in `lighthouse-report/`; bypass header redacted. |
 | 2026-12-06 | PR #11 / `b5eb125` | 100 | Home page only, automated (`https://storva-iu4m8aou8-renan-7e40.vercel.app/`). One run for the PR's nine features, including `ui-palette-refresh`, `ui-icons-navigation` and `ui-icons-actions-lists`. Production deploy (`f0e6310`) followed this merge. |
 | 2026-12-21 | `lighthouse-on-staged-deployment` (PR #40) / `30f8606` | 100 | Home page only, automated, run before promotion: `workflow_dispatch` run 50863232618 (success) against the staged production deployment `https://storva-oao91azs5-renan-7e40.vercel.app/`. First use of the pre-promotion audit. The staged URL is behind Vercel Deployment Protection (SSO redirect without a header); the existing `VERCEL_AUTOMATION_BYPASS_SECRET` worked (the report audited the app, not the login page). The `deployment_status` run for `30f8606` (50861032622) was skipped, so Vercel does send `deployment_status` for staged production deployments. The event arrived with environment `Production` (GitHub deployment 8734407263), which the Preview job filters out. Promoted at 2026-12-21T17:57Z. |
-| - | `home-title-refresh` | - | PENDING: Lighthouse run for Home (`/`) after the PR. |
+| 2026-12-21 | `home-title-refresh` / `8c20095` | 100 | Home page only, automated. No separate run: `8c20095` is included in `30f8606`, audited by run 50863232618 (row above). |
 
 Not yet audited: every route other than `/` (`/exercises`, `/workouts`,
 `/session`, `/history`, `/history/entry`, `/settings`), the installed app on a

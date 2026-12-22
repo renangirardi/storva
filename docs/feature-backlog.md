@@ -38,6 +38,10 @@ feature.
   A `workout_sessions` record whose `status` is neither `in-progress` nor
   `finished` shows in history as `Unreadable workout` with Delete, and an
   unreadable record with a non-string key gets a Delete action too.
+- **unreadable-muscle-group-records** — `planned`
+  Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
+  the screens that list groups or block adding and renaming. Not a slice of the four above, but
+  also before `data-export-import` (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data
@@ -70,6 +74,16 @@ feature.
   Replace the local colour helpers in `UpdateBanner.test.tsx` and
   `ConfirmDialog.test.tsx` with `testing/colors.ts` (Warden F3,
   `ui-palette-refresh`). Helper moves only; no assertion changes.
+- **intermittent-effect-tests** — `planned` (high priority)
+  Flush effects before asserting on them in `SessionScreen.progress-bar.test.tsx` and
+  `DeleteExerciseSection.test.tsx`, which fail now and then and turned CI on `main` red on
+  2026-12-21. Do it with `test-timezone-restore` (`docs/conformance.md`, rows 43-44).
+- **matching-test-files** — `planned` (low priority)
+  Give the 13 components and 9 muscle group files in `lib/` without a same-named test file one
+  of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).
+- **update-banner-focus-clearance** — `planned`
+  Keep the sticky update banner from covering the focused control near the bottom edge, also when
+  its text wraps. Confirm it in a browser first (`docs/conformance.md`, row 45).
 - **test-timezone-restore** — `planned` (low priority)
   Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
   before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and

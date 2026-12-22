@@ -18,3 +18,5 @@ The accessibility audit before promotion stays in section 7.
   promoted by Quartermaster at `/quest-ship` once every check passes (Ops/Infra). Rollback by
   promotion (4.2: newer database). The phone gets a deploy after the service-worker update cycle
   (2.1); `NEXT_ENABLE_ADAPTER=0` (backlog `service-worker-in-next-build`).
+- **Runtime logs** are kept for **1 hour** (Vercel Hobby plan; vercel.com/docs/logs/runtime, read
+  2026-12-22). In an incident, save them before any diagnosis (Monitoring, "Incident response").

@@ -49,6 +49,16 @@ export default defineConfig([
     files: ["**/*.test.*", "**/*.spec.*"],
     rules: { "max-lines-per-function": "off" },
   },
+  // Stack profile, "Pure folders: globals too": `lib-stays-pure` sees imports
+  // only, so it cannot stop `/lib` from reading the `process` global.
+  {
+    files: ["lib/**/*.ts"],
+    ignores: ["**/*.test.*"],
+    rules: {
+      "no-restricted-globals": ["error", "process"],
+      "no-restricted-imports": ["error", "node:process", "process"],
+    },
+  },
   prettier,
   globalIgnores([
     ".next/**",

@@ -1,44 +1,44 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-18 by Artificer (progress-load-increase).
+> Updated 2026-12-22 by Loremaster (`/quest-adopt`, Guilds 0.1.57).
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
-| `lib/platform/` | Wraps browser APIs: storage, SW, log, audio, wake lock | `lib/domain/` |
-| `lib/db/` | Reads and writes the on-device database | `lib/domain/`, `lib/platform/` |
-| `styles/` | Defines design tokens, shared control styles and feature layout styles | — |
+| `lib/platform/` | Wraps browser APIs: storage, SW, log, audio, wake lock, scroll | `lib/domain/` |
+| `lib/db/` | Accesses the on-device database | `lib/domain/`, `lib/platform/` |
+| `styles/` | Defines the visual styles, from tokens to shared controls | — |
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
 | `components/` | Renders the UI | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
 
 ## Features
-Main files only; flat folders `components/` (83 source files), `lib/domain/` (62), `lib/db/` (45).
+Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (62),
+`lib/db/` (45), `hooks/` (31); `testing/` (24) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
-  `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`,
+  `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
   `lib/db/{openStorvaDatabase,classifyDatabaseOpenError,saveStoragePersistence}.ts`
 - `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
   `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
-  `lib/db/{create,update,delete}Exercise.ts`, `lib/db/listExercises.ts`
+  `lib/db/{create,update,delete}Exercise.ts`, `lib/db/listExercises.ts`, `hooks/useExerciseList.ts`
 - `exercise-muscle-groups` — `components/{MuscleGroupPicker,ExerciseMuscleGroupBadges}.tsx`,
   `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
 - `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
   `components/{NewWorkoutScreen,EditWorkoutScreen,DeleteWorkoutSection}.tsx`,
   `lib/domain/{workout,validateWorkoutForm,workoutFormItems}.ts`,
-  `lib/db/{create,update,delete}Workout.ts`, `lib/db/listWorkouts.ts`
+  `lib/db/{create,update,delete}Workout.ts`, `lib/db/listWorkouts.ts`, `hooks/useWorkoutList.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
   `components/NoStartableWorkouts.tsx` (Home, none to start), `lib/db/setWorkoutArchived.ts`,
   `isWorkoutArchived` and `archivedAt` in `lib/domain/workout.ts`; filters in
-  `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`; `archive` and `unarchive`
-  icons in `components/Icon.tsx` (twenty names); `archiveButtonStyle` and `actionRowStyle` in
-  `styles/controls.ts`
+  `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`; archive icons;
+  `archiveButtonStyle` and `actionRowStyle` in `styles/controls.ts`
 - `workout-session` — `components/HomeSessionSection.tsx`, `components/StartWorkoutSection.tsx`,
   `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
   `components/SessionEditorActions.tsx` (Finish, discard, dialog), `hooks/useFinishFlow.ts`,
@@ -46,9 +46,9 @@ Main files only; flat folders `components/` (83 source files), `lib/domain/` (62
   `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
   `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
   `lib/domain/findCurrentExerciseIndex.ts` (current exercise, `session-current-exercise-focus`),
-  `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`,
+  `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`, `hooks/useSessionEditor.ts`,
   `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`,
-  `lib/db/finishSessionRecord.ts` (writes `finishedBy`, read by `workout-history`),
+  `lib/db/finishSessionRecord.ts` (writes `finishedBy`; `finish-keeps-rest-default`),
   `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
   `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
 - `ui-palette-refresh` — `styles/tokens.ts` (warm palette, `borderStrong`, one accent per area)
@@ -98,10 +98,10 @@ Main files only; flat folders `components/` (83 source files), `lib/domain/` (62
   paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a pager link),
   `components/HistoryPager.tsx`, `components/HistoryLoading.tsx` (also the `Suspense` fallback in
   `app/history/page.tsx`); `components/HistoryList.tsx` now only picks the state
-- `rest-timer-countdown` — `components/RestTimerBar.tsx` (fixed bottom bar, rendered by
-  `components/SessionEditorView.tsx`), `components/RestTimerButton.tsx`, `hooks/useRestTimer.ts`
-  (state `idle`, `running`, `over`; `onStart`, `onEnd`), `lib/domain/restTimer.ts` (end time,
-  remaining seconds, `m:ss`, `startRest`/`tickRest`/`isRestOverStale`; uses
+- `rest-timer-countdown`, `rest-timer-bar-compact`, `rest-timer-drop-exercise-name` —
+  `components/{RestTimerBar,RestTimerButton}.tsx` (fixed bottom bar, rendered by
+  `components/SessionEditorView.tsx`), `hooks/useRestTimer.ts` (state `idle`, `running`, `over`),
+  `lib/domain/restTimer.ts` (`startRest`/`tickRest`/`isRestOverStale`; uses
   `findCurrentExerciseIndex`), `styles/restTimer.ts`; `monoFontFamily`, `scale.timer` in tokens
 - `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
   `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
@@ -144,6 +144,6 @@ Main files only; flat folders `components/` (83 source files), `lib/domain/` (62
 - `hooks/useLiveQuery.ts`, `hooks/useSessionActivity.ts` — Dexie live queries
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API
-- `lib/platform/screenWakeLock.ts` — `navigator.wakeLock` (Screen Wake Lock API)
+- `lib/platform/{screenWakeLock,restBeeper}.ts` — `navigator.wakeLock`; Web Audio
 - `app/sw.ts` — Cache API and same-origin fetches
 - `components/Icon.tsx` — `lucide-react` icons, named imports only (the package's only importer)
