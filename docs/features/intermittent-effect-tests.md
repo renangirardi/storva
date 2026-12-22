@@ -1,6 +1,6 @@
 # Feature Brief: intermittent-effect-tests
 
-> Status: draft, awaiting the Herald Checkpoint (2026-12-22).
+> Status: approved (Herald Checkpoint, 2026-12-22; all open-question defaults accepted).
 
 ## Context
 Backlog entries **intermittent-effect-tests** and **test-timezone-restore**, from

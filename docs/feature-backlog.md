@@ -78,6 +78,10 @@ feature.
   Flush effects before asserting on them in `SessionScreen.progress-bar.test.tsx` and
   `DeleteExerciseSection.test.tsx`, which fail now and then and turned CI on `main` red on
   2026-12-21. Do it with `test-timezone-restore` (`docs/conformance.md`, rows 43-44).
+- **effect-flush-other-tests** — `planned` (low priority)
+  Check and flush effects in `ConfirmedDiscardButton.test.tsx`, `MuscleGroupsScreen.test.tsx`
+  and `HomeSessionSection.test.tsx`, which may share the race of `intermittent-effect-tests`
+  (its Feature Brief, question 3). No failure seen yet; no assertion changes.
 - **matching-test-files** — `planned` (low priority)
   Give the 13 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).
