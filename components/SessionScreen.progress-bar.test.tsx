@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { StorvaDatabase } from "@/lib/db/storvaDatabase";
@@ -49,6 +49,8 @@ async function renderScreen(
   const user = userEvent.setup();
   const view = render(withAppShell(<SessionScreen />, { db }));
   await screen.findByRole("button", { name: "Finish workout" });
+  // findByRole can resolve before the view's effects have run.
+  await act(async () => {});
   return { db, user, session, ...view };
 }
 
