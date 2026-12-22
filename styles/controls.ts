@@ -107,8 +107,12 @@ export const primaryLinkButtonStyle: CSSProperties = {
 export const secondaryButtonStyle: CSSProperties = {
   ...buttonBase,
   // `colors.border` is under the 3:1 non-text floor (tokens.ts), so the
-  // outline uses `borderStrong` instead.
-  border: `1px solid ${colors.borderStrong}`,
+  // outline uses `borderStrong` instead. Longhands, not the `border`
+  // shorthand: `unavailableButtonStyle` overrides only `borderColor`, and
+  // removing that override would wipe a shorthand-set colour.
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
   backgroundColor: "transparent",
   color: colors.text,
 };

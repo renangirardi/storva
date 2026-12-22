@@ -176,7 +176,11 @@ export default function ExercisePicker({
                     minHeight: sizing.touchTarget,
                     padding: spacing.sm,
                     boxSizing: "border-box",
-                    border: `1px solid ${colors.borderStrong}`,
+                    // Longhands: `unavailableButtonStyle` overrides
+                    // `borderColor` alone (see `secondaryButtonStyle`).
+                    borderWidth: 1,
+                    borderStyle: "solid",
+                    borderColor: colors.borderStrong,
                     borderRadius: radius.surface,
                     backgroundColor: colors.surface,
                     color: colors.text,

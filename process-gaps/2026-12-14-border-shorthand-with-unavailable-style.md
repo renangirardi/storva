@@ -21,4 +21,7 @@
   `WorkoutItemRow` on its own.
 - **Status**: reviewed 2026-12-14; backlog entry `secondary-button-border-longhands`.
   `WorkoutItemRow`'s Move up, Move down and Remove fixed by `workout-form-item-actions-icons`
-  (2026-12-15); its Sets stepper still has the defect.
+  (2026-12-15). The rest is fixed by `secondary-button-border-longhands` (2026-12-22): the
+  shared style (`SetsStepper`, its Sets stepper in `WorkoutItemRow` included, `WorkoutForm`)
+  and `ExercisePicker`'s option (latent). It also fixes a fourth caller, `RestTimerButton`
+  (latent), not listed above. The question of a Guild or lint rule stays open.

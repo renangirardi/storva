@@ -23,9 +23,9 @@ import { colors, radius, sizing, spacing } from "./tokens";
 
 describe("controls (ui-palette-refresh)", () => {
   it("bounds secondary buttons and inputs with borderStrong (criterion 3)", () => {
-    expect(secondaryButtonStyle.border).toBe(
-      `1px solid ${colors.borderStrong}`,
-    );
+    expect(secondaryButtonStyle.borderWidth).toBe(1);
+    expect(secondaryButtonStyle.borderStyle).toBe("solid");
+    expect(secondaryButtonStyle.borderColor).toBe(colors.borderStrong);
     expect(inputStyle.border).toBe(`1px solid ${colors.borderStrong}`);
   });
 
