@@ -2,7 +2,8 @@ import { recordKeyId } from "@/lib/domain/recordKeyId";
 import { logEvent } from "@/lib/platform/logEvent";
 
 // Module state on purpose: it lives exactly as long as one page load, and
-// every reader (Home, /session, Start, the expiry check, history) shares it.
+// every reader (Home, /session, Start, the expiry check, history,
+// the exercise list, the finish) shares it.
 const loggedKeys = new Set<string>();
 
 const MESSAGES = {
@@ -14,7 +15,8 @@ const MESSAGES = {
 /**
  * One `warn` per record per app run, with schema paths only (workout-session
  * scope item 9a; workout-history scope item 6 for finished records;
- * unreadable-exercise-at-finish scope item 6 for exercises).
+ * unreadable-exercise-at-finish scope item 6 and unreadable-exercise-list
+ * scope item 9 for exercises).
  */
 export function logUnreadableRecord(
   key: IDBValidKey,

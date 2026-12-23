@@ -1,11 +1,11 @@
 import type { Exercise } from "./exercise";
 
-/** Shown in place of an exercise a workout item points at but that is gone. */
+/** Shown for a workout item whose exercise is gone or can't be read. */
 export const MISSING_EXERCISE_LABEL = "Missing exercise";
 
 export interface ResolvedWorkoutItem<T extends { exerciseId: string }> {
   item: T;
-  /** `undefined` when the exercise no longer exists (an import, or a race). */
+  /** `undefined` when the exercise is gone (an import, or a race) or can't be read. */
   exercise: Exercise | undefined;
 }
 

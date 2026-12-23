@@ -142,7 +142,7 @@ describe("describeUnreadableDeleteBlockers (unreadable-exercise-list criterion 4
   );
 });
 
-describe("deleteConfirmationMessage", () => {
+describe("deleteConfirmationMessage (unreadable-exercise-list criterion 3)", () => {
   const REST =
     "This can't be undone. Past workouts in your history keep showing it.";
 

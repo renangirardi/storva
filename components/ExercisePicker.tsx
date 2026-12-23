@@ -22,7 +22,7 @@ import TextField from "./TextField";
 
 export interface ExercisePickerProps {
   open: boolean;
-  /** Every exercise in the library, A-Z, kept live. */
+  /** Every readable exercise in the library, A-Z, kept live. */
   exercises: readonly Exercise[];
   /** The workout's current rows, for the `Added` and limit states. */
   items: readonly WorkoutFormItem[];
