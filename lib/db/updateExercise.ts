@@ -42,7 +42,8 @@ function isSameGroupSet(stored: unknown, chosen: readonly string[]): boolean {
 /**
  * Validates `input` with the domain save rule (throwing a `ZodError` if it is
  * invalid) and replaces the exercise's name, defaults, rest and muscle groups. `id`,
- * `createdAt` and the measurement kind never change; a different kind is
+ * `createdAt` and the measurement kind never change. A stored record that can't
+ * be read is refused first (`unreadable`) and left as it is. A different kind is
  * refused (`kind-changed`), because the kind is fixed at creation. A save
  * with nothing changed (groups compared as a set) writes nothing, so `updatedAt` stays put.
  */

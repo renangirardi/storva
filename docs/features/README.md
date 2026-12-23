@@ -8,10 +8,4 @@ Acceptance criteria, Edge cases, Open questions / assumptions),
 and `docs/feature-backlog.md` for the loose, pre-detail list of
 candidate features this directory expands on one at a time.
 
-Feature Briefs so far:
-- `pwa-offline-shell.md`
-- `exercise-management.md`
-- `workout-management.md`
-- `workout-session.md`
-- `workout-history.md`
-- `unreadable-exercise-editing.md`
+The Briefs written so far are the other `.md` files in this folder.
