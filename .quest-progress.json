@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T12:34:10.000Z",
+  "updatedAt": "2026-12-23T12:41:18.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1085,14 +1085,14 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint approved 2026-12-23, with the recommended answer to open questions 5-8. main (PR #47, which adds tests) was merged into the branch after the baseline, before Artificer."
+      "note": "Herald Checkpoint approved 2026-12-23, with the recommended answer to open questions 5-8. main (PR #47, which adds tests) was merged into the branch after the baseline, before Artificer. Warden pass 1 (2026-12-23): no blocking finding; W1 conformance note 2 stale, W2 architecture 4.3 omits the skip, W3 logUnreadableSession name and comment, W4 codemap header date. Awaiting the developer."
     }
   ],
   "deploys": [
