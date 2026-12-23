@@ -1203,7 +1203,7 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
@@ -1214,7 +1214,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint: developer approved the Brief with both recommended answers and the two extra test changes (2026-12-23). Artificer: 3842 passing, 39 new, 0 regressions; the orchestrator checked list, delete, focus (also with a session started or the record repaired in a second window while the dialog is open), the exercise message, Home and Save in Chromium at 320 px."
+      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint: developer approved the Brief with both recommended answers and the two extra test changes (2026-12-23). Artificer: 3842 passing, 39 new, 0 regressions; the orchestrator checked list, delete, focus (also with a session started or the record repaired in a second window while the dialog is open), the exercise message, Home and Save in Chromium at 320 px. Artificer Checkpoint approved."
     }
   ],
   "deploys": [
