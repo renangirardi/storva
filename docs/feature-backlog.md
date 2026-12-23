@@ -17,18 +17,14 @@ Each entry: one to two sentences, tagged with a status.
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
-The next five entries are slices of `malformed-record-handling`, split at its
+The next four entries are slices of `malformed-record-handling`, split at its
 `/quest-forge` size check (2026-12-05); the first slice,
-`unreadable-exercise-at-finish`, is done. The first three below were one entry,
-`unreadable-exercise-records`, split at its own size check (2026-12-23), and are
-built in this order. All five come before `data-export-import`: checking imports
+`unreadable-exercise-at-finish`, is done. `unreadable-exercise-records` was split
+in three at its own size check (2026-12-23): `unreadable-exercise-list` is done,
+and the first two below follow in this order. All four come before `data-export-import`: checking imports
 does not cover stored records. Repair means delete only in this iteration, except
 for a damaged `muscleGroupIds`; editing a damaged record is a later feature.
 
-- **unreadable-exercise-list** — `in-progress`
-  `/exercises` lists an exercise that can't be read as `Unreadable exercise` with
-  Delete, and the screens that list exercises no longer crash on it. First step:
-  rename `logUnreadableSession` to `logUnreadableRecord`.
 - **unreadable-exercise-editing** — `planned`
   The edit route shows an unreadable state with Delete, and a damaged exercise no longer
   breaks the name checks on save or the muscle group delete message. The edit form also opens
@@ -46,7 +42,7 @@ for a damaged `muscleGroupIds`; editing a damaged record is a later feature.
   unreadable record with a non-string key gets a Delete action too.
 - **unreadable-muscle-group-records** — `planned`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Not a slice of the five above, but
+  the screens that list groups or block adding and renaming. Not a slice of the four above, but
   also before `data-export-import` (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back

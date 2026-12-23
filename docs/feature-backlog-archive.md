@@ -61,3 +61,7 @@
 - **unreadable-exercise-at-finish** — `done`
   Finish and expiry save the session even when an exercise record fails its
   schema, skipping only that exercise's defaults.
+- **unreadable-exercise-list** — `done`
+  `/exercises` lists an exercise that can't be read as `Unreadable exercise` with
+  Delete, and the screens that list exercises no longer crash on it. First step:
+  rename `logUnreadableSession` to `logUnreadableRecord`.

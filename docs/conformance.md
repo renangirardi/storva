@@ -24,7 +24,7 @@ not a new one. "proposed" means the developer has not decided yet.
 | 2 | Data, "Records that fail their schema on read" | note 2 | Loremaster | backlog |
 | 3 | Data, "Modeling" (timestamps) | note 3 | Loremaster | backlog |
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
-| 9 | Code Style, "Function size" | 26 in 23 files | Artificer | baseline |
+| 9 | Code Style, "Function size" | 24 in 22 files | Artificer | baseline |
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
@@ -66,8 +66,8 @@ not a new one. "proposed" means the developer has not decided yet.
 8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (336 lines) and
    `createSessionEditor.ts` (337). Splitting them changes source or tests.
 9. Same file, no test file among them. Longest: `WorkoutForm` (275), `createSessionEditor`
-   (261), `ExerciseForm` (172). 35 files in all have a row 8 or 9 violation. Counted at
-   57806f7; no rule added by this upgrade has a violation, so the baseline is unchanged.
+   (261), `ExerciseForm` (172). 34 files in all have a row 8 or 9 violation. Counted on
+   2026-12-23; no rule added by this upgrade has a violation, so the baseline is unchanged.
 11. The pre-push hook runs the suite, which fails on a lowercase drive letter: all 150 files
     from Git Bash at `/f/Repos/storva` in an earlier run. Reproduced at 57806f7 (Vitest 5.1.2):
     one test file fails from `f:\` and passes from `F:\`. The process gap was closed with no
