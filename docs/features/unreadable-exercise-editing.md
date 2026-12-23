@@ -240,6 +240,8 @@ recommended answer:
 5. **Where does focus go when that happens?** *Chosen:* to the `Unreadable exercise` text, so
    a screen reader announces it, unless focus is outside the form. *Alternative:* do not move
    focus, as with `Exercise not found.` today.
+   Focus already on the page body when the damage arrives also moves there (developer, Artificer
+   Checkpoint, 2026-12-23): a browser may drop focus to the body when `Save` is disabled.
 
 Assumptions, confirmed at the same Checkpoint:
 - **A repeated muscle group id is `muscleGroupIds` damage**, so the settled repair-on-save decision
