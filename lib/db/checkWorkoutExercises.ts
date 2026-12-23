@@ -1,4 +1,4 @@
-import type { UnusableExercises } from "@/lib/domain/validateWorkoutForm";
+import type { UnusableExercises } from "@/lib/domain/workout";
 import { findMissingExerciseIds } from "./findMissingExerciseIds";
 import { checkStoredExercise } from "./getExercise";
 import type { StorvaDatabase } from "./storvaDatabase";
@@ -12,12 +12,16 @@ export async function checkWorkoutExercises(
   db: StorvaDatabase,
   exerciseIds: readonly string[],
 ): Promise<UnusableExercises | undefined> {
-  const missingIds = await findMissingExerciseIds(db, exerciseIds);
-  const records = await db.exercises.bulkGet([...exerciseIds]);
-  const unreadableIds = exerciseIds.filter((_, index) => {
-    const record = records[index];
-    return record !== undefined && !checkStoredExercise(record).readable;
-  });
+  const unreadableIds: string[] = [];
+  const missingIds = await findMissingExerciseIds(
+    db,
+    exerciseIds,
+    (record, id) => {
+      if (!checkStoredExercise(record).readable) {
+        unreadableIds.push(id);
+      }
+    },
+  );
   if (unreadableIds.length > 0) {
     return { status: "unreadable-exercises", unreadableIds, missingIds };
   }

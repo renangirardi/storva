@@ -33,6 +33,7 @@ const BENCH = loadExercise("Bench press", { loadKg: 12.5 });
 const SQUAT = loadExercise("Squat");
 const RUNNING = durationExercise("Running");
 const LIBRARY: Exercise[] = [BENCH, RUNNING, SQUAT];
+const NIL = { existingWorkouts: [], unreadableIds: new Set(), onSave: vi.fn() };
 
 interface RenderOptions {
   initialValues?: WorkoutFormValues;
@@ -54,6 +55,7 @@ function renderForm({
     <WorkoutForm
       initialValues={initialValues}
       exercises={exercises}
+      unreadableIds={new Set()}
       existingWorkouts={existingWorkouts}
       currentId={currentId}
       onSave={onSave}
@@ -432,8 +434,7 @@ describe("WorkoutForm", () => {
         <WorkoutForm
           initialValues={withItems(BENCH)}
           exercises={[heavier]}
-          existingWorkouts={[]}
-          onSave={vi.fn()}
+          {...NIL}
         />,
       );
 
@@ -923,8 +924,7 @@ describe("WorkoutForm focus, limits and edge cases", () => {
         <WorkoutForm
           initialValues={withItems(BENCH)}
           exercises={[{ ...BENCH, name: "Incline press" }]}
-          existingWorkouts={[]}
-          onSave={vi.fn()}
+          {...NIL}
         />,
       );
 

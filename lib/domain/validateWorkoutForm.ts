@@ -5,6 +5,7 @@ import {
   WORKOUT_MESSAGES,
   workoutInputSchema,
   workoutNameSchema,
+  type UnusableExercises,
   type Workout,
   type WorkoutInput,
 } from "./workout";
@@ -33,19 +34,10 @@ export interface WorkoutFormContext {
   /** Ids of every readable exercise right now. */
   exerciseIds: ReadonlySet<string>;
   /** Keys of the exercises that exist but can't be read. */
-  unreadableIds?: ReadonlySet<unknown>;
+  unreadableIds: ReadonlySet<unknown>;
   /** The workout being edited; absent on create. */
   currentId?: string;
 }
-
-/** Why a write refused a workout's exercises. */
-export type UnusableExercises =
-  | { status: "missing-exercises"; exerciseIds: readonly string[] }
-  | {
-      status: "unreadable-exercises";
-      unreadableIds: readonly string[];
-      missingIds: readonly string[];
-    };
 
 /** What a save attempt came to; `saved` hands control back to the screen. */
 export type WorkoutSaveOutcome =
@@ -130,7 +122,7 @@ function removeFirst(
 
 function exercisesError(
   items: readonly WorkoutFormItem[],
-  { exerciseIds, unreadableIds = new Set() }: WorkoutFormContext,
+  { exerciseIds, unreadableIds }: WorkoutFormContext,
 ): string | undefined {
   if (items.length === 0) {
     return WORKOUT_MESSAGES.itemsRequired;

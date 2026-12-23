@@ -26,6 +26,7 @@ function renderRow(
       <WorkoutItemRow
         item={formItem(BENCH.id, "4")}
         exercise={exercise}
+        isUnreadable={false}
         position={position}
         count={count}
         ids={IDS}

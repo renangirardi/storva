@@ -328,9 +328,9 @@ export const badgeStyle: CSSProperties = {
 };
 
 /**
- * A badge for an exercise that no longer exists. Its border colour matches
- * `badgeStyle`, so the dashed style and the `Missing exercise` text are the
- * cue, never colour alone.
+ * A badge for an exercise that no longer exists or can't be read. Its border
+ * colour matches `badgeStyle`, so the dashed style and the `Missing exercise`
+ * or `Unreadable exercise` text are the cue, never colour alone.
  */
 export const missingBadgeStyle: CSSProperties = {
   ...badgeStyle,

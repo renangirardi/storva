@@ -4,7 +4,7 @@ import { colors, spacing } from "@/styles/tokens";
 import Icon from "./Icon";
 
 export interface WorkoutItemActionsProps {
-  /** The exercise's current name, or `Missing exercise`. */
+  /** The exercise's current name, `Missing exercise` or `Unreadable exercise`. */
   name: string;
   ids: { moveUp: string; moveDown: string; remove: string };
   canMoveUp: boolean;

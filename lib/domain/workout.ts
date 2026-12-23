@@ -97,6 +97,15 @@ export type Workout = z.infer<typeof workoutSchema>;
 export type WorkoutInput = z.infer<typeof workoutInputSchema>;
 export type WorkoutItem = z.infer<typeof workoutItemSchema>;
 
+/** Why a write refused a workout's exercises. */
+export type UnusableExercises =
+  | { status: "missing-exercises"; exerciseIds: readonly string[] }
+  | {
+      status: "unreadable-exercises";
+      unreadableIds: readonly string[];
+      missingIds: readonly string[];
+    };
+
 /**
  * Archived exactly when `archivedAt` is present. A malformed stored value
  * still reads as archived: validating it belongs to

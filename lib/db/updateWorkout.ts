@@ -1,10 +1,10 @@
 import { isNameTaken } from "@/lib/domain/isNameTaken";
-import type { UnusableExercises } from "@/lib/domain/validateWorkoutForm";
 import {
   workoutInputSchema,
   type Workout,
   type WorkoutInput,
   type WorkoutItem,
+  type UnusableExercises,
 } from "@/lib/domain/workout";
 import { checkWorkoutExercises } from "./checkWorkoutExercises";
 import type { StorvaDatabase } from "./storvaDatabase";

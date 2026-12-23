@@ -12,33 +12,33 @@ describe("formatWorkoutSummary (criterion 3)", () => {
   it("lists the count and names in workout order", () => {
     const items = [bench, squat, running].map((e) => ({ exerciseId: e.id }));
 
-    expect(formatWorkoutSummary(items, byId)).toBe(
+    expect(formatWorkoutSummary(items, byId, new Set())).toBe(
       "3 exercises · Bench press, Squat, Running",
     );
   });
 
   it("uses the singular for one exercise", () => {
-    expect(formatWorkoutSummary([{ exerciseId: bench.id }], byId)).toBe(
-      "1 exercise · Bench press",
-    );
+    expect(
+      formatWorkoutSummary([{ exerciseId: bench.id }], byId, new Set()),
+    ).toBe("1 exercise · Bench press");
   });
 
   it("shows Missing exercise in place of a deleted one (criterion 20)", () => {
     const items = [{ exerciseId: bench.id }, { exerciseId: "gone" }];
 
-    expect(formatWorkoutSummary(items, byId)).toBe(
+    expect(formatWorkoutSummary(items, byId, new Set())).toBe(
       "2 exercises · Bench press, Missing exercise",
     );
   });
 
   it("shows only the count for an empty item list", () => {
-    expect(formatWorkoutSummary([], byId)).toBe("0 exercises");
+    expect(formatWorkoutSummary([], byId, new Set())).toBe("0 exercises");
   });
 
   it("does not include planned sets (criterion 10)", () => {
     const items = [{ exerciseId: bench.id, plannedSets: 5 }];
 
-    expect(formatWorkoutSummary(items, byId)).not.toMatch(/sets?/);
+    expect(formatWorkoutSummary(items, byId, new Set())).not.toMatch(/sets?/);
   });
 });
 

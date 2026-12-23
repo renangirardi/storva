@@ -30,6 +30,7 @@ function renderForm(
   const props = {
     initialValues,
     exercises,
+    unreadableIds: new Set(),
     existingWorkouts: [],
     onSave: vi.fn(async () => ({ status: "saved" }) as const),
   };
@@ -230,6 +231,7 @@ describe("item action buttons: accessibility (criterion 5)", () => {
         <WorkoutItemRow
           item={formItem(BENCH.id, "4")}
           exercise={exercise}
+          isUnreadable={false}
           position={position}
           count={count}
           ids={{ sets: "s", moveUp: "u", moveDown: "d", remove: "r" }}

@@ -54,7 +54,7 @@ export interface WorkoutFormProps {
   /** Every readable exercise in the library, A-Z, kept live. */
   exercises: readonly Exercise[];
   /** The exercises that exist but can't be read, kept live. */
-  unreadableIds?: ReadonlySet<unknown>;
+  unreadableIds: ReadonlySet<unknown>;
   /** Every stored workout, for the uniqueness check before writing. */
   existingWorkouts: readonly Pick<Workout, "id" | "name">[];
   /** The workout being edited, so it is not a duplicate of itself. */
@@ -72,7 +72,7 @@ const [sectionFontSize, sectionLineHeight] = typography.scale.lg;
 export default function WorkoutForm({
   initialValues,
   exercises,
-  unreadableIds = new Set(),
+  unreadableIds,
   existingWorkouts,
   currentId,
   onSave,

@@ -10,7 +10,7 @@ import { exerciseLabel, type ExerciseLookup } from "./resolveWorkoutItems";
 export function formatWorkoutSummary(
   items: readonly { exerciseId: string }[],
   exercisesById: ReadonlyMap<string, Pick<Exercise, "name">>,
-  unreadableIds: ReadonlySet<unknown> = new Set(),
+  unreadableIds: ReadonlySet<unknown>,
 ): string {
   const count = `${items.length} ${items.length === 1 ? "exercise" : "exercises"}`;
   const names = items

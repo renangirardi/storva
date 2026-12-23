@@ -20,7 +20,7 @@ export interface WorkoutItemRowProps {
   /** `undefined` when the exercise is gone or can't be read. */
   exercise: Exercise | undefined;
   /** Its record exists but can't be read. */
-  isUnreadable?: boolean;
+  isUnreadable: boolean;
   /** 1-based. */
   position: number;
   count: number;
