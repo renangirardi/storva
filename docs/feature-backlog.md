@@ -26,7 +26,7 @@ in three at its own size check (2026-12-23): `unreadable-exercise-list` and
 delete only in this iteration, except for a damaged `muscleGroupIds`; editing a
 damaged record is a later feature.
 
-- **unreadable-exercise-in-workouts** — `planned`
+- **unreadable-exercise-in-workouts** — `in-progress`
   `/workouts`, the workout form and Start say `Unreadable exercise` instead of
   `Missing exercise` or a generic failure, and saving a workout refuses one.
 - **unreadable-workout-records** — `planned`
