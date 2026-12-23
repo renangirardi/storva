@@ -23,19 +23,46 @@ export function useLeaveScreen(path: string) {
 }
 
 /**
+ * What the screen remembers about the id it shows; both are dropped when the id
+ * changes. `formOpen` marks that the form has been open for it. `markMissing`
+ * records a save that found the stored record gone or of another kind.
+ */
+function useShownIdMemory(
+  id: string | null,
+  formOpen: boolean,
+  damaged: boolean,
+) {
+  const [formId, setFormId] = useState<string | null>(null);
+  const [missingId, setMissingId] = useState<string | null>(null);
+
+  const nextFormId = formOpen || formId === id ? id : null;
+  if (formId !== nextFormId) {
+    setFormId(nextFormId);
+  }
+  // Not dropped by a readable live read: the one catching up with a kind change
+  // may come after the save. Damage drops it, so a repair brings the form back.
+  if (missingId !== null && (missingId !== id || damaged)) {
+    setMissingId(null);
+  }
+
+  return {
+    replacedForm: formId !== null && formId === id,
+    missingOnSave: missingId !== null && missingId === id,
+    markMissing: setMissingId,
+  };
+}
+
+/**
  * What the edit screen reads and how it saves. A save that finds the record
  * unreadable says so through `unreadable` until the next live read.
  */
 export function useExerciseEdit(db: StorvaDatabase | null, id: string | null) {
   const exercise = useExercise(db, id);
   const muscleGroups = useMuscleGroupList(db);
-  const [missingOnSave, setMissingOnSave] = useState(false);
   const [refused, setRefused] = useState<{
     during: typeof exercise;
     found: UnreadableExercise;
   }>();
-  // The id the form has been open for.
-  const [formId, setFormId] = useState<string | null>(null);
 
   const stored = exercise.status === "ready" ? exercise.value : undefined;
   let unreadable: UnreadableExercise | undefined;
@@ -44,11 +71,11 @@ export function useExerciseEdit(db: StorvaDatabase | null, id: string | null) {
   } else if (stored && !stored.readable) {
     unreadable = stored;
   }
-  const formOpen =
-    !unreadable && stored?.readable && muscleGroups.status === "ready";
-  if (formOpen && formId !== id) {
-    setFormId(id);
-  }
+  const { replacedForm, missingOnSave, markMissing } = useShownIdMemory(
+    id,
+    !unreadable && !!stored?.readable && muscleGroups.status === "ready",
+    unreadable !== undefined,
+  );
 
   async function save(
     database: StorvaDatabase,
@@ -68,7 +95,7 @@ export function useExerciseEdit(db: StorvaDatabase | null, id: string | null) {
       default:
         // `kind-changed` cannot come from this form (the kind is shown as
         // text); it means the stored record changed under it, like a delete.
-        setMissingOnSave(true);
+        markMissing(exerciseId);
         return "not-found";
     }
   }
@@ -77,7 +104,7 @@ export function useExerciseEdit(db: StorvaDatabase | null, id: string | null) {
     exercise,
     muscleGroups,
     unreadable,
-    replacedForm: formId !== null && formId === id,
+    replacedForm,
     missingOnSave,
     save,
   };

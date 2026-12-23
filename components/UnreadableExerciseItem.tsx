@@ -41,6 +41,21 @@ const itemStyle = {
   backgroundColor: colors.surface,
 };
 
+/** Focusable from code only where a `labelRef` asks for it, not by click. */
+function UnreadableLabel({
+  labelRef,
+}: Pick<UnreadableExerciseItemProps, "labelRef">) {
+  return (
+    <p
+      ref={labelRef}
+      tabIndex={labelRef ? -1 : undefined}
+      style={{ margin: 0, fontWeight: 600 }}
+    >
+      {UNREADABLE_EXERCISE_TEXT.label}
+    </p>
+  );
+}
+
 /** One exercise that can't be read: safe details and its delete, no link. */
 export default function UnreadableExerciseItem({
   db,
@@ -56,9 +71,7 @@ export default function UnreadableExerciseItem({
 
   return (
     <Container style={itemStyle}>
-      <p ref={labelRef} tabIndex={-1} style={{ margin: 0, fontWeight: 600 }}>
-        {UNREADABLE_EXERCISE_TEXT.label}
-      </p>
+      <UnreadableLabel labelRef={labelRef} />
       {exercise.name !== undefined && (
         <p style={{ margin: 0 }}>{exercise.name}</p>
       )}
