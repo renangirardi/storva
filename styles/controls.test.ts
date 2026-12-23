@@ -23,9 +23,9 @@ import { colors, radius, sizing, spacing } from "./tokens";
 
 describe("controls (ui-palette-refresh)", () => {
   it("bounds secondary buttons and inputs with borderStrong (criterion 3)", () => {
-    expect(secondaryButtonStyle.border).toBe(
-      `1px solid ${colors.borderStrong}`,
-    );
+    expect(secondaryButtonStyle.borderWidth).toBe(1);
+    expect(secondaryButtonStyle.borderStyle).toBe("solid");
+    expect(secondaryButtonStyle.borderColor).toBe(colors.borderStrong);
     expect(inputStyle.border).toBe(`1px solid ${colors.borderStrong}`);
   });
 
@@ -190,5 +190,22 @@ describe("archive controls (workout-archive criteria 2 and 7)", () => {
       flexWrap: "wrap",
       gap: spacing.md,
     });
+  });
+});
+
+describe("controls (secondary-button-border-longhands)", () => {
+  it("sets the secondary outline with border longhands and no border shorthand (criterion 1)", () => {
+    expect(secondaryButtonStyle).toMatchObject({
+      borderWidth: 1,
+      borderStyle: "solid",
+      borderColor: colors.borderStrong,
+    });
+    expect(Object.keys(secondaryButtonStyle)).not.toContain("border");
+  });
+
+  it("has every unavailableButtonStyle key in secondaryButtonStyle, so removing the override restores each (criterion 1)", () => {
+    expect(Object.keys(secondaryButtonStyle)).toEqual(
+      expect.arrayContaining(Object.keys(unavailableButtonStyle)),
+    );
   });
 });

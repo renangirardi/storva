@@ -9,6 +9,7 @@
   `useRestTimer.test.ts`, and six components with handlers have no own test file:
   `RestTimerButton`, `HistoryPager`, `SessionExerciseList`, `SessionLoadFields`,
   `WorkoutItemActions`, `WorkoutSavedLinks`. Only Warden's judgment caught it.
+  (`RestTimerButton` got its test file in `secondary-button-border-longhands`.)
 - **Why it wasn't escalated as a Guild proposal**: the Guild rule already exists; what is
   missing is this repo's tooling (or `guildhall check`) for it, plus a decision on whether
   behaviour covered by a parent component's tests counts.

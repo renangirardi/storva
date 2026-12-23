@@ -1033,6 +1033,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-22 with all defaults: test-timezone-restore delivered here; same pattern in other files goes to a new backlog entry; Windows fix accepted by reading. Sentinel: forced-order probe 40/40 failed without the flush and 40/40 passed with it; 100/100 runs per file; suite with coverage 3/3. Warden pass 1: no blocking finding; two wording findings (guild proposal and conformance note 43 on the likely cause) fixed directly by the orchestrator at the developer's request, without another cycle. CI unverified until the PR is open; time zone fix not run on Windows."
+    },
+    {
+      "slug": "secondary-button-border-longhands",
+      "brief": "docs/features/secondary-button-border-longhands.md",
+      "status": "done",
+      "forgedAt": "2026-12-22T19:16:02.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-22T19:13:49Z",
+        "passing": 3431,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden pass 1 (2026-12-23): developer chose to fix W1, W2, W3 and W5; W4 (ExercisePicker.test.tsx at 293 of 300 counted lines) needs no action now. Warden pass 2: clean; N1 (styles/controls.ts at 274 of 300 counted lines) means the next feature adding shared styles should plan a split. Approved 2026-12-23. Not checked in a browser. CI unverified until the PR is open."
     }
   ],
   "deploys": [

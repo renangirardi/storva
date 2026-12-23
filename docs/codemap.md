@@ -13,11 +13,11 @@
 | `hooks/` | Bridges `lib` to React | `lib/db/`, `lib/domain/`, `lib/platform/` |
 | `components/` | Renders the UI | `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
-| `testing/` | Test fixtures | `components/`, `hooks/`, `lib/db/`, `lib/domain/`, `lib/platform/` |
+| `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (62),
-`lib/db/` (45), `hooks/` (31); `testing/` (24) holds shared test helpers, listed only when notable.
+`lib/db/` (45), `hooks/` (31); `testing/` (25) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
