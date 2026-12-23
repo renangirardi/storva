@@ -30,3 +30,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Architecture, Code Style — storva, 2026-12-21
 - [Prove a flaky-test fix](2026-12-22-prove-a-flaky-test-fix.md)
   — Testing/QA — storva, 2026-12-22
+- [Coverage gate before QA tests](2026-12-23-coverage-gate-between-builder-and-qa.md)
+  — Testing/QA — storva, 2026-12-23
