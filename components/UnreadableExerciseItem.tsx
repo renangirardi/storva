@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import { useUnreadableExerciseDelete } from "@/hooks/useUnreadableExerciseDelete";
+import { useRef, type Ref } from "react";
+import {
+  useUnreadableExerciseDelete,
+  type UnreadableDeleteOutcome,
+} from "@/hooks/useUnreadableExerciseDelete";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import {
   UNREADABLE_EXERCISE_TEXT,
@@ -23,7 +26,11 @@ export interface UnreadableExerciseItemProps {
   exercise: UnreadableExercise;
   /** The delete button's accessible name. */
   deleteLabel: string;
-  onGone: () => void;
+  onGone: (outcome: UnreadableDeleteOutcome) => void;
+  /** `div` where the exercise stands alone, outside a list. */
+  as?: "li" | "div";
+  /** Lets `Unreadable exercise` be focused from outside. */
+  labelRef?: Ref<HTMLParagraphElement>;
 }
 
 // The wrapping is inherited by the name, the messages and the dialog.
@@ -40,14 +47,16 @@ export default function UnreadableExerciseItem({
   exercise,
   deleteLabel,
   onGone,
+  as: Container = "li",
+  labelRef,
 }: UnreadableExerciseItemProps) {
   const { messages, confirming, busy, request, confirm, cancel } =
     useUnreadableExerciseDelete(db, exercise.key, onGone);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <li style={itemStyle}>
-      <p style={{ margin: 0, fontWeight: 600 }}>
+    <Container style={itemStyle}>
+      <p ref={labelRef} tabIndex={-1} style={{ margin: 0, fontWeight: 600 }}>
         {UNREADABLE_EXERCISE_TEXT.label}
       </p>
       {exercise.name !== undefined && (
@@ -78,6 +87,6 @@ export default function UnreadableExerciseItem({
         busy={busy}
         returnFocusRef={deleteButtonRef}
       />
-    </li>
+    </Container>
   );
 }

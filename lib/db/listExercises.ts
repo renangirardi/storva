@@ -1,11 +1,10 @@
 import {
-  classifyExerciseRecord,
   sortUnreadableExercises,
   type UnreadableExercise,
 } from "@/lib/domain/classifyExerciseRecord";
 import type { Exercise } from "@/lib/domain/exercise";
 import { sortExercisesByName } from "@/lib/domain/sortExercisesByName";
-import { logUnreadableRecord } from "./logUnreadableRecord";
+import { checkStoredExercise } from "./getExercise";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export interface ExerciseLibrary {
@@ -25,13 +24,12 @@ export async function readExerciseLibrary(
   const readable: Exercise[] = [];
   const unreadable: UnreadableExercise[] = [];
   for (const record of await db.exercises.toArray()) {
-    const classified = classifyExerciseRecord(record);
+    const classified = checkStoredExercise(record);
     if (classified.readable) {
       readable.push(classified.exercise);
       continue;
     }
-    const { key, name, issuePaths } = classified;
-    logUnreadableRecord(key, issuePaths, "exercise");
+    const { key, name } = classified;
     unreadable.push({ key, name });
   }
   return {

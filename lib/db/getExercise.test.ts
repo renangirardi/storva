@@ -12,7 +12,10 @@ describe("getExercise", () => {
     const bench = loadExercise("Bench press");
     await db.exercises.add(bench);
 
-    expect(await getExercise(db, bench.id)).toEqual(bench);
+    expect(await getExercise(db, bench.id)).toEqual({
+      readable: true,
+      exercise: bench,
+    });
   });
 
   it("returns undefined for an unknown id", async () => {
