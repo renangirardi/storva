@@ -32,8 +32,8 @@ beforeEach(() => {
 afterEach(async () => {
   vi.useRealTimers();
   vi.restoreAllMocks();
-  // jsdom has no scrollIntoView; the criterion 3 test installs a spy.
-  delete (Element.prototype as Partial<Element>).scrollIntoView;
+  // `scrollIntoView` stays: the screen is still mounted here and may scroll
+  // late; `vitest.setup.ts` installs a fresh stub before every test.
   resetNavigation();
   await databases.dispose();
 });
