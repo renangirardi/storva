@@ -1,3 +1,4 @@
+import { classifyExerciseRecord } from "@/lib/domain/classifyExerciseRecord";
 import {
   isDeleteBlocked,
   type ExerciseDeleteBlockers,
@@ -10,30 +11,66 @@ export type DeleteExerciseResult =
   | { status: "not-found" }
   | { status: "blocked"; blockers: ExerciseDeleteBlockers };
 
+export type DeleteUnreadableExerciseResult =
+  DeleteExerciseResult | { status: "readable" };
+
+/**
+ * The check and the delete share one transaction over all three stores, so a
+ * change made in another window in between cannot be missed. `refuse` may keep
+ * the stored record for a reason of its own.
+ */
+async function deleteUnlessUsed<Refusal>(
+  db: StorvaDatabase,
+  key: IDBValidKey,
+  refuse: (record: object) => Refusal | undefined,
+): Promise<DeleteExerciseResult | Refusal> {
+  // Typed as a string key; a damaged record may be stored under another type.
+  const exerciseKey = key as string;
+  return db.transaction(
+    "rw",
+    [db.exercises, db.workouts, db.workoutSessions],
+    async () => {
+      const record = await db.exercises.get(exerciseKey);
+      if (!record) {
+        return { status: "not-found" } as const;
+      }
+      const refusal = refuse(record);
+      if (refusal !== undefined) {
+        return refusal;
+      }
+      const blockers = await findExerciseDeleteBlockers(db, key);
+      if (isDeleteBlocked(blockers)) {
+        return { status: "blocked", blockers } as const;
+      }
+      await db.exercises.delete(exerciseKey);
+      return { status: "deleted" } as const;
+    },
+  );
+}
+
 /**
  * Permanently deletes an exercise unless a workout or the in-progress session
- * uses it. The check and the delete share one transaction over all three
- * stores, so a workout or session added in another window in between cannot
- * be missed. Finished sessions are left untouched; their `exerciseId` may
+ * uses it. Finished sessions are left untouched; their `exerciseId` may
  * dangle.
  */
 export async function deleteExercise(
   db: StorvaDatabase,
   exerciseId: string,
 ): Promise<DeleteExerciseResult> {
-  return db.transaction(
-    "rw",
-    [db.exercises, db.workouts, db.workoutSessions],
-    async () => {
-      if (!(await db.exercises.get(exerciseId))) {
-        return { status: "not-found" } as const;
-      }
-      const blockers = await findExerciseDeleteBlockers(db, exerciseId);
-      if (isDeleteBlocked(blockers)) {
-        return { status: "blocked", blockers } as const;
-      }
-      await db.exercises.delete(exerciseId);
-      return { status: "deleted" } as const;
-    },
+  return deleteUnlessUsed<never>(db, exerciseId, () => undefined);
+}
+
+/**
+ * The same delete for an exercise listed as unreadable, by its stored key. A
+ * record that can be read by now is kept (unreadable-exercise-list scope 7).
+ */
+export async function deleteUnreadableExercise(
+  db: StorvaDatabase,
+  key: IDBValidKey,
+): Promise<DeleteUnreadableExerciseResult> {
+  return deleteUnlessUsed(db, key, (record) =>
+    classifyExerciseRecord(record).readable
+      ? ({ status: "readable" } as const)
+      : undefined,
   );
 }

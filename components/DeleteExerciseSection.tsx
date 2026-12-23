@@ -6,6 +6,7 @@ import { findExerciseDeleteBlockers } from "@/lib/db/findExerciseDeleteBlockers"
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import type { Exercise } from "@/lib/domain/exercise";
 import {
+  DELETE_FAILED_MESSAGE,
   deleteConfirmationMessage,
   describeDeleteBlockers,
   isDeleteBlocked,
@@ -22,8 +23,6 @@ export interface DeleteExerciseSectionProps {
   /** Called once the exercise has been deleted. */
   onDeleted: () => void;
 }
-
-const DELETE_FAILED_MESSAGE = "Couldn't delete the exercise. Try again.";
 
 /**
  * `Delete exercise`: blocked while a workout or the in-progress session uses

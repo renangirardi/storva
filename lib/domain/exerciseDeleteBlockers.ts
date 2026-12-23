@@ -1,4 +1,5 @@
 import { compareNames } from "./compareNames";
+import { MISSING_EXERCISE_LABEL } from "./resolveWorkoutItems";
 
 /** What stops an exercise from being deleted (Feature Brief scope item 7). */
 export interface ExerciseDeleteBlockers {
@@ -23,7 +24,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
  */
 export function workoutUsesExercise(
   workout: object,
-  exerciseId: string,
+  exerciseId: IDBValidKey,
 ): boolean {
   const items = "items" in workout ? workout.items : undefined;
   return (
@@ -61,6 +62,30 @@ export function describeDeleteBlockers(
   return messages;
 }
 
-export function deleteConfirmationMessage(exerciseName: string): string {
-  return `Delete "${exerciseName}"? This can't be undone. Past workouts in your history keep showing it.`;
+/**
+ * The blocked messages for an exercise that can't be read: a workout shows it
+ * under another label, so the workouts message is followed by that label
+ * (unreadable-exercise-list scope item 7).
+ */
+export function describeUnreadableDeleteBlockers(
+  blockers: ExerciseDeleteBlockers,
+): string[] {
+  const messages = describeDeleteBlockers(blockers);
+  if (blockers.workoutNames.length > 0) {
+    messages.splice(1, 0, `It shows there as "${MISSING_EXERCISE_LABEL}".`);
+  }
+  return messages;
 }
+
+/** `exerciseName` is absent for an unreadable exercise without a usable name. */
+export function deleteConfirmationMessage(
+  exerciseName: string | undefined,
+): string {
+  const question =
+    exerciseName === undefined
+      ? "Delete the exercise that can't be read?"
+      : `Delete "${exerciseName}"?`;
+  return `${question} This can't be undone. Past workouts in your history keep showing it.`;
+}
+
+export const DELETE_FAILED_MESSAGE = "Couldn't delete the exercise. Try again.";
