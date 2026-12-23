@@ -40,7 +40,9 @@ Modules touched (`docs/codemap.md`): `styles/`, `components/` (`ExercisePicker.t
 ## Scope
 1. **`secondaryButtonStyle`** replaces `border` with `borderWidth: 1`, `borderStyle: "solid"`
    and `borderColor: colors.borderStrong`. Its other keys and its name stay.
-2. **`ExercisePicker`'s option button** makes the same replacement in its inline style.
+2. **`ExercisePicker`'s option button** makes the same replacement. Its static style moves to a
+   named export in `styles/controls.ts`, so the file, which is in the size baseline, does not
+   grow (Warden W2, approved by the developer on 2026-12-23).
 3. **`SetsStepper`, `WorkoutForm` and `RestTimerButton` need no source change**: the shared
    style fixes them. `primaryButtonStyle` keeps `border: "none"`. It shares no border key with
    the longhands, and React clears removed keys before setting new ones, so moving between the

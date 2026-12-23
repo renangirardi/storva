@@ -1051,17 +1051,24 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "approved"
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "fixFindings": [
+        "W1 (blocking) docs/codemap.md: testing/buttonLooks.ts imports styles/tokens; add styles/ to the testing/ row's 'Depends on' and change the intro's testing/ count from 24 to 25 (or the count true after the fix).",
+        "W2 (blocking) components/ExercisePicker.tsx:179-183: a file in eslint-suppressions.json grew from 197 to 199 counted lines and its longest function from 169 to 171. Move the option button's static style to a named export in styles/controls.ts and spread it before unavailableButtonStyle. Brief Scope 2 reworded with the developer's approval.",
+        "W3 (blocking, Sentinel) components/WorkoutForm.test.tsx:1226-1267: a listed file grew from 995 to 1036 counted lines. Move the new describe to its own file (e.g. components/WorkoutForm.outline.test.tsx) and remove its imports from the old file.",
+        "W5 process-gaps/2026-12-16-test-file-existence-not-enforced.md:10: add one line saying RestTimerButton got its test file in this feature."
+      ],
+      "note": "Warden pass 1 (2026-12-23): developer chose to fix W1, W2, W3 and W5; W4 (ExercisePicker.test.tsx at 293 of 300 counted lines) needs no action now. Artificer fixes W1, W2, W5; Sentinel moves the tests of W3."
     }
   ],
   "deploys": [
