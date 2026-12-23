@@ -10,12 +10,13 @@ export const DELETE_UNREADABLE = "Delete exercise that can't be read";
 
 /**
  * The edit screen under a `Home` link, as on its page, so a test can put focus
- * outside the screen. The test file mocks `next/navigation`.
+ * outside the screen. `goTo` changes the query under the mounted screen. The
+ * test file mocks `next/navigation`.
  */
 export function renderEditScreen(db: StorvaDatabase, query: string) {
   setSearchParams(query);
   const user = userEvent.setup();
-  const view = render(
+  const page = () =>
     withAppShell(
       <main>
         <Link href="/">Home</Link>
@@ -23,9 +24,13 @@ export function renderEditScreen(db: StorvaDatabase, query: string) {
         <EditExerciseScreen />
       </main>,
       { db },
-    ),
-  );
-  return { user, ...view };
+    );
+  const view = render(page());
+  function goTo(next: string) {
+    setSearchParams(next);
+    view.rerender(page());
+  }
+  return { user, goTo, ...view };
 }
 
 /** Waits for the unreadable state, then lets its effects run. */
