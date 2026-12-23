@@ -1199,7 +1199,7 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
           "status": "pending",
@@ -1214,7 +1214,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails."
+      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint: developer approved the Brief with both recommended answers and the two extra test changes (2026-12-23)."
     }
   ],
   "deploys": [

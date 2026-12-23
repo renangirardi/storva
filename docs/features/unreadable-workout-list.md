@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-workout-list
 
-> Status: draft, awaiting the Herald Checkpoint. The split was approved on 2026-12-23.
+> Status: approved at the Herald Checkpoint on 2026-12-23, with both recommended answers.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-workout-list**, the first of three slices of `unreadable-workout-records`.
@@ -237,7 +237,7 @@ Line numbers as of d39dd18. **Authorised by the developer with the split (2026-1
   `components/UnreadableExerciseItem.test.tsx`, `lib/db/deleteExercise.test.ts` and
   `lib/db/findExerciseDeleteBlockers.test.ts`.
 
-**Not in the approved proposal; needs approval at this Checkpoint (Open question 1):**
+**Authorised at the Herald Checkpoint (2026-12-23, question 1):**
 - **`components/WorkoutList.badges.test.tsx` 140-153**: the same two kinds of workout, on
   `/workouts`. Both tests assert instead that the workout is in `Unreadable workouts`, with its name
   and no link.
@@ -285,7 +285,7 @@ Confirmed by the developer on 2026-12-23 ("Aprovado"), not reopened:
   `id`, which starts today (`unreadable-workout-start`).
 - **Two items with the same item `id` are not damage.**
 
-For the developer at this Checkpoint, recommended answer first:
+Answered at the Herald Checkpoint on 2026-12-23: the recommended answer to both.
 
 1. **Approve the two test changes the proposal missed?** *Recommended: yes.* They follow from the
    approved rule and message. *Alternative:* keep workouts with no exercises, or with one twice, as
