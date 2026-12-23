@@ -21,9 +21,10 @@ The next four entries are slices of `malformed-record-handling`, split at its
 `/quest-forge` size check (2026-12-05); the first slice,
 `unreadable-exercise-at-finish`, is done. `unreadable-exercise-records` was split
 in three at its own size check (2026-12-23): `unreadable-exercise-list` is done,
-and the first two below follow in this order. All four come before `data-export-import`: checking imports
-does not cover stored records. Repair means delete only in this iteration, except
-for a damaged `muscleGroupIds`; editing a damaged record is a later feature.
+and the first two below follow in this order. All four come before
+`data-export-import`: checking imports does not cover stored records. Repair means
+delete only in this iteration, except for a damaged `muscleGroupIds`; editing a
+damaged record is a later feature.
 
 - **unreadable-exercise-editing** — `planned`
   The edit route shows an unreadable state with Delete, and a damaged exercise no longer
