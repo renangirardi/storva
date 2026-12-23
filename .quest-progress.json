@@ -1107,7 +1107,7 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
           "status": "pending",
@@ -1122,7 +1122,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails."
+      "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint approved 2026-12-23, with the chosen answer to open questions 5-9."
     }
   ],
   "deploys": [

@@ -1,7 +1,6 @@
 # Feature Brief: unreadable-exercise-list
 
-> Status: draft for the Herald Checkpoint, 2026-12-23. The split and Open questions 1-4 are
-> confirmed; 5-9 are new.
+> Status: approved at the Herald Checkpoint, 2026-12-23.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-exercise-list**, the first of three slices of `unreadable-exercise-records`.
@@ -234,7 +233,7 @@ Confirmed by the developer on 2026-12-23 ("Aprovado"):
    a load of 600 kg, a rest of -5).
 4. **`Missing exercise` in workouts is acceptable** until `unreadable-exercise-in-workouts`.
 
-New, for this Checkpoint:
+Confirmed at the Herald Checkpoint on 2026-12-23, with the chosen answer:
 
 5. **Where do unreadable exercises go?** *Chosen:* their own section above the filter, so they are
    noticed. *Alternatives:* below the list, like archived workouts, or mixed in by name.
