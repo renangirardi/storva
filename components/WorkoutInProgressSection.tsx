@@ -41,7 +41,7 @@ export default function WorkoutInProgressSection({
         backgroundColor: colors.surface,
       }}
     >
-      {/* Focused by script only, after a discard on Home. */}
+      {/* Focused by script only, after a discard or a delete on Home. */}
       <h2 id={headingId} tabIndex={-1} style={sectionTitleStyle}>
         Workout in progress
       </h2>

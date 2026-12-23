@@ -1,28 +1,32 @@
 import Link from "next/link";
+import type { WorkoutLibrary } from "@/lib/db/listWorkouts";
+import { noActiveWorkoutsText } from "@/lib/domain/classifyWorkoutRecord";
 import { primaryLinkButtonStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import Icon from "./Icon";
 
 /**
- * Home's `Start a workout` when no workout can be started: none exist (offer
- * `New workout`) or all are archived (point to `Workouts`, where they can be
- * unarchived), per the workout-archive Feature Brief, scope item 4.
+ * Home's `Start a workout` when no workout can be started: with none readable,
+ * offer `New workout`; with all of them archived, point to `Workouts`, where
+ * they can be unarchived (workout-archive scope item 4). The text also says
+ * when some are unreadable (unreadable-workout-start scope item 2).
  */
 export default function NoStartableWorkouts({
-  hasWorkouts,
+  library: { readable, unreadable },
 }: {
-  hasWorkouts: boolean;
+  library: WorkoutLibrary;
 }) {
+  const allArchived = readable.length > 0;
   return (
     <>
       <p style={{ margin: 0, marginBottom: spacing.sm }}>
-        {hasWorkouts ? "All your workouts are archived." : "No workouts yet."}
+        {noActiveWorkoutsText(readable.length, unreadable.length)}
       </p>
       <Link
-        href={hasWorkouts ? "/workouts" : "/workouts/new"}
+        href={allArchived ? "/workouts" : "/workouts/new"}
         style={primaryLinkButtonStyle}
       >
-        {hasWorkouts ? (
+        {allArchived ? (
           "Workouts"
         ) : (
           <>

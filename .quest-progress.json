@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T19:24:15.000Z",
+  "updatedAt": "2026-12-23T22:49:25Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1216,6 +1216,37 @@
       },
       "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint: developer approved the Brief with both recommended answers and the two extra test changes (2026-12-23). Artificer: 3842 passing, 39 new, 0 regressions; the orchestrator checked list, delete, focus (also with a session started or the record repaired in a second window while the dialog is open), the exercise message, Home and Save in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3906 passing, 64 new, 0 regressions, no defects, lib lines 99.47%. The orchestrator then tightened the focus helper in UnreadableWorkoutItem.test.tsx (it also passed when focus was on the page body; checked by mutation) and removed its Dexie-mocking failed-delete test, a duplicate of the platform-level one: 3905 tests. Sentinel Checkpoint approved. Warden pass 1: no blocking findings (3905 passing, 0 regressions); should-fix 1 (dead workoutEditHref re-export, WorkoutList.tsx:9,11), 2 (conformance.md:53 stale), 3 (recordKeyId.ts:3 comment), 4 (classifyWorkoutRecord.ts:79 comment), 5 (no negative test for isSameRecordKey with 5/\"5\", arrays, undefined), 6 (useUnreadableWorkoutDelete has no own test file); notes 7 (UnreadableWorkoutItem.test.tsx repeats WorkoutList tests), 8 (wrong comments, WorkoutList.unreadable-delete.test.tsx:160,165), 9 (hook, item and section mirror the exercise ones; acceptable), 10 (outside this feature: useUnreadableExerciseDelete loses focus when another window removes or repairs the record under its dialog). Warden Checkpoint: developer chose to fix findings 1-8 in one pass without the intermediate Checkpoints because no production behaviour changes, accepted 9 as is, and sent 10 to the backlog; if Warden is then clean, the feature is completed and the PR opened. Fix pass: Artificer fixed findings 1-4 (Checkpoint skipped as agreed). Sentinel fixed findings 5-8 (21 tests added, 8 duplicates removed, no defects; Checkpoint skipped as agreed). Warden pass 2 clean (3918 passing, 0 regressions; finding 8 was partly wrong, comments now accurate); completed under the developer's advance approval. Pre-ship, manual: two real windows, screen reader and Android.",
       "completedAt": "2026-12-23T21:40:55.000Z"
+    },
+    {
+      "slug": "unreadable-workout-start",
+      "brief": "docs/features/unreadable-workout-start.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T22:02:42Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T21:56:10Z",
+        "passing": 3918,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Warden pass 1: blocking 1 and should-fix 2-6, notes 7-12, no behaviour defect. Warden Checkpoint: developer chose to fix findings 1-11 in one pass without the intermediate Checkpoints because no production behaviour changes; 7 is applied at completion and 12 needs no action. If Warden is then clean, the feature is completed and the PR opened. Fix pass: Artificer fixed 1-6 and 8-11, Sentinel added no tests, Warden pass 2 clean (3988 passing, 0 regressions; one optional note, four comment lines of 81 characters, left as is). Completed under the developer's advance approval; 7 applied at completion. Pre-ship, manual: native dialog focus, two real windows and Android.",
+      "completedAt": "2026-12-23T22:49:25Z"
     }
   ],
   "deploys": [

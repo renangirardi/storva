@@ -31,21 +31,30 @@ function useReportUnmountWhileOpen(open: boolean, report: () => void) {
 }
 
 /**
- * The delete flow of one unreadable workout: in-progress check, confirmation,
- * delete. `onGone` is called when the record is leaving the unreadable state.
+ * The item's alert. Where `noSessionLeft` turns true (Home, after a discard),
+ * the in-progress block no longer applies and is cleared, so it can't come back
+ * with a later session.
  */
-export function useUnreadableWorkoutDelete(
-  db: StorvaDatabase,
-  key: IDBValidKey,
-  onGone: () => void,
-) {
+function useDeleteMessage(noSessionLeft: boolean) {
   const [message, setMessage] = useState<string | null>(null);
-  const [confirming, setConfirming] = useState(false);
+  const [previous, setPrevious] = useState(noSessionLeft);
+  if (previous !== noSessionLeft) {
+    setPrevious(noSessionLeft);
+    if (noSessionLeft && message === WORKOUT_IN_PROGRESS_DELETE_MESSAGE) {
+      setMessage(null);
+    }
+  }
+  return [message, setMessage] as const;
+}
+
+/**
+ * One action at a time: `onFailure` shows what went wrong after it is logged.
+ */
+function useGuardedRun(onFailure: () => void) {
   const [busy, setBusy] = useState(false);
   // State updates are not synchronous, so a fast double tap could pass a
   // `busy` check twice; the ref closes that gap.
   const busyRef = useRef(false);
-  useReportUnmountWhileOpen(confirming, onGone);
 
   async function run(action: () => Promise<void>) {
     if (busyRef.current) {
@@ -59,13 +68,34 @@ export function useUnreadableWorkoutDelete(
       logEvent("error", "Deleting a workout failed", {
         errorName: error instanceof Error ? error.name : "Error",
       });
-      setConfirming(false);
-      setMessage(WORKOUT_DELETE_FAILED_MESSAGE);
+      onFailure();
     } finally {
       busyRef.current = false;
       setBusy(false);
     }
   }
+
+  return { busy, run };
+}
+
+/**
+ * The delete flow of one unreadable workout: in-progress check, confirmation,
+ * delete. `onGone` is called when the record is leaving the unreadable state;
+ * `noSessionLeft` says there is known to be no session in progress at all.
+ */
+export function useUnreadableWorkoutDelete(
+  db: StorvaDatabase,
+  key: IDBValidKey,
+  onGone: () => void,
+  noSessionLeft = false,
+) {
+  const [message, setMessage] = useDeleteMessage(noSessionLeft);
+  const [confirming, setConfirming] = useState(false);
+  useReportUnmountWhileOpen(confirming, onGone);
+  const { busy, run } = useGuardedRun(() => {
+    setConfirming(false);
+    setMessage(WORKOUT_DELETE_FAILED_MESSAGE);
+  });
 
   // Only decides whether to ask; the delete checks again in its transaction.
   const request = () =>

@@ -158,3 +158,46 @@ describe("useUnreadableWorkoutDelete", () => {
     expect(onGone).not.toHaveBeenCalled();
   });
 });
+
+describe("useUnreadableWorkoutDelete with noSessionLeft", () => {
+  async function blocked() {
+    const db = databases.open();
+    const record = withoutItems("Push day") as { id: string };
+    await db.workouts.add(record as never);
+    await db.workoutSessions.add({
+      id: "s",
+      status: "in-progress",
+      workoutId: record.id,
+    } as never);
+    const view = renderHook(
+      ({ none }) => useUnreadableWorkoutDelete(db, record.id, () => {}, none),
+      { initialProps: { none: false } },
+    );
+    await act(() => view.result.current.request());
+    expect(view.result.current.message).toBe(IN_PROGRESS);
+    return { db, ...view };
+  }
+
+  it("clears the in-progress message when it turns true, for good", async () => {
+    const { result, rerender } = await blocked();
+
+    rerender({ none: true });
+    expect(result.current.message).toBeNull();
+    rerender({ none: false });
+
+    expect(result.current.message).toBeNull();
+  });
+
+  it("keeps the failure message when it turns true", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { db, result, rerender } = await blocked();
+    await db.workoutSessions.clear();
+    await act(() => result.current.request());
+    spyOnStore("workouts", "delete", () => true);
+    await act(() => result.current.confirm());
+
+    rerender({ none: true });
+
+    expect(result.current.message).toBe(FAILED);
+  });
+});

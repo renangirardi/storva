@@ -17,18 +17,15 @@ Each entry: one to two sentences, tagged with a status.
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
-The next three entries are slices of `malformed-record-handling`, split at its `/quest-forge`
+The next two entries are slices of `malformed-record-handling`, split at its `/quest-forge`
 size check (2026-12-05). The exercise slices are done: `unreadable-exercise-at-finish`,
 `unreadable-exercise-list`, `unreadable-exercise-editing` and `unreadable-exercise-in-workouts`.
-The two workout slices are the rest of `unreadable-workout-records`, split on 2026-12-23:
-`unreadable-workout-list` is done, and the others are built in the order listed. All three come
-before `data-export-import`: checking imports does not cover stored records. Repair means delete
-only in this iteration, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged
-record is a later feature.
+`unreadable-workout-editing` is the rest of `unreadable-workout-records`, split on 2026-12-23:
+`unreadable-workout-list` and `unreadable-workout-start` are done. Both entries come before
+`data-export-import`: checking imports does not cover stored records. Repair means delete only in
+this iteration, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is
+a later feature.
 
-- **unreadable-workout-start** — `planned`
-  Home shows unreadable workouts with Delete and correct empty states. Start checks the workout
-  again in its transaction and refuses an unreadable one.
 - **unreadable-workout-editing** — `planned`
   The edit route of an unreadable workout shows that state with Delete. Creating, saving and
   archiving check the stored record again, and damaged names aren't reserved.
@@ -38,7 +35,7 @@ record is a later feature.
   unreadable record with a non-string key gets a Delete action too.
 - **unreadable-muscle-group-records** — `planned`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Not a slice of the three above, but
+  the screens that list groups or block adding and renaming. Not a slice of the two above, but
   also before `data-export-import` (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back

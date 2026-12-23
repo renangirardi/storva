@@ -4,6 +4,7 @@ import { indexExercisesById } from "@/lib/domain/resolveWorkoutItems";
 import type { InProgressSession } from "@/lib/domain/workoutSession";
 import { checkStoredExercise } from "./getExercise";
 import { getInProgressSessions } from "./getInProgressSessions";
+import { checkStoredWorkout } from "./listWorkouts";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type StartWorkoutSessionResult =
@@ -11,6 +12,7 @@ export type StartWorkoutSessionResult =
   | { status: "already-in-progress"; session: InProgressSession }
   | { status: "unreadable-in-progress" }
   | { status: "workout-not-found" }
+  | { status: "unreadable-workout" }
   | { status: "missing-exercise" }
   | { status: "unreadable-exercise" };
 
@@ -23,12 +25,24 @@ export interface StartWorkoutSessionOptions {
   generateId?: () => string;
 }
 
+/** The stored workout, or why it can't be started. */
+async function readStartableWorkout(db: StorvaDatabase, workoutId: string) {
+  const record = await db.workouts.get(workoutId);
+  if (!record) {
+    return { status: "workout-not-found" } as const;
+  }
+  const classified = checkStoredWorkout(record);
+  return classified.readable
+    ? ({ status: "readable", workout: classified.workout } as const)
+    : ({ status: "unreadable-workout" } as const);
+}
+
 /**
- * Starts a session of `workoutId` (Feature Brief scope item 2). The checks
- * (no session in progress, the workout exists, every exercise exists and can
- * be read) and the write share one transaction over all three stores, so two
- * taps, or two windows, can never start two sessions. After this, the session
- * never reads the workout again.
+ * Starts a session of `workoutId` (Feature Brief scope item 2). The checks (no
+ * session in progress, the workout exists and can be read, every exercise exists
+ * and can be read) and the write share one transaction over all three stores, so
+ * two taps, or two windows, can never start two sessions. After this, the
+ * session never reads the workout again.
  */
 export async function startWorkoutSession(
   db: StorvaDatabase,
@@ -47,10 +61,11 @@ export async function startWorkoutSession(
       if (unreadable.length > 0) {
         return { status: "unreadable-in-progress" } as const;
       }
-      const workout = await db.workouts.get(workoutId);
-      if (!workout) {
-        return { status: "workout-not-found" } as const;
+      const stored = await readStartableWorkout(db, workoutId);
+      if (stored.status !== "readable") {
+        return stored;
       }
+      const { workout } = stored;
       const records = await db.exercises.bulkGet(
         workout.items.map((item) => item.exerciseId),
       );

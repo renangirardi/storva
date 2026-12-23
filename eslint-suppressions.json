@@ -59,11 +59,6 @@
       "count": 1
     }
   },
-  "components/HomeSessionSection.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "components/MinutesSecondsField.tsx": {
     "max-lines-per-function": {
       "count": 1
