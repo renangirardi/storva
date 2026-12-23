@@ -1,7 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { deleteUnreadableExercise } from "@/lib/db/deleteExercise";
+import {
+  deleteUnreadableExercise,
+  type DeleteUnreadableExerciseResult,
+} from "@/lib/db/deleteExercise";
 import { findExerciseDeleteBlockers } from "@/lib/db/findExerciseDeleteBlockers";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import {
@@ -11,14 +14,20 @@ import {
 } from "@/lib/domain/exerciseDeleteBlockers";
 import { logEvent } from "@/lib/platform/logEvent";
 
+/** How a confirmed delete ended when the record is no longer unreadable. */
+export type UnreadableDeleteOutcome = Exclude<
+  DeleteUnreadableExerciseResult["status"],
+  "blocked"
+>;
+
 /**
  * The delete flow of one unreadable exercise: blocker check, confirmation,
- * delete. `onGone` is called when the record is leaving the unreadable list.
+ * delete. `onGone` is called when the record is leaving the unreadable state.
  */
 export function useUnreadableExerciseDelete(
   db: StorvaDatabase,
   key: IDBValidKey,
-  onGone: () => void,
+  onGone: (outcome: UnreadableDeleteOutcome) => void,
 ) {
   const [messages, setMessages] = useState<string[]>([]);
   const [confirming, setConfirming] = useState(false);
@@ -67,8 +76,8 @@ export function useUnreadableExerciseDelete(
         setMessages(describeUnreadableDeleteBlockers(result.blockers));
         return;
       }
-      // Gone or readable again also means the list drops the item.
-      onGone();
+      // Gone or readable again also means the item is no longer unreadable.
+      onGone(result.status);
     });
 
   const cancel = () => setConfirming(false);

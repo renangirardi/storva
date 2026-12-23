@@ -17,19 +17,15 @@ Each entry: one to two sentences, tagged with a status.
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
-The next four entries are slices of `malformed-record-handling`, split at its
+The next three entries are slices of `malformed-record-handling`, split at its
 `/quest-forge` size check (2026-12-05); the first slice,
 `unreadable-exercise-at-finish`, is done. `unreadable-exercise-records` was split
-in three at its own size check (2026-12-23): `unreadable-exercise-list` is done,
-and the first two below follow in this order. All four come before
+in three at its own size check (2026-12-23): `unreadable-exercise-list` and
+`unreadable-exercise-editing` are done, and the first below is the last. All three come before
 `data-export-import`: checking imports does not cover stored records. Repair means
 delete only in this iteration, except for a damaged `muscleGroupIds`; editing a
 damaged record is a later feature.
 
-- **unreadable-exercise-editing** — `planned`
-  The edit route shows an unreadable state with Delete, and a damaged exercise no longer
-  breaks the name checks on save or the muscle group delete message. The edit form also opens
-  when `muscleGroupIds` is a number or an object.
 - **unreadable-exercise-in-workouts** — `planned`
   `/workouts`, the workout form and Start say `Unreadable exercise` instead of
   `Missing exercise` or a generic failure, and saving a workout refuses one.
@@ -43,7 +39,7 @@ damaged record is a later feature.
   unreadable record with a non-string key gets a Delete action too.
 - **unreadable-muscle-group-records** — `planned`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Not a slice of the four above, but
+  the screens that list groups or block adding and renaming. Not a slice of the three above, but
   also before `data-export-import` (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back

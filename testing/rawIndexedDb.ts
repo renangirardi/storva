@@ -220,7 +220,7 @@ export async function holdStore(
   return { release };
 }
 
-type StoreMethod = "put" | "delete" | "get" | "openCursor";
+type StoreMethod = "put" | "delete" | "get" | "getAll" | "openCursor";
 
 /**
  * Makes one `IDBObjectStore` method of one store throw while `fails` says so,

@@ -158,29 +158,26 @@ describe("the exercise form's name check beside an unreadable exercise", () => {
     );
     await user.click(screen.getByRole("checkbox", { name: "Peito" }));
     await user.click(button("Save"));
-    const alert = await screen.findByRole("alert");
-    return { db, alert };
+    return { db };
   }
 
-  it("still refuses its name, from the write", async () => {
-    const { db, alert } = await saveExercise(
+  it("saves its name, which it does not reserve", async () => {
+    const { db } = await saveExercise(
       withNullMeasurement(loadExercise("Bench press")),
       "Bench press",
     );
 
-    expect(alert.textContent).toBe(
-      "An exercise with this name already exists.",
-    );
-    expect(await db.exercises.count()).toBe(1);
+    await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/exercises"));
+    expect(await db.exercises.count()).toBe(2);
   });
 
-  it("cannot save while a stored name is not text", async () => {
-    const { db, alert } = await saveExercise(
+  it("saves while a stored name is not text", async () => {
+    const { db } = await saveExercise(
       { ...loadExercise("Bench press"), name: {} },
       "Squat",
     );
 
-    expect(alert.textContent).toBe("Couldn't save the exercise. Try again.");
-    expect(await db.exercises.count()).toBe(1);
+    await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/exercises"));
+    expect(await db.exercises.count()).toBe(2);
   });
 });

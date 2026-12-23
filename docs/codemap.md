@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Sentinel (`/quest-forge unreadable-exercise-list`).
+> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-exercise-editing`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (88), `lib/domain/` (64),
-`lib/db/` (45), `hooks/` (33); `testing/` (26) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (64),
+`lib/db/` (45), `hooks/` (34); `testing/` (27) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -27,7 +27,8 @@ Main files only. Flat folders over 20 files: `components/` (88), `lib/domain/` (
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
   `lib/db/{create,update,delete}Exercise.ts`, `lib/db/listExercises.ts`, `hooks/useExerciseList.ts`;
   unreadable: `lib/domain/classifyExerciseRecord.ts`, `components/ExerciseLibrary.tsx`,
-  `components/UnreadableExercise{sSection,Item}.tsx`, `hooks/useUnreadableExerciseDelete.ts`
+  `components/UnreadableExercise{sSection,Item}.tsx`, `hooks/useUnreadableExerciseDelete.ts`;
+  edit screen: `hooks/useExerciseEdit.ts`, `components/EditUnreadableExercise.tsx`
 - `exercise-muscle-groups` — `components/{MuscleGroupPicker,ExerciseMuscleGroupBadges}.tsx`,
   `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
 - `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
@@ -74,8 +75,7 @@ Main files only. Flat folders over 20 files: `components/` (88), `lib/domain/` (
 - `session-exercise-actions-icons` — `components/SessionExerciseActions.tsx` (`Add set`,
   `Remove last set`, done toggle with icons, used by `components/SessionExerciseSection.tsx`);
   `sessionActionStyle` in `styles/controls.ts`
-- `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: brand mark tile and wordmark, used
-  by `app/page.tsx`)
+- `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: mark and wordmark; `app/page.tsx`)
 - `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
   `Move down`, `Remove` buttons, used by `components/WorkoutItemRow.tsx`)
 - `session-rest-read-only` — read-only `Rest <n>s` (`formatSessionRest` in

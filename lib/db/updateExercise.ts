@@ -4,13 +4,17 @@ import {
   type ExerciseSaveInput,
   type Measurement,
 } from "@/lib/domain/exercise";
+import type { UnreadableExercise } from "@/lib/domain/classifyExerciseRecord";
 import { isExerciseNameTaken } from "@/lib/domain/isExerciseNameTaken";
+import { checkStoredExercise } from "./getExercise";
+import { listExercises } from "./listExercises";
 import { findMissingMuscleGroupIds } from "./findMissingMuscleGroupIds";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type UpdateExerciseResult =
   | { status: "updated"; exercise: Exercise }
   | { status: "not-found" }
+  | { status: "unreadable"; exercise: UnreadableExercise }
   | { status: "duplicate-name" }
   | { status: "kind-changed" }
   | { status: "missing-muscle-group" };
@@ -38,7 +42,8 @@ function isSameGroupSet(stored: unknown, chosen: readonly string[]): boolean {
 /**
  * Validates `input` with the domain save rule (throwing a `ZodError` if it is
  * invalid) and replaces the exercise's name, defaults, rest and muscle groups. `id`,
- * `createdAt` and the measurement kind never change; a different kind is
+ * `createdAt` and the measurement kind never change. A stored record that can't
+ * be read is refused first (`unreadable`) and left as it is. A different kind is
  * refused (`kind-changed`), because the kind is fixed at creation. A save
  * with nothing changed (groups compared as a set) writes nothing, so `updatedAt` stays put.
  */
@@ -54,10 +59,16 @@ export async function updateExercise(
     if (!current) {
       return { status: "not-found" } as const;
     }
+    // Checked before anything else about the record is read.
+    const stored = checkStoredExercise(current);
+    if (!stored.readable) {
+      const { key, name } = stored;
+      return { status: "unreadable", exercise: { key, name } } as const;
+    }
     if (current.measurement.kind !== valid.measurement.kind) {
       return { status: "kind-changed" } as const;
     }
-    const existing = await db.exercises.toArray();
+    const existing = await listExercises(db);
     if (isExerciseNameTaken(existing, valid.name, id)) {
       return { status: "duplicate-name" } as const;
     }

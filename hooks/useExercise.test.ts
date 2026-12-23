@@ -22,7 +22,10 @@ describe("useExercise", () => {
     const { result } = renderHook(() => useExercise(db, bench.id));
 
     await waitFor(() =>
-      expect(result.current).toEqual({ status: "ready", value: bench }),
+      expect(result.current).toEqual({
+        status: "ready",
+        value: { readable: true, exercise: bench },
+      }),
     );
   });
 
@@ -52,7 +55,10 @@ describe("useExercise", () => {
     await db.exercises.add(bench);
     const { result } = renderHook(() => useExercise(db, bench.id));
     await waitFor(() =>
-      expect(result.current).toEqual({ status: "ready", value: bench }),
+      expect(result.current).toEqual({
+        status: "ready",
+        value: { readable: true, exercise: bench },
+      }),
     );
 
     await db.exercises.delete(bench.id);

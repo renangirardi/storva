@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T12:44:08.000Z",
+  "updatedAt": "2026-12-23T18:05:14.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1123,6 +1123,37 @@
         }
       },
       "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint approved 2026-12-23, with the chosen answer to open questions 5-9. Artificer Checkpoint approved 2026-12-23, with the coverage gate at 98.3% of 99% for lib until Sentinel's tests. Sentinel Checkpoint approved 2026-12-23, with seven edge cases left untested (listed in the Checkpoint). Warden pass 1 (2026-12-23): no blocking finding; W1 focus lost when another window removes or repairs the record while its delete dialog is open (UnreadableExerciseItem.tsx), W2 stale comments (resolveWorkoutItems.ts, ExercisePicker.tsx, logUnreadableRecord.ts), W3 duplicate describe title (exerciseDeleteBlockers.test.ts 115 and 145), W4 conformance row 9 count stale (24 in 22 files now). Approved 2026-12-23: W1 accepted as is; W2, W3 and W4 (text only) fixed directly by the orchestrator, without another cycle. Checked in Chromium (Pixel 7 emulation). CI unverified until the PR is open."
+    },
+    {
+      "slug": "unreadable-exercise-editing",
+      "brief": "docs/features/unreadable-exercise-editing.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T14:45:17.382Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T14:41:31Z",
+        "passing": 3616,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5), the repeated muscle group id fix and the authorised test changes. Artificer Checkpoint approved (3616 passing, 0 regressions); the developer confirmed that focus also moves to the unreadable state when it was already on the page body. Sentinel Checkpoint approved (3697 passing, 81 new, 0 regressions, no defects); the orchestrator checked focus, dialog, 320 px wrap and the muscle group message in Chromium. Manual and still open: screen reader and Android. Warden pass 1: no blocking findings; 1 should-fix (a test mocks Dexie instead of the platform API) and 5 notes (replacedForm and missingOnSave survive an id change; tabIndex on /exercises labels; stale comments; features README list). Warden Checkpoint: developer chose to fix all six findings; fix cycle re-entered at Artificer. Fix pass: Artificer Checkpoint approved (findings 2-6, 3697 passing); developer accepted two rare cases after a kind-changed save, recorded in the Brief's Edge cases. Fix pass: Sentinel Checkpoint approved (3705 passing, 0 regressions, no defects). Warden pass 2: the six findings are resolved, production code clean; new should-fix 1 (the 'stays when the live read of that change arrives' test in EditExerciseScreen.shown-id.test.tsx can pass wrongly; assert it in useExerciseEdit.test.tsx instead) and note 2 (long comment line in deleteMuscleGroup.ts). Second Warden Checkpoint: developer chose to fix both, with the intermediate Checkpoints skipped because no production behaviour changes; if Warden is then clean, the feature is completed and the PR opened. Warden pass 3 clean (3705 passing, 0 regressions); completed under the developer's advance approval. Pre-ship, manual: screen reader and Android.",
+      "completedAt": "2026-12-23T18:05:14.000Z"
     }
   ],
   "deploys": [

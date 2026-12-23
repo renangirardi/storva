@@ -1,15 +1,13 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useExercise } from "@/hooks/useExercise";
+import { useExerciseEdit, useLeaveScreen } from "@/hooks/useExerciseEdit";
 import { useExerciseList } from "@/hooks/useExerciseList";
-import { useMuscleGroupList } from "@/hooks/useMuscleGroupList";
-import { updateExercise } from "@/lib/db/updateExercise";
 import type { ExerciseSaveInput } from "@/lib/domain/exercise";
 import { exerciseToFormValues } from "@/lib/domain/validateExerciseForm";
 import DeleteExerciseSection from "./DeleteExerciseSection";
+import EditUnreadableExercise from "./EditUnreadableExercise";
 import ExerciseForm, { type ExerciseSaveOutcome } from "./ExerciseForm";
 import { LoadFailedMessage, LoadingMessage } from "./LoadMessages";
 
@@ -21,21 +19,28 @@ const LIST_PATH = "/exercises";
  */
 export default function EditExerciseScreen() {
   const { db } = useAppShell();
-  const router = useRouter();
   const id = useSearchParams().get("id");
-  const exercise = useExercise(db, id);
+  const edit = useExerciseEdit(db, id);
+  const { exercise, muscleGroups, unreadable } = edit;
   const exercises = useExerciseList(db);
-  const muscleGroups = useMuscleGroupList(db);
-  // Set once this screen has saved or deleted, so the live query seeing the
-  // record gone does not flash "Exercise not found." on the way out.
-  const [leaving, setLeaving] = useState(false);
-  const [missingOnSave, setMissingOnSave] = useState(false);
+  const { leaving, leave: leaveToList } = useLeaveScreen(LIST_PATH);
 
   if (!db || leaving) {
     return null;
   }
   const database = db;
 
+  // Before the muscle groups: this state needs none of them.
+  if (unreadable) {
+    return (
+      <EditUnreadableExercise
+        db={database}
+        exercise={unreadable}
+        replacedForm={edit.replacedForm}
+        onDeleted={leaveToList}
+      />
+    );
+  }
   if (exercise.status === "loading" || muscleGroups.status === "loading") {
     return <LoadingMessage />;
   }
@@ -43,9 +48,11 @@ export default function EditExerciseScreen() {
     return <LoadFailedMessage what="this exercise" />;
   }
 
-  const current = exercise.value;
+  const current = exercise.value?.readable
+    ? exercise.value.exercise
+    : undefined;
   // The page's top navigation already holds the `Back to exercises` link.
-  if (!current || missingOnSave) {
+  if (!current || edit.missingOnSave) {
     return (
       <p role="alert" style={{ margin: 0 }}>
         Exercise not found.
@@ -54,29 +61,15 @@ export default function EditExerciseScreen() {
   }
 
   const exerciseId = current.id;
-  function leaveToList() {
-    setLeaving(true);
-    router.push(LIST_PATH);
-  }
 
   async function handleSave(
     input: ExerciseSaveInput,
   ): Promise<ExerciseSaveOutcome> {
-    const result = await updateExercise(database, exerciseId, input);
-    if (
-      result.status === "duplicate-name" ||
-      result.status === "missing-muscle-group"
-    ) {
-      return result.status;
+    const outcome = await edit.save(database, exerciseId, input);
+    if (outcome === "saved") {
+      leaveToList();
     }
-    // `kind-changed` cannot come from this form (the kind is shown as text);
-    // it would mean the stored record changed under it, like a delete.
-    if (result.status !== "updated") {
-      setMissingOnSave(true);
-      return "not-found";
-    }
-    leaveToList();
-    return "saved";
+    return outcome;
   }
 
   return (

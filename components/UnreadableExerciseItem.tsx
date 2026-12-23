@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import { useUnreadableExerciseDelete } from "@/hooks/useUnreadableExerciseDelete";
+import { useRef, type Ref } from "react";
+import {
+  useUnreadableExerciseDelete,
+  type UnreadableDeleteOutcome,
+} from "@/hooks/useUnreadableExerciseDelete";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import {
   UNREADABLE_EXERCISE_TEXT,
@@ -23,7 +26,11 @@ export interface UnreadableExerciseItemProps {
   exercise: UnreadableExercise;
   /** The delete button's accessible name. */
   deleteLabel: string;
-  onGone: () => void;
+  onGone: (outcome: UnreadableDeleteOutcome) => void;
+  /** `div` where the exercise stands alone, outside a list. */
+  as?: "li" | "div";
+  /** Lets `Unreadable exercise` be focused from outside. */
+  labelRef?: Ref<HTMLParagraphElement>;
 }
 
 // The wrapping is inherited by the name, the messages and the dialog.
@@ -34,22 +41,37 @@ const itemStyle = {
   backgroundColor: colors.surface,
 };
 
+/** Focusable from code only where a `labelRef` asks for it, not by click. */
+function UnreadableLabel({
+  labelRef,
+}: Pick<UnreadableExerciseItemProps, "labelRef">) {
+  return (
+    <p
+      ref={labelRef}
+      tabIndex={labelRef ? -1 : undefined}
+      style={{ margin: 0, fontWeight: 600 }}
+    >
+      {UNREADABLE_EXERCISE_TEXT.label}
+    </p>
+  );
+}
+
 /** One exercise that can't be read: safe details and its delete, no link. */
 export default function UnreadableExerciseItem({
   db,
   exercise,
   deleteLabel,
   onGone,
+  as: Container = "li",
+  labelRef,
 }: UnreadableExerciseItemProps) {
   const { messages, confirming, busy, request, confirm, cancel } =
     useUnreadableExerciseDelete(db, exercise.key, onGone);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <li style={itemStyle}>
-      <p style={{ margin: 0, fontWeight: 600 }}>
-        {UNREADABLE_EXERCISE_TEXT.label}
-      </p>
+    <Container style={itemStyle}>
+      <UnreadableLabel labelRef={labelRef} />
       {exercise.name !== undefined && (
         <p style={{ margin: 0 }}>{exercise.name}</p>
       )}
@@ -78,6 +100,6 @@ export default function UnreadableExerciseItem({
         busy={busy}
         returnFocusRef={deleteButtonRef}
       />
-    </li>
+    </Container>
   );
 }
