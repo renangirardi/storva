@@ -1,7 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import {
+  AVAILABLE_SECONDARY_LOOK,
+  inlineLook,
+  UNAVAILABLE_SECONDARY_LOOK,
+  watchStyleWarnings,
+} from "@/testing/buttonLooks";
 import SetsStepper from "./SetsStepper";
 
 function renderStepper(value: string, error?: string) {
@@ -119,5 +126,78 @@ describe("SetsStepper", () => {
     const { container } = renderStepper("3", "Enter the number of sets.");
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("SetsStepper outline after being unavailable (secondary-button-border-longhands)", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function Harness({ initial }: { initial: string }) {
+    const [value, setValue] = useState(initial);
+    return (
+      <SetsStepper
+        id="sets"
+        exerciseName="Bench press"
+        value={value}
+        onChange={setValue}
+      />
+    );
+  }
+
+  function renderHeld(initial: string) {
+    const user = userEvent.setup();
+    render(<Harness initial={initial} />);
+    const fewer = screen.getByRole("button", { name: /^Fewer/ });
+    const more = screen.getByRole("button", { name: /^More/ });
+    return { user, fewer, more };
+  }
+
+  it.each([
+    { from: "2", away: "fewer", back: "more", limit: 1 },
+    { from: "19", away: "more", back: "fewer", limit: 20 },
+  ] as const)(
+    "restores the $away button's borderStrong outline after it was unavailable at $limit (criterion 2)",
+    async ({ from, away, back }) => {
+      const { user, ...buttons } = renderHeld(from);
+      const button = buttons[away];
+      const first = inlineLook(button);
+      expect(first).toEqual(AVAILABLE_SECONDARY_LOOK);
+      const styleWarnings = watchStyleWarnings();
+
+      await user.click(button);
+      expect(inlineLook(button)).toEqual(UNAVAILABLE_SECONDARY_LOOK);
+      await user.click(buttons[back]);
+
+      expect(button.isConnected).toBe(true);
+      expect.soft(inlineLook(button)).toEqual(first);
+      expect.soft(styleWarnings()).toEqual([]);
+    },
+  );
+
+  it("shows the borderStrong outline when a button unavailable from the first render becomes available (edge case)", async () => {
+    const { user, fewer, more } = renderHeld("1");
+    expect(inlineLook(fewer)).toEqual(UNAVAILABLE_SECONDARY_LOOK);
+    const styleWarnings = watchStyleWarnings();
+
+    await user.click(more);
+
+    expect.soft(inlineLook(fewer)).toEqual(AVAILABLE_SECONDARY_LOOK);
+    expect.soft(styleWarnings()).toEqual([]);
+  });
+
+  it("shows the borderStrong outline when typing 5 over 1 makes − available (edge case)", async () => {
+    const { user, fewer } = renderHeld("1");
+    const styleWarnings = watchStyleWarnings();
+
+    await user.type(screen.getByRole("textbox"), "5", {
+      initialSelectionStart: 0,
+      initialSelectionEnd: 1,
+    });
+
+    expect(screen.getByRole<HTMLInputElement>("textbox").value).toBe("5");
+    expect.soft(inlineLook(fewer)).toEqual(AVAILABLE_SECONDARY_LOOK);
+    expect.soft(styleWarnings()).toEqual([]);
   });
 });

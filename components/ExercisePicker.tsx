@@ -12,11 +12,12 @@ import {
 } from "@/lib/domain/workoutFormItems";
 import {
   hintTextStyle,
+  pickerOptionStyle,
   primaryButtonStyle,
   unavailableButtonStyle,
   wrapTextStyle,
 } from "@/styles/controls";
-import { colors, radius, sizing, spacing, typography } from "@/styles/tokens";
+import { colors, radius, spacing, typography } from "@/styles/tokens";
 import TextField from "./TextField";
 
 export interface ExercisePickerProps {
@@ -171,18 +172,7 @@ export default function ExercisePicker({
                     }
                   }}
                   style={{
-                    display: "block",
-                    width: "100%",
-                    minHeight: sizing.touchTarget,
-                    padding: spacing.sm,
-                    boxSizing: "border-box",
-                    border: `1px solid ${colors.borderStrong}`,
-                    borderRadius: radius.surface,
-                    backgroundColor: colors.surface,
-                    color: colors.text,
-                    font: "inherit",
-                    textAlign: "start",
-                    cursor: "pointer",
+                    ...pickerOptionStyle,
                     ...(available ? {} : unavailableButtonStyle),
                   }}
                 >

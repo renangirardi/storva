@@ -107,8 +107,12 @@ export const primaryLinkButtonStyle: CSSProperties = {
 export const secondaryButtonStyle: CSSProperties = {
   ...buttonBase,
   // `colors.border` is under the 3:1 non-text floor (tokens.ts), so the
-  // outline uses `borderStrong` instead.
-  border: `1px solid ${colors.borderStrong}`,
+  // outline uses `borderStrong` instead. Longhands, not the `border`
+  // shorthand: `unavailableButtonStyle` overrides only `borderColor`, and
+  // removing that override would wipe a shorthand-set colour.
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
   backgroundColor: "transparent",
   color: colors.text,
 };
@@ -274,6 +278,26 @@ export const dimmedSessionSectionStyle: CSSProperties = {
   backgroundColor: "transparent",
   borderColor: colors.border,
   color: colors.textMuted,
+};
+
+/** One exercise in the `Add exercises` picker: a full-width card button. */
+export const pickerOptionStyle: CSSProperties = {
+  display: "block",
+  width: "100%",
+  minHeight: sizing.touchTarget,
+  padding: spacing.sm,
+  boxSizing: "border-box",
+  // Longhands: `unavailableButtonStyle` overrides `borderColor` alone (see
+  // `secondaryButtonStyle`).
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
+  borderRadius: radius.surface,
+  backgroundColor: colors.surface,
+  color: colors.text,
+  font: "inherit",
+  textAlign: "start",
+  cursor: "pointer",
 };
 
 /** Long user-entered names wrap instead of overflowing a phone screen. */

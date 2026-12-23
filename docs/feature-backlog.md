@@ -78,7 +78,7 @@ feature.
   and `HomeSessionSection.test.tsx`, which may share the race of `intermittent-effect-tests`
   (its Feature Brief, question 3). No failure seen yet; no assertion changes.
 - **matching-test-files** — `planned` (low priority)
-  Give the 13 components and 9 muscle group files in `lib/` without a same-named test file one
+  Give the 12 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).
 - **update-banner-focus-clearance** — `planned`
   Keep the sticky update banner from covering the focused control near the bottom edge, also when
@@ -93,11 +93,6 @@ The next six entries are experience features requested on 2026-12-14.
 `exercise-muscle-groups` needs `muscle-group-management`, and
 `progress-dashboard` needs both.
 
-- **secondary-button-border-longhands** — `planned`
-  Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
-  button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
-  `WorkoutForm` Add exercise, `ExercisePicker`). Escaped defect, see
-  `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.
 - **blocked-screen-brand-mark** — `planned` (low priority)
   Give the blocked-database screen's `storva` heading the same brand mark as Home
   (`home-title-refresh`), keeping `DatabaseBlockedMessage.tsx` within its size baseline.
