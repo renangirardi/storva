@@ -55,9 +55,10 @@ not a new one. "proposed" means the developer has not decided yet.
    (`formatExerciseSummary.ts` reads `measurement.kind` while `ExerciseListItem.tsx` renders).
    Still so at b0ddb7a. The finish part (`finishSessionRecord.ts` threw on an exercise it can't
    repair) was resolved 2026-12-23 by `unreadable-exercise-at-finish`. Five entries remain,
-   before `data-export-import` (import checks do not cover stored records): `unreadable-exercise-list`,
-   `-editing` and `-in-workouts` (split 2026-12-23), `unreadable-workout-records`,
-   `unreadable-session-records` (also: unknown `status`, non-string key).
+   before `data-export-import` (import checks do not cover stored records):
+   `unreadable-exercise-list`, `-editing` and `-in-workouts` (split 2026-12-23),
+   `unreadable-workout-records`, `unreadable-session-records`
+   (also: unknown `status`, non-string key).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with
    the time from `components/StartWorkoutSection.tsx` (78), not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.
