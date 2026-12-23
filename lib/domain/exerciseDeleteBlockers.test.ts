@@ -123,7 +123,7 @@ describe("deleteConfirmationMessage", () => {
 describe("describeUnreadableDeleteBlockers (unreadable-exercise-list criterion 4)", () => {
   const WORKOUTS =
     "This exercise is used by these workouts: Push day. Remove it from them first.";
-  const LABEL = 'It shows there as "Missing exercise".';
+  const LABEL = 'It shows there as "Unreadable exercise".';
   const SESSION =
     "This exercise is part of the workout in progress. Finish or discard that workout first.";
 

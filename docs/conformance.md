@@ -24,7 +24,7 @@ not a new one. "proposed" means the developer has not decided yet.
 | 2 | Data, "Records that fail their schema on read" | note 2 | Loremaster | backlog |
 | 3 | Data, "Modeling" (timestamps) | note 3 | Loremaster | backlog |
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
-| 9 | Code Style, "Function size" | 24 in 22 files | Artificer | baseline |
+| 9 | Code Style, "Function size" | 21 in 20 files | Artificer | baseline |
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
@@ -53,19 +53,20 @@ not a new one. "proposed" means the developer has not decided yet.
 2. `lib/db/listWorkouts.ts` and `getWorkout.ts` return stored records unchecked, so a
    malformed one can break a whole screen. The finish part (`finishSessionRecord.ts`) was
    resolved 2026-12-23 by `unreadable-exercise-at-finish`, the exercise list (`listExercises.ts`)
-   by `unreadable-exercise-list`, and `getExercise.ts` by `unreadable-exercise-editing`. Three
-   entries remain, before `data-export-import` (import checks do not cover stored records):
-   `unreadable-exercise-in-workouts`, `unreadable-workout-records`,
-   `unreadable-session-records` (also: unknown `status`, non-string key).
+   by `unreadable-exercise-list`, `getExercise.ts` by `unreadable-exercise-editing`, and the
+   workout screens, saves and Start by `unreadable-exercise-in-workouts`, which closes the
+   exercise part. Two entries remain, before `data-export-import` (import checks do not cover
+   stored records): `unreadable-workout-records`, `unreadable-session-records` (also: unknown
+   `status`, non-string key).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with
    the time from `components/StartWorkoutSection.tsx` (78), not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.
    Still so at b0ddb7a; `muscle_groups`, new since, gets its timestamps from the hooks.
    Backlog entry: `session-timestamps-from-hooks` (`planned`, low priority).
-8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (336 lines) and
+8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (330 lines) and
    `createSessionEditor.ts` (337). Splitting them changes source or tests.
-9. Same file, no test file among them. Longest: `WorkoutForm` (275), `createSessionEditor`
-   (261), `ExerciseForm` (172). 34 files in all have a row 8 or 9 violation. Counted on
+9. Same file, no test file among them. Longest: `WorkoutForm` (270), `createSessionEditor`
+   (261), `ExerciseForm` (172). 32 files in all have a row 8 or 9 violation. Counted on
    2026-12-23; no rule added by this upgrade has a violation, so the baseline is unchanged.
 11. The pre-push hook runs the suite, which fails on a lowercase drive letter: all 150 files
     from Git Bash at `/f/Repos/storva` in an earlier run. Reproduced at 57806f7 (Vitest 5.1.2):

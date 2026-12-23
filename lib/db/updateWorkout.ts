@@ -1,18 +1,19 @@
 import { isNameTaken } from "@/lib/domain/isNameTaken";
+import type { UnusableExercises } from "@/lib/domain/validateWorkoutForm";
 import {
   workoutInputSchema,
   type Workout,
   type WorkoutInput,
   type WorkoutItem,
 } from "@/lib/domain/workout";
-import { findMissingExerciseIds } from "./findMissingExerciseIds";
+import { checkWorkoutExercises } from "./checkWorkoutExercises";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type UpdateWorkoutResult =
   | { status: "updated"; workout: Workout }
   | { status: "not-found" }
   | { status: "duplicate-name" }
-  | { status: "missing-exercises"; exerciseIds: string[] };
+  | UnusableExercises;
 
 function isSameItems(
   a: readonly WorkoutItem[],
@@ -56,12 +57,12 @@ export async function updateWorkout(
     ) {
       return { status: "duplicate-name" } as const;
     }
-    const missing = await findMissingExerciseIds(
+    const refusal = await checkWorkoutExercises(
       db,
       valid.items.map((item) => item.exerciseId),
     );
-    if (missing.length > 0) {
-      return { status: "missing-exercises", exerciseIds: missing } as const;
+    if (refusal) {
+      return refusal;
     }
     const unchanged =
       current.name === valid.name && isSameItems(current.items, valid.items);

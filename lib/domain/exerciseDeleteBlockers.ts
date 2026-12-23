@@ -1,5 +1,5 @@
+import { UNREADABLE_EXERCISE_TEXT } from "./classifyExerciseRecord";
 import { compareNames } from "./compareNames";
-import { MISSING_EXERCISE_LABEL } from "./resolveWorkoutItems";
 
 /** What stops an exercise from being deleted (Feature Brief scope item 7). */
 export interface ExerciseDeleteBlockers {
@@ -72,7 +72,11 @@ export function describeUnreadableDeleteBlockers(
 ): string[] {
   const messages = describeDeleteBlockers(blockers);
   if (blockers.workoutNames.length > 0) {
-    messages.splice(1, 0, `It shows there as "${MISSING_EXERCISE_LABEL}".`);
+    messages.splice(
+      1,
+      0,
+      `It shows there as "${UNREADABLE_EXERCISE_TEXT.label}".`,
+    );
   }
   return messages;
 }

@@ -162,7 +162,7 @@ describe("delete from the unreadable state", () => {
       Array.from(alert.querySelectorAll("p"), (p) => p.textContent),
     ).toEqual([
       "This exercise is used by these workouts: Push day. Remove it from them first.",
-      'It shows there as "Missing exercise".',
+      'It shows there as "Unreadable exercise".',
     ]);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(await view.db.exercises.count()).toBe(2);

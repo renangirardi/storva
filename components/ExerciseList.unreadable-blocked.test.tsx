@@ -24,7 +24,7 @@ const databases = testDatabaseFactory(DATABASE_NAME);
 const BUTTON = "Delete exercise that can't be read";
 const WORKOUTS =
   "This exercise is used by these workouts: Push day. Remove it from them first.";
-const LABEL = 'It shows there as "Missing exercise".';
+const LABEL = 'It shows there as "Unreadable exercise".';
 const SESSION =
   "This exercise is part of the workout in progress. Finish or discard that workout first.";
 const FAILED = "Couldn't delete the exercise. Try again.";

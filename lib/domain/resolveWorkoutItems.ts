@@ -1,6 +1,7 @@
+import { UNREADABLE_EXERCISE_TEXT } from "./classifyExerciseRecord";
 import type { Exercise } from "./exercise";
 
-/** Shown for a workout item whose exercise is gone or can't be read. */
+/** Shown for a workout item whose exercise no longer exists. */
 export const MISSING_EXERCISE_LABEL = "Missing exercise";
 
 export interface ResolvedWorkoutItem<T extends { exerciseId: string }> {
@@ -26,10 +27,36 @@ export function resolveWorkoutItems<T extends { exerciseId: string }>(
   }));
 }
 
+/** What a workout needs of the library to tell its items apart. */
+export interface ExerciseLookup {
+  /** The readable exercises. */
+  exercisesById: ReadonlyMap<string, Exercise>;
+  /** The stored keys of the exercises that can't be read. */
+  unreadableIds: ReadonlySet<unknown>;
+}
+
+export function indexExerciseLibrary(library: {
+  readable: readonly Exercise[];
+  unreadable: readonly { key: unknown }[];
+}): ExerciseLookup {
+  return {
+    exercisesById: indexExercisesById(library.readable),
+    unreadableIds: new Set(library.unreadable.map(({ key }) => key)),
+  };
+}
+
+/**
+ * The exercise's name; without a readable exercise, whether a record exists
+ * that can't be read decides between the two fixed labels.
+ */
 export function exerciseLabel(
   exercise: Pick<Exercise, "name"> | undefined,
+  isUnreadable = false,
 ): string {
-  return exercise?.name ?? MISSING_EXERCISE_LABEL;
+  if (exercise) {
+    return exercise.name;
+  }
+  return isUnreadable ? UNREADABLE_EXERCISE_TEXT.label : MISSING_EXERCISE_LABEL;
 }
 
 /** The `exerciseId`s, in order, whose exercise no longer exists. */

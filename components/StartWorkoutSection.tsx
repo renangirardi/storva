@@ -6,7 +6,7 @@ import { useExerciseList } from "@/hooks/useExerciseList";
 import { useWorkoutList } from "@/hooks/useWorkoutList";
 import {
   startWorkoutSession,
-  type StartWorkoutSessionResult,
+  type StartRefusalStatus,
 } from "@/lib/db/startWorkoutSession";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { formatExerciseCount } from "@/lib/domain/formatExerciseCount";
@@ -33,16 +33,11 @@ export interface StartWorkoutSectionProps {
   noUnreadableSession?: boolean;
 }
 
-const REFUSALS: Record<
-  Exclude<
-    StartWorkoutSessionResult["status"],
-    "started" | "already-in-progress"
-  >,
-  string
-> = {
+const REFUSALS: Record<StartRefusalStatus, string> = {
   "unreadable-in-progress": UNREADABLE_SESSION_MESSAGES.startRefused,
   "workout-not-found": SESSION_MESSAGES.workoutGone,
   "missing-exercise": SESSION_MESSAGES.missingExercise,
+  "unreadable-exercise": SESSION_MESSAGES.unreadableExercise,
 };
 
 /**

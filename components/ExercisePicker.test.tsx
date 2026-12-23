@@ -122,7 +122,7 @@ describe("ExercisePicker", () => {
   it("says when the library is empty", () => {
     renderPicker([], []);
 
-    expect(screen.getByText("No exercises yet.")).toBeTruthy();
+    expect(screen.getByText("No exercises to add.")).toBeTruthy();
   });
 
   it("asks to close on Done", async () => {

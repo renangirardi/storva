@@ -18,7 +18,7 @@ export interface WorkoutFormValues {
 
 export interface WorkoutFormErrors {
   name?: string;
-  /** The Exercises section as a whole (none, too many, missing ones). */
+  /** The Exercises section as a whole (none, too many, unusable ones). */
   exercises?: string;
   /** Per row, keyed by item id, so a message travels with its row. */
   sets: Readonly<Record<string, string>>;
@@ -30,11 +30,29 @@ export type WorkoutFormResult =
 export interface WorkoutFormContext {
   /** Every stored workout, for the uniqueness check. */
   existingWorkouts: readonly Pick<Workout, "id" | "name">[];
-  /** Ids of every exercise that exists right now. */
+  /** Ids of every readable exercise right now. */
   exerciseIds: ReadonlySet<string>;
+  /** Keys of the exercises that exist but can't be read. */
+  unreadableIds?: ReadonlySet<unknown>;
   /** The workout being edited; absent on create. */
   currentId?: string;
 }
+
+/** Why a write refused a workout's exercises. */
+export type UnusableExercises =
+  | { status: "missing-exercises"; exerciseIds: readonly string[] }
+  | {
+      status: "unreadable-exercises";
+      unreadableIds: readonly string[];
+      missingIds: readonly string[];
+    };
+
+/** What a save attempt came to; `saved` hands control back to the screen. */
+export type WorkoutSaveOutcome =
+  | { status: "saved" }
+  | { status: "duplicate-name" }
+  | { status: "not-found" }
+  | UnusableExercises;
 
 /** Where focus goes after a failed save (Feature Brief scope item 5). */
 export type WorkoutFocusTarget =
@@ -87,9 +105,32 @@ function nameError(
     : undefined;
 }
 
+function unusableExercisesMessage(
+  missing: number,
+  unreadable: number,
+): string | undefined {
+  if (unreadable === 0) {
+    return missing === 0 ? undefined : WORKOUT_MESSAGES.missingExercises;
+  }
+  return missing === 0
+    ? WORKOUT_MESSAGES.unreadableExercises
+    : WORKOUT_MESSAGES.missingAndUnreadableExercises;
+}
+
+/** `Remove` of the first row whose exercise can't be used. */
+function removeFirst(
+  items: readonly WorkoutFormItem[],
+  isUnusable: (exerciseId: string) => boolean,
+): WorkoutFocusTarget {
+  const first = items.find((item) => isUnusable(item.exerciseId));
+  return first
+    ? { field: "remove", itemId: first.id }
+    : { field: "add-exercise" };
+}
+
 function exercisesError(
   items: readonly WorkoutFormItem[],
-  exerciseIds: ReadonlySet<string>,
+  { exerciseIds, unreadableIds = new Set() }: WorkoutFormContext,
 ): string | undefined {
   if (items.length === 0) {
     return WORKOUT_MESSAGES.itemsRequired;
@@ -97,10 +138,11 @@ function exercisesError(
   if (items.length > WORKOUT_MAX_ITEMS) {
     return WORKOUT_MESSAGES.itemsTooMany;
   }
-  if (items.some((item) => !exerciseIds.has(item.exerciseId))) {
-    return WORKOUT_MESSAGES.missingExercises;
-  }
-  return undefined;
+  const unusable = items.filter((item) => !exerciseIds.has(item.exerciseId));
+  const unreadable = unusable.filter((item) =>
+    unreadableIds.has(item.exerciseId),
+  ).length;
+  return unusableExercisesMessage(unusable.length - unreadable, unreadable);
 }
 
 /**
@@ -128,7 +170,7 @@ export function validateWorkoutForm(
 
   const errors: WorkoutFormErrors = {
     name: nameError(values.name, context),
-    exercises: exercisesError(values.items, context.exerciseIds),
+    exercises: exercisesError(values.items, context),
     sets,
   };
   if (!hasNoErrors(errors)) {
@@ -165,16 +207,50 @@ export function firstInvalidWorkoutField(
     return { field: "name" };
   }
   if (errors.exercises !== undefined) {
-    const firstMissing =
-      errors.exercises === WORKOUT_MESSAGES.missingExercises
-        ? values.items.find((item) => !exerciseIds.has(item.exerciseId))
-        : undefined;
-    return firstMissing
-      ? { field: "remove", itemId: firstMissing.id }
-      : { field: "add-exercise" };
+    // Only the "unusable exercises" messages point at a row.
+    const isAboutRows =
+      errors.exercises === WORKOUT_MESSAGES.missingExercises ||
+      errors.exercises === WORKOUT_MESSAGES.unreadableExercises ||
+      errors.exercises === WORKOUT_MESSAGES.missingAndUnreadableExercises;
+    return removeFirst(
+      values.items,
+      (exerciseId) => isAboutRows && !exerciseIds.has(exerciseId),
+    );
   }
   const firstSets = values.items.find(
     (item) => errors.sets[item.id] !== undefined,
   );
   return firstSets ? { field: "sets", itemId: firstSets.id } : undefined;
+}
+
+/**
+ * What the form shows for a save the repository refused. It may have seen an
+ * exercise deleted or damaged before this window's live list did, so the ids
+ * it returned decide the message and the focus.
+ */
+export function refusedSave(
+  outcome: WorkoutSaveOutcome,
+  items: readonly WorkoutFormItem[],
+): { errors: WorkoutFormErrors; target: WorkoutFocusTarget } | undefined {
+  if (outcome.status === "duplicate-name") {
+    return {
+      errors: { name: WORKOUT_MESSAGES.nameTaken, sets: {} },
+      target: { field: "name" },
+    };
+  }
+  if (outcome.status === "saved" || outcome.status === "not-found") {
+    return undefined;
+  }
+  const [missing, unreadable] =
+    outcome.status === "missing-exercises"
+      ? [outcome.exerciseIds, []]
+      : [outcome.missingIds, outcome.unreadableIds];
+  const unusable = new Set([...missing, ...unreadable]);
+  return {
+    errors: {
+      exercises: unusableExercisesMessage(missing.length, unreadable.length),
+      sets: {},
+    },
+    target: removeFirst(items, (exerciseId) => unusable.has(exerciseId)),
+  };
 }

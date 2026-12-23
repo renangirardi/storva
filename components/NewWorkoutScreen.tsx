@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useExerciseList } from "@/hooks/useExerciseList";
-import { useWorkoutList } from "@/hooks/useWorkoutList";
+import { useWorkoutFormData } from "@/hooks/useWorkoutFormData";
 import { createWorkout } from "@/lib/db/createWorkout";
 import type { WorkoutInput } from "@/lib/domain/workout";
 import { createWorkoutFormValues } from "@/lib/domain/validateWorkoutForm";
@@ -17,29 +16,28 @@ const LIST_PATH = "/workouts";
 export default function NewWorkoutScreen() {
   const { db } = useAppShell();
   const router = useRouter();
-  const exercises = useExerciseList(db);
-  const workouts = useWorkoutList(db);
+  const form = useWorkoutFormData(db);
 
   if (!db) {
     return null;
   }
   const database = db;
 
-  if (exercises.status === "loading") {
+  if (form.status === "loading") {
     return (
       <p role="status" style={{ margin: 0, color: colors.textMuted }}>
         Loading...
       </p>
     );
   }
-  if (exercises.status === "failed") {
+  if (form.status === "failed") {
     return (
       <p role="alert" style={{ margin: 0 }}>
         {"Couldn't load your exercises. Reload storva to try again."}
       </p>
     );
   }
-  if (exercises.value.length === 0) {
+  if (form.value.exercises.length === 0) {
     return (
       <>
         <p style={{ margin: 0, marginBottom: spacing.md }}>
@@ -64,8 +62,7 @@ export default function NewWorkoutScreen() {
   return (
     <WorkoutForm
       initialValues={createWorkoutFormValues()}
-      exercises={exercises.value}
-      existingWorkouts={workouts.status === "ready" ? workouts.value : []}
+      {...form.value}
       onSave={handleSave}
     />
   );

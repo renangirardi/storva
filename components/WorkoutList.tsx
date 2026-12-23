@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { useId } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useExerciseList } from "@/hooks/useExerciseList";
+import { useExerciseLibrary } from "@/hooks/useExerciseList";
 import { useWorkoutList } from "@/hooks/useWorkoutList";
 import { formatExerciseCount } from "@/lib/domain/formatExerciseCount";
-import { formatWorkoutSummary } from "@/lib/domain/formatWorkoutSummary";
+import { workoutRowLabel } from "@/lib/domain/formatWorkoutSummary";
 import { isWorkoutArchived, type Workout } from "@/lib/domain/workout";
-import { indexExercisesById } from "@/lib/domain/resolveWorkoutItems";
+import {
+  indexExerciseLibrary,
+  type ExerciseLookup,
+} from "@/lib/domain/resolveWorkoutItems";
 import {
   hintTextStyle,
   iconNameLineStyle,
@@ -25,10 +28,10 @@ export function workoutEditHref(id: string): string {
 
 function WorkoutRows({
   workouts,
-  exercisesById,
+  lookup,
 }: {
   workouts: readonly Workout[];
-  exercisesById: ReturnType<typeof indexExercisesById>;
+  lookup: ExerciseLookup;
 }) {
   return (
     <ul
@@ -45,7 +48,7 @@ function WorkoutRows({
         <li key={workout.id}>
           <Link
             href={workoutEditHref(workout.id)}
-            aria-label={`${workout.name} ${formatWorkoutSummary(workout.items, exercisesById)}`}
+            aria-label={workoutRowLabel(workout, lookup)}
             style={{
               display: "block",
               minHeight: sizing.touchTarget,
@@ -64,10 +67,7 @@ function WorkoutRows({
             <span style={{ ...hintTextStyle, display: "block" }}>
               {formatExerciseCount(workout.items.length)}
             </span>
-            <WorkoutExerciseBadges
-              items={workout.items}
-              exercisesById={exercisesById}
-            />
+            <WorkoutExerciseBadges items={workout.items} {...lookup} />
           </Link>
         </li>
       ))}
@@ -83,7 +83,7 @@ export default function WorkoutList() {
   const archivedHeadingId = useId();
   const { db } = useAppShell();
   const workouts = useWorkoutList(db);
-  const exercises = useExerciseList(db);
+  const exercises = useExerciseLibrary(db);
 
   if (workouts.status === "failed" || exercises.status === "failed") {
     return (
@@ -103,7 +103,7 @@ export default function WorkoutList() {
     return <p style={{ margin: 0 }}>No workouts yet.</p>;
   }
 
-  const exercisesById = indexExercisesById(exercises.value);
+  const lookup = indexExerciseLibrary(exercises.value);
   const active = workouts.value.filter((w) => !isWorkoutArchived(w));
   const archived = workouts.value.filter(isWorkoutArchived);
 
@@ -112,7 +112,7 @@ export default function WorkoutList() {
       {active.length === 0 ? (
         <p style={{ margin: 0 }}>All your workouts are archived.</p>
       ) : (
-        <WorkoutRows workouts={active} exercisesById={exercisesById} />
+        <WorkoutRows workouts={active} lookup={lookup} />
       )}
       {archived.length > 0 && (
         <section
@@ -122,7 +122,7 @@ export default function WorkoutList() {
           <h2 id={archivedHeadingId} style={sectionTitleStyle}>
             Archived
           </h2>
-          <WorkoutRows workouts={archived} exercisesById={exercisesById} />
+          <WorkoutRows workouts={archived} lookup={lookup} />
         </section>
       )}
     </>
