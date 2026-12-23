@@ -53,3 +53,8 @@
   Restore the time zone in `lib/domain/isSessionExpired.test.ts` to the zone resolved
   before each test instead of deleting `TZ`, which leaks a zone on Windows. Setup and
   teardown only; no assertion changes.
+- **secondary-button-border-longhands** — `done`
+  Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
+  button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
+  `WorkoutForm` Add exercise, `ExercisePicker`, `RestTimerButton`). Escaped defect, see
+  `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.

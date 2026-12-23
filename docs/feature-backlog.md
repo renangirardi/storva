@@ -94,11 +94,6 @@ The next six entries are experience features requested on 2026-12-14.
 `exercise-muscle-groups` needs `muscle-group-management`, and
 `progress-dashboard` needs both.
 
-- **secondary-button-border-longhands** — `in-progress`
-  Move `secondaryButtonStyle` and `ExercisePicker`'s option style to border longhands, so a
-  button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
-  `WorkoutForm` Add exercise, `ExercisePicker`, `RestTimerButton`). Escaped defect, see
-  `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.
 - **blocked-screen-brand-mark** — `planned` (low priority)
   Give the blocked-database screen's `storva` heading the same brand mark as Home
   (`home-title-refresh`), keeping `DatabaseBlockedMessage.tsx` within its size baseline.
