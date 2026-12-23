@@ -43,6 +43,20 @@ describe("unreadable workouts in the database", () => {
     ]);
   });
 
+  it("is not blocked by a session whose workoutId differs in type", async () => {
+    const db = databases.open();
+    await db.workouts.add({ id: 5 } as never);
+    await db.workoutSessions.add({
+      id: "s",
+      status: "in-progress",
+      workoutId: "5",
+    } as never);
+
+    expect(await deleteUnreadableWorkout(db, 5)).toEqual({
+      status: "deleted",
+    });
+  });
+
   it("keeps a record that is readable by now, and reports a missing one", async () => {
     const db = databases.open();
     const id = "00000000-0000-4000-8000-000000000001";

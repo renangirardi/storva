@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recordKeyId } from "./recordKeyId";
+import { isSameRecordKey, recordKeyId } from "./recordKeyId";
 
 function bytes(...values: number[]): ArrayBuffer {
   return new Uint8Array(values).buffer;
@@ -37,5 +37,24 @@ describe("recordKeyId", () => {
     const view = new Uint8Array(bytes(9, 1, 2, 9), 1, 2);
 
     expect(recordKeyId(view)).toBe(recordKeyId(bytes(1, 2)));
+  });
+});
+
+describe("isSameRecordKey", () => {
+  it.each<[string, unknown, IDBValidKey]>([
+    ["the number 5 and the string 5", 5, "5"],
+    ["arrays whose items differ in type", ["a", 1], ["a", "1"]],
+    ["a missing value and the string undefined", undefined, "undefined"],
+  ])("is false for %s", (_label, value, key) => {
+    expect(isSameRecordKey(value, key)).toBe(false);
+  });
+
+  it.each<[string, IDBValidKey, IDBValidKey]>([
+    ["numbers", 5, 5],
+    ["strings", "s1", "s1"],
+    ["dates", new Date(5), new Date(5)],
+    ["arrays", ["a", 1], ["a", 1]],
+  ])("is true for equal %s", (_label, value, key) => {
+    expect(isSameRecordKey(value, key)).toBe(true);
   });
 });

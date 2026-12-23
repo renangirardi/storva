@@ -157,12 +157,13 @@ describe("deleting an unreadable workout", () => {
     ["an array", ["a", 1], ["a", "1"]],
   ])("deletes the item under %s only", async (_label, key, other) => {
     const db = databases.open();
-    // Same name, so the items are in primary-key order: `key` first.
+    // Same name, so the items are in primary-key order, not insertion order.
     await db.workouts.bulkAdd([
       withoutItems("Push day", other),
       withoutItems("Push day", key),
     ]);
-    // A text sorts after a number and a date, an array after a shorter one.
+    // `key` sorts first in each case: a number or date before a string, and
+    // in arrays of equal length a number item before a string item.
     render(withAppShell(<WorkoutList />, { db }));
     const user = userEvent.setup();
     const stored = await keys(db);

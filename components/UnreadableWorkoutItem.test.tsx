@@ -1,138 +1,68 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { axe } from "vitest-axe";
-import { withAppShell } from "@/testing/appShellContext";
-import {
-  fixtureId,
-  loadExercise,
-  testDatabaseFactory,
-  workoutRecord,
-} from "@/testing/exerciseFixtures";
-import WorkoutList from "./WorkoutList";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { testDatabaseFactory } from "@/testing/exerciseFixtures";
+import UnreadableWorkoutItem from "./UnreadableWorkoutItem";
 
+// The delete flow on screen is in WorkoutList.unreadable-*.test.tsx.
 const databases = testDatabaseFactory("storva-unreadable-workout-item-test");
-const DELETE = "Delete workout that can't be read";
-
-beforeEach(() => vi.spyOn(console, "warn").mockImplementation(() => {}));
+const LABEL = "Delete workout that can't be read, 1 of 2";
 
 afterEach(async () => {
   vi.restoreAllMocks();
   await databases.dispose();
 });
 
-/** `Legs`, valid, and `Push day` without `items`. */
-async function renderList({ archived = false, legs = true } = {}) {
+function renderItem(name: string | undefined) {
   const db = databases.open();
-  const squat = loadExercise("Squat");
-  await db.exercises.add(squat);
-  if (legs) {
-    const record = workoutRecord(fixtureId(), "Legs", [squat.id]) as object;
-    await db.workouts.add({
-      ...record,
-      ...(archived && { archivedAt: "garbage" }),
-    } as never);
-  }
-  const id = fixtureId();
-  await db.workouts.add({ id, name: "Push day" } as never);
-  const view = render(withAppShell(<WorkoutList />, { db }));
-  await screen.findByRole("heading", { name: "Unreadable workouts" });
-  return { db, id, squat, user: userEvent.setup(), ...view };
-}
-
-const button = () => screen.getByRole("button", { name: DELETE });
-/** Text of the focused element; null when focus fell back to the page body. */
-const focused = () =>
-  document.activeElement === document.body
-    ? null
-    : (document.activeElement?.textContent ?? null);
-
-type Setup = Awaited<ReturnType<typeof renderList>>;
-
-async function openDialog({ user }: Setup) {
-  await user.click(button());
-  return screen.findByRole("dialog");
-}
-
-const confirmIn = (dialog: HTMLElement) =>
-  within(dialog).getByRole("button", { name: "Delete" });
-
-describe("unreadable workout on /workouts", () => {
-  it.each([
-    ["the first workout's link", {}, "Legs"],
-    [
-      "the archived text",
-      { archived: true },
-      "All your workouts are archived.",
-    ],
-    ["the empty text", { legs: false }, "No workouts yet."],
-  ])("moves focus to %s after the last delete", async (_l, options, text) => {
-    const setup = await renderList(options);
-
-    await setup.user.click(confirmIn(await openDialog(setup)));
-
-    await waitFor(() => expect(focused()).toContain(text));
-    expect(await setup.db.workouts.get(setup.id)).toBeUndefined();
-  });
-
-  it("moves focus to the heading while another item is left", async () => {
-    const setup = await renderList();
-    await setup.db.workouts.add({ id: fixtureId() } as never);
-    const first = await screen.findByRole("button", {
-      name: `${DELETE}, 1 of 2`,
-    });
-
-    await setup.user.click(first);
-    await setup.user.click(confirmIn(await screen.findByRole("dialog")));
-
-    await waitFor(() => expect(focused()).toBe("Unreadable workouts"));
-  });
-
-  it("returns focus to the button on Cancel", async () => {
-    const setup = await renderList();
-    const dialog = await openDialog(setup);
-
-    await setup.user.click(
-      within(dialog).getByRole("button", { name: "Cancel" }),
-    );
-
-    expect(document.activeElement).toBe(button());
-  });
-
-  it.each([
-    ["removed", (s: Setup) => s.db.workouts.delete(s.id)],
-    [
-      "repaired",
-      (s: Setup) =>
-        s.db.workouts.put(workoutRecord(s.id, "Push day", [s.squat.id])),
-    ],
-  ])(
-    "keeps focus on screen when it is %s under the dialog",
-    async (_l, act) => {
-      const setup = await renderList();
-      await openDialog(setup);
-
-      await act(setup);
-
-      await waitFor(() => expect(focused()).toContain("Legs"));
-      expect(screen.queryByRole("alert")).toBeNull();
-    },
+  render(
+    <ul>
+      <UnreadableWorkoutItem
+        db={db}
+        workout={{ key: "w1", name }}
+        deleteLabel={LABEL}
+        onGone={() => {}}
+      />
+    </ul>,
   );
+  return db;
+}
 
-  it("shows the in-progress message and opens no dialog", async () => {
-    const setup = await renderList();
-    await setup.db.workoutSessions.add({
+const paragraphs = () =>
+  [...screen.getByRole("listitem").querySelectorAll(":scope > p")].map(
+    (p) => p.textContent,
+  );
+const TITLE = "Unreadable workout";
+const EXPLANATION =
+  "storva can't read this workout, so it can't be edited or started. Nothing has been deleted.";
+
+describe("UnreadableWorkoutItem", () => {
+  it.each([
+    ["with its name", "Push day", [TITLE, "Push day", EXPLANATION]],
+    ["without a name", undefined, [TITLE, EXPLANATION]],
+  ])("shows a workout %s and no link", (_label, name, texts) => {
+    renderItem(name);
+
+    expect(paragraphs()).toEqual(texts);
+    expect(screen.getByRole("button", { name: LABEL }).textContent).toContain(
+      "Delete workout",
+    );
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows why it can't be deleted in an alert", async () => {
+    const db = renderItem("Push day");
+    await db.workoutSessions.add({
       id: "s",
       status: "in-progress",
-      workoutId: setup.id,
+      workoutId: "w1",
     } as never);
 
-    await setup.user.click(button());
+    await userEvent.click(screen.getByRole("button", { name: LABEL }));
 
-    expect((await screen.findByRole("alert")).textContent).toContain(
-      "This workout is in progress.",
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "This workout is in progress. Finish or discard it first.",
     );
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect((await axe(setup.container)).violations).toEqual([]);
   });
 });
