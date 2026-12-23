@@ -52,6 +52,16 @@ async function seeded(
   return { db, ids, start };
 }
 
+function warnedLines() {
+  return vi.mocked(console.warn).mock.calls.map(([line]) => String(line));
+}
+
+const unreadableWarning = (path: string) => ({
+  level: "warn",
+  message: "Exercise can't be read",
+  context: { issuePaths: [path] },
+});
+
 describe("startWorkoutSession with an unreadable exercise", () => {
   it.each<[readonly Kind[], string]>([
     [["unreadable"], "unreadable-exercise"],
@@ -97,6 +107,38 @@ describe("startWorkoutSession with an unreadable exercise", () => {
 
     expect(first.status).toBe("started");
     expect(again).toEqual({ ...first, status: "already-in-progress" });
+  });
+
+  it("logs the unreadable exercise once over two starts, without its values", async () => {
+    const { ids, start } = await seeded(["unreadable"]);
+
+    await start();
+    await start();
+
+    const lines = warnedLines();
+    expect(lines.map((line) => JSON.parse(line))).toMatchObject([
+      unreadableWarning("measurement"),
+    ]);
+    expect(lines[0]).not.toContain("Exercise 0");
+    expect(lines[0]).not.toContain(ids[0]);
+  });
+
+  it("logs every unreadable exercise of the workout once, not only the first", async () => {
+    const { db, ids, start } = await seeded([
+      "missing",
+      "unreadable",
+      "readable",
+      "unreadable",
+    ]);
+    await damageExercise(db, ids[3], { measurement: {}, defaultRestSec: -5 });
+
+    await start();
+    await start();
+
+    const logged = warnedLines().map((line) => JSON.parse(line));
+    expect(logged).toHaveLength(2);
+    expect(logged[0]).toMatchObject(unreadableWarning("measurement"));
+    expect(logged[1].context.issuePaths).toContain("defaultRestSec");
   });
 
   it("rejects on a database error instead of refusing", async () => {

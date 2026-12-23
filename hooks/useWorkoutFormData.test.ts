@@ -67,4 +67,23 @@ describe("useWorkoutFormData", () => {
 
     await waitFor(() => expect(result.current).toEqual({ status: "failed" }));
   });
+
+  it("stays ready with no workouts when only the workouts can't be read", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const db = databases.open();
+    const { squat } = await seedUnreadablePushDay(db);
+    const getAll = spyOnStore("workouts", "getAll", () => true);
+    const cursor = spyOnStore("workouts", "openCursor", () => true);
+
+    const { result } = renderHook(() => useWorkoutFormData(db));
+
+    await waitFor(() => expect(error).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(result.current).toMatchObject({
+        status: "ready",
+        value: { exercises: [squat], existingWorkouts: [] },
+      }),
+    );
+    expect(getAll.failures + cursor.failures).toBeGreaterThan(0);
+  });
 });
