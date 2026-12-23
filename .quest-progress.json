@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-22T17:28:59.000Z",
+  "updatedAt": "2026-12-23T11:28:19.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1033,6 +1033,35 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-22 with all defaults: test-timezone-restore delivered here; same pattern in other files goes to a new backlog entry; Windows fix accepted by reading. Sentinel: forced-order probe 40/40 failed without the flush and 40/40 passed with it; 100/100 runs per file; suite with coverage 3/3. Warden pass 1: no blocking finding; two wording findings (guild proposal and conformance note 43 on the likely cause) fixed directly by the orchestrator at the developer's request, without another cycle. CI unverified until the PR is open; time zone fix not run on Windows."
+    },
+    {
+      "slug": "unreadable-exercise-at-finish",
+      "brief": "docs/features/unreadable-exercise-at-finish.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T11:28:19.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T11:23:39Z",
+        "passing": 3431,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": [

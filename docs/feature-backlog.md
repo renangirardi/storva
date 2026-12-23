@@ -23,10 +23,9 @@ The next four entries are slices of `malformed-record-handling`, split at its
 means delete only in this iteration; editing a damaged record is a later
 feature.
 
-- **unreadable-exercise-at-finish** — `planned`
+- **unreadable-exercise-at-finish** — `in-progress`
   Finish and expiry save the session even when an exercise record fails its
-  schema, skipping only that exercise's defaults. Draft Brief paused before
-  its Herald Checkpoint (`docs/conformance.md`, rows 33-34).
+  schema, skipping only that exercise's defaults.
 - **unreadable-exercise-records** — `planned`
   Every exercise read checks each record on its own: `/exercises` lists a
   failing one as unreadable with Delete, and no screen or write path crashes.

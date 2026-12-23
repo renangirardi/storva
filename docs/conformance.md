@@ -32,8 +32,8 @@ not a new one. "proposed" means the developer has not decided yet.
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
 | 29 | Documentation, "ADR format" (ADR 0001) | note 29 | Warden | accept |
 | 32 | Testing, "Running the suite" (no console output) | note 32 | Warden | tooling |
-| 33 | Product, "Feature size: one Artificer pass" (slice) | note 33 | Warden | backlog |
-| 34 | AI/Agents, `features[]` and baseline (paused forge) | note 34 | Warden | accept |
+| 33 | Product, "Feature size: one Artificer pass" (slice) | note 33 | Warden | done |
+| 34 | AI/Agents, `features[]` and baseline (paused forge) | note 34 | Warden | done |
 | 37 | Data, "Records that fail their schema on read" | note 37 | Loremaster | backlog |
 | 38 | Stack profile, "Pure folders: globals too" | note 38 | Loremaster | done |
 | 39 | Testing, "Which files need a test" | note 39 | Artificer | backlog |
@@ -97,14 +97,13 @@ not a new one. "proposed" means the developer has not decided yet.
     HTMLCanvasElement's getContext()", likely from axe's color-contrast check in the
     `vitest-axe` tests; `vitest.setup.ts` has no canvas stub. To do: stub it there and
     confirm the axe results do not change (a test-setup change, so with a suite comparison).
-33. The paused Brief `docs/features/unreadable-exercise-at-finish.md` has 8 acceptance
-    criteria, over the "more than six" signal, with no recorded choice to keep it whole. On
-    resume, Herald re-runs the size check before its Checkpoint: trim to six or fewer, or
-    record the developer's choice under Open questions.
-34. The forge of `unreadable-exercise-at-finish` was paused before Herald's Checkpoint for
-    this upgrade (developer, 2026-12-05): its `features[]` entry was removed and the draft
-    Brief kept; the backlog says `planned`. Accepted: on resume, `/quest-forge` records the
-    baseline first, then Herald reuses or reissues the draft. Guild proposal logged.
+33. Done 2026-12-23: on resume, Herald re-ran the size check and trimmed the draft Brief
+    `docs/features/unreadable-exercise-at-finish.md` from 8 acceptance criteria to 6, with
+    checks of existing behaviour now references to existing tests (its Open question 10).
+34. Done 2026-12-23. The forge of `unreadable-exercise-at-finish` was paused before Herald's
+    Checkpoint for an upgrade (developer, 2026-12-05), its `features[]` entry removed and the
+    draft kept. On resume, the baseline and a new `features[]` entry were recorded and the Brief
+    reissued in place. Guild proposal logged.
 37. An old rule, broken by a store added since 0.1.40. `listMuscleGroups.ts` (9) and
     `readTrainingFrequencyInputs.ts` (47) return `muscle_groups` records unchecked;
     `muscleGroupSchema` is not used on read. If one record has no text `name`, `isNameTaken`
