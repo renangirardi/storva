@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { durationExercise, loadExercise } from "@/testing/exerciseFixtures";
-import { formatWorkoutSummary } from "./formatWorkoutSummary";
+import { formatWorkoutSummary, workoutRowLabel } from "./formatWorkoutSummary";
 import { indexExercisesById } from "./resolveWorkoutItems";
 
 const bench = loadExercise("Bench press");
@@ -39,5 +39,27 @@ describe("formatWorkoutSummary (criterion 3)", () => {
     const items = [{ exerciseId: bench.id, plannedSets: 5 }];
 
     expect(formatWorkoutSummary(items, byId)).not.toMatch(/sets?/);
+  });
+});
+
+describe("unreadable exercises in a workout row", () => {
+  const items = ["gone", "damaged", squat.id].map((exerciseId) => ({
+    exerciseId,
+  }));
+  const unreadableIds = new Set(["damaged"]);
+
+  it("tells a deleted exercise and an unreadable one apart", () => {
+    expect(formatWorkoutSummary(items, byId, unreadableIds)).toBe(
+      "3 exercises · Missing exercise, Unreadable exercise, Squat",
+    );
+  });
+
+  it("names the row link with the workout's name first", () => {
+    expect(
+      workoutRowLabel(
+        { name: "Push day", items: items.slice(1) },
+        { exercisesById: byId, unreadableIds },
+      ),
+    ).toBe("Push day 2 exercises · Unreadable exercise, Squat");
   });
 });
