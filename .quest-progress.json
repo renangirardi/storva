@@ -1093,6 +1093,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-23, with the recommended answer to open questions 5-8. main (PR #47, which adds tests) was merged into the branch after the baseline, before Artificer. Warden pass 1 (2026-12-23): no blocking finding; W1 conformance note 2 stale, W2 architecture 4.3 omits the skip, W3 logUnreadableSession name and comment, W4 codemap header date. Approved 2026-12-23: W1, W2 and W4 (text only) fixed directly by the orchestrator, without another cycle; W3 accepted as is and deferred to the first step of unreadable-exercise-records. Not checked in a browser. CI unverified until the PR is open."
+    },
+    {
+      "slug": "unreadable-exercise-list",
+      "brief": "docs/features/unreadable-exercise-list.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T13:04:02.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T12:59:44Z",
+        "passing": 3507,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails."
     }
   ],
   "deploys": [
