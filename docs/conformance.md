@@ -50,13 +50,13 @@ not a new one. "proposed" means the developer has not decided yet.
    `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at b0ddb7a. The rule
    is now also in the stack profile, `device-storage.md`.
    Backlog entry: `database-close-handling` (`planned`).
-2. `lib/db/listWorkouts.ts` and `getWorkout.ts` return stored records unchecked, so a
-   malformed one can break a whole screen. The finish part (`finishSessionRecord.ts`) was
-   resolved 2026-12-23 by `unreadable-exercise-at-finish`, the exercise list (`listExercises.ts`)
-   by `unreadable-exercise-list`, `getExercise.ts` by `unreadable-exercise-editing`, and the
-   workout screens, saves and Start by `unreadable-exercise-in-workouts`, which closes the
-   exercise part. Four entries remain, before `data-export-import` (which only checks imports):
-   `unreadable-workout-list`, `unreadable-workout-start`, `unreadable-workout-editing` and
+2. `lib/db/getWorkout.ts` returns stored records unchecked, so a bad one can break a screen.
+   Resolved 2026-12-23: finish (`unreadable-exercise-at-finish`), `listExercises.ts`
+   (`unreadable-exercise-list`), `getExercise.ts` (`unreadable-exercise-editing`), workout screens,
+   saves and Start for exercises (`unreadable-exercise-in-workouts`), and `listWorkouts.ts`
+   (`unreadable-workout-list`). Three entries remain, before `data-export-import` (checks imports
+   only): `unreadable-workout-start` (Home, and Start checking the workout),
+   `unreadable-workout-editing` (edit route, name checks, save and archive) and
    `unreadable-session-records` (also: unknown `status`, non-string key).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with
    the time from `components/StartWorkoutSection.tsx` (78), not the injected clock.

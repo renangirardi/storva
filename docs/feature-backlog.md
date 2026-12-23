@@ -56,6 +56,10 @@ damaged record is a later feature.
 - **session-timestamps-from-hooks** — `planned` (low priority)
   Let the database hooks set a new session's timestamps from the injected
   clock, as ADR 0001 and the `workout-session` Brief say.
+- **unreadable-exercise-dialog-focus** — `planned` (low priority)
+  Keep focus on `/exercises` when another window deletes or repairs an unreadable exercise while
+  its delete dialog is open, as `/workouts` does (`unreadable-workout-list`, Warden note 10; found
+  by reading the code, not reproduced).
 - **focus-on-unavailable-controls** — `planned`
   Keep focus when `Save` or a Delete button becomes unavailable while
   focused, with a Brief first because existing tests assert `disabled`.

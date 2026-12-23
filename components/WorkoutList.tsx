@@ -6,9 +6,6 @@ import { useWorkoutLibrary } from "@/hooks/useWorkoutList";
 import { indexExerciseLibrary } from "@/lib/domain/resolveWorkoutItems";
 import { colors } from "@/styles/tokens";
 import WorkoutLibrary from "./WorkoutLibrary";
-import { workoutEditHref } from "./WorkoutRows";
-
-export { workoutEditHref };
 
 /**
  * The workouts once they have been read. Updates live, including when an

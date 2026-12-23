@@ -15,7 +15,7 @@ import { colors, radius, sizing, spacing } from "@/styles/tokens";
 import Icon from "./Icon";
 import WorkoutExerciseBadges from "./WorkoutExerciseBadges";
 
-export function workoutEditHref(id: string): string {
+function workoutEditHref(id: string): string {
   return `/workouts/edit?id=${encodeURIComponent(id)}`;
 }
 
