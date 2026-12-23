@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-exercise-list`).
+> Updated 2026-12-23 by Sentinel (`/quest-forge unreadable-exercise-list`).
 
 ## Modules
 | Path | Responsibility | Depends on |
