@@ -26,7 +26,7 @@ before `data-export-import`: checking imports does not cover stored records. Rep
 only in this iteration, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged
 record is a later feature.
 
-- **unreadable-workout-start** — `planned`
+- **unreadable-workout-start** — `in-progress`
   Home shows unreadable workouts with Delete and correct empty states. Start checks the workout
   again in its transaction and refuses an unreadable one.
 - **unreadable-workout-editing** — `planned`
