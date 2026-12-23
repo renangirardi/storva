@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T17:49:34.000Z",
+  "updatedAt": "2026-12-23T17:55:56.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1148,11 +1148,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5), the repeated muscle group id fix and the authorised test changes. Artificer Checkpoint approved (3616 passing, 0 regressions); the developer confirmed that focus also moves to the unreadable state when it was already on the page body. Sentinel Checkpoint approved (3697 passing, 81 new, 0 regressions, no defects); the orchestrator checked focus, dialog, 320 px wrap and the muscle group message in Chromium. Manual and still open: screen reader and Android. Warden pass 1: no blocking findings; 1 should-fix (a test mocks Dexie instead of the platform API) and 5 notes (replacedForm and missingOnSave survive an id change; tabIndex on /exercises labels; stale comments; features README list). Warden Checkpoint: developer chose to fix all six findings; fix cycle re-entered at Artificer. Fix pass: Artificer Checkpoint approved (findings 2-6, 3697 passing); developer accepted two rare cases after a kind-changed save, recorded in the Brief's Edge cases. Fix pass: Sentinel Checkpoint approved (3705 passing, 0 regressions, no defects).",
+      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5), the repeated muscle group id fix and the authorised test changes. Artificer Checkpoint approved (3616 passing, 0 regressions); the developer confirmed that focus also moves to the unreadable state when it was already on the page body. Sentinel Checkpoint approved (3697 passing, 81 new, 0 regressions, no defects); the orchestrator checked focus, dialog, 320 px wrap and the muscle group message in Chromium. Manual and still open: screen reader and Android. Warden pass 1: no blocking findings; 1 should-fix (a test mocks Dexie instead of the platform API) and 5 notes (replacedForm and missingOnSave survive an id change; tabIndex on /exercises labels; stale comments; features README list). Warden Checkpoint: developer chose to fix all six findings; fix cycle re-entered at Artificer. Fix pass: Artificer Checkpoint approved (findings 2-6, 3697 passing); developer accepted two rare cases after a kind-changed save, recorded in the Brief's Edge cases. Fix pass: Sentinel Checkpoint approved (3705 passing, 0 regressions, no defects). Warden pass 2: the six findings are resolved, production code clean; new should-fix 1 (the 'stays when the live read of that change arrives' test in EditExerciseScreen.shown-id.test.tsx can pass wrongly; assert it in useExerciseEdit.test.tsx instead) and note 2 (long comment line in deleteMuscleGroup.ts).",
       "fixFindings": [
         {
           "file": "components/EditExerciseScreen.unreadable.test.tsx",
