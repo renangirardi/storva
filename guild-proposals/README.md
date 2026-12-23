@@ -34,3 +34,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-23
 - [Placing a cross-screen criterion test](2026-12-23-placing-a-cross-screen-criterion-test.md)
   — Testing/QA — storva, 2026-12-23
+- [Wait on the subject's own output](2026-12-23-wait-on-the-subject-not-a-parallel-observer.md)
+  — Testing/QA — storva, 2026-12-23
