@@ -26,7 +26,7 @@ size check (2026-12-05). The exercise slices are done: `unreadable-exercise-at-f
 this iteration, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is
 a later feature.
 
-- **unreadable-workout-editing** — `planned`
+- **unreadable-workout-editing** — `in-progress`
   The edit route of an unreadable workout shows that state with Delete. Creating, saving and
   archiving check the stored record again, and damaged names aren't reserved.
 - **unreadable-session-records** — `planned`

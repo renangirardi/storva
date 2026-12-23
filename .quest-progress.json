@@ -1247,6 +1247,35 @@
       },
       "note": "Warden pass 1: blocking 1 and should-fix 2-6, notes 7-12, no behaviour defect. Warden Checkpoint: developer chose to fix findings 1-11 in one pass without the intermediate Checkpoints because no production behaviour changes; 7 is applied at completion and 12 needs no action. If Warden is then clean, the feature is completed and the PR opened. Fix pass: Artificer fixed 1-6 and 8-11, Sentinel added no tests, Warden pass 2 clean (3988 passing, 0 regressions; one optional note, four comment lines of 81 characters, left as is). Completed under the developer's advance approval; 7 applied at completion. Pre-ship, manual: native dialog focus, two real windows and Android.",
       "completedAt": "2026-12-23T22:49:25Z"
+    },
+    {
+      "slug": "unreadable-workout-editing",
+      "brief": "docs/features/unreadable-workout-editing.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T23:45:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T23:40:48Z",
+        "passing": 3988,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": [
