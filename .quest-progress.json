@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T17:55:56.000Z",
+  "updatedAt": "2026-12-23T17:59:07.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1144,51 +1144,27 @@
           "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5), the repeated muscle group id fix and the authorised test changes. Artificer Checkpoint approved (3616 passing, 0 regressions); the developer confirmed that focus also moves to the unreadable state when it was already on the page body. Sentinel Checkpoint approved (3697 passing, 81 new, 0 regressions, no defects); the orchestrator checked focus, dialog, 320 px wrap and the muscle group message in Chromium. Manual and still open: screen reader and Android. Warden pass 1: no blocking findings; 1 should-fix (a test mocks Dexie instead of the platform API) and 5 notes (replacedForm and missingOnSave survive an id change; tabIndex on /exercises labels; stale comments; features README list). Warden Checkpoint: developer chose to fix all six findings; fix cycle re-entered at Artificer. Fix pass: Artificer Checkpoint approved (findings 2-6, 3697 passing); developer accepted two rare cases after a kind-changed save, recorded in the Brief's Edge cases. Fix pass: Sentinel Checkpoint approved (3705 passing, 0 regressions, no defects). Warden pass 2: the six findings are resolved, production code clean; new should-fix 1 (the 'stays when the live read of that change arrives' test in EditExerciseScreen.shown-id.test.tsx can pass wrongly; assert it in useExerciseEdit.test.tsx instead) and note 2 (long comment line in deleteMuscleGroup.ts).",
+      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5), the repeated muscle group id fix and the authorised test changes. Artificer Checkpoint approved (3616 passing, 0 regressions); the developer confirmed that focus also moves to the unreadable state when it was already on the page body. Sentinel Checkpoint approved (3697 passing, 81 new, 0 regressions, no defects); the orchestrator checked focus, dialog, 320 px wrap and the muscle group message in Chromium. Manual and still open: screen reader and Android. Warden pass 1: no blocking findings; 1 should-fix (a test mocks Dexie instead of the platform API) and 5 notes (replacedForm and missingOnSave survive an id change; tabIndex on /exercises labels; stale comments; features README list). Warden Checkpoint: developer chose to fix all six findings; fix cycle re-entered at Artificer. Fix pass: Artificer Checkpoint approved (findings 2-6, 3697 passing); developer accepted two rare cases after a kind-changed save, recorded in the Brief's Edge cases. Fix pass: Sentinel Checkpoint approved (3705 passing, 0 regressions, no defects). Warden pass 2: the six findings are resolved, production code clean; new should-fix 1 (the 'stays when the live read of that change arrives' test in EditExerciseScreen.shown-id.test.tsx can pass wrongly; assert it in useExerciseEdit.test.tsx instead) and note 2 (long comment line in deleteMuscleGroup.ts). Second Warden Checkpoint: developer chose to fix both, with the intermediate Checkpoints skipped because no production behaviour changes; if Warden is then clean, the feature is completed and the PR opened.",
       "fixFindings": [
         {
-          "file": "components/EditExerciseScreen.unreadable.test.tsx",
-          "rule": "Storage failures",
+          "file": "components/EditExerciseScreen.shown-id.test.tsx",
+          "rule": "Asserting that something is absent; Deterministic",
           "guild": "testing-qa",
-          "summary": "1 (Sentinel): components/EditExerciseScreen.unreadable.test.tsx, 'shows when the muscle groups fail to load' mocks db.muscleGroups.toArray; fail the platform API instead (spyOnStore on muscle_groups)."
+          "summary": "'stays when the live read of that change arrives' can pass without that read (3 of 15 runs on a broken hook). Assert it in hooks/useExerciseEdit.test.tsx on the hook's own live read; drop the liveReadArrives helper."
         },
         {
-          "file": "hooks/useExerciseEdit.ts",
-          "rule": "Feature Brief, scope item 9",
-          "guild": "product-ideation",
-          "summary": "2 (Artificer): hooks/useExerciseEdit.ts, replacedForm stays true for an id whose form was open earlier; clear it when the id changes without a remount."
-        },
-        {
-          "file": "hooks/useExerciseEdit.ts",
-          "rule": "Feature Brief, scope item 4",
-          "guild": "product-ideation",
-          "summary": "3 (Artificer): hooks/useExerciseEdit.ts, missingOnSave is never cleared: it leaks to another id, and hides the form after damage then repair elsewhere. Kind changed elsewhere must keep showing 'Exercise not found.'"
-        },
-        {
-          "file": "components/UnreadableExerciseItem.tsx",
-          "rule": "Feature Brief, Out of scope",
-          "guild": "product-ideation",
-          "summary": "4 (Artificer): components/UnreadableExerciseItem.tsx, tabIndex={-1} also applies to /exercises labels; set it only when labelRef is given."
-        },
-        {
-          "file": "lib/db/logUnreadableRecord.ts, lib/db/deleteMuscleGroup.ts, lib/db/updateExercise.ts",
-          "rule": "Stale comments",
+          "file": "lib/db/deleteMuscleGroup.ts",
+          "rule": "Readability",
           "guild": "code-style",
-          "summary": "5 (Artificer, text): stale comments in lib/db/logUnreadableRecord.ts, lib/db/deleteMuscleGroup.ts and lib/db/updateExercise.ts."
-        },
-        {
-          "file": "docs/features/README.md",
-          "rule": "Stale index",
-          "guild": "documentation",
-          "summary": "6 (Artificer, text): docs/features/README.md lists 6 of 38 Briefs; replace the list with a pointer to the folder."
+          "summary": "Comment line of 112 characters; rewrapped by the orchestrator."
         }
       ]
     }
