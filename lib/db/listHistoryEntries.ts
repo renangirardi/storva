@@ -4,7 +4,7 @@ import {
   sortHistoryEntries,
   type HistoryEntry,
 } from "@/lib/domain/historyEntry";
-import { logUnreadableSession } from "./logUnreadableSession";
+import { logUnreadableRecord } from "./logUnreadableRecord";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 /**
@@ -21,7 +21,7 @@ export async function listHistoryEntries(
     .each((record, { primaryKey }) => {
       const entry = classifyHistoryRecord(primaryKey, record);
       if (!entry.readable) {
-        logUnreadableSession(primaryKey, entry.issuePaths, "finished");
+        logUnreadableRecord(primaryKey, entry.issuePaths, "finished");
       }
       entries.push(entry);
     });

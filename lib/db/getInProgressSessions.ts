@@ -5,7 +5,7 @@ import {
 } from "@/lib/domain/classifyInProgressRecord";
 import type { InProgressSession } from "@/lib/domain/workoutSession";
 import { isInProgressSession } from "./hasInProgressSession";
-import { logUnreadableSession } from "./logUnreadableSession";
+import { logUnreadableRecord } from "./logUnreadableRecord";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export interface UnreadableSession extends UnreadableSessionDetails {
@@ -37,7 +37,7 @@ export async function getInProgressSessions(
         result.readable ??= classified.session;
         return;
       }
-      logUnreadableSession(primaryKey, classified.issuePaths);
+      logUnreadableRecord(primaryKey, classified.issuePaths);
       result.unreadable.push({ key: primaryKey, ...classified.details });
     });
   return result;

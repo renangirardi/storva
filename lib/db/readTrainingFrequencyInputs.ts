@@ -6,7 +6,7 @@ import type { MuscleGroup } from "@/lib/domain/muscleGroup";
 import { sortByName } from "@/lib/domain/sortByName";
 import type { StoredExerciseLinks } from "@/lib/domain/trainingFrequency";
 import type { FinishedSession } from "@/lib/domain/workoutSession";
-import { logUnreadableSession } from "./logUnreadableSession";
+import { logUnreadableRecord } from "./logUnreadableRecord";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export interface TrainingFrequencyRecords {
@@ -41,7 +41,7 @@ export function readTrainingFrequencyInputs(
             return;
           }
           unreadable += 1;
-          logUnreadableSession(primaryKey, entry.issuePaths, "finished");
+          logUnreadableRecord(primaryKey, entry.issuePaths, "finished");
         });
       const exercises = await db.exercises.toArray();
       const groups = sortByName(await db.muscleGroups.toArray());

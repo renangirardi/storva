@@ -9,10 +9,10 @@ afterEach(() => vi.restoreAllMocks());
 /** A fresh copy of the module, as a new page load would have. */
 async function newAppRun() {
   vi.resetModules();
-  return (await import("./logUnreadableSession")).logUnreadableSession;
+  return (await import("./logUnreadableRecord")).logUnreadableRecord;
 }
 
-describe("logUnreadableSession (criterion 24f)", () => {
+describe("logUnreadableRecord (criterion 24f)", () => {
   it("writes one warn line with the schema paths only", async () => {
     const log = await newAppRun();
 
@@ -55,7 +55,7 @@ describe("logUnreadableSession (criterion 24f)", () => {
   });
 });
 
-describe("logUnreadableSession for finished records (workout-history scope 6)", () => {
+describe("logUnreadableRecord for finished records (workout-history scope 6)", () => {
   it("says the finished workout can't be read, with schema paths only", async () => {
     const log = await newAppRun();
 
@@ -80,7 +80,7 @@ describe("logUnreadableSession for finished records (workout-history scope 6)", 
   });
 });
 
-describe("logUnreadableSession for exercises (unreadable-exercise-at-finish scope 6)", () => {
+describe("logUnreadableRecord for exercises (unreadable-exercise-at-finish scope 6)", () => {
   it("logs an exercise once per run, apart from a session with the same key", async () => {
     const log = await newAppRun();
 

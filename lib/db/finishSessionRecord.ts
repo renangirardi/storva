@@ -7,7 +7,7 @@ import {
   type InProgressSession,
   type SessionExercise,
 } from "@/lib/domain/workoutSession";
-import { logUnreadableSession } from "./logUnreadableSession";
+import { logUnreadableRecord } from "./logUnreadableRecord";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 /** Stores one entry's new defaults, if its exercise can take them. */
@@ -18,7 +18,7 @@ async function finishEntry(
   const { exerciseId, exerciseName } = entry;
   const plan = planEntryFinish(await db.exercises.get(exerciseId), entry);
   if (plan.status === "unreadable-exercise") {
-    logUnreadableSession(exerciseId, plan.issuePaths, "exercise");
+    logUnreadableRecord(exerciseId, plan.issuePaths, "exercise");
   }
   if (plan.status !== "updated") {
     return { exerciseName, status: plan.status };

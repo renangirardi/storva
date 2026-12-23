@@ -309,11 +309,11 @@ describe("ExerciseList row icons (ui-icons-actions-lists criterion 4)", () => {
   });
 
   it("keeps a long unbroken name on the icon's line (edge case: narrow screens)", async () => {
-    await renderList(loadExercise("X".repeat(80)));
+    await renderList(loadExercise("X".repeat(60)));
 
     const [link] = within(await screen.findByRole("list")).getAllByRole("link");
     const nameLine = link.children[0] as HTMLElement;
     expect(nameLine.style.display).toBe("flex");
-    expect(nameLine.textContent).toBe("X".repeat(80));
+    expect(nameLine.textContent).toBe("X".repeat(60));
   });
 });

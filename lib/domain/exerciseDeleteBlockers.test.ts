@@ -7,6 +7,7 @@ import {
   sortWorkoutNames,
   workoutNameOf,
   workoutUsesExercise,
+  describeUnreadableDeleteBlockers,
 } from "./exerciseDeleteBlockers";
 
 function workoutMessage(names: string): string {
@@ -115,6 +116,45 @@ describe("deleteConfirmationMessage", () => {
   it("quotes the exercise name in the confirmation text (criterion 15)", () => {
     expect(deleteConfirmationMessage("Bench press")).toBe(
       `Delete "Bench press"? This can't be undone. Past workouts in your history keep showing it.`,
+    );
+  });
+});
+
+describe("describeUnreadableDeleteBlockers (unreadable-exercise-list criterion 4)", () => {
+  const WORKOUTS =
+    "This exercise is used by these workouts: Push day. Remove it from them first.";
+  const LABEL = 'It shows there as "Missing exercise".';
+  const SESSION =
+    "This exercise is part of the workout in progress. Finish or discard that workout first.";
+
+  it.each([
+    ["a workout", ["Push day"], false, [WORKOUTS, LABEL]],
+    ["the workout in progress only", [], true, [SESSION]],
+    ["both", ["Push day"], true, [WORKOUTS, LABEL, SESSION]],
+    ["nothing", [], false, []],
+  ])(
+    "lists the lines when %s uses it",
+    (_who, workoutNames, inProgressSession, lines) => {
+      expect(
+        describeUnreadableDeleteBlockers({ workoutNames, inProgressSession }),
+      ).toEqual(lines);
+    },
+  );
+});
+
+describe("deleteConfirmationMessage (unreadable-exercise-list criterion 3)", () => {
+  const REST =
+    "This can't be undone. Past workouts in your history keep showing it.";
+
+  it("quotes the name", () => {
+    expect(deleteConfirmationMessage("<b>Squat</b>")).toBe(
+      `Delete "<b>Squat</b>"? ${REST}`,
+    );
+  });
+
+  it("asks about the unreadable exercise when there is no usable name", () => {
+    expect(deleteConfirmationMessage(undefined)).toBe(
+      `Delete the exercise that can't be read? ${REST}`,
     );
   });
 });

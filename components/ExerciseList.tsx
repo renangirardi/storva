@@ -1,78 +1,45 @@
 "use client";
 
-import { useId, useState } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useExerciseList } from "@/hooks/useExerciseList";
-import { filterExercisesByName } from "@/lib/domain/filterExercisesByName";
+import { useExerciseLibrary } from "@/hooks/useExerciseList";
 import { useMuscleGroupList } from "@/hooks/useMuscleGroupList";
-import { colors, spacing } from "@/styles/tokens";
-import ExerciseListItem, { exerciseEditHref } from "./ExerciseListItem";
-import TextField from "./TextField";
+import { colors } from "@/styles/tokens";
+import ExerciseLibrary from "./ExerciseLibrary";
+import { exerciseEditHref } from "./ExerciseListItem";
 
 export { exerciseEditHref };
 
-/** The exercise library, A-Z, with a name filter. Updates live. */
+/** The exercise library once it has been read. Updates live. */
 export default function ExerciseList() {
   const { db } = useAppShell();
-  const exercises = useExerciseList(db);
+  const library = useExerciseLibrary(db);
   const muscleGroups = useMuscleGroupList(db);
-  const [filter, setFilter] = useState("");
-  const filterId = useId();
 
-  if (exercises.status === "loading" || muscleGroups.status === "loading") {
+  if (
+    !db ||
+    library.status === "loading" ||
+    muscleGroups.status === "loading"
+  ) {
     return (
       <p role="status" style={{ margin: 0, color: colors.textMuted }}>
         Loading...
       </p>
     );
   }
-  if (exercises.status === "failed") {
+  if (library.status === "failed") {
     return (
       <p role="alert" style={{ margin: 0 }}>
         {"Couldn't load your exercises. Reload storva to try again."}
       </p>
     );
   }
-  if (exercises.value.length === 0) {
-    return <p style={{ margin: 0 }}>No exercises yet.</p>;
-  }
-
-  const visible = filterExercisesByName(exercises.value, filter);
-
   return (
-    <>
-      <TextField
-        id={filterId}
-        label="Filter exercises"
-        value={filter}
-        onChange={setFilter}
-      />
-      {visible.length === 0 ? (
-        <p role="status" style={{ margin: 0 }}>
-          {`No exercises match "${filter.trim()}".`}
-        </p>
-      ) : (
-        <ul
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: spacing.sm,
-            margin: 0,
-            padding: 0,
-            listStyle: "none",
-          }}
-        >
-          {visible.map((exercise) => (
-            <ExerciseListItem
-              key={exercise.id}
-              exercise={exercise}
-              muscleGroups={
-                muscleGroups.status === "ready" ? muscleGroups.value : undefined
-              }
-            />
-          ))}
-        </ul>
-      )}
-    </>
+    <ExerciseLibrary
+      db={db}
+      library={library.value}
+      muscleGroups={
+        muscleGroups.status === "ready" ? muscleGroups.value : undefined
+      }
+    />
   );
 }

@@ -1,3 +1,4 @@
+import type { IndexableType } from "dexie";
 import {
   sortWorkoutNames,
   workoutNameOf,
@@ -15,14 +16,14 @@ import type { StorvaDatabase } from "./storvaDatabase";
  */
 export async function findExerciseDeleteBlockers(
   db: StorvaDatabase,
-  exerciseId: string,
+  exerciseId: IDBValidKey,
 ): Promise<ExerciseDeleteBlockers> {
   const workouts = await db.workouts
     .filter((workout) => workoutUsesExercise(workout, exerciseId))
     .toArray();
   const inProgress = await db.workoutSessions
     .where("exerciseIds")
-    .equals(exerciseId)
+    .equals(exerciseId as IndexableType)
     .filter(isInProgressSession)
     .first();
 

@@ -54,11 +54,6 @@
       "count": 1
     }
   },
-  "components/ExerciseList.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "components/ExercisePicker.tsx": {
     "max-lines-per-function": {
       "count": 1

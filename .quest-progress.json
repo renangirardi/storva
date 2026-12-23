@@ -1093,6 +1093,36 @@
         }
       },
       "note": "Herald Checkpoint approved 2026-12-23, with the recommended answer to open questions 5-8. main (PR #47, which adds tests) was merged into the branch after the baseline, before Artificer. Warden pass 1 (2026-12-23): no blocking finding; W1 conformance note 2 stale, W2 architecture 4.3 omits the skip, W3 logUnreadableSession name and comment, W4 codemap header date. Approved 2026-12-23: W1, W2 and W4 (text only) fixed directly by the orchestrator, without another cycle; W3 accepted as is and deferred to the first step of unreadable-exercise-records. Not checked in a browser. CI unverified until the PR is open."
+    },
+    {
+      "slug": "unreadable-exercise-list",
+      "brief": "docs/features/unreadable-exercise-list.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T13:04:02.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T12:59:44Z",
+        "passing": 3507,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint approved 2026-12-23, with the chosen answer to open questions 5-9. Artificer Checkpoint approved 2026-12-23, with the coverage gate at 98.3% of 99% for lib until Sentinel's tests. Sentinel Checkpoint approved 2026-12-23, with seven edge cases left untested (listed in the Checkpoint). Warden pass 1 (2026-12-23): no blocking finding; W1 focus lost when another window removes or repairs the record while its delete dialog is open (UnreadableExerciseItem.tsx), W2 stale comments (resolveWorkoutItems.ts, ExercisePicker.tsx, logUnreadableRecord.ts), W3 duplicate describe title (exerciseDeleteBlockers.test.ts 115 and 145), W4 conformance row 9 count stale (24 in 22 files now). Approved 2026-12-23: W1 accepted as is; W2, W3 and W4 (text only) fixed directly by the orchestrator, without another cycle. Checked in Chromium (Pixel 7 emulation). CI unverified until the PR is open."
     }
   ],
   "deploys": [
