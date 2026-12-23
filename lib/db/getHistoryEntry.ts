@@ -3,7 +3,7 @@ import {
   isFinishedRecord,
   type HistoryEntry,
 } from "@/lib/domain/historyEntry";
-import { logUnreadableSession } from "./logUnreadableSession";
+import { logUnreadableRecord } from "./logUnreadableRecord";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 /**
@@ -20,7 +20,7 @@ export async function getHistoryEntry(
   }
   const entry = classifyHistoryRecord(id, record);
   if (!entry.readable) {
-    logUnreadableSession(id, entry.issuePaths, "finished");
+    logUnreadableRecord(id, entry.issuePaths, "finished");
   }
   return entry;
 }

@@ -16,7 +16,7 @@ const MESSAGES = {
  * scope item 9a; workout-history scope item 6 for finished records;
  * unreadable-exercise-at-finish scope item 6 for exercises).
  */
-export function logUnreadableSession(
+export function logUnreadableRecord(
   key: IDBValidKey,
   issuePaths: readonly string[],
   recordType: keyof typeof MESSAGES = "in-progress",
