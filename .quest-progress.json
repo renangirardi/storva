@@ -1051,10 +1051,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
