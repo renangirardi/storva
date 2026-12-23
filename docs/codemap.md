@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-exercise-editing`).
+> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-exercise-in-workouts`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -17,7 +17,7 @@
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (64),
-`lib/db/` (45), `hooks/` (34); `testing/` (27) holds shared test helpers, listed only when notable.
+`lib/db/` (46), `hooks/` (35); `testing/` (28) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -33,8 +33,8 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
   `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
 - `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
   `components/{NewWorkoutScreen,EditWorkoutScreen,DeleteWorkoutSection}.tsx`,
-  `lib/domain/{workout,validateWorkoutForm,workoutFormItems}.ts`,
-  `lib/db/{create,update,delete}Workout.ts`, `lib/db/listWorkouts.ts`, `hooks/useWorkoutList.ts`
+  `lib/domain/{workout,validateWorkoutForm,workoutFormItems}.ts`, `hooks/useWorkout*.ts`,
+  `lib/db/{create,update,delete}Workout.ts`, `lib/db/{listWorkouts,checkWorkoutExercises}.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),

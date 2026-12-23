@@ -17,8 +17,10 @@ export interface WorkoutItemRowIds {
 
 export interface WorkoutItemRowProps {
   item: WorkoutFormItem;
-  /** `undefined` when the exercise no longer exists. */
+  /** `undefined` when the exercise is gone or can't be read. */
   exercise: Exercise | undefined;
+  /** Its record exists but can't be read. */
+  isUnreadable: boolean;
   /** 1-based. */
   position: number;
   count: number;
@@ -33,6 +35,7 @@ export interface WorkoutItemRowProps {
 export default function WorkoutItemRow({
   item,
   exercise,
+  isUnreadable,
   position,
   count,
   ids,
@@ -41,9 +44,7 @@ export default function WorkoutItemRow({
   onMove,
   onRemove,
 }: WorkoutItemRowProps) {
-  const name = exerciseLabel(exercise);
-  const canMoveUp = position > 1;
-  const canMoveDown = position < count;
+  const name = exerciseLabel(exercise, isUnreadable);
 
   return (
     <li
@@ -73,8 +74,8 @@ export default function WorkoutItemRow({
       <WorkoutItemActions
         name={name}
         ids={ids}
-        canMoveUp={canMoveUp}
-        canMoveDown={canMoveDown}
+        canMoveUp={position > 1}
+        canMoveDown={position < count}
         onMove={onMove}
         onRemove={onRemove}
       />

@@ -22,6 +22,9 @@ export const WORKOUT_MESSAGES = {
   itemsRequired: "Add at least one exercise.",
   itemsTooMany: `A workout can have at most ${WORKOUT_MAX_ITEMS} exercises.`,
   missingExercises: "Remove the missing exercises before saving.",
+  unreadableExercises: "Remove the unreadable exercises before saving.",
+  missingAndUnreadableExercises:
+    "Remove the missing and unreadable exercises before saving.",
   setsRequired: "Enter the number of sets.",
   setsRange: `Sets must be a whole number from ${PLANNED_SETS_MIN} to ${PLANNED_SETS_MAX}.`,
   // Never shown by the form (the picker cannot add a duplicate); it is what
@@ -93,6 +96,15 @@ export type Workout = z.infer<typeof workoutSchema>;
 
 export type WorkoutInput = z.infer<typeof workoutInputSchema>;
 export type WorkoutItem = z.infer<typeof workoutItemSchema>;
+
+/** Why a write refused a workout's exercises. */
+export type UnusableExercises =
+  | { status: "missing-exercises"; exerciseIds: readonly string[] }
+  | {
+      status: "unreadable-exercises";
+      unreadableIds: readonly string[];
+      missingIds: readonly string[];
+    };
 
 /**
  * Archived exactly when `archivedAt` is present. A malformed stored value

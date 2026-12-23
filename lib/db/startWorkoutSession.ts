@@ -2,6 +2,7 @@ import { buildWorkoutSession } from "@/lib/domain/buildWorkoutSession";
 import type { Exercise } from "@/lib/domain/exercise";
 import { indexExercisesById } from "@/lib/domain/resolveWorkoutItems";
 import type { InProgressSession } from "@/lib/domain/workoutSession";
+import { checkStoredExercise } from "./getExercise";
 import { getInProgressSessions } from "./getInProgressSessions";
 import type { StorvaDatabase } from "./storvaDatabase";
 
@@ -10,7 +11,13 @@ export type StartWorkoutSessionResult =
   | { status: "already-in-progress"; session: InProgressSession }
   | { status: "unreadable-in-progress" }
   | { status: "workout-not-found" }
-  | { status: "missing-exercise" };
+  | { status: "missing-exercise" }
+  | { status: "unreadable-exercise" };
+
+export type StartRefusalStatus = Exclude<
+  StartWorkoutSessionResult["status"],
+  "started" | "already-in-progress"
+>;
 
 export interface StartWorkoutSessionOptions {
   generateId?: () => string;
@@ -18,10 +25,10 @@ export interface StartWorkoutSessionOptions {
 
 /**
  * Starts a session of `workoutId` (Feature Brief scope item 2). The checks
- * (no session in progress, the workout and every exercise exist) and the
- * write share one transaction over all three stores, so two taps, or two
- * windows, can never start two sessions. After this, the session never reads
- * the workout again.
+ * (no session in progress, the workout exists, every exercise exists and can
+ * be read) and the write share one transaction over all three stores, so two
+ * taps, or two windows, can never start two sessions. After this, the session
+ * never reads the workout again.
  */
 export async function startWorkoutSession(
   db: StorvaDatabase,
@@ -44,13 +51,26 @@ export async function startWorkoutSession(
       if (!workout) {
         return { status: "workout-not-found" } as const;
       }
-      const exercises = await db.exercises.bulkGet(
+      const records = await db.exercises.bulkGet(
         workout.items.map((item) => item.exerciseId),
       );
+      // Every record is checked, so that each unreadable one is logged.
+      const states = records.map((record) => {
+        if (!record) {
+          return "missing";
+        }
+        return checkStoredExercise(record).readable ? "readable" : "unreadable";
+      });
+      // The first unusable exercise, in workout order, picks the refusal; a
+      // missing one is left for `buildWorkoutSession` to report.
+      const firstUnusable = states.find((state) => state !== "readable");
+      if (firstUnusable === "unreadable") {
+        return { status: "unreadable-exercise" } as const;
+      }
       const built = buildWorkoutSession(
         workout,
         indexExercisesById(
-          exercises.filter((exercise): exercise is Exercise => !!exercise),
+          records.filter((record): record is Exercise => !!record),
         ),
         { now, generateId },
       );

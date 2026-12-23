@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T18:05:14.000Z",
+  "updatedAt": "2026-12-23T19:24:15.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1154,6 +1154,37 @@
       },
       "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5), the repeated muscle group id fix and the authorised test changes. Artificer Checkpoint approved (3616 passing, 0 regressions); the developer confirmed that focus also moves to the unreadable state when it was already on the page body. Sentinel Checkpoint approved (3697 passing, 81 new, 0 regressions, no defects); the orchestrator checked focus, dialog, 320 px wrap and the muscle group message in Chromium. Manual and still open: screen reader and Android. Warden pass 1: no blocking findings; 1 should-fix (a test mocks Dexie instead of the platform API) and 5 notes (replacedForm and missingOnSave survive an id change; tabIndex on /exercises labels; stale comments; features README list). Warden Checkpoint: developer chose to fix all six findings; fix cycle re-entered at Artificer. Fix pass: Artificer Checkpoint approved (findings 2-6, 3697 passing); developer accepted two rare cases after a kind-changed save, recorded in the Brief's Edge cases. Fix pass: Sentinel Checkpoint approved (3705 passing, 0 regressions, no defects). Warden pass 2: the six findings are resolved, production code clean; new should-fix 1 (the 'stays when the live read of that change arrives' test in EditExerciseScreen.shown-id.test.tsx can pass wrongly; assert it in useExerciseEdit.test.tsx instead) and note 2 (long comment line in deleteMuscleGroup.ts). Second Warden Checkpoint: developer chose to fix both, with the intermediate Checkpoints skipped because no production behaviour changes; if Warden is then clean, the feature is completed and the PR opened. Warden pass 3 clean (3705 passing, 0 regressions); completed under the developer's advance approval. Pre-ship, manual: screen reader and Android.",
       "completedAt": "2026-12-23T18:05:14.000Z"
+    },
+    {
+      "slug": "unreadable-exercise-in-workouts",
+      "brief": "docs/features/unreadable-exercise-in-workouts.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T18:21:48.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T18:18:18Z",
+        "passing": 3705,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5) and the authorised test changes. Artificer: 3705 passing, 0 regressions; the orchestrator checked /workouts, the form's save refusals and focus, and Start in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3800 passing, 95 new, 0 regressions, no defects. Sentinel Checkpoint approved; the guild proposal stays. Warden pass 1: no blocking findings; should-fix 1 (no test proves Start itself logs the unreadable exercise) and 2 (stale text in codemap.md:20, WorkoutItemActions.tsx:7, controls.ts:331, logUnreadableRecord.ts:5-7, startWorkoutSession.ts:28-29); notes 3 (the find in startWorkoutSession.ts reads like a some), 4 (UnusableExercises lives in validateWorkoutForm.ts; checkWorkoutExercises reads twice) and 5 (unreadableIds/isUnreadable are optional). Warden Checkpoint: developer chose to fix all five findings, in one pass without the intermediate Checkpoints because no production behaviour changes; if Warden is then clean, the feature is completed and the PR opened. Fix pass: Artificer fixed findings 2-5 (Checkpoint skipped as agreed). Sentinel fixed finding 1 (3803 passing, 0 regressions, no defects; Checkpoint skipped as agreed). Warden pass 2 clean (3803 passing, 0 regressions); completed under the developer's advance approval. Pre-ship, manual: two real windows, screen reader and Android.",
+      "completedAt": "2026-12-23T19:24:15.000Z"
     }
   ],
   "deploys": [

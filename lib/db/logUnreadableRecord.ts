@@ -4,7 +4,7 @@ import { logEvent } from "@/lib/platform/logEvent";
 // Module state on purpose: it lives exactly as long as one page load, and
 // every reader (Home, /session, Start, the expiry check, history, the exercise
 // list, the edit screen, the exercise save and name checks, the muscle group
-// check, the finish) shares it.
+// check, the workout save check, the finish) shares it.
 const loggedKeys = new Set<string>();
 
 const MESSAGES = {

@@ -3,10 +3,9 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useExerciseList } from "@/hooks/useExerciseList";
 import { useWorkout } from "@/hooks/useWorkout";
+import { useWorkoutFormData } from "@/hooks/useWorkoutFormData";
 import { useWorkoutInProgress } from "@/hooks/useWorkoutInProgress";
-import { useWorkoutList } from "@/hooks/useWorkoutList";
 import { updateWorkout } from "@/lib/db/updateWorkout";
 import { workoutToFormValues } from "@/lib/domain/validateWorkoutForm";
 import type { WorkoutInput } from "@/lib/domain/workout";
@@ -26,8 +25,7 @@ export default function EditWorkoutScreen() {
   const router = useRouter();
   const id = useSearchParams().get("id");
   const workout = useWorkout(db, id);
-  const exercises = useExerciseList(db);
-  const workouts = useWorkoutList(db);
+  const form = useWorkoutFormData(db);
   const inProgress = useWorkoutInProgress(db, id ?? "");
   // Set once this screen has saved or deleted, so the live query seeing the
   // record gone does not flash "Workout not found." on the way out.
@@ -39,7 +37,7 @@ export default function EditWorkoutScreen() {
   }
   const database = db;
 
-  if (workout.status === "failed" || exercises.status === "failed") {
+  if (workout.status === "failed" || form.status === "failed") {
     return (
       <p role="alert" style={{ margin: 0 }}>
         {"Couldn't load this workout. Reload storva to try again."}
@@ -48,7 +46,7 @@ export default function EditWorkoutScreen() {
   }
   // Rows only render once the exercises are known, so none flashes as
   // "Missing exercise" while they load.
-  if (workout.status === "loading" || exercises.status === "loading") {
+  if (workout.status === "loading" || form.status === "loading") {
     return (
       <p role="status" style={{ margin: 0, color: colors.textMuted }}>
         Loading...
@@ -104,8 +102,7 @@ export default function EditWorkoutScreen() {
       <WorkoutForm
         key={current.id}
         initialValues={workoutToFormValues(current)}
-        exercises={exercises.value}
-        existingWorkouts={workouts.status === "ready" ? workouts.value : []}
+        {...form.value}
         currentId={current.id}
         onSave={handleSave}
       />

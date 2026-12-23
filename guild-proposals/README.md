@@ -36,3 +36,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-23
 - [Wait on the subject's own output](2026-12-23-wait-on-the-subject-not-a-parallel-observer.md)
   — Testing/QA — storva, 2026-12-23
+- [Prove the view is still stale](2026-12-23-prove-the-view-is-still-stale.md)
+  — Testing/QA — storva, 2026-12-23

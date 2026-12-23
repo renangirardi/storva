@@ -69,11 +69,6 @@
       "count": 1
     }
   },
-  "components/NewWorkoutScreen.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "components/SessionEditorView.tsx": {
     "max-lines-per-function": {
       "count": 1
@@ -123,11 +118,6 @@
     "max-lines": {
       "count": 1
     },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "components/WorkoutList.tsx": {
     "max-lines-per-function": {
       "count": 1
     }

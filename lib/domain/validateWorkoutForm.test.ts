@@ -22,6 +22,7 @@ function context(
   return {
     existingWorkouts: [PUSH_DAY],
     exerciseIds: EXERCISE_IDS,
+    unreadableIds: new Set(),
     ...overrides,
   };
 }

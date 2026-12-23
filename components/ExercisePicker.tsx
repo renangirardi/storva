@@ -137,7 +137,7 @@ export default function ExercisePicker({
         </p>
       )}
       {exercises.length === 0 ? (
-        <p style={{ margin: 0 }}>No exercises yet.</p>
+        <p style={{ margin: 0 }}>No exercises to add.</p>
       ) : visible.length === 0 ? (
         <p role="status" style={{ margin: 0 }}>
           {`No exercises match "${filter.trim()}".`}

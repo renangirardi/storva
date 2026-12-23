@@ -30,6 +30,7 @@ function renderWithItems(count: number) {
         items: LIBRARY.slice(0, count).map((e) => formItem(e.id)),
       }}
       exercises={LIBRARY}
+      unreadableIds={new Set()}
       existingWorkouts={[]}
       onSave={vi.fn(async () => ({ status: "saved" }) as const)}
     />,

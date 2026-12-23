@@ -59,7 +59,7 @@ async function renderEdit() {
 }
 
 describe("Push day with an unreadable exercise (criterion 5)", () => {
-  it("counts 2 exercises on /workouts and labels the badge Missing exercise", async () => {
+  it("counts 2 exercises on /workouts and labels the badge Unreadable exercise", async () => {
     const { db } = await seeded();
 
     render(withAppShell(<WorkoutList />, { db }));
@@ -70,22 +70,22 @@ describe("Push day with an unreadable exercise (criterion 5)", () => {
     const [, count, badges] = link.querySelectorAll(":scope > span");
     expect(count.textContent).toBe("2 exercises");
     expect(Array.from(badges.children, (badge) => badge.textContent)).toEqual([
-      "Missing exercise",
+      "Unreadable exercise",
       "Squat",
     ]);
   });
 
-  it("refuses Save and focuses Remove Missing exercise, with no defaults line", async () => {
+  it("refuses Save and focuses Remove Unreadable exercise, with no defaults line", async () => {
     const { db, pushDay, user } = await renderEdit();
-    expect(screen.getByText("1. Missing exercise")).toBeTruthy();
+    expect(screen.getByText("1. Unreadable exercise")).toBeTruthy();
     expect(screen.queryByText(/Bench press/)).toBeNull();
 
     await user.click(button("Save"));
 
     expect(screen.getByRole("alert").textContent).toBe(
-      "Remove the missing exercises before saving.",
+      "Remove the unreadable exercises before saving.",
     );
-    expect(document.activeElement).toBe(button("Remove Missing exercise"));
+    expect(document.activeElement).toBe(button("Remove Unreadable exercise"));
     expect(await db.workouts.get(pushDay.id)).toEqual(pushDay);
   });
 
@@ -103,7 +103,7 @@ describe("Push day with an unreadable exercise (criterion 5)", () => {
 
   it("lets the exercise be deleted once the row is removed and saved", async () => {
     const { db, squat, user, unmount } = await renderEdit();
-    await user.click(button("Remove Missing exercise"));
+    await user.click(button("Remove Unreadable exercise"));
     await user.click(button("Save"));
     await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/workouts"));
     unmount();
@@ -124,7 +124,7 @@ describe("Push day with an unreadable exercise (criterion 5)", () => {
   });
 
   it("keeps Home's count, and Start creates no session", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { db, user } = await seeded();
     render(<StartWorkoutSection db={db} />);
     const start = await screen.findByRole("button", {
@@ -136,11 +136,12 @@ describe("Push day with an unreadable exercise (criterion 5)", () => {
     await user.click(start);
 
     expect((await screen.findByRole("alert")).textContent).toBe(
-      "Couldn't start the workout. Try again.",
+      "This workout has an unreadable exercise. Edit the workout before starting it.",
     );
     await act(async () => {});
     expect(await db.workoutSessions.count()).toBe(0);
     expect(routerPush).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
   });
 });
 

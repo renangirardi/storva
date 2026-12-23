@@ -69,3 +69,6 @@
   The edit route shows an unreadable state with Delete, and a damaged exercise no longer
   breaks the name checks on save or the muscle group delete message. The edit form also opens
   when `muscleGroupIds` is a number or an object, and saves when it repeats an id.
+- **unreadable-exercise-in-workouts** — `done`
+  `/workouts`, the workout form and Start say `Unreadable exercise` instead of
+  `Missing exercise` or a generic failure, and saving a workout refuses one.

@@ -8,10 +8,12 @@ import {
 } from "@/lib/domain/resolveWorkoutItems";
 import {
   firstInvalidWorkoutField,
+  refusedSave,
   validateWorkoutForm,
   type WorkoutFocusTarget,
   type WorkoutFormErrors,
   type WorkoutFormValues,
+  type WorkoutSaveOutcome,
 } from "@/lib/domain/validateWorkoutForm";
 import {
   WORKOUT_MESSAGES,
@@ -45,17 +47,14 @@ import Icon from "./Icon";
 import TextField from "./TextField";
 import WorkoutItemRow, { type WorkoutItemRowIds } from "./WorkoutItemRow";
 
-/** What a save attempt came to; `saved` hands control back to the screen. */
-export type WorkoutSaveOutcome =
-  | { status: "saved" }
-  | { status: "duplicate-name" }
-  | { status: "missing-exercises"; exerciseIds: readonly string[] }
-  | { status: "not-found" };
+export type { WorkoutSaveOutcome };
 
 export interface WorkoutFormProps {
   initialValues: WorkoutFormValues;
-  /** Every exercise in the library, A-Z, kept live. */
+  /** Every readable exercise in the library, A-Z, kept live. */
   exercises: readonly Exercise[];
+  /** The exercises that exist but can't be read, kept live. */
+  unreadableIds: ReadonlySet<unknown>;
   /** Every stored workout, for the uniqueness check before writing. */
   existingWorkouts: readonly Pick<Workout, "id" | "name">[];
   /** The workout being edited, so it is not a duplicate of itself. */
@@ -73,6 +72,7 @@ const [sectionFontSize, sectionLineHeight] = typography.scale.lg;
 export default function WorkoutForm({
   initialValues,
   exercises,
+  unreadableIds,
   existingWorkouts,
   currentId,
   onSave,
@@ -157,7 +157,10 @@ export default function WorkoutForm({
     pendingFocusRef.current = direction === -1 ? ids.moveUp : ids.moveDown;
     setAnnouncement(
       moveAnnouncement(
-        exerciseLabel(exercisesById.get(item.exerciseId)),
+        exerciseLabel(
+          exercisesById.get(item.exerciseId),
+          unreadableIds.has(item.exerciseId),
+        ),
         moved.indexOf(item) + 1,
         moved.length,
       ),
@@ -195,6 +198,7 @@ export default function WorkoutForm({
     const result = validateWorkoutForm(values, {
       existingWorkouts,
       exerciseIds,
+      unreadableIds,
       currentId,
     });
     if (!result.ok) {
@@ -210,22 +214,9 @@ export default function WorkoutForm({
     let outcome: WorkoutSaveOutcome | undefined;
     try {
       outcome = await onSave(result.input);
-      if (outcome.status === "duplicate-name") {
-        showErrors(
-          { name: WORKOUT_MESSAGES.nameTaken, sets: {} },
-          { field: "name" },
-        );
-      } else if (outcome.status === "missing-exercises") {
-        // The repository saw the exercise gone before this window's live
-        // list did, so the ids it returned decide the focus.
-        const gone = new Set(outcome.exerciseIds);
-        const firstMissing = items.find((item) => gone.has(item.exerciseId));
-        showErrors(
-          { exercises: WORKOUT_MESSAGES.missingExercises, sets: {} },
-          firstMissing
-            ? { field: "remove", itemId: firstMissing.id }
-            : { field: "add-exercise" },
-        );
+      const refusal = refusedSave(outcome, items);
+      if (refusal) {
+        showErrors(refusal.errors, refusal.target);
       }
     } catch (error) {
       logEvent("error", "Saving a workout failed", {
@@ -293,6 +284,7 @@ export default function WorkoutForm({
                   key={item.id}
                   item={item}
                   exercise={exercisesById.get(item.exerciseId)}
+                  isUnreadable={unreadableIds.has(item.exerciseId)}
                   position={index + 1}
                   count={items.length}
                   ids={rowIds(item.id)}

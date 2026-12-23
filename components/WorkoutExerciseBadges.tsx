@@ -1,11 +1,12 @@
-import type { Exercise } from "@/lib/domain/exercise";
-import { exerciseLabel } from "@/lib/domain/resolveWorkoutItems";
+import {
+  exerciseLabel,
+  type ExerciseLookup,
+} from "@/lib/domain/resolveWorkoutItems";
 import { badgeStyle, missingBadgeStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 
-interface WorkoutExerciseBadgesProps {
+interface WorkoutExerciseBadgesProps extends ExerciseLookup {
   items: readonly { id: string; exerciseId: string }[];
-  exercisesById: ReadonlyMap<string, Pick<Exercise, "name">>;
 }
 
 /**
@@ -17,6 +18,7 @@ interface WorkoutExerciseBadgesProps {
 export default function WorkoutExerciseBadges({
   items,
   exercisesById,
+  unreadableIds,
 }: WorkoutExerciseBadgesProps) {
   return (
     <span
@@ -34,7 +36,7 @@ export default function WorkoutExerciseBadges({
             key={item.id}
             style={exercise === undefined ? missingBadgeStyle : badgeStyle}
           >
-            {exerciseLabel(exercise)}
+            {exerciseLabel(exercise, unreadableIds.has(item.exerciseId))}
           </span>
         );
       })}

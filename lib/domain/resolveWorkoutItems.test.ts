@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadExercise } from "@/testing/exerciseFixtures";
 import {
   exerciseLabel,
+  indexExerciseLibrary,
   indexExercisesById,
   missingExerciseIds,
   MISSING_EXERCISE_LABEL,
@@ -38,6 +39,33 @@ describe("exerciseLabel", () => {
 
   it("is Missing exercise for a missing one", () => {
     expect(exerciseLabel(undefined)).toBe(MISSING_EXERCISE_LABEL);
+  });
+
+  it("is Unreadable exercise for one that can't be read", () => {
+    expect(exerciseLabel(undefined, true)).toBe("Unreadable exercise");
+  });
+
+  it("prefers the name of a readable exercise", () => {
+    expect(exerciseLabel(bench, true)).toBe("Bench press");
+  });
+});
+
+describe("indexExerciseLibrary", () => {
+  it("indexes the readable ones and keeps the keys of the others", () => {
+    const lookup = indexExerciseLibrary({
+      readable: [bench],
+      unreadable: [{ key: squat.id }, { key: 7 }],
+    });
+
+    expect(lookup.exercisesById).toEqual(new Map([[bench.id, bench]]));
+    expect(lookup.unreadableIds).toEqual(new Set([squat.id, 7]));
+  });
+
+  it("is empty for an empty library", () => {
+    const lookup = indexExerciseLibrary({ readable: [], unreadable: [] });
+
+    expect(lookup.exercisesById.size).toBe(0);
+    expect(lookup.unreadableIds.size).toBe(0);
   });
 });
 
