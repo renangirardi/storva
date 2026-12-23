@@ -61,7 +61,7 @@
   },
   "components/ExercisePicker.tsx": {
     "max-lines-per-function": {
-      "count": 2
+      "count": 1
     }
   },
   "components/HomeSessionSection.tsx": {

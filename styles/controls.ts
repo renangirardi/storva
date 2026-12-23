@@ -280,6 +280,26 @@ export const dimmedSessionSectionStyle: CSSProperties = {
   color: colors.textMuted,
 };
 
+/** One exercise in the `Add exercises` picker: a full-width card button. */
+export const pickerOptionStyle: CSSProperties = {
+  display: "block",
+  width: "100%",
+  minHeight: sizing.touchTarget,
+  padding: spacing.sm,
+  boxSizing: "border-box",
+  // Longhands: `unavailableButtonStyle` overrides `borderColor` alone (see
+  // `secondaryButtonStyle`).
+  borderWidth: 1,
+  borderStyle: "solid",
+  borderColor: colors.borderStrong,
+  borderRadius: radius.surface,
+  backgroundColor: colors.surface,
+  color: colors.text,
+  font: "inherit",
+  textAlign: "start",
+  cursor: "pointer",
+};
+
 /** Long user-entered names wrap instead of overflowing a phone screen. */
 export const wrapTextStyle: CSSProperties = {
   overflowWrap: "anywhere",
