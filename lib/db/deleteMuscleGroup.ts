@@ -9,8 +9,8 @@ export type DeleteMuscleGroupResult =
 /**
  * Permanently deletes a muscle group, unless an exercise is linked to it
  * (`in-use`, with each one's name, or how an unreadable one is referred to,
- * sorted A-Z). The one place a group is deleted; the check and the delete share one transaction, so an exercise
- * linked in another window is seen.
+ * sorted A-Z). The one place a group is deleted; the check and the delete
+ * share one transaction, so an exercise linked in another window is seen.
  */
 export async function deleteMuscleGroup(
   db: StorvaDatabase,
