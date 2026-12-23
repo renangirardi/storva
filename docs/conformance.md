@@ -54,10 +54,10 @@ not a new one. "proposed" means the developer has not decided yet.
    Resolved 2026-12-23: finish (`unreadable-exercise-at-finish`), `listExercises.ts`
    (`unreadable-exercise-list`), `getExercise.ts` (`unreadable-exercise-editing`), workout screens,
    saves and Start for exercises (`unreadable-exercise-in-workouts`), and `listWorkouts.ts`
-   (`unreadable-workout-list`). Three entries remain, before `data-export-import` (checks imports
-   only): `unreadable-workout-start` (Home, and Start checking the workout),
-   `unreadable-workout-editing` (edit route, name checks, save and archive) and
-   `unreadable-session-records` (also: unknown `status`, non-string key).
+   (`unreadable-workout-list`), and Home and Start for workouts (`unreadable-workout-start`). Two
+   entries remain, before `data-export-import` (checks imports only): `unreadable-workout-editing`
+   (edit route, name checks, save and archive) and `unreadable-session-records` (also: unknown
+   `status`, non-string key).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with
    the time from `components/StartWorkoutSection.tsx` (64), not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.

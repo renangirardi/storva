@@ -76,3 +76,6 @@
   `/workouts` lists a workout that can't be read as `Unreadable workout` with Delete, and no
   longer breaks. Home and the form's name check get readable workouts only, and a blocked exercise
   delete names the damaged workouts.
+- **unreadable-workout-start** — `done`
+  Home shows unreadable workouts with Delete and correct empty states. Start checks the workout
+  again in its transaction and refuses an unreadable one.
