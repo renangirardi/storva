@@ -50,6 +50,13 @@ export function classifyExerciseRecord(record: object): ClassifiedExercise {
   };
 }
 
+/** How a list of exercise names refers to one that can't be read. */
+export function unreadableExerciseReference(name: string | undefined): string {
+  return name === undefined
+    ? UNREADABLE_EXERCISE_TEXT.label
+    : `${name} (unreadable)`;
+}
+
 /**
  * Named ones first, A-Z, then the others. The sort is stable, so ties and
  * unnamed ones keep the order given (the primary-key order they were read in).
