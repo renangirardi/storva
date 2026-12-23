@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T12:44:08.000Z",
+  "updatedAt": "2026-12-23T14:45:17.382Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1123,6 +1123,35 @@
         }
       },
       "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint approved 2026-12-23, with the chosen answer to open questions 5-9. Artificer Checkpoint approved 2026-12-23, with the coverage gate at 98.3% of 99% for lib until Sentinel's tests. Sentinel Checkpoint approved 2026-12-23, with seven edge cases left untested (listed in the Checkpoint). Warden pass 1 (2026-12-23): no blocking finding; W1 focus lost when another window removes or repairs the record while its delete dialog is open (UnreadableExerciseItem.tsx), W2 stale comments (resolveWorkoutItems.ts, ExercisePicker.tsx, logUnreadableRecord.ts), W3 duplicate describe title (exerciseDeleteBlockers.test.ts 115 and 145), W4 conformance row 9 count stale (24 in 22 files now). Approved 2026-12-23: W1 accepted as is; W2, W3 and W4 (text only) fixed directly by the orchestrator, without another cycle. Checked in Chromium (Pixel 7 emulation). CI unverified until the PR is open."
+    },
+    {
+      "slug": "unreadable-exercise-editing",
+      "brief": "docs/features/unreadable-exercise-editing.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T14:45:17.382Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T14:41:31Z",
+        "passing": 3616,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": [

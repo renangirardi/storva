@@ -26,10 +26,10 @@ and the first two below follow in this order. All four come before
 delete only in this iteration, except for a damaged `muscleGroupIds`; editing a
 damaged record is a later feature.
 
-- **unreadable-exercise-editing** — `planned`
+- **unreadable-exercise-editing** — `in-progress`
   The edit route shows an unreadable state with Delete, and a damaged exercise no longer
   breaks the name checks on save or the muscle group delete message. The edit form also opens
-  when `muscleGroupIds` is a number or an object.
+  when `muscleGroupIds` is a number or an object, and saves when it repeats an id.
 - **unreadable-exercise-in-workouts** — `planned`
   `/workouts`, the workout form and Start say `Unreadable exercise` instead of
   `Missing exercise` or a generic failure, and saving a workout refuses one.

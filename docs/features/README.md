@@ -14,3 +14,4 @@ Feature Briefs so far:
 - `workout-management.md`
 - `workout-session.md`
 - `workout-history.md`
+- `unreadable-exercise-editing.md`
