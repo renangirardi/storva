@@ -65,3 +65,7 @@
   `/exercises` lists an exercise that can't be read as `Unreadable exercise` with
   Delete, and the screens that list exercises no longer crash on it. First step:
   rename `logUnreadableSession` to `logUnreadableRecord`.
+- **unreadable-exercise-editing** — `done`
+  The edit route shows an unreadable state with Delete, and a damaged exercise no longer
+  breaks the name checks on save or the muscle group delete message. The edit form also opens
+  when `muscleGroupIds` is a number or an object, and saves when it repeats an id.
