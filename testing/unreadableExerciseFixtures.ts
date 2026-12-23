@@ -1,4 +1,5 @@
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
+import type { Exercise } from "@/lib/domain/exercise";
 import type { InProgressSession } from "@/lib/domain/workoutSession";
 import { putRawRecord } from "./rawIndexedDb";
 import {
@@ -43,4 +44,17 @@ export async function damageExercise(
   }
   await putRawRecord(db.name, db.exercises.name, record);
   return record;
+}
+
+/** Writes records whatever their shape: the typed table refuses them. */
+export async function addRawExercises(
+  db: StorvaDatabase,
+  ...records: object[]
+): Promise<void> {
+  await db.table(db.exercises.name).bulkAdd(records);
+}
+
+/** The unreadable-exercise-list Brief's damaged record: no `measurement`. */
+export function withNullMeasurement(exercise: Exercise): object {
+  return { ...exercise, measurement: null };
 }
