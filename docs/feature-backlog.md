@@ -17,18 +17,18 @@ Each entry: one to two sentences, tagged with a status.
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
-The next four entries are slices of `malformed-record-handling`, split at its
-`/quest-forge` size check (2026-12-05). All four come before
+The next three entries are slices of `malformed-record-handling`, split at its
+`/quest-forge` size check (2026-12-05); the first slice,
+`unreadable-exercise-at-finish`, is done. All three come before
 `data-export-import`: checking imports does not cover stored records. Repair
 means delete only in this iteration; editing a damaged record is a later
 feature.
 
-- **unreadable-exercise-at-finish** — `in-progress`
-  Finish and expiry save the session even when an exercise record fails its
-  schema, skipping only that exercise's defaults.
 - **unreadable-exercise-records** — `planned`
   Every exercise read checks each record on its own: `/exercises` lists a
   failing one as unreadable with Delete, and no screen or write path crashes.
+  First step: rename `logUnreadableSession`, which also logs exercises, to
+  `logUnreadableRecord` (Warden finding 3 of `unreadable-exercise-at-finish`).
 - **unreadable-workout-records** — `planned`
   The same for `workouts`: `/workouts` and Home's Start list show an
   unreadable workout with Delete, its edit route shows an unreadable state,
@@ -39,7 +39,7 @@ feature.
   unreadable record with a non-string key gets a Delete action too.
 - **unreadable-muscle-group-records** — `planned`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Not a slice of the four above, but
+  the screens that list groups or block adding and renaming. Not a slice of the three above, but
   also before `data-export-import` (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back

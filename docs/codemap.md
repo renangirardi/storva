@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-22 by Loremaster (`/quest-adopt`, Guilds 0.1.57).
+> Updated 2026-12-23 by Sentinel (`/quest-forge unreadable-exercise-at-finish`).
 
 ## Modules
 | Path | Responsibility | Depends on |

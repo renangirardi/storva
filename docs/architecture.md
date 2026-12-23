@@ -181,8 +181,8 @@ not built yet: `lastExportAt`, reminder dismissal. **Not exported, and not overw
 
 **Finishing a workout** is **one Dexie transaction** across `workout_sessions` and
 `exercises`: mark the session `finished`; compute the new defaults with the pure
-`computeUpdatedDefaults(exercise, entry)` in `/lib/domain`, once per session entry (an
-exercise appears at most once in a workout, and so in a session); write them (rest only to repair).
+`planEntryFinish(record, entry)` in `/lib/domain`, once per session entry (an exercise appears
+once per session); write them (rest only to repair; an exercise that can't be read is skipped).
 
 ### 4.4 Persistent storage (`navigator.storage.persist()`)
 Full decision: ADR 0007. On every start the app calls `navigator.storage.persisted()`, then
