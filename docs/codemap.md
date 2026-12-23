@@ -16,7 +16,7 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (62),
+Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (63),
 `lib/db/` (45), `hooks/` (31); `testing/` (25) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
@@ -44,7 +44,7 @@ Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (
   `components/SessionEditorActions.tsx` (Finish, discard, dialog), `hooks/useFinishFlow.ts`,
   `components/SessionSetRow.tsx`, `components/UnreadableSessionSections.tsx`,
   `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
-  `lib/domain/computeUpdatedDefaults.ts`, `lib/domain/isSessionExpired.ts`,
+  `lib/domain/{computeUpdatedDefaults,planEntryFinish,isSessionExpired}.ts`,
   `lib/domain/findCurrentExerciseIndex.ts` (current exercise, `session-current-exercise-focus`),
   `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`, `hooks/useSessionEditor.ts`,
   `lib/db/finishWorkoutSession.ts`, `lib/db/expireWorkoutSession.ts`,

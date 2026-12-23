@@ -1,46 +1,31 @@
-import {
-  computeUpdatedDefaults,
-  type ExerciseDefaults,
-} from "@/lib/domain/computeUpdatedDefaults";
-import { exerciseSchema, type Exercise } from "@/lib/domain/exercise";
 import type { EntryFinishOutcome } from "@/lib/domain/formatFinishSummaryLine";
+import { planEntryFinish } from "@/lib/domain/planEntryFinish";
 import {
   SESSION_FINISHED,
   workoutSessionSchema,
   type FinishedBy,
   type InProgressSession,
+  type SessionExercise,
 } from "@/lib/domain/workoutSession";
+import { logUnreadableSession } from "./logUnreadableSession";
 import type { StorvaDatabase } from "./storvaDatabase";
 
-/**
- * Validated whole, so the write-back can never store a value the exercise form
- * would refuse. Rest is written only to repair a stored value that fails the
- * schema, using the session's rest (finish-keeps-rest-default). Name, id and
- * createdAt are not written.
- */
-async function writeDefaults(
+/** Stores one entry's new defaults, if its exercise can take them. */
+async function finishEntry(
   db: StorvaDatabase,
-  exercise: Exercise,
-  defaults: ExerciseDefaults,
-  sessionRestSec: number,
-): Promise<Exercise> {
-  const kept = exerciseSchema.safeParse({ ...exercise, ...defaults });
-  if (kept.success) {
-    await db.exercises.update(exercise.id, {
-      measurement: kept.data.measurement,
-    });
-    return kept.data;
+  entry: SessionExercise,
+): Promise<EntryFinishOutcome> {
+  const { exerciseId, exerciseName } = entry;
+  const plan = planEntryFinish(await db.exercises.get(exerciseId), entry);
+  if (plan.status === "unreadable-exercise") {
+    logUnreadableSession(exerciseId, plan.issuePaths, "exercise");
   }
-  const repaired = exerciseSchema.parse({
-    ...exercise,
-    ...defaults,
-    defaultRestSec: sessionRestSec,
-  });
-  await db.exercises.update(exercise.id, {
-    measurement: repaired.measurement,
-    defaultRestSec: repaired.defaultRestSec,
-  });
-  return repaired;
+  if (plan.status !== "updated") {
+    return { exerciseName, status: plan.status };
+  }
+  // Name, id, createdAt and the muscle groups are never written.
+  await db.exercises.update(exerciseId, plan.changes);
+  return { exerciseName, status: "updated", defaults: plan.defaults };
 }
 
 /**
@@ -57,41 +42,18 @@ export async function finishSessionRecord(
   // Written with status and finishedAt (workout-history scope item 1).
   finishedBy: FinishedBy,
 ): Promise<EntryFinishOutcome[]> {
-  const outcomes: EntryFinishOutcome[] = [];
-  for (const entry of session.exercises) {
-    const { exerciseName } = entry;
-    const exercise = await db.exercises.get(entry.exerciseId);
-    if (!exercise) {
-      outcomes.push({ exerciseName, status: "missing-exercise" });
-      continue;
-    }
-    const result = computeUpdatedDefaults(exercise, entry);
-    if (result.status !== "updated") {
-      outcomes.push({ exerciseName, status: result.status });
-      continue;
-    }
-    const valid = await writeDefaults(
-      db,
-      exercise,
-      result.defaults,
-      entry.restSec,
-    );
-    outcomes.push({
-      exerciseName,
-      status: "updated",
-      defaults: {
-        measurement: valid.measurement,
-        defaultRestSec: valid.defaultRestSec,
-      },
-    });
-  }
-
+  // Checked before any exercise is read, so a bad session fails the finish
+  // and is never reported as an unreadable exercise.
   const finished = workoutSessionSchema.parse({
     ...session,
     status: SESSION_FINISHED,
     finishedAt: now.toISOString(),
     finishedBy,
   });
+  const outcomes: EntryFinishOutcome[] = [];
+  for (const entry of session.exercises) {
+    outcomes.push(await finishEntry(db, entry));
+  }
   await db.workoutSessions.update(session.id, {
     status: finished.status,
     finishedAt: finished.finishedAt,
