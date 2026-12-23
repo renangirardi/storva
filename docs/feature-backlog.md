@@ -79,7 +79,7 @@ feature.
   and `HomeSessionSection.test.tsx`, which may share the race of `intermittent-effect-tests`
   (its Feature Brief, question 3). No failure seen yet; no assertion changes.
 - **matching-test-files** — `planned` (low priority)
-  Give the 13 components and 9 muscle group files in `lib/` without a same-named test file one
+  Give the 12 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).
 - **update-banner-focus-clearance** — `planned`
   Keep the sticky update banner from covering the focused control near the bottom edge, also when

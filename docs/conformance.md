@@ -121,9 +121,9 @@ not a new one. "proposed" means the developer has not decided yet.
 39. Not a new rule (it was in the Testing/QA Guild at 0.1.40), and not recorded before. These
     `components/` files have state or an `on*` prop and no test file of their own: `HistoryPager`,
     `MeasurementKindField`, `MuscleGroupPicker`, `MuscleGroupRenameForm`, `MuscleGroupRow`,
-    `MuscleGroupRowActions`, `RestTimerButton`, `SessionDurationField`, `SessionEditorActions`,
+    `MuscleGroupRowActions`, `SessionDurationField`, `SessionEditorActions`,
     `SessionLoadFields`, `WorkoutActionsSection`, `WorkoutItemActions`, `useArchiveWorkout`. A
-    parent's test runs 100% of the lines of all 13 (2026-12-22); only the matching file is
+    parent's test runs 100% of the lines of all 12 (2026-12-22); only the matching file is
     missing. `/hooks` is agent-reviewed and was not assessed. Why backlog: it adds tests.
 40. Not a new rule either. No same-named test file for `createMuscleGroup`, `deleteMuscleGroup`,
     `findMissingMuscleGroupIds`, `findMuscleGroupExerciseNames`, `listMuscleGroups`,
