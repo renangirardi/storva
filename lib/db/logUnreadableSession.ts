@@ -8,21 +8,23 @@ const loggedKeys = new Set<string>();
 const MESSAGES = {
   "in-progress": "Workout in progress can't be read",
   finished: "Finished workout can't be read",
+  exercise: "Exercise can't be read",
 } as const;
 
 /**
  * One `warn` per record per app run, with schema paths only (workout-session
- * scope item 9a; workout-history scope item 6 for finished records).
+ * scope item 9a; workout-history scope item 6 for finished records;
+ * unreadable-exercise-at-finish scope item 6 for exercises).
  */
 export function logUnreadableSession(
   key: IDBValidKey,
   issuePaths: readonly string[],
-  status: keyof typeof MESSAGES = "in-progress",
+  recordType: keyof typeof MESSAGES = "in-progress",
 ): void {
-  const keyId = `${status}:${recordKeyId(key)}`;
+  const keyId = `${recordType}:${recordKeyId(key)}`;
   if (loggedKeys.has(keyId)) {
     return;
   }
   loggedKeys.add(keyId);
-  logEvent("warn", MESSAGES[status], { issuePaths });
+  logEvent("warn", MESSAGES[recordType], { issuePaths });
 }

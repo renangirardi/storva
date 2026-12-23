@@ -6,7 +6,11 @@ export type EntryFinishOutcome =
   | { exerciseName: string; status: "updated"; defaults: ExerciseDefaults }
   | {
       exerciseName: string;
-      status: "no-done-sets" | "missing-exercise" | "kind-changed";
+      status:
+        | "no-done-sets"
+        | "missing-exercise"
+        | "kind-changed"
+        | "unreadable-exercise";
     };
 
 const UNCHANGED_REASONS = {
@@ -23,6 +27,9 @@ const UNCHANGED_REASONS = {
 export function formatFinishSummaryLine(outcome: EntryFinishOutcome): string {
   if (outcome.status === "updated") {
     return `${outcome.exerciseName}: ${formatExerciseSummary(outcome.defaults)}`;
+  }
+  if (outcome.status === "unreadable-exercise") {
+    return `${outcome.exerciseName}: defaults not updated, the exercise can't be read.`;
   }
   return `${outcome.exerciseName}: ${UNCHANGED_REASONS[outcome.status]}, defaults unchanged`;
 }

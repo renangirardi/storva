@@ -58,3 +58,6 @@
   button that goes unavailable and back keeps its `borderStrong` outline (`SetsStepper`,
   `WorkoutForm` Add exercise, `ExercisePicker`, `RestTimerButton`). Escaped defect, see
   `process-gaps/2026-12-14-border-shorthand-with-unavailable-style.md`.
+- **unreadable-exercise-at-finish** — `done`
+  Finish and expiry save the session even when an exercise record fails its
+  schema, skipping only that exercise's defaults.

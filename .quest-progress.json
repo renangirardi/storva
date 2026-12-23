@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-22T17:28:59.000Z",
+  "updatedAt": "2026-12-23T12:44:08.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1063,6 +1063,36 @@
         }
       },
       "note": "Warden pass 1 (2026-12-23): developer chose to fix W1, W2, W3 and W5; W4 (ExercisePicker.test.tsx at 293 of 300 counted lines) needs no action now. Warden pass 2: clean; N1 (styles/controls.ts at 274 of 300 counted lines) means the next feature adding shared styles should plan a split. Approved 2026-12-23. Not checked in a browser. CI unverified until the PR is open."
+    },
+    {
+      "slug": "unreadable-exercise-at-finish",
+      "brief": "docs/features/unreadable-exercise-at-finish.md",
+      "status": "done",
+      "forgedAt": "2026-12-23T11:28:19.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T11:23:39Z",
+        "passing": 3431,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Herald Checkpoint approved 2026-12-23, with the recommended answer to open questions 5-8. main (PR #47, which adds tests) was merged into the branch after the baseline, before Artificer. Warden pass 1 (2026-12-23): no blocking finding; W1 conformance note 2 stale, W2 architecture 4.3 omits the skip, W3 logUnreadableSession name and comment, W4 codemap header date. Approved 2026-12-23: W1, W2 and W4 (text only) fixed directly by the orchestrator, without another cycle; W3 accepted as is and deferred to the first step of unreadable-exercise-records. Not checked in a browser. CI unverified until the PR is open."
     }
   ],
   "deploys": [
