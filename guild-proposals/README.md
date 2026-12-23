@@ -32,3 +32,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-22
 - [Coverage gate before QA tests](2026-12-23-coverage-gate-between-builder-and-qa.md)
   — Testing/QA — storva, 2026-12-23
+- [Placing a cross-screen criterion test](2026-12-23-placing-a-cross-screen-criterion-test.md)
+  — Testing/QA — storva, 2026-12-23
