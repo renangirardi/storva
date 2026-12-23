@@ -1,7 +1,7 @@
 # Feature Brief: unreadable-exercise-at-finish
 
-> Status: draft, reissued 2026-12-23. Awaiting the Herald Checkpoint. First written 2026-12-05,
-> then paused for a Guildhall upgrade.
+> Status: approved at the Herald Checkpoint, 2026-12-23. First written 2026-12-05, then paused
+> for a Guildhall upgrade and reissued.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-exercise-at-finish**, the first of the four slices of `malformed-record-handling`.
@@ -177,18 +177,18 @@ IndexedDB, past the schemas.
 4. **Confirmed by the developer. Repair is delete only** in this iteration, and the delete belongs
    to `unreadable-exercise-records`. One exception now exists outside this slice: saving
    Edit exercise replaces a malformed `muscleGroupIds` (`exercise-muscle-groups`, Edge cases).
-5. **To confirm. Should a finish still fail when the session itself is malformed?**
-   *Recommended: yes*, as today. The screen and the expiry already filter such sessions out, so
+5. **Confirmed: yes. Should a finish still fail when the session itself is malformed?**
+   *Chosen: yes*, as today. The screen and the expiry already filter such sessions out, so
    this only guards against a bug. *Alternative:* finish anyway, which would store a session that
    history can't read, and change two existing tests.
-6. **To confirm. Is it fine that an expiry skips an exercise without saying so on screen?**
-   *Recommended: yes*, log only. `unreadable-exercise-records` will show the damaged exercise on
+6. **Confirmed: yes. Is it fine that an expiry skips an exercise without saying so on screen?**
+   *Chosen: yes*, log only. `unreadable-exercise-records` will show the damaged exercise on
    `/exercises`. *Alternative:* add a line to the expiry notice, which changes its stored shape.
-7. **To confirm. With no done set and an unreadable type, show the unreadable line rather than
-   `no sets done`?** *Recommended: yes*, because missing and changed types already come before
+7. **Confirmed: yes. With no done set and an unreadable type, show the unreadable line rather than
+   `no sets done`?** *Chosen: yes*, because missing and changed types already come before
    `no sets done`. *Alternative:* `no sets done` always wins when no set is done.
-8. **To confirm. Should a damaged muscle group list alone also skip the defaults?** The field is
-   newer than decision 2. *Recommended: yes*, since decision 2 checks the whole record.
+8. **Confirmed: yes. Should a damaged muscle group list alone also skip the defaults?** The field is
+   newer than decision 2. *Chosen: yes*, since decision 2 checks the whole record.
    *Alternative:* ignore that field at finish and update the defaults anyway.
 9. **Assumption (Herald).** A `measurement` that is not an object, or has a non-text `kind`, now
    shows the unreadable line instead of `exercise type changed`, because no type can be read.
