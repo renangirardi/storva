@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-workout-editing
 
-> Status: draft, waiting for the Herald Checkpoint.
+> Status: approved at the Herald Checkpoint on 2026-12-23, with both recommended answers.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-workout-editing**, the last of three slices of `unreadable-workout-records`.
@@ -173,7 +173,7 @@ written straight to IndexedDB, past the schemas.
    - `eslint-suppressions.json` gets no new entry or higher count, and no file listed in it grows.
 
 ### Changes to existing tests
-**These need the developer's authorisation at the Herald Checkpoint.** Line numbers as of 7a1e092.
+**Authorised by the developer at the Herald Checkpoint on 2026-12-23.** Line numbers as of 7a1e092.
 - **`components/NewWorkoutScreen.unreadable-workouts.test.tsx`**: two tests assert the behaviour
   that criterion 5 replaces. The damaged records and the typed names stay:
   - 43-55, `says the save failed when a stored name is not text`: the save now succeeds, so 50-54
@@ -234,7 +234,7 @@ Settled on 2026-12-23 with the split, not reopened: only `archivedAt` damaged is
 in progress blocks the delete; duplicate item ids aren't damage; repair means delete only; damaged
 names aren't reserved.
 
-For the developer at the Herald Checkpoint:
+Answered at the Herald Checkpoint on 2026-12-23: the recommended answer to both.
 
 1. **Approve the changes to existing tests listed above?** *Recommended: yes.* Two assert the old
    name rule, and two only the shape of an internal result. *Alternative:* keep the last two as they
