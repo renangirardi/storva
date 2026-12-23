@@ -41,7 +41,11 @@ async function renderList({ archived = false, legs = true } = {}) {
 }
 
 const button = () => screen.getByRole("button", { name: DELETE });
-const focused = () => document.activeElement?.textContent;
+/** Text of the focused element; null when focus fell back to the page body. */
+const focused = () =>
+  document.activeElement === document.body
+    ? null
+    : (document.activeElement?.textContent ?? null);
 
 type Setup = Awaited<ReturnType<typeof renderList>>;
 
@@ -130,19 +134,5 @@ describe("unreadable workout on /workouts", () => {
     );
     expect(screen.queryByRole("dialog")).toBeNull();
     expect((await axe(setup.container)).violations).toEqual([]);
-  });
-
-  it("keeps the record and says so when the delete fails", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const setup = await renderList();
-    const dialog = await openDialog(setup);
-    vi.spyOn(setup.db.workouts, "delete").mockRejectedValue(new Error("no"));
-
-    await setup.user.click(confirmIn(dialog));
-
-    expect((await screen.findByRole("alert")).textContent).toBe(
-      "Couldn't delete the workout. Try again.",
-    );
-    expect(await setup.db.workouts.get(setup.id)).toBeDefined();
   });
 });

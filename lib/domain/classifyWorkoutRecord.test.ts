@@ -25,6 +25,10 @@ describe("classifyWorkoutRecord (criterion 1)", () => {
   it.each([
     ["no damage", {}],
     ["an unknown field", { extra: 1 }],
+    [
+      "an exerciseId with no record",
+      { items: [item(3, "00000000-0000-4000-8000-0000000000ff")] },
+    ],
     ["a damaged archivedAt", { archivedAt: "garbage" }],
     ["a null archivedAt", { archivedAt: null }],
     ["a repeated item id", { items: [bench, { ...squat, id: bench.id }] }],
@@ -57,6 +61,21 @@ describe("classifyWorkoutRecord (criterion 1)", () => {
     expect(classifyWorkoutRecord({ ...valid, ...damage })).toMatchObject({
       readable: false,
       issuePaths: [path],
+    });
+  });
+});
+
+describe("what classifyWorkoutRecord gives of a damaged record", () => {
+  it.each([
+    ["keeps a usable name", { name: "Pull day", items: [] }, "Pull day"],
+    ["drops a name that is not text", { name: { a: 1 } }, undefined],
+    ["drops a blank name", { name: "   " }, undefined],
+    ["drops a name over 60 characters", { name: "a".repeat(61) }, undefined],
+  ])("%s", (_label, damage, name) => {
+    expect(classifyWorkoutRecord({ ...valid, ...damage })).toMatchObject({
+      readable: false,
+      key: valid.id,
+      name,
     });
   });
 });
