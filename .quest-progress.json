@@ -1115,14 +1115,14 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
           "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint approved 2026-12-23, with the chosen answer to open questions 5-9. Artificer Checkpoint approved 2026-12-23, with the coverage gate at 98.3% of 99% for lib until Sentinel's tests."
+      "note": "First of three slices of unreadable-exercise-records; split and Herald's recommended answers to open questions 1-4 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint approved 2026-12-23, with the chosen answer to open questions 5-9. Artificer Checkpoint approved 2026-12-23, with the coverage gate at 98.3% of 99% for lib until Sentinel's tests. Sentinel Checkpoint approved 2026-12-23, with seven edge cases left untested (listed in the Checkpoint)."
     }
   ],
   "deploys": [
