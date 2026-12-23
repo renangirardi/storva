@@ -1207,14 +1207,14 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
           "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint: developer approved the Brief with both recommended answers and the two extra test changes (2026-12-23). Artificer: 3842 passing, 39 new, 0 regressions; the orchestrator checked list, delete, focus (also with a session started or the record repaired in a second window while the dialog is open), the exercise message, Home and Save in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3906 passing, 64 new, 0 regressions, no defects, lib lines 99.47%. The orchestrator then tightened the focus helper in UnreadableWorkoutItem.test.tsx (it also passed when focus was on the page body; checked by mutation) and removed its Dexie-mocking failed-delete test, a duplicate of the platform-level one: 3905 tests."
+      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails. Herald Checkpoint: developer approved the Brief with both recommended answers and the two extra test changes (2026-12-23). Artificer: 3842 passing, 39 new, 0 regressions; the orchestrator checked list, delete, focus (also with a session started or the record repaired in a second window while the dialog is open), the exercise message, Home and Save in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3906 passing, 64 new, 0 regressions, no defects, lib lines 99.47%. The orchestrator then tightened the focus helper in UnreadableWorkoutItem.test.tsx (it also passed when focus was on the page body; checked by mutation) and removed its Dexie-mocking failed-delete test, a duplicate of the platform-level one: 3905 tests. Sentinel Checkpoint approved."
     }
   ],
   "deploys": [
