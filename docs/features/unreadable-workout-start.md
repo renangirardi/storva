@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-workout-start
 
-> Status: draft, waiting for the Herald Checkpoint.
+> Status: approved at the Herald Checkpoint on 2026-12-23, with the three recommended answers.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-workout-start**, the second of three slices of `unreadable-workout-records`.
@@ -212,7 +212,7 @@ If Artificer finds an assertion that must change, it stops and reports it for au
 - **Keys that aren't text, markup in names, long names:** as in `unreadable-workout-list`.
 
 ## Open questions / assumptions
-For the developer, recommended answer first:
+Answered at the Herald Checkpoint on 2026-12-23: the recommended answer to all three.
 
 1. **Where does the section go relative to the Start list?** *Recommended:* above it, as on
    `/workouts`, so it is noticed and `No other workouts.` reads correctly. *Alternative:* below it,
