@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T18:43:24.000Z",
+  "updatedAt": "2026-12-23T18:48:39.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1172,7 +1172,7 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
@@ -1183,7 +1183,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5) and the authorised test changes. Artificer: 3705 passing, 0 regressions; the orchestrator checked /workouts, the form's save refusals and focus, and Start in Chromium at 320 px."
+      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5) and the authorised test changes. Artificer: 3705 passing, 0 regressions; the orchestrator checked /workouts, the form's save refusals and focus, and Start in Chromium at 320 px. Artificer Checkpoint approved."
     }
   ],
   "deploys": [
