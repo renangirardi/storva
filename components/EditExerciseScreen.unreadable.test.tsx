@@ -1,4 +1,4 @@
-import { act, screen } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { sizing } from "@/styles/tokens";
@@ -13,7 +13,11 @@ import {
   workoutRecord,
 } from "@/testing/exerciseFixtures";
 import { resetNavigation } from "@/testing/nextNavigation";
-import { holdStore, releaseHeldStores } from "@/testing/rawIndexedDb";
+import {
+  holdStore,
+  releaseHeldStores,
+  spyOnStore,
+} from "@/testing/rawIndexedDb";
 import {
   addRawExercises,
   withNullMeasurement,
@@ -149,23 +153,26 @@ describe("the edit screen of an unreadable exercise", () => {
 
 describe("the unreadable state and the muscle groups", () => {
   it("shows when the muscle groups fail to load", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
     const exercise = bench();
     const db = databases.open();
-    await addRawExercises(db, withNullMeasurement(exercise));
-    const read = vi
-      .spyOn(db.muscleGroups, "toArray")
-      .mockRejectedValue(new Error("Read failed"));
+    const record = withNullMeasurement(exercise);
+    await addRawExercises(db, record);
+    const store = spyOnStore("muscle_groups", "getAll", () => true);
 
     renderEditScreen(db, `id=${exercise.id}`);
     await unreadableState();
+    // The screen has seen the failure once the live query has logged it.
+    await waitFor(() => expect(logged).toHaveBeenCalled());
     await act(async () => {});
 
-    expect(read).toHaveBeenCalled();
+    expect(store.failures).toBeGreaterThan(0);
     expect(screen.queryByRole("alert")).toBeNull();
     expect(
       screen.getByRole("button", { name: DELETE_UNREADABLE }),
     ).toBeTruthy();
+    vi.restoreAllMocks();
+    expect(await db.exercises.toArray()).toEqual([record]);
   });
 
   it("does not wait for the muscle groups", async () => {
