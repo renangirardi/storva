@@ -38,11 +38,11 @@ async function readStartableWorkout(db: StorvaDatabase, workoutId: string) {
 }
 
 /**
- * Starts a session of `workoutId` (Feature Brief scope item 2). The checks
- * (no session in progress, the workout exists and can be read, every exercise
- * exists and can be read) and the write share one transaction over all three
- * stores, so two taps, or two windows, can never start two sessions. After this, the session
- * never reads the workout again.
+ * Starts a session of `workoutId` (Feature Brief scope item 2). The checks (no
+ * session in progress, the workout exists and can be read, every exercise exists
+ * and can be read) and the write share one transaction over all three stores, so
+ * two taps, or two windows, can never start two sessions. After this, the
+ * session never reads the workout again.
  */
 export async function startWorkoutSession(
   db: StorvaDatabase,

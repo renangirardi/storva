@@ -20,7 +20,8 @@ const MESSAGES = {
  * scope item 9a; workout-history scope item 6 for finished records;
  * unreadable-exercise-at-finish scope item 6, unreadable-exercise-list scope
  * item 9 and unreadable-exercise-editing scope item 10 for exercises;
- * unreadable-workout-list scope item 9 for workouts).
+ * unreadable-workout-list scope item 9 and unreadable-workout-start scope item 7
+ * for workouts, listed or refused by `Start`).
  */
 export function logUnreadableRecord(
   key: IDBValidKey,

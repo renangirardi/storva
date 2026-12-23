@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Moves focus once a removed list item has left the screen, to the first of
- * `targetIds` then in the document, or else to what `fallback` finds. Returns the function that reports the
- * removal, which may run before or after the list has updated.
+ * `targetIds` then in the document, or else to what `fallback` finds. Returns
+ * the function that reports the removal, which may run before or after the list
+ * has updated.
  */
 export function useFocusAfterRemoval(
   presentIds: readonly string[],

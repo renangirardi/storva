@@ -37,9 +37,9 @@ function useReportUnmountWhileOpen(open: boolean, report: () => void) {
  */
 function useDeleteMessage(noSessionLeft: boolean) {
   const [message, setMessage] = useState<string | null>(null);
-  const [wasLeft, setWasLeft] = useState(noSessionLeft);
-  if (wasLeft !== noSessionLeft) {
-    setWasLeft(noSessionLeft);
+  const [previous, setPrevious] = useState(noSessionLeft);
+  if (previous !== noSessionLeft) {
+    setPrevious(noSessionLeft);
     if (noSessionLeft && message === WORKOUT_IN_PROGRESS_DELETE_MESSAGE) {
       setMessage(null);
     }

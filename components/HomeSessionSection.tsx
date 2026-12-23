@@ -14,9 +14,9 @@ import WorkoutInProgressSection from "./WorkoutInProgressSection";
 /**
  * Home's session area: `Workout in progress` while a session runs, `Start a
  * workout` otherwise, following the database live. It waits for its own
- * expiry check, so a session from an earlier day is never offered. Records
- * that can't be read come first (scope item 9a), and unreadable workouts go
- * between the session in progress and `Start a workout`.
+ * expiry check, so a session from an earlier day is never offered. Sessions that
+ * can't be read come first (scope item 9a), and unreadable workouts go between
+ * the session in progress and `Start a workout`.
  */
 export default function HomeSessionSection() {
   const { db } = useAppShell();

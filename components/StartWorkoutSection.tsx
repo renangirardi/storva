@@ -4,10 +4,7 @@ import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { useExerciseList } from "@/hooks/useExerciseList";
 import { useWorkoutLibrary } from "@/hooks/useWorkoutList";
-import {
-  startWorkoutSession,
-  type StartRefusalStatus,
-} from "@/lib/db/startWorkoutSession";
+import { startWorkoutSession } from "@/lib/db/startWorkoutSession";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { formatExerciseCount } from "@/lib/domain/formatExerciseCount";
 import { isWorkoutArchived } from "@/lib/domain/workout";
@@ -24,6 +21,7 @@ import {
 import { colors, radius, spacing } from "@/styles/tokens";
 import Icon from "./Icon";
 import NoStartableWorkouts from "./NoStartableWorkouts";
+import { START_REFUSALS } from "./startRefusals";
 
 export const SESSION_PATH = "/session";
 
@@ -32,14 +30,6 @@ export interface StartWorkoutSectionProps {
   /** Known to be none left: hides a refusal that no longer applies. */
   noUnreadableSession?: boolean;
 }
-
-const REFUSALS: Record<StartRefusalStatus, string> = {
-  "unreadable-in-progress": UNREADABLE_SESSION_MESSAGES.startRefused,
-  "workout-not-found": SESSION_MESSAGES.workoutGone,
-  "unreadable-workout": SESSION_MESSAGES.unreadableWorkout,
-  "missing-exercise": SESSION_MESSAGES.missingExercise,
-  "unreadable-exercise": SESSION_MESSAGES.unreadableExercise,
-};
 
 /**
  * Home's `Start a workout` (Feature Brief scope item 2): every active workout, A-Z,
@@ -80,7 +70,7 @@ export default function StartWorkoutSection({
         router.push(SESSION_PATH);
         return;
       }
-      setRowMessage({ workoutId, message: REFUSALS[result.status] });
+      setRowMessage({ workoutId, message: START_REFUSALS[result.status] });
     } catch (error) {
       logEvent("error", "Starting a workout session failed", {
         errorName: error instanceof Error ? error.name : "Error",
@@ -188,7 +178,7 @@ export default function StartWorkoutSection({
 
   return (
     <section aria-labelledby={headingId} style={{ marginTop: spacing.lg }}>
-      {/* Focused by script only, after a discard on Home. */}
+      {/* Focused by script only, after a discard or a delete on Home. */}
       <h2 id={headingId} tabIndex={-1} style={sectionTitleStyle}>
         Start a workout
       </h2>

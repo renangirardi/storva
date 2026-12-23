@@ -59,14 +59,14 @@ not a new one. "proposed" means the developer has not decided yet.
    `unreadable-workout-editing` (edit route, name checks, save and archive) and
    `unreadable-session-records` (also: unknown `status`, non-string key).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with
-   the time from `components/StartWorkoutSection.tsx` (78), not the injected clock.
+   the time from `components/StartWorkoutSection.tsx` (64), not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.
    Still so at b0ddb7a; `muscle_groups`, new since, gets its timestamps from the hooks.
    Backlog entry: `session-timestamps-from-hooks` (`planned`, low priority).
 8. `eslint-suppressions.json`: 12 test files, `WorkoutForm.tsx` (330 lines) and
    `createSessionEditor.ts` (337). Splitting them changes source or tests.
 9. Same file, no test file among them. Longest: `WorkoutForm` (270), `createSessionEditor`
-   (261), `ExerciseForm` (172). 32 files in all have a row 8 or 9 violation. Counted on
+   (261), `ExerciseForm` (172). 31 files in all have a row 8 or 9 violation. Counted on
    2026-12-23; no rule added by this upgrade has a violation, so the baseline is unchanged.
 11. The pre-push hook runs the suite, which fails on a lowercase drive letter: all 150 files
     from Git Bash at `/f/Repos/storva` in an earlier run. Reproduced at 57806f7 (Vitest 5.1.2):
