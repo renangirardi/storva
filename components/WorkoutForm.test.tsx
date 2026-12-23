@@ -23,6 +23,12 @@ import { formItem, storedWorkout } from "@/testing/workoutFixtures";
 import { expectLeadingActionIcon, expectNoIcon } from "@/testing/actionIcon";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import {
+  AVAILABLE_SECONDARY_LOOK,
+  inlineLook,
+  UNAVAILABLE_SECONDARY_LOOK,
+  watchStyleWarnings,
+} from "@/testing/buttonLooks";
 import WorkoutForm, { type WorkoutSaveOutcome } from "./WorkoutForm";
 
 afterEach(() => {
@@ -1215,5 +1221,47 @@ describe("WorkoutForm action icons (ui-icons-actions-lists criterion 2)", () => 
     ]) {
       expectNoIcon(button(name));
     }
+  });
+});
+
+describe("WorkoutForm Add exercise outline after the limit (secondary-button-border-longhands)", () => {
+  function renderWithItems(count: number) {
+    const library = Array.from({ length: 30 }, (_, i) =>
+      loadExercise(`E${String(i).padStart(2, "0")}`),
+    );
+    return renderForm({
+      exercises: library,
+      initialValues: withItems(...library.slice(0, count)),
+    });
+  }
+
+  it("restores Add exercise's borderStrong outline after the 30th item is added and one removed (criterion 3)", async () => {
+    const { user } = renderWithItems(29);
+    const add = button("Add exercise");
+    const first = inlineLook(add);
+    expect(first).toEqual(AVAILABLE_SECONDARY_LOOK);
+    const styleWarnings = watchStyleWarnings();
+
+    await user.click(add);
+    await user.click(pickerOption("E29"));
+    await user.click(button("Done"));
+    expect(inlineLook(add)).toEqual(UNAVAILABLE_SECONDARY_LOOK);
+    await user.click(button("Remove E29"));
+
+    expect(button("Add exercise")).toBe(add);
+    expect.soft(inlineLook(add)).toEqual(first);
+    expect.soft(styleWarnings()).toEqual([]);
+  });
+
+  it("shows the borderStrong outline once a form opened with 30 items has one removed (edge case)", async () => {
+    const { user } = renderWithItems(30);
+    const add = button("Add exercise");
+    expect(inlineLook(add)).toEqual(UNAVAILABLE_SECONDARY_LOOK);
+    const styleWarnings = watchStyleWarnings();
+
+    await user.click(button("Remove E29"));
+
+    expect.soft(inlineLook(add)).toEqual(AVAILABLE_SECONDARY_LOOK);
+    expect.soft(styleWarnings()).toEqual([]);
   });
 });

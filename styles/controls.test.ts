@@ -192,3 +192,20 @@ describe("archive controls (workout-archive criteria 2 and 7)", () => {
     });
   });
 });
+
+describe("controls (secondary-button-border-longhands)", () => {
+  it("sets the secondary outline with border longhands and no border shorthand (criterion 1)", () => {
+    expect(secondaryButtonStyle).toMatchObject({
+      borderWidth: 1,
+      borderStyle: "solid",
+      borderColor: colors.borderStrong,
+    });
+    expect(Object.keys(secondaryButtonStyle)).not.toContain("border");
+  });
+
+  it("has every unavailableButtonStyle key in secondaryButtonStyle, so removing the override restores each (criterion 1)", () => {
+    expect(Object.keys(secondaryButtonStyle)).toEqual(
+      expect.arrayContaining(Object.keys(unavailableButtonStyle)),
+    );
+  });
+});

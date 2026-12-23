@@ -7,6 +7,12 @@ import type { Exercise } from "@/lib/domain/exercise";
 import type { WorkoutFormItem } from "@/lib/domain/workoutFormItems";
 import { colors } from "@/styles/tokens";
 import { toRgb } from "@/testing/colors";
+import {
+  AVAILABLE_SECONDARY_LOOK,
+  inlineLook,
+  UNAVAILABLE_SECONDARY_LOOK,
+  watchStyleWarnings,
+} from "@/testing/buttonLooks";
 import { fixtureId, loadExercise } from "@/testing/exerciseFixtures";
 import { formItem } from "@/testing/workoutFixtures";
 import ExercisePicker from "./ExercisePicker";
@@ -301,4 +307,52 @@ describe("ExercisePicker at the 30-exercise limit (criterion 14)", () => {
       ),
     ).toHaveLength(0);
   });
+});
+
+describe("ExercisePicker option outline after being unavailable (secondary-button-border-longhands)", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const others = Array.from({ length: 29 }, () => formItem(fixtureId()));
+
+  it.each([
+    {
+      state: "added and then no longer added",
+      availableItems: [],
+      unavailableItems: [formItem(SQUAT.id)],
+    },
+    {
+      state: "at the 30-item limit and then at 29 items",
+      availableItems: others,
+      unavailableItems: [...others, formItem(fixtureId())],
+    },
+  ])(
+    "restores the Squat option's borderStrong outline after it was $state (criterion 4)",
+    ({ availableItems, unavailableItems }) => {
+      const { rerender } = renderPicker(availableItems);
+      const squat = option("Squat");
+      const first = inlineLook(squat);
+      expect(first).toEqual(AVAILABLE_SECONDARY_LOOK);
+      const styleWarnings = watchStyleWarnings();
+      const withItems = (items: readonly WorkoutFormItem[]) => (
+        <ExercisePicker
+          open
+          exercises={[BENCH, CAFE, SQUAT]}
+          items={items}
+          onAdd={vi.fn()}
+          onClose={vi.fn()}
+          returnFocusRef={createRef()}
+        />
+      );
+
+      rerender(withItems(unavailableItems));
+      expect(inlineLook(squat)).toEqual(UNAVAILABLE_SECONDARY_LOOK);
+      rerender(withItems(availableItems));
+
+      expect(option("Squat")).toBe(squat);
+      expect.soft(inlineLook(squat)).toEqual(first);
+      expect.soft(styleWarnings()).toEqual([]);
+    },
+  );
 });
