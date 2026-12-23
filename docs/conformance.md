@@ -50,13 +50,12 @@ not a new one. "proposed" means the developer has not decided yet.
    `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at b0ddb7a. The rule
    is now also in the stack profile, `device-storage.md`.
    Backlog entry: `database-close-handling` (`planned`).
-2. `lib/db/listExercises.ts`, `getExercise.ts`, `listWorkouts.ts` and `getWorkout.ts` return
-   stored records unchecked, so a malformed one can break a whole screen
-   (`formatExerciseSummary.ts` reads `measurement.kind` while `ExerciseListItem.tsx` renders).
-   Still so at b0ddb7a. The finish part (`finishSessionRecord.ts` threw on an exercise it can't
-   repair) was resolved 2026-12-23 by `unreadable-exercise-at-finish`. Five entries remain,
+2. `lib/db/getExercise.ts`, `listWorkouts.ts` and `getWorkout.ts` return stored records
+   unchecked, so a malformed one can break a whole screen. The finish part
+   (`finishSessionRecord.ts`) was resolved 2026-12-23 by `unreadable-exercise-at-finish`, and
+   the exercise list (`listExercises.ts`) by `unreadable-exercise-list`. Four entries remain,
    before `data-export-import` (import checks do not cover stored records):
-   `unreadable-exercise-list`, `-editing` and `-in-workouts` (split 2026-12-23),
+   `unreadable-exercise-editing` and `-in-workouts`,
    `unreadable-workout-records`, `unreadable-session-records`
    (also: unknown `status`, non-string key).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with

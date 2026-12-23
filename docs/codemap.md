@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Sentinel (`/quest-forge unreadable-exercise-at-finish`).
+> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-exercise-list`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (63),
-`lib/db/` (45), `hooks/` (31); `testing/` (26) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (88), `lib/domain/` (64),
+`lib/db/` (45), `hooks/` (33); `testing/` (26) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -25,7 +25,9 @@ Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (
 - `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
   `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
-  `lib/db/{create,update,delete}Exercise.ts`, `lib/db/listExercises.ts`, `hooks/useExerciseList.ts`
+  `lib/db/{create,update,delete}Exercise.ts`, `lib/db/listExercises.ts`, `hooks/useExerciseList.ts`;
+  unreadable: `lib/domain/classifyExerciseRecord.ts`, `components/ExerciseLibrary.tsx`,
+  `components/UnreadableExercise{sSection,Item}.tsx`, `hooks/useUnreadableExerciseDelete.ts`
 - `exercise-muscle-groups` — `components/{MuscleGroupPicker,ExerciseMuscleGroupBadges}.tsx`,
   `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
 - `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
@@ -78,8 +80,7 @@ Main files only. Flat folders over 20 files: `components/` (83), `lib/domain/` (
   `Move down`, `Remove` buttons, used by `components/WorkoutItemRow.tsx`)
 - `session-rest-read-only` — read-only `Rest <n>s` (`formatSessionRest` in
   `lib/domain/formatRestSeconds.ts`) on the line of `components/SessionExerciseProgress.tsx`;
-  replaces `session-edit-rest-on-demand` (no `SessionRestValue`, `rest` field kind or `restFields`);
-  `storeRestSec` and the `secondLoad` helpers in `testing/sessionFixtures.ts`
+  replaces `session-edit-rest-on-demand`; `storeRestSec`, `secondLoad*` in `testing/sessionFixtures`
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
