@@ -1,7 +1,8 @@
 /**
  * A text identity for an IndexedDB key that keeps the key's type, so the
- * number `5` and the string `"5"` differ. Only for React keys and
- * de-duplication: the database is always given the original key.
+ * number `5` and the string `"5"` differ. For React keys, de-duplication and
+ * comparing keys (`isSameRecordKey`, which decides whether a session blocks a
+ * delete). The database is always given the original key.
  */
 export function recordKeyId(key: IDBValidKey): string {
   if (Array.isArray(key)) {
@@ -17,4 +18,16 @@ export function recordKeyId(key: IDBValidKey): string {
     return `binary:${bytes.join(",")}`;
   }
   return `${typeof key}:${key}`;
+}
+
+/**
+ * Whether a stored value is this key. A date or array read from the database
+ * is a new object each time, so `===` would not match it.
+ */
+export function isSameRecordKey(value: unknown, key: IDBValidKey): boolean {
+  const tag = (x: unknown) => Object.prototype.toString.call(x);
+  return (
+    tag(value) === tag(key) &&
+    recordKeyId(value as IDBValidKey) === recordKeyId(key)
+  );
 }

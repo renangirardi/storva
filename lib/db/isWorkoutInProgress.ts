@@ -8,7 +8,7 @@ import type { StorvaDatabase } from "./storvaDatabase";
  */
 export async function isWorkoutInProgress(
   db: StorvaDatabase,
-  workoutId: string,
+  workoutId: IDBValidKey,
 ): Promise<boolean> {
   const session = await db.workoutSessions
     .filter((record) => isInProgressSessionOf(record, workoutId))

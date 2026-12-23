@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  fixtureId,
   loadExercise,
   sessionRecord,
   testDatabaseFactory,
@@ -49,7 +50,7 @@ describe("deleteExercise", () => {
 
   it("is blocked by a workout that uses it and deletes nothing (criterion 16)", async () => {
     const { db, bench } = await seededWithBench();
-    await db.workouts.add(workoutRecord("w1", "Push day", [bench.id]));
+    await db.workouts.add(workoutRecord(fixtureId(), "Push day", [bench.id]));
 
     const result = await deleteExercise(db, bench.id);
 
@@ -77,7 +78,7 @@ describe("deleteExercise", () => {
 
   it("reports both blockers when a workout and the in-progress session use it", async () => {
     const { db, bench } = await seededWithBench();
-    await db.workouts.add(workoutRecord("w1", "Push day", [bench.id]));
+    await db.workouts.add(workoutRecord(fixtureId(), "Push day", [bench.id]));
     await db.workoutSessions.add(
       sessionRecord("s1", "in-progress", [bench.id]),
     );
@@ -190,7 +191,7 @@ describe("deleteUnreadableExercise (unreadable-exercise-list criteria 3 and 4)",
 
   it("keeps a record that can be read by now, even if a workout uses it", async () => {
     const { db, bench } = await seededWithBench();
-    await db.workouts.add(workoutRecord("w1", "Push day", [bench.id]));
+    await db.workouts.add(workoutRecord(fixtureId(), "Push day", [bench.id]));
 
     expect(await deleteUnreadableExercise(db, bench.id)).toEqual({
       status: "readable",

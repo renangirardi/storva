@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import {
+  fixtureId,
   loadExercise,
   sessionRecord,
   testDatabaseFactory,
@@ -177,7 +178,7 @@ describe("DeleteExerciseSection", () => {
   describe("when something uses the exercise", () => {
     it("names the workout, deletes nothing and opens no dialog (criterion 16)", async () => {
       const { user, db, bench, onDeleted } = await renderSection((db, id) =>
-        db.workouts.add(workoutRecord("w1", "Push day", [id])),
+        db.workouts.add(workoutRecord(fixtureId(), "Push day", [id])),
       );
 
       await user.click(deleteButton());
@@ -193,8 +194,8 @@ describe("DeleteExerciseSection", () => {
     it("lists several workouts A-Z", async () => {
       const { user } = await renderSection((db, id) =>
         db.workouts.bulkAdd([
-          workoutRecord("w1", "Push day", [id]),
-          workoutRecord("w2", "Full body", [id]),
+          workoutRecord(fixtureId(), "Push day", [id]),
+          workoutRecord(fixtureId(), "Full body", [id]),
         ]),
       );
 
@@ -220,7 +221,7 @@ describe("DeleteExerciseSection", () => {
 
     it("shows both lines when a workout and the in-progress session use it", async () => {
       const { user } = await renderSection(async (db, id) => {
-        await db.workouts.add(workoutRecord("w1", "Push day", [id]));
+        await db.workouts.add(workoutRecord(fixtureId(), "Push day", [id]));
         await db.workoutSessions.add(sessionRecord("s1", "in-progress", [id]));
       });
 
@@ -239,7 +240,7 @@ describe("DeleteExerciseSection", () => {
       const { user, db, bench, onDeleted } = await renderSection();
       await user.click(deleteButton());
       await screen.findByRole("dialog");
-      await db.workouts.add(workoutRecord("w1", "Push day", [bench.id]));
+      await db.workouts.add(workoutRecord(fixtureId(), "Push day", [bench.id]));
 
       await user.click(screen.getByRole("button", { name: "Delete" }));
 
@@ -254,12 +255,13 @@ describe("DeleteExerciseSection", () => {
     });
 
     it("clears the blocked message once the blocker is gone and the dialog opens", async () => {
+      const workoutId = fixtureId();
       const { user, db } = await renderSection((db, id) =>
-        db.workouts.add(workoutRecord("w1", "Push day", [id])),
+        db.workouts.add(workoutRecord(workoutId, "Push day", [id])),
       );
       await user.click(deleteButton());
       await screen.findByRole("alert");
-      await db.workouts.delete("w1");
+      await db.workouts.delete(workoutId);
 
       await user.click(deleteButton());
 
@@ -285,7 +287,7 @@ describe("DeleteExerciseSection", () => {
   describe("accessibility (criterion 21)", () => {
     it("has no detectable violations with the blocked message", async () => {
       const { user, container } = await renderSection((db, id) =>
-        db.workouts.add(workoutRecord("w1", "Push day", [id])),
+        db.workouts.add(workoutRecord(fixtureId(), "Push day", [id])),
       );
       await user.click(deleteButton());
       await screen.findByRole("alert");

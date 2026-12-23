@@ -72,3 +72,7 @@
 - **unreadable-exercise-in-workouts** — `done`
   `/workouts`, the workout form and Start say `Unreadable exercise` instead of
   `Missing exercise` or a generic failure, and saving a workout refuses one.
+- **unreadable-workout-list** — `done`
+  `/workouts` lists a workout that can't be read as `Unreadable workout` with Delete, and no
+  longer breaks. Home and the form's name check get readable workouts only, and a blocked exercise
+  delete names the damaged workouts.

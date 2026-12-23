@@ -1,11 +1,18 @@
 import { UNREADABLE_EXERCISE_TEXT } from "./classifyExerciseRecord";
+import {
+  UNREADABLE_WORKOUT_TEXT,
+  unreadableWorkoutReference,
+  type ClassifiedWorkout,
+} from "./classifyWorkoutRecord";
 import { compareNames } from "./compareNames";
 
 /** What stops an exercise from being deleted (Feature Brief scope item 7). */
 export interface ExerciseDeleteBlockers {
-  /** Names of the workouts that use the exercise, A-Z. */
+  /** The workouts that use the exercise, one entry each, A-Z as shown. */
   workoutNames: readonly string[];
   inProgressSession: boolean;
+  /** How many of them can't be read; absent when all can. */
+  unreadableWorkoutCount?: number;
 }
 
 export function isDeleteBlocked(blockers: ExerciseDeleteBlockers): boolean {
@@ -19,8 +26,7 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /**
  * The contract `workout-management` must honour: a workout uses an exercise
  * when one of its `items` has that `exerciseId`. Only `items[].exerciseId` is
- * read; the workout schema belongs to that feature, so anything else in the
- * record is ignored rather than validated here.
+ * read, so a damaged workout still blocks as long as that much is left.
  */
 export function workoutUsesExercise(
   workout: object,
@@ -33,11 +39,11 @@ export function workoutUsesExercise(
   );
 }
 
-/** A workout record's `name`, or an empty string when it has none. */
-export function workoutNameOf(workout: object): string {
-  return "name" in workout && typeof workout.name === "string"
-    ? workout.name
-    : "";
+/** How the blocked message names one workout. */
+export function blockingWorkoutName(workout: ClassifiedWorkout): string {
+  return workout.readable
+    ? workout.workout.name
+    : unreadableWorkoutReference(workout.name);
 }
 
 export function sortWorkoutNames(names: readonly string[]): string[] {
@@ -54,6 +60,9 @@ export function describeDeleteBlockers(
       `This exercise is used by these workouts: ${blockers.workoutNames.join(", ")}. Remove it from them first.`,
     );
   }
+  if (blockers.unreadableWorkoutCount) {
+    messages.push(UNREADABLE_WORKOUT_TEXT.deleteInWorkouts);
+  }
   if (blockers.inProgressSession) {
     messages.push(
       "This exercise is part of the workout in progress. Finish or discard that workout first.",
@@ -65,13 +74,15 @@ export function describeDeleteBlockers(
 /**
  * The blocked messages for an exercise that can't be read: a workout shows it
  * under another label, so the workouts message is followed by that label
- * (unreadable-exercise-list scope item 7).
+ * (unreadable-exercise-list scope item 7). An unreadable workout shows no
+ * exercises, so that takes at least one readable one.
  */
 export function describeUnreadableDeleteBlockers(
   blockers: ExerciseDeleteBlockers,
 ): string[] {
   const messages = describeDeleteBlockers(blockers);
-  if (blockers.workoutNames.length > 0) {
+  const unreadable = blockers.unreadableWorkoutCount ?? 0;
+  if (blockers.workoutNames.length > unreadable) {
     messages.splice(
       1,
       0,

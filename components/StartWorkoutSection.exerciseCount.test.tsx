@@ -107,22 +107,25 @@ describe("StartWorkoutSection exercise count (home-workout-exercise-count)", () 
     expect(start.textContent).toBe("Start");
   });
 
-  it("shows 0 exercises for a stored record with an empty items array (edge case: 0 items)", async () => {
+  it("does not list a stored record with an empty items array (unreadable)", async () => {
     await renderSection(async (db) => {
+      await seedPushDay(db);
       // Not possible through the form; old or damaged data could hold it.
       await db.workouts.add({ ...storedWorkout("Empty", []), items: [] });
     });
 
-    expect(await countLine("Empty")).toBe("0 exercises");
+    await countLine("Push day");
+    expect(screen.queryByRole("button", { name: "Start, Empty" })).toBeNull();
   });
 
-  it("counts each entry of an exercise stored twice (edge case: same exercise twice)", async () => {
+  it("does not list a workout with an exercise stored twice (unreadable)", async () => {
     await renderSection(async (db) => {
       const { bench } = await seedPushDay(db);
       await db.workouts.add(storedWorkout("Twice", [bench.id, bench.id]));
     });
 
-    expect(await countLine("Twice")).toBe("2 exercises");
+    await countLine("Push day");
+    expect(screen.queryByRole("button", { name: "Start, Twice" })).toBeNull();
   });
 
   it("has no detectable accessibility violations with count lines (criterion 9)", async () => {

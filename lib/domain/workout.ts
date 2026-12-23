@@ -108,8 +108,8 @@ export type UnusableExercises =
 
 /**
  * Archived exactly when `archivedAt` is present. A malformed stored value
- * still reads as archived: validating it belongs to
- * `unreadable-workout-records`.
+ * still reads as archived: it alone does not make a workout unreadable
+ * (`classifyWorkoutRecord`), and unarchiving removes it.
  */
 export function isWorkoutArchived(
   workout: Pick<Workout, "archivedAt">,

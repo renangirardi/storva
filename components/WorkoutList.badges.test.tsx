@@ -35,6 +35,10 @@ async function rowLinks(): Promise<HTMLElement[]> {
   return within(await screen.findByRole("list")).getAllByRole("link");
 }
 
+function unreadableSection(): Promise<HTMLElement> {
+  return screen.findByRole("region", { name: "Unreadable workouts" });
+}
+
 /** The row's count line: the second `span` in its link. */
 function countLine(link: HTMLElement): HTMLElement {
   return link.querySelectorAll("span")[1];
@@ -137,19 +141,26 @@ describe("WorkoutList badges: row content and order (criterion 1)", () => {
     );
   });
 
-  it("shows one badge per item when an exercise appears twice (edge case)", async () => {
-    const seed = await seeded();
-    const { link } = await renderOne("Odd", [seed.squat.id, seed.squat.id]);
+  it("lists a workout with an exercise twice as unreadable, with its name", async () => {
+    const { db, squat } = await seeded();
+    await db.workouts.add(storedWorkout("Odd", [squat.id, squat.id]));
+    render(withAppShell(<WorkoutList />, { db }));
 
-    expect(texts(badges(link))).toEqual(["Squat", "Squat"]);
+    const section = await unreadableSection();
+
+    expect(within(section).getByText("Odd")).toBeTruthy();
+    expect(within(section).queryByRole("link")).toBeNull();
   });
 
-  it("shows 0 exercises, no badge and the bare count as name for 0 items (edge case)", async () => {
-    const { link } = await renderOne("Empty", []);
+  it("lists a workout with 0 items as unreadable, with its name", async () => {
+    const { db } = await seeded();
+    await db.workouts.add(storedWorkout("Empty", []));
+    render(withAppShell(<WorkoutList />, { db }));
 
-    expect(countLine(link).textContent).toBe("0 exercises");
-    expect(badges(link)).toEqual([]);
-    expect(link.getAttribute("aria-label")).toBe("Empty 0 exercises");
+    const section = await unreadableSection();
+
+    expect(within(section).getByText("Empty")).toBeTruthy();
+    expect(within(section).queryByRole("link")).toBeNull();
   });
 });
 
