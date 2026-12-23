@@ -13,7 +13,7 @@ import { useMuscleGroupList } from "./useMuscleGroupList";
 export function useLeaveScreen(path: string) {
   const router = useRouter();
   // Set once the screen has saved or deleted, so the live query seeing the
-  // record gone does not flash "Exercise not found." on the way out.
+  // record gone does not flash its "not found" message on the way out.
   const [leaving, setLeaving] = useState(false);
   function leave() {
     setLeaving(true);
@@ -25,9 +25,9 @@ export function useLeaveScreen(path: string) {
 /**
  * What the screen remembers about the id it shows; both are dropped when the id
  * changes. `formOpen` marks that the form has been open for it. `markMissing`
- * records a save that found the stored record gone or of another kind.
+ * records a write that found the stored record gone, or of another kind.
  */
-function useShownIdMemory(
+export function useShownIdMemory(
   id: string | null,
   formOpen: boolean,
   damaged: boolean,

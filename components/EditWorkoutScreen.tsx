@@ -1,16 +1,16 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useWorkout } from "@/hooks/useWorkout";
-import { useWorkoutFormData } from "@/hooks/useWorkoutFormData";
+import { useLeaveScreen } from "@/hooks/useExerciseEdit";
+import { useWorkoutEdit } from "@/hooks/useWorkoutEdit";
 import { useWorkoutInProgress } from "@/hooks/useWorkoutInProgress";
-import { updateWorkout } from "@/lib/db/updateWorkout";
 import { workoutToFormValues } from "@/lib/domain/validateWorkoutForm";
 import type { WorkoutInput } from "@/lib/domain/workout";
 import { WORKOUT_IN_PROGRESS_NOTE } from "@/lib/domain/workoutDeleteBlockers";
 import { colors, radius, spacing } from "@/styles/tokens";
+import EditUnreadableWorkout from "./EditUnreadableWorkout";
+import { LoadFailedMessage, LoadingMessage } from "./LoadMessages";
 import WorkoutActionsSection from "./WorkoutActionsSection";
 import WorkoutForm, { type WorkoutSaveOutcome } from "./WorkoutForm";
 
@@ -22,41 +22,40 @@ const LIST_PATH = "/workouts";
  */
 export default function EditWorkoutScreen() {
   const { db } = useAppShell();
-  const router = useRouter();
   const id = useSearchParams().get("id");
-  const workout = useWorkout(db, id);
-  const form = useWorkoutFormData(db);
+  const edit = useWorkoutEdit(db, id);
+  const { workout, form, unreadable } = edit;
   const inProgress = useWorkoutInProgress(db, id ?? "");
-  // Set once this screen has saved or deleted, so the live query seeing the
-  // record gone does not flash "Workout not found." on the way out.
-  const [leaving, setLeaving] = useState(false);
-  const [missing, setMissing] = useState(false);
+  const { leaving, leave: leaveToList } = useLeaveScreen(LIST_PATH);
 
   if (!db || leaving) {
     return null;
   }
   const database = db;
 
-  if (workout.status === "failed" || form.status === "failed") {
+  // Before the exercises: this state needs none of them.
+  if (unreadable) {
     return (
-      <p role="alert" style={{ margin: 0 }}>
-        {"Couldn't load this workout. Reload storva to try again."}
-      </p>
+      <EditUnreadableWorkout
+        db={database}
+        workout={unreadable}
+        replacedForm={edit.replacedForm}
+        onDeleted={leaveToList}
+      />
     );
+  }
+  if (workout.status === "failed" || form.status === "failed") {
+    return <LoadFailedMessage what="this workout" />;
   }
   // Rows only render once the exercises are known, so none flashes as
   // "Missing exercise" while they load.
   if (workout.status === "loading" || form.status === "loading") {
-    return (
-      <p role="status" style={{ margin: 0, color: colors.textMuted }}>
-        Loading...
-      </p>
-    );
+    return <LoadingMessage />;
   }
 
-  const current = workout.value;
+  const current = workout.value?.readable ? workout.value.workout : undefined;
   // The page's top navigation already holds the `Back to workouts` link.
-  if (!current || missing) {
+  if (!current || edit.missingOnWrite) {
     return (
       <p role="alert" style={{ margin: 0 }}>
         Workout not found.
@@ -65,22 +64,13 @@ export default function EditWorkoutScreen() {
   }
 
   const workoutId = current.id;
-  function leaveToList() {
-    setLeaving(true);
-    router.push(LIST_PATH);
-  }
 
   async function handleSave(input: WorkoutInput): Promise<WorkoutSaveOutcome> {
-    const result = await updateWorkout(database, workoutId, input);
-    if (result.status === "not-found") {
-      setMissing(true);
-      return result;
+    const outcome = await edit.save(database, workoutId, input);
+    if (outcome.status === "saved") {
+      leaveToList();
     }
-    if (result.status !== "updated") {
-      return result;
-    }
-    leaveToList();
-    return { status: "saved" };
+    return outcome;
   }
 
   return (
@@ -110,7 +100,8 @@ export default function EditWorkoutScreen() {
         db={database}
         workout={current}
         onDeleted={leaveToList}
-        onNotFound={() => setMissing(true)}
+        onNotFound={() => edit.markMissing(workoutId)}
+        onUnreadable={edit.markUnreadable}
       />
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
+import type { UnreadableWorkout } from "@/lib/domain/classifyWorkoutRecord";
 import { isWorkoutArchived, type Workout } from "@/lib/domain/workout";
 import { colors, radius, spacing } from "@/styles/tokens";
 import { ARCHIVED_NOTE, useArchiveWorkout } from "./useArchiveWorkout";
@@ -13,6 +14,8 @@ export interface WorkoutActionsSectionProps {
   onDeleted: () => void;
   /** Called when the workout was already deleted in another window. */
   onNotFound: () => void;
+  /** Called when archiving found the stored record unreadable. */
+  onUnreadable: (found: UnreadableWorkout) => void;
 }
 
 /**
@@ -25,8 +28,14 @@ export default function WorkoutActionsSection({
   workout,
   onDeleted,
   onNotFound,
+  onUnreadable,
 }: WorkoutActionsSectionProps) {
-  const archive = useArchiveWorkout({ db, workout, onNotFound });
+  const archive = useArchiveWorkout({
+    db,
+    workout,
+    onNotFound,
+    onUnreadable,
+  });
   return (
     <>
       {isWorkoutArchived(workout) && (

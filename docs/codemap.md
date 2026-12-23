@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-workout-start`).
+> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-workout-editing`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (96), `lib/domain/` (65),
-`lib/db/` (46), `hooks/` (37); `testing/` (29) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (97), `lib/domain/` (65),
+`lib/db/` (46), `hooks/` (38); `testing/` (29) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -32,12 +32,12 @@ Main files only. Flat folders over 20 files: `components/` (96), `lib/domain/` (
 - `exercise-muscle-groups` — `components/{MuscleGroupPicker,ExerciseMuscleGroupBadges}.tsx`,
   `lib/domain/exerciseMuscleGroups.ts`, `lib/db/find*MuscleGroup*.ts`
 - `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
-  `components/{NewWorkoutScreen,EditWorkoutScreen,DeleteWorkoutSection}.tsx`,
-  `lib/domain/{workout,validateWorkoutForm,workoutFormItems}.ts`, `hooks/useWorkout*.ts`,
-  `lib/db/{create,update,delete}Workout.ts`, `lib/db/{listWorkouts,checkWorkoutExercises}.ts`;
+  `components/{NewWorkoutScreen,EditWorkoutScreen,DeleteWorkoutSection}.tsx`, `hooks/useWorkout*`,
+  `lib/domain/{workout,validateWorkoutForm,workoutFormItems,classifyWorkoutRecord}.ts`,
+  `lib/db/{create,update,delete,get,list}Workout*.ts`, `lib/db/checkWorkoutExercises.ts`;
   `/workouts`: `components/{WorkoutLibrary,WorkoutRows,ArchivedWorkouts}.tsx`; unreadable:
-  `lib/domain/classifyWorkoutRecord.ts`, `components/UnreadableWorkout{sSection,Item}.tsx`,
-  `components/HomeUnreadableWorkouts.tsx` (on Home), `hooks/useUnreadableWorkoutDelete.ts`
+  `components/{UnreadableWorkout{sSection,Item},HomeUnreadableWorkouts,EditUnreadableWorkout}.tsx`
+  (first one on Home), `hooks/useUnreadableWorkoutDelete.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),

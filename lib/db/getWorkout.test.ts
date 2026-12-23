@@ -15,7 +15,10 @@ describe("getWorkout", () => {
     ]);
     await db.workouts.add(legs);
 
-    expect(await getWorkout(db, legs.id)).toEqual(legs);
+    expect(await getWorkout(db, legs.id)).toEqual({
+      readable: true,
+      workout: legs,
+    });
   });
 
   it("is undefined for an unknown id", async () => {

@@ -55,7 +55,7 @@ export interface WorkoutFormProps {
   exercises: readonly Exercise[];
   /** The exercises that exist but can't be read, kept live. */
   unreadableIds: ReadonlySet<unknown>;
-  /** Every stored workout, for the uniqueness check before writing. */
+  /** Every readable workout, for the uniqueness check before writing. */
   existingWorkouts: readonly Pick<Workout, "id" | "name">[];
   /** The workout being edited, so it is not a duplicate of itself. */
   currentId?: string;
