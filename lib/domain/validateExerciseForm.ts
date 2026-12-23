@@ -87,6 +87,11 @@ function splitSeconds(
   return [String(Math.floor(totalSeconds / 60)), String(totalSeconds % 60)];
 }
 
+// A stored value that is not a list, or repeats an id, is repaired on save.
+function formGroupIds(stored: unknown): string[] {
+  return Array.isArray(stored) ? [...new Set<string>(stored)] : [];
+}
+
 export function exerciseToFormValues(exercise: Exercise): ExerciseFormValues {
   const values = createExerciseFormValues();
   const { measurement } = exercise;
@@ -98,7 +103,7 @@ export function exerciseToFormValues(exercise: Exercise): ExerciseFormValues {
       load: String(measurement.defaultLoadKg),
       reps: String(measurement.defaultReps),
       rest: String(exercise.defaultRestSec),
-      muscleGroupIds: [...(exercise.muscleGroupIds ?? [])],
+      muscleGroupIds: formGroupIds(exercise.muscleGroupIds),
     };
   }
   const [durationMinutes, durationSeconds] = splitSeconds(
@@ -112,7 +117,7 @@ export function exerciseToFormValues(exercise: Exercise): ExerciseFormValues {
     durationMinutes,
     durationSeconds,
     rest: String(exercise.defaultRestSec),
-    muscleGroupIds: [...(exercise.muscleGroupIds ?? [])],
+    muscleGroupIds: formGroupIds(exercise.muscleGroupIds),
   };
 }
 
