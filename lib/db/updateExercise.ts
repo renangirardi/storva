@@ -7,6 +7,7 @@ import {
 import type { UnreadableExercise } from "@/lib/domain/classifyExerciseRecord";
 import { isExerciseNameTaken } from "@/lib/domain/isExerciseNameTaken";
 import { checkStoredExercise } from "./getExercise";
+import { listExercises } from "./listExercises";
 import { findMissingMuscleGroupIds } from "./findMissingMuscleGroupIds";
 import type { StorvaDatabase } from "./storvaDatabase";
 
@@ -66,7 +67,7 @@ export async function updateExercise(
     if (current.measurement.kind !== valid.measurement.kind) {
       return { status: "kind-changed" } as const;
     }
-    const existing = await db.exercises.toArray();
+    const existing = await listExercises(db);
     if (isExerciseNameTaken(existing, valid.name, id)) {
       return { status: "duplicate-name" } as const;
     }

@@ -5,6 +5,7 @@ import {
 } from "@/lib/domain/exercise";
 import { isExerciseNameTaken } from "@/lib/domain/isExerciseNameTaken";
 import { findMissingMuscleGroupIds } from "./findMissingMuscleGroupIds";
+import { listExercises } from "./listExercises";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type CreateExerciseResult =
@@ -30,7 +31,8 @@ export async function createExercise(
   const valid = exerciseSaveInputSchema.parse(input);
 
   return db.transaction("rw", db.exercises, db.muscleGroups, async () => {
-    const existing = await db.exercises.toArray();
+    // Readable ones only: a damaged record reserves no name.
+    const existing = await listExercises(db);
     if (isExerciseNameTaken(existing, valid.name)) {
       return { status: "duplicate-name" } as const;
     }
