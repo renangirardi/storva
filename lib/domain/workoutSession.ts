@@ -167,6 +167,8 @@ export const SESSION_MESSAGES = {
     "This workout has a missing exercise. Edit the workout before starting it.",
   unreadableExercise:
     "This workout has an unreadable exercise. Edit the workout before starting it.",
+  unreadableWorkout:
+    "This workout can't be read, so it can't be started. Delete it in Workouts instead.",
   startFailed: "Couldn't start the workout. Try again.",
   saveFailed: "Couldn't save your last change. Try again.",
   changeNotSaved: "Your last change wasn't saved.",

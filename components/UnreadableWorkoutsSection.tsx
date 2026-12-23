@@ -18,14 +18,17 @@ export interface UnreadableWorkoutsSectionProps {
   headingId: string;
   /** Called with the `recordKeyId` of an item that is leaving the list. */
   onGone: (id: string) => void;
+  /** Passed to each item: see `useUnreadableWorkoutDelete`. */
+  noSessionLeft?: boolean;
 }
 
-/** `Unreadable workouts` on `/workouts`. */
+/** `Unreadable workouts` on `/workouts` and Home. */
 export default function UnreadableWorkoutsSection({
   db,
   workouts,
   headingId,
   onGone,
+  noSessionLeft,
 }: UnreadableWorkoutsSectionProps) {
   return (
     <section aria-labelledby={headingId} style={{ marginBottom: spacing.md }}>
@@ -45,6 +48,7 @@ export default function UnreadableWorkoutsSection({
                 workouts.length,
               )}
               onGone={() => onGone(id)}
+              noSessionLeft={noSessionLeft}
             />
           );
         })}

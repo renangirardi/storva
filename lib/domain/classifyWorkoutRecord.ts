@@ -75,7 +75,7 @@ export function unreadableWorkoutDeleteLabel(
   return total > 1 ? `${label}, ${position} of ${total}` : label;
 }
 
-/** What `/workouts` says in place of an empty active list. */
+/** What `/workouts` and Home say in place of an empty active list. */
 export function noActiveWorkoutsText(
   readableCount: number,
   unreadableCount: number,

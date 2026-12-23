@@ -24,6 +24,7 @@ export interface UnreadableWorkoutItemProps {
   /** The delete button's accessible name. */
   deleteLabel: string;
   onGone: () => void;
+  noSessionLeft?: boolean;
 }
 
 // The wrapping is inherited by the name, the message and the dialog.
@@ -40,9 +41,10 @@ export default function UnreadableWorkoutItem({
   workout,
   deleteLabel,
   onGone,
+  noSessionLeft,
 }: UnreadableWorkoutItemProps) {
   const { message, confirming, busy, request, confirm, cancel } =
-    useUnreadableWorkoutDelete(db, workout.key, onGone);
+    useUnreadableWorkoutDelete(db, workout.key, onGone, noSessionLeft);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
 
   return (

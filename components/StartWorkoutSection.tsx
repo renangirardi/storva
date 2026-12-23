@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { useExerciseList } from "@/hooks/useExerciseList";
-import { useWorkoutList } from "@/hooks/useWorkoutList";
+import { useWorkoutLibrary } from "@/hooks/useWorkoutList";
 import {
   startWorkoutSession,
   type StartRefusalStatus,
@@ -36,6 +36,7 @@ export interface StartWorkoutSectionProps {
 const REFUSALS: Record<StartRefusalStatus, string> = {
   "unreadable-in-progress": UNREADABLE_SESSION_MESSAGES.startRefused,
   "workout-not-found": SESSION_MESSAGES.workoutGone,
+  "unreadable-workout": SESSION_MESSAGES.unreadableWorkout,
   "missing-exercise": SESSION_MESSAGES.missingExercise,
   "unreadable-exercise": SESSION_MESSAGES.unreadableExercise,
 };
@@ -52,7 +53,7 @@ export default function StartWorkoutSection({
 }: StartWorkoutSectionProps) {
   const headingId = useId();
   const router = useRouter();
-  const workouts = useWorkoutList(db);
+  const workouts = useWorkoutLibrary(db);
   const exercises = useExerciseList(db);
   // At most one row message: the outcome of the last `Start` tap.
   const [rowMessage, setRowMessage] = useState<{
@@ -97,7 +98,7 @@ export default function StartWorkoutSection({
   // Archived workouts leave this list (workout-archive); the rest stay A-Z.
   const startable =
     workouts.status === "ready"
-      ? workouts.value.filter((workout) => !isWorkoutArchived(workout))
+      ? workouts.value.readable.filter((w) => !isWorkoutArchived(w))
       : [];
 
   let content;
@@ -114,7 +115,7 @@ export default function StartWorkoutSection({
       </p>
     );
   } else if (startable.length === 0) {
-    content = <NoStartableWorkouts hasWorkouts={workouts.value.length > 0} />;
+    content = <NoStartableWorkouts library={workouts.value} />;
   } else {
     content = (
       <ul

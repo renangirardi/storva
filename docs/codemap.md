@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-workout-list`).
+> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-workout-start`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (94), `lib/domain/` (65),
-`lib/db/` (46), `hooks/` (36); `testing/` (28) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (95), `lib/domain/` (65),
+`lib/db/` (46), `hooks/` (37); `testing/` (28) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -37,7 +37,7 @@ Main files only. Flat folders over 20 files: `components/` (94), `lib/domain/` (
   `lib/db/{create,update,delete}Workout.ts`, `lib/db/{listWorkouts,checkWorkoutExercises}.ts`;
   `/workouts`: `components/{WorkoutLibrary,WorkoutRows,ArchivedWorkouts}.tsx`; unreadable:
   `lib/domain/classifyWorkoutRecord.ts`, `components/UnreadableWorkout{sSection,Item}.tsx`,
-  `hooks/useUnreadableWorkoutDelete.ts`
+  `components/HomeUnreadableWorkouts.tsx` (on Home), `hooks/useUnreadableWorkoutDelete.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
@@ -49,7 +49,7 @@ Main files only. Flat folders over 20 files: `components/` (94), `lib/domain/` (
   `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
   `components/SessionEditorActions.tsx` (Finish, discard, dialog), `hooks/useFinishFlow.ts`,
   `components/SessionSetRow.tsx`, `components/UnreadableSessionSections.tsx`,
-  `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`,
+  `lib/domain/workoutSession.ts`, `lib/domain/applySessionEdit.ts`, `hooks/useFocusAfterDiscard.ts`,
   `lib/domain/{computeUpdatedDefaults,planEntryFinish,isSessionExpired}.ts`,
   `lib/domain/findCurrentExerciseIndex.ts` (current exercise, `session-current-exercise-focus`),
   `lib/db/startWorkoutSession.ts`, `lib/db/createSessionEditor.ts`, `hooks/useSessionEditor.ts`,
