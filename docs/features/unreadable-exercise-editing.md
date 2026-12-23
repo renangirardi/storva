@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-exercise-editing
 
-> Status: draft, waiting for the Herald Checkpoint (2026-12-23).
+> Status: approved at the Herald Checkpoint, 2026-12-23.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-exercise-editing**, the second of three slices of `unreadable-exercise-records`.
@@ -221,26 +221,27 @@ Settled before this Brief (developer, 2026-12-23), not reopened: the split and i
 only in `muscleGroupIds` stays usable and is repaired on save; any other damage is delete only,
 even where the edit form could fix it today; `Missing exercise` stays in workouts for now.
 
-Proposed defaults, to confirm or change by number:
+Confirmed by the developer at the Herald Checkpoint on 2026-12-23 ("Aprovado"), each with the
+recommended answer:
 
-1. **Does a damaged exercise reserve its name?** *Recommended: no.* You can create `Bench press`
+1. **Does a damaged exercise reserve its name?** *Chosen: no.* You can create `Bench press`
    again without deleting the damaged one first, and the form and the write agree.
    *Alternative:* yes, when its name is valid; the first authorised test change then falls away,
    and the form should check it too.
-2. **Does a damaged exercise still block deleting its muscle group?** *Recommended: yes*, as every
+2. **Does a damaged exercise still block deleting its muscle group?** *Chosen: yes*, as every
    exercise does, so nothing linked disappears silently. The way out is to delete the exercise.
    *Alternative:* no, since that exercise can only be deleted anyway.
-3. **How does that message name it?** *Recommended:* `Bench press (unreadable)`, or
+3. **How does that message name it?** *Chosen:* `Bench press (unreadable)`, or
    `Unreadable exercise` without a valid name, matching the section on `/exercises`, which explains
    it. *Alternative:* also add a sentence saying it can only be deleted, in Exercises.
-4. **What happens to an open form when its record is damaged elsewhere?** *Recommended:* the
+4. **What happens to an open form when its record is damaged elsewhere?** *Chosen:* the
    unreadable state replaces it at once and typed text is lost, as when the record is deleted
    elsewhere. *Alternative:* keep the form until `Save`, which would then refuse.
-5. **Where does focus go when that happens?** *Recommended:* to the `Unreadable exercise` text, so
+5. **Where does focus go when that happens?** *Chosen:* to the `Unreadable exercise` text, so
    a screen reader announces it, unless focus is outside the form. *Alternative:* do not move
    focus, as with `Exercise not found.` today.
 
-Assumptions:
+Assumptions, confirmed at the same Checkpoint:
 - **A repeated muscle group id is `muscleGroupIds` damage**, so the settled repair-on-save decision
   covers it. The backlog entry named only a number or an object.
 - **Size check: one Artificer pass.** Six criteria, no new `/lib` module, one new component, no new
