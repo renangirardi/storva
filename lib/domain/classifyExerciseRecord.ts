@@ -1,4 +1,4 @@
-import { compareNames } from "./compareNames";
+import { sortNamedFirst } from "./compareNames";
 import { exerciseNameSchema, exerciseSchema, type Exercise } from "./exercise";
 
 // The readability rule (unreadable-exercise-list scope item 2). The muscle
@@ -57,19 +57,11 @@ export function unreadableExerciseReference(name: string | undefined): string {
     : `${name} (unreadable)`;
 }
 
-/**
- * Named ones first, A-Z, then the others. The sort is stable, so ties and
- * unnamed ones keep the order given (the primary-key order they were read in).
- */
+/** Named ones first, A-Z; ties and unnamed ones keep the order given. */
 export function sortUnreadableExercises(
   exercises: readonly UnreadableExercise[],
 ): UnreadableExercise[] {
-  return [...exercises].sort((a, b) => {
-    if (a.name === undefined || b.name === undefined) {
-      return Number(a.name === undefined) - Number(b.name === undefined);
-    }
-    return compareNames(a.name, b.name);
-  });
+  return sortNamedFirst(exercises);
 }
 
 /** `position` is 1-based; it tells several delete buttons apart. */

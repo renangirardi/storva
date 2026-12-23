@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import {
+  fixtureId,
   loadExercise,
   testDatabaseFactory,
   workoutRecord,
@@ -134,7 +135,7 @@ describe("UnreadableExerciseItem", () => {
   it("has no detectable violations with the blocked messages", async () => {
     const { user, button, container } = await renderItem(
       "Bench press",
-      (db, id) => db.workouts.add(workoutRecord("w1", "Push day", [id])),
+      (db, id) => db.workouts.add(workoutRecord(fixtureId(), "Push day", [id])),
     );
     await user.click(button());
     await screen.findByRole("alert");

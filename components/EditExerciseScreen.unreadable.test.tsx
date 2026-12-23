@@ -8,6 +8,7 @@ import {
   unreadableState,
 } from "@/testing/editExerciseHarness";
 import {
+  fixtureId,
   loadExercise,
   testDatabaseFactory,
   workoutRecord,
@@ -219,7 +220,9 @@ describe("the unreadable state's accessibility and styles", () => {
     const exercise = loadExercise(name);
     const view = await open(`id=${exercise.id}`, withNullMeasurement(exercise));
     if (usedBy) {
-      await view.db.workouts.add(workoutRecord("w1", usedBy, [exercise.id]));
+      await view.db.workouts.add(
+        workoutRecord(fixtureId(), usedBy, [exercise.id]),
+      );
     }
     await unreadableState();
     const button = screen.getByRole("button", { name: DELETE_UNREADABLE });

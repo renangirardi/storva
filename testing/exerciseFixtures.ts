@@ -144,7 +144,7 @@ export function testDatabaseFactory(name: string) {
   };
 }
 
-/** A `workouts` record as `workout-management` will store it (only the fields read here). */
+/** A valid `workouts` record using `exerciseIds`; every id must be a UUID. */
 export function workoutRecord(
   id: string,
   name: string,
@@ -153,7 +153,13 @@ export function workoutRecord(
   return {
     id,
     name,
-    items: exerciseIds.map((exerciseId) => ({ exerciseId })),
+    items: exerciseIds.map((exerciseId) => ({
+      id: fixtureId(),
+      exerciseId,
+      plannedSets: 3,
+    })),
+    createdAt: FIXTURE_CREATED_AT,
+    updatedAt: FIXTURE_CREATED_AT,
   } as never;
 }
 

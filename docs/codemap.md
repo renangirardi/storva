@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-exercise-in-workouts`).
+> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-workout-list`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (64),
-`lib/db/` (46), `hooks/` (35); `testing/` (28) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (94), `lib/domain/` (65),
+`lib/db/` (46), `hooks/` (36); `testing/` (28) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -34,13 +34,16 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
 - `workout-management` — `components/{WorkoutList,WorkoutForm,WorkoutItemRow,ExercisePicker}.tsx`,
   `components/{NewWorkoutScreen,EditWorkoutScreen,DeleteWorkoutSection}.tsx`,
   `lib/domain/{workout,validateWorkoutForm,workoutFormItems}.ts`, `hooks/useWorkout*.ts`,
-  `lib/db/{create,update,delete}Workout.ts`, `lib/db/{listWorkouts,checkWorkoutExercises}.ts`
+  `lib/db/{create,update,delete}Workout.ts`, `lib/db/{listWorkouts,checkWorkoutExercises}.ts`;
+  `/workouts`: `components/{WorkoutLibrary,WorkoutRows,ArchivedWorkouts}.tsx`; unreadable:
+  `lib/domain/classifyWorkoutRecord.ts`, `components/UnreadableWorkout{sSection,Item}.tsx`,
+  `hooks/useUnreadableWorkoutDelete.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
   `components/NoStartableWorkouts.tsx` (Home, none to start), `lib/db/setWorkoutArchived.ts`,
   `isWorkoutArchived` and `archivedAt` in `lib/domain/workout.ts`; filters in
-  `components/StartWorkoutSection.tsx` and `components/WorkoutList.tsx`; archive icons;
+  `components/StartWorkoutSection.tsx` and `components/WorkoutLibrary.tsx`; archive icons;
   `archiveButtonStyle` and `actionRowStyle` in `styles/controls.ts`
 - `workout-session` — `components/HomeSessionSection.tsx`, `components/StartWorkoutSection.tsx`,
   `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
@@ -58,7 +61,7 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
 - `ui-icons-navigation` — `components/Icon.tsx`, `components/ScreenNav.tsx` (both shared), Home's
   nav in `app/page.tsx`; `iconNavLinkStyle` in `styles/controls.ts`
 - `ui-icons-actions-lists` — `Icon` on action buttons and on the rows of
-  `components/ExerciseList.tsx`, `components/WorkoutList.tsx`, `components/HistoryListItem.tsx`;
+  `components/ExerciseList.tsx`, `components/WorkoutRows.tsx`, `components/HistoryListItem.tsx`;
   `iconNameLineStyle` in `styles/controls.ts`
 - `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used by
   `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
@@ -73,8 +76,7 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
   `components/SessionEditorView.tsx`, which also sets `scroll-padding-top` on the document root
   while shown), `lib/domain/sessionSetProgress.ts`
 - `session-exercise-actions-icons` — `components/SessionExerciseActions.tsx` (`Add set`,
-  `Remove last set`, done toggle with icons, used by `components/SessionExerciseSection.tsx`);
-  `sessionActionStyle` in `styles/controls.ts`
+  `Remove last set`, done; used by `components/SessionExerciseSection.tsx`); `sessionActionStyle`
 - `home-title-refresh` — `components/HomeTitle.tsx` (Home's `h1`: mark and wordmark; `app/page.tsx`)
 - `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
   `Move down`, `Remove` buttons, used by `components/WorkoutItemRow.tsx`)
@@ -85,9 +87,9 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
 - `home-workout-exercise-count` — `lib/domain/formatExerciseCount.ts` (row count line) in
-  `components/{StartWorkoutSection,WorkoutList}.tsx`
+  `components/{StartWorkoutSection,WorkoutRows}.tsx`
 - `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges, used
-  by `components/WorkoutList.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
+  by `components/WorkoutRows.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
 - `workout-history` — `components/{HistoryList,HistoryListItem,HistoryEntryScreen}.tsx`,
   `components/{HistorySessionDetail,HistoryExerciseSection,HistoryDeletedNotice}.tsx`,
   `components/{DeleteHistoryEntrySection,UnreadableHistoryItem,UnreadableHistoryDetail}.tsx`,
@@ -104,9 +106,8 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
   `components/SessionEditorView.tsx`), `hooks/useRestTimer.ts` (state `idle`, `running`, `over`),
   `lib/domain/restTimer.ts` (`startRest`/`tickRest`/`isRestOverStale`; uses
   `findCurrentExerciseIndex`), `styles/restTimer.ts`; `monoFontFamily`, `scale.timer` in tokens
-- `rest-timer-beep` — `lib/platform/restBeeper.ts` (Web Audio), `hooks/useRestBeep.ts`,
-  `shouldBeepAtEnd` in `lib/domain/restTimer.ts`; `onEnd` of `useRestTimer` gets `endsAt`
-- `rest-timer-wake-lock` — `lib/platform/screenWakeLock.ts`, `hooks/useWakeLock.ts`
+- `rest-timer-beep`, `-wake-lock` — `lib/platform/{restBeeper,screenWakeLock}.ts`,
+  `hooks/{useRestBeep,useWakeLock}.ts`, `shouldBeepAtEnd` in `lib/domain/restTimer.ts`
 - `progress-dashboard` — `components/ProgressScreen.tsx`, `components/ProgressGroupsSection.tsx`,
   `hooks/useTrainingFrequency.ts`, `lib/db/readTrainingFrequencyInputs.ts`,
   `lib/domain/trainingFrequency.ts` (rules, reused by `progress-load-increase`); `progress` icon in
@@ -119,10 +120,9 @@ Main files only. Flat folders over 20 files: `components/` (89), `lib/domain/` (
   parts beside it), `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`,
   `lib/db/*MuscleGroup*.ts`, `lib/db/seedDefaultMuscleGroups.ts` (run by the `version(2)` `upgrade`
   and `populate` in `lib/db/storvaDatabase.ts`)
-- (shared) — `components/ConfirmDialog.tsx`, `components/TextField.tsx`,
-  `components/FieldError.tsx`, `components/ScreenNav.tsx` (also on `/settings`),
+- (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField}.tsx`,
+  `components/ScreenNav.tsx` (also on `/settings`), `lib/db/storvaDatabase.ts`,
   `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
-  `components/MinutesSecondsField.tsx`, `lib/db/storvaDatabase.ts`,
   `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`
 
 ## Entry points

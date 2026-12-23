@@ -18,3 +18,15 @@ export function recordKeyId(key: IDBValidKey): string {
   }
   return `${typeof key}:${key}`;
 }
+
+/**
+ * Whether a stored value is this key. A date or array read from the database
+ * is a new object each time, so `===` would not match it.
+ */
+export function isSameRecordKey(value: unknown, key: IDBValidKey): boolean {
+  const tag = (x: unknown) => Object.prototype.toString.call(x);
+  return (
+    tag(value) === tag(key) &&
+    recordKeyId(value as IDBValidKey) === recordKeyId(key)
+  );
+}

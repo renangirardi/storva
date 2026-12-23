@@ -7,6 +7,7 @@ import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import type { Workout } from "@/lib/domain/workout";
 import {
   deleteWorkoutConfirmationMessage,
+  WORKOUT_DELETE_FAILED_MESSAGE,
   WORKOUT_IN_PROGRESS_DELETE_MESSAGE,
 } from "@/lib/domain/workoutDeleteBlockers";
 import { logEvent } from "@/lib/platform/logEvent";
@@ -31,8 +32,6 @@ export interface DeleteWorkoutSectionProps {
   /** Rendered before the Delete button in the same wrapping action row. */
   actionsBefore?: ReactNode;
 }
-
-const DELETE_FAILED_MESSAGE = "Couldn't delete the workout. Try again.";
 
 /**
  * `Delete workout`: blocked while this workout's session is in progress,
@@ -67,7 +66,7 @@ export default function DeleteWorkoutSection({
         errorName: error instanceof Error ? error.name : "Error",
       });
       setConfirming(false);
-      setMessage(DELETE_FAILED_MESSAGE);
+      setMessage(WORKOUT_DELETE_FAILED_MESSAGE);
     } finally {
       busyRef.current = false;
       setBusy(false);

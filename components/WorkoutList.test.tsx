@@ -281,7 +281,7 @@ describe("WorkoutList row icons (ui-icons-actions-lists criterion 4)", () => {
 
   it("keeps a wrapping name beside the icon on the same line element (edge case: narrow screens)", async () => {
     const { db, squat } = await seeded();
-    const long = "Very long workout name ".repeat(6).trim();
+    const long = "Very long workout name ".repeat(3).slice(0, 60);
     await db.workouts.add(storedWorkout(long, [squat.id]));
 
     render(withAppShell(<WorkoutList />, { db }));

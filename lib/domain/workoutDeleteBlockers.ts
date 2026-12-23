@@ -1,3 +1,5 @@
+import { isSameRecordKey } from "./recordKeyId";
+
 /**
  * Whether `record` is the in-progress session of workout `workoutId`. Only
  * `status` and `workoutId` are read: the rest of the session shape belongs to
@@ -5,13 +7,13 @@
  */
 export function isInProgressSessionOf(
   record: object,
-  workoutId: string,
+  workoutId: IDBValidKey,
 ): boolean {
   return (
     "status" in record &&
     record.status === "in-progress" &&
     "workoutId" in record &&
-    record.workoutId === workoutId
+    isSameRecordKey(record.workoutId, workoutId)
   );
 }
 
@@ -21,6 +23,16 @@ export const WORKOUT_IN_PROGRESS_DELETE_MESSAGE =
 export const WORKOUT_IN_PROGRESS_NOTE =
   "This workout is in progress. Changes apply the next time you start it.";
 
-export function deleteWorkoutConfirmationMessage(workoutName: string): string {
-  return `Delete "${workoutName}"? This can't be undone. Past sessions of this workout stay in your history.`;
+/** `workoutName` is absent for an unreadable workout without a usable name. */
+export function deleteWorkoutConfirmationMessage(
+  workoutName: string | undefined,
+): string {
+  const question =
+    workoutName === undefined
+      ? "Delete the workout that can't be read?"
+      : `Delete "${workoutName}"?`;
+  return `${question} This can't be undone. Past sessions of this workout stay in your history.`;
 }
+
+export const WORKOUT_DELETE_FAILED_MESSAGE =
+  "Couldn't delete the workout. Try again.";

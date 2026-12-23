@@ -5,10 +5,11 @@ import {
   describeDeleteBlockers,
   isDeleteBlocked,
   sortWorkoutNames,
-  workoutNameOf,
+  blockingWorkoutName,
   workoutUsesExercise,
   describeUnreadableDeleteBlockers,
 } from "./exerciseDeleteBlockers";
+import type { Workout } from "./workout";
 
 function workoutMessage(names: string): string {
   return `This exercise is used by these workouts: ${names}. Remove it from them first.`;
@@ -60,16 +61,25 @@ describe("workoutUsesExercise", () => {
   });
 });
 
-describe("workoutNameOf", () => {
-  it("returns the workout's name", () => {
-    expect(workoutNameOf({ name: "Push day" })).toBe("Push day");
+describe("blockingWorkoutName", () => {
+  it("returns a readable workout's name", () => {
+    const workout = { name: "Push day" } as Workout;
+
+    expect(blockingWorkoutName({ readable: true, workout })).toBe("Push day");
   });
 
   it.each([
-    ["no name", {}],
-    ["a non-string name", { name: 42 }],
-  ])("returns an empty string for a workout with %s", (_label, workout) => {
-    expect(workoutNameOf(workout)).toBe("");
+    ["a usable name", "Push day", "Push day (unreadable)"],
+    ["no usable name", undefined, "Unreadable workout"],
+  ])("refers to an unreadable workout with %s", (_label, name, expected) => {
+    expect(
+      blockingWorkoutName({
+        readable: false,
+        key: "k",
+        name,
+        issuePaths: ["items"],
+      }),
+    ).toBe(expected);
   });
 });
 
