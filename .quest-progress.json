@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-23T19:09:02.000Z",
+  "updatedAt": "2026-12-23T19:12:44.000Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1171,19 +1171,51 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5) and the authorised test changes. Artificer: 3705 passing, 0 regressions; the orchestrator checked /workouts, the form's save refusals and focus, and Start in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3800 passing, 95 new, 0 regressions, no defects. Sentinel Checkpoint approved; the guild proposal stays. Warden pass 1: no blocking findings; should-fix 1 (no test proves Start itself logs the unreadable exercise) and 2 (stale text in codemap.md:20, WorkoutItemActions.tsx:7, controls.ts:331, logUnreadableRecord.ts:5-7, startWorkoutSession.ts:28-29); notes 3 (the find in startWorkoutSession.ts reads like a some), 4 (UnusableExercises lives in validateWorkoutForm.ts; checkWorkoutExercises reads twice) and 5 (unreadableIds/isUnreadable are optional)."
+      "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5) and the authorised test changes. Artificer: 3705 passing, 0 regressions; the orchestrator checked /workouts, the form's save refusals and focus, and Start in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3800 passing, 95 new, 0 regressions, no defects. Sentinel Checkpoint approved; the guild proposal stays. Warden pass 1: no blocking findings; should-fix 1 (no test proves Start itself logs the unreadable exercise) and 2 (stale text in codemap.md:20, WorkoutItemActions.tsx:7, controls.ts:331, logUnreadableRecord.ts:5-7, startWorkoutSession.ts:28-29); notes 3 (the find in startWorkoutSession.ts reads like a some), 4 (UnusableExercises lives in validateWorkoutForm.ts; checkWorkoutExercises reads twice) and 5 (unreadableIds/isUnreadable are optional). Warden Checkpoint: developer chose to fix all five findings, in one pass without the intermediate Checkpoints because no production behaviour changes; if Warden is then clean, the feature is completed and the PR opened.",
+      "fixFindings": [
+        {
+          "file": "lib/db/startWorkoutSession.unreadable.test.ts",
+          "rule": "What makes a test good enough",
+          "guild": "Testing/QA",
+          "summary": "1 should-fix (Sentinel): no test proves Start itself logs. Start twice with no list mounted and expect exactly one warn, 'Exercise can't be read', with issuePaths [\"measurement\"], without the name or id."
+        },
+        {
+          "file": "docs/codemap.md",
+          "rule": "Codebase map; Comments and dead code",
+          "guild": "Architecture; Code Style",
+          "summary": "2 should-fix (Artificer): stale text. docs/codemap.md:20 testing/ is 28 files; components/WorkoutItemActions.tsx:7 also names Unreadable exercise; styles/controls.ts:331 missingBadgeStyle also marks unreadable ones; lib/db/logUnreadableRecord.ts:5-7 omits the workout save check; reflow lib/db/startWorkoutSession.ts:28-29."
+        },
+        {
+          "file": "lib/db/startWorkoutSession.ts",
+          "rule": "Comments and dead code",
+          "guild": "Code Style",
+          "summary": "3 note (Artificer): checked.find(...) reads like a some; make the missing and unreadable cases explicit."
+        },
+        {
+          "file": "lib/domain/validateWorkoutForm.ts",
+          "rule": "Codebase map and module granularity",
+          "guild": "Architecture",
+          "summary": "4 note (Artificer): move UnusableExercises to lib/domain/workout.ts; one read in checkWorkoutExercises gives both lists."
+        },
+        {
+          "file": "components/WorkoutForm.tsx",
+          "rule": "Type checking",
+          "guild": "Architecture",
+          "summary": "5 note (Artificer): make unreadableIds and isUnreadable required in WorkoutForm, WorkoutItemRow, formatWorkoutSummary and WorkoutFormContext; existing tests only gain the prop, no assertion changes."
+        }
+      ]
     }
   ],
   "deploys": [
