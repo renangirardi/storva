@@ -198,6 +198,11 @@ reports it instead of changing it.
 - **Nothing links here** for an unreadable exercise. The state is reached by a typed or old URL, or
   when the record is damaged while its screen is open.
 - **Kind changed elsewhere, still readable.** `Save` shows `Exercise not found.`, as today.
+- **After that `Exercise not found.`** (accepted by the developer, 2026-12-23):
+  - damage and repair elsewhere, both before the next live read: the message stays until the user
+    leaves the screen;
+  - damage while the message shows: focus on the page body moves to `Unreadable exercise`, as if
+    the form were still open.
 - **Damaged while the `Delete exercise` dialog of the form is open.** The dialog goes with the form.
   If the damage has not reached this window yet, `Delete` still deletes, as today: the user asked
   for that exercise to go.
