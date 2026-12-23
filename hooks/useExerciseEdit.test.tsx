@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Exercise } from "@/lib/domain/exercise";
 import {
   loadExercise,
   seededGroupId,
@@ -72,5 +73,28 @@ describe("useExerciseEdit after a save that found the record unreadable", () => 
 
     expect(result.current.unreadable).toBeUndefined();
     expect(result.current.replacedForm).toBe(false);
+  });
+});
+
+describe("useExerciseEdit after a save that found the kind changed", () => {
+  it("still says it is missing once its own live read shows the new kind", async () => {
+    const { db, bench, input, result } = await setup();
+    // A raw write sends no notification, so the save runs before the hook knows.
+    const changed = (await damageExercise(db, bench.id, {
+      measurement: { kind: "duration", defaultDurationSec: 60 },
+    })) as Exercise;
+    await act(async () => {
+      expect(await result.current.save(db, bench.id, input)).toBe("not-found");
+    });
+    expect(result.current.missingOnSave).toBe(true);
+
+    await act(() => db.exercises.put(changed));
+    await waitFor(() =>
+      expect(result.current.exercise).toMatchObject({
+        value: { exercise: { measurement: { kind: "duration" } } },
+      }),
+    );
+
+    expect(result.current.missingOnSave).toBe(true);
   });
 });

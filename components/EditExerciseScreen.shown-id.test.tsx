@@ -1,8 +1,5 @@
 import { act, screen, waitFor } from "@testing-library/react";
-import { liveQuery } from "dexie";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
-import type { Exercise } from "@/lib/domain/exercise";
 import {
   nameField,
   renderEditScreen,
@@ -61,40 +58,14 @@ const save = ({ user }: View) =>
 const notFound = () => screen.queryByText("Exercise not found.");
 
 /** Another window changes the kind, and `Save` runs before this one knows. */
-async function saveAfterKindChange(view: View): Promise<Exercise> {
-  const changed = (await damageExercise(view.db, view.bench.id, {
+async function saveAfterKindChange(view: View) {
+  await damageExercise(view.db, view.bench.id, {
     measurement: { kind: "duration", defaultDurationSec: 60 },
-  })) as Exercise;
+  });
   await save(view);
   expect((await screen.findByRole("alert")).textContent).toBe(
     "Exercise not found.",
   );
-  return changed;
-}
-
-/**
- * Sends the change notification for `record`, and waits for a live read
- * subscribed after the screen's own to see it.
- */
-async function liveReadArrives(db: StorvaDatabase, record: Exercise) {
-  let subscription: { unsubscribe: () => void } | undefined;
-  let announced = false;
-  const seen = new Promise<void>((resolve) => {
-    subscription = liveQuery(() => db.exercises.get(record.id)).subscribe(
-      (value) => {
-        if (announced && value?.name === record.name) {
-          resolve();
-        }
-      },
-    );
-  });
-  await act(async () => {
-    announced = true;
-    await db.exercises.put(record);
-    await seen;
-  });
-  subscription?.unsubscribe();
-  await act(async () => {});
 }
 
 describe("focus after the id changes on the mounted screen", () => {
@@ -148,20 +119,9 @@ describe("damage after an earlier repair on the same id", () => {
 });
 
 describe("Exercise not found. after a save that found the kind changed", () => {
-  it("stays when the live read of that change arrives", async () => {
-    const view = await editBench();
-    const changed = await saveAfterKindChange(view);
-
-    await liveReadArrives(view.db, changed);
-
-    expect(notFound()).not.toBeNull();
-    expect(screen.queryByRole("textbox")).toBeNull();
-  });
-
   it("gives way to the form after damage and a later repair, each seen live", async () => {
     const view = await editBench();
-    const changed = await saveAfterKindChange(view);
-    await liveReadArrives(view.db, changed);
+    await saveAfterKindChange(view);
 
     await damageElsewhere(view);
     await unreadableState();
