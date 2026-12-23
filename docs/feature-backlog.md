@@ -17,24 +17,32 @@ Each entry: one to two sentences, tagged with a status.
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
-The next two entries are slices of `malformed-record-handling`, split at its
+The next four entries are slices of `malformed-record-handling`, split at its
 `/quest-forge` size check (2026-12-05). The exercise slices are done:
 `unreadable-exercise-at-finish`, `unreadable-exercise-list`, `unreadable-exercise-editing`
-and `unreadable-exercise-in-workouts`. Both come before `data-export-import`: checking
-imports does not cover stored records. Repair means delete only in this iteration, except
-for a damaged `muscleGroupIds`; editing a damaged record is a later feature.
+and `unreadable-exercise-in-workouts`. The three workout slices were one entry,
+`unreadable-workout-records`, split on 2026-12-23; they are built in the order listed. All four
+come before `data-export-import`: checking imports does not cover stored records. Repair means
+delete only in this iteration, except for a damaged `muscleGroupIds` or `archivedAt`; editing a
+damaged record is a later feature.
 
-- **unreadable-workout-records** — `planned`
-  The same for `workouts`: `/workouts` and Home's Start list show an
-  unreadable workout with Delete, its edit route shows an unreadable state,
-  and Start refuses it.
+- **unreadable-workout-list** — `in-progress`
+  `/workouts` lists a workout that can't be read as `Unreadable workout` with Delete, and no
+  longer breaks. Home and the form's name check get readable workouts only, and a blocked exercise
+  delete names the damaged workouts.
+- **unreadable-workout-start** — `planned`
+  Home shows unreadable workouts with Delete and correct empty states. Start checks the workout
+  again in its transaction and refuses an unreadable one.
+- **unreadable-workout-editing** — `planned`
+  The edit route of an unreadable workout shows that state with Delete. Creating, saving and
+  archiving check the stored record again, and damaged names aren't reserved.
 - **unreadable-session-records** — `planned`
   A `workout_sessions` record whose `status` is neither `in-progress` nor
   `finished` shows in history as `Unreadable workout` with Delete, and an
   unreadable record with a non-string key gets a Delete action too.
 - **unreadable-muscle-group-records** — `planned`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Not a slice of the two above, but
+  the screens that list groups or block adding and renaming. Not a slice of the four above, but
   also before `data-export-import` (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back

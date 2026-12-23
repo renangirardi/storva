@@ -1185,6 +1185,36 @@
       },
       "note": "Herald Checkpoint: developer approved the Brief with every recommended answer (questions 1-5) and the authorised test changes. Artificer: 3705 passing, 0 regressions; the orchestrator checked /workouts, the form's save refusals and focus, and Start in Chromium at 320 px. Artificer Checkpoint approved. Sentinel: 3800 passing, 95 new, 0 regressions, no defects. Sentinel Checkpoint approved; the guild proposal stays. Warden pass 1: no blocking findings; should-fix 1 (no test proves Start itself logs the unreadable exercise) and 2 (stale text in codemap.md:20, WorkoutItemActions.tsx:7, controls.ts:331, logUnreadableRecord.ts:5-7, startWorkoutSession.ts:28-29); notes 3 (the find in startWorkoutSession.ts reads like a some), 4 (UnusableExercises lives in validateWorkoutForm.ts; checkWorkoutExercises reads twice) and 5 (unreadableIds/isUnreadable are optional). Warden Checkpoint: developer chose to fix all five findings, in one pass without the intermediate Checkpoints because no production behaviour changes; if Warden is then clean, the feature is completed and the PR opened. Fix pass: Artificer fixed findings 2-5 (Checkpoint skipped as agreed). Sentinel fixed finding 1 (3803 passing, 0 regressions, no defects; Checkpoint skipped as agreed). Warden pass 2 clean (3803 passing, 0 regressions); completed under the developer's advance approval. Pre-ship, manual: two real windows, screen reader and Android.",
       "completedAt": "2026-12-23T19:24:15.000Z"
+    },
+    {
+      "slug": "unreadable-workout-list",
+      "brief": "docs/features/unreadable-workout-list.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-23T20:14:57.000Z",
+      "baseline": {
+        "recordedAt": "2026-12-23T19:37:37Z",
+        "passing": 3803,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "First of three slices of unreadable-workout-records; split and Herald's recommended answers 1-6 approved 2026-12-23. Baseline also has 3 it.fails."
     }
   ],
   "deploys": [
