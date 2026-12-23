@@ -40,4 +40,13 @@ describe("formatFinishSummaryLine (scope item 8, criteria 17 and 18)", () => {
       line,
     );
   });
+
+  it("says the exercise can't be read, ending with a period (unreadable-exercise-at-finish scope item 4)", () => {
+    expect(
+      formatFinishSummaryLine({
+        exerciseName: "Bench press",
+        status: "unreadable-exercise",
+      }),
+    ).toBe("Bench press: defaults not updated, the exercise can't be read.");
+  });
 });

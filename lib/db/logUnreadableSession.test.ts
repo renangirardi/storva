@@ -79,3 +79,21 @@ describe("logUnreadableSession for finished records (workout-history scope 6)", 
     expect(console.warn).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("logUnreadableSession for exercises (unreadable-exercise-at-finish scope 6)", () => {
+  it("logs an exercise once per run, apart from a session with the same key", async () => {
+    const log = await newAppRun();
+
+    log("s1", ["measurement"], "exercise");
+    log("s1", ["name"], "exercise");
+    log("s1", ["startedAt"]);
+
+    const messages = vi
+      .mocked(console.warn)
+      .mock.calls.map((call) => JSON.parse(String(call[0])).message);
+    expect(messages).toEqual([
+      "Exercise can't be read",
+      "Workout in progress can't be read",
+    ]);
+  });
+});
