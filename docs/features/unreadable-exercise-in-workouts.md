@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-exercise-in-workouts
 
-> Status: draft, awaiting the Herald Checkpoint. Written 2026-12-23.
+> Status: approved at the Herald Checkpoint, 2026-12-23.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-exercise-in-workouts**, the last of three slices of `unreadable-exercise-records`.
@@ -236,7 +236,7 @@ Settled before this Brief (developer, 2026-12-23), not reopened: the split and i
 `Unreadable exercise`; saving and Start refuse; damage only in `muscleGroupIds` stays usable; any
 other damage is delete only.
 
-To confirm at the Herald Checkpoint. The Brief is written on the chosen answer:
+Confirmed by the developer at the Herald Checkpoint (2026-12-23), each with the chosen answer:
 
 1. **Should Start also refuse an exercise with only bad timestamps, which starts today?**
    *Chosen: yes.* One rule everywhere, and its finish could not update that exercise's defaults
