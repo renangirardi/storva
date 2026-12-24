@@ -1,3 +1,4 @@
+import { dataTables } from "./dataTables";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 /**
@@ -6,13 +7,7 @@ import type { StorvaDatabase } from "./storvaDatabase";
  * `meta` is device state and is never read for a backup.
  */
 export function readBackupRecords(db: StorvaDatabase) {
-  const tables = [
-    db.exercises,
-    db.workouts,
-    db.workoutSessions,
-    db.muscleGroups,
-  ];
-  return db.transaction("r", tables, async () => {
+  return db.transaction("r", dataTables(db), async () => {
     const [exercises, workouts, workoutSessions, muscleGroups] =
       await Promise.all([
         db.exercises.toArray(),
