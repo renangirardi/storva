@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ExportReminder from "@/components/ExportReminder";
 import HomeSessionSection from "@/components/HomeSessionSection";
 import HomeTitle from "@/components/HomeTitle";
 import Icon from "@/components/Icon";
@@ -45,6 +46,7 @@ export default function HomePage() {
     <main>
       <HomeTitle />
       <PersistenceWarning linkToSettings />
+      <ExportReminder />
       <SessionExpiryNoticeMessage />
       <HomeSessionSection />
       <nav aria-label="Main" style={{ marginTop: spacing.md }}>
