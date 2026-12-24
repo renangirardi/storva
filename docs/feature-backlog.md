@@ -23,17 +23,11 @@ only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged r
 feature.
 
 The next one is the last slice of `data-export-import` (developer, 2026-12-24); `data-export` and
-`data-import` are done. Older Briefs still use that name. "Proposed" defaults are Herald's, to
-confirm at the slice's own Checkpoint.
+`data-import` are done. Older Briefs still use that name.
 
-- **export-reminder** — `planned` (needs `data-export`)
-  Remind on Home when a workout was finished after the last export (ADR 0007), as a pure function of
-  now, `lastExportAt`, the latest finished session and `storagePersistence`, plus one component. A
-  malformed `lastExportAt` counts as never exported.
-  - Proposed: after 14 days, or 3 when storage is not persistent; with no export ever, as soon as
-    one workout is finished, so also right after an import on a new phone. The text is `You have
-    workouts that aren't in a backup.`, with a link to the Backup section and a `Later` button that
-    hides it for 3 days. It can't be turned off. Edits to exercises or workouts don't trigger it.
+- **export-reminder** — `in-progress` (needs `data-export`)
+  Remind on Home when finished workouts haven't been backed up for a while (ADR 0007), with a link
+  to the Backup section and a `Later` button. Details: `docs/features/export-reminder.md`.
 - **database-close-handling** — `planned`
   Detect when the browser closes the database, for example when site data
   is cleared, so screens stop waiting on "Loading..." and say what to do.

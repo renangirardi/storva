@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T22:31:55Z",
+  "updatedAt": "2026-12-24T22:54:56Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1402,6 +1402,36 @@
       },
       "note": "Second slice of data-export-import (split approved 2026-12-24). Baseline at commit ca2ed9b; the 3 accepted it.fails are not in the count. Recommended: ship together with data-export. Artificer: 4484 passing, 0 failing, no regression, every CI check 0, no existing test changed. In landscape the confirmation's warning lines need a scroll inside the dialog; shown to the developer, who approved it as it is. Sentinel: 4542 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed once in the full run and passed alone (8 of 8); /lib lines 99.53%; no regression, no existing test changed, no defect against the Brief. For Warden: an add that fails asynchronously logs BulkError instead of the real cause (low); Import while an export is reading; memory of validateBackup on a large damaged file; a wrong comment in describeImport.test.ts. Warden pass 1 (4541 passing plus the known flake, which passed alone; coverage threshold held, no regression, nothing blocking): should-fix 1 (Export and Import running at once with damaged records on the device can open both dialogs, and an export confirmed after the import saves the data from before it; reproduced with slowed reads), notes 2 (validateBackup collects every issue, so a hand-made file of a few MB of {} exhausts memory; 200,000 nested bad entries name no type), 3 (wrong comment, describeImport.test.ts:45), 4 (codemap:66 shortens the slug ui-icons-actions-lists), 5 (codemap:103 ambiguous Suspense fallback), 6 (the log can say BulkError instead of the cause). Warden Checkpoint: the developer chose to fix 1, 3, 4 and 5 in one pass without the intermediate Checkpoints and to accept 2 and 6 as they are, then completion and the PR if Warden is clean. Fix pass: Sentinel 4581 passing, 0 failing, coverage exit 0. Warden pass 2 clean. Completed under the developer's advance approval. Pre-ship, manual, on the developer's Android phone: criterion 6 a to d of the Brief.",
       "completedAt": "2026-12-24T22:31:55Z"
+    },
+    {
+      "slug": "export-reminder",
+      "brief": "docs/features/export-reminder.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-24T22:54:56Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T22:51:15Z",
+        "passing": 4581,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "Third and last slice of data-export-import (split approved 2026-12-24). Baseline at commit 76af27c; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written, with the recommended answer to all seven questions."
     }
   ],
   "deploys": [
