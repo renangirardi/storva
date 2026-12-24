@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-muscle-group-records
 
-> Status: draft of 2026-12-24, waiting for the Herald Checkpoint.
+> Status: approved at the Herald Checkpoint on 2026-12-24, with all six recommended answers.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-muscle-group-records**. It resolves row 37 of `docs/conformance.md`.
@@ -256,7 +256,7 @@ it instead of changing it. Nearby tests that must stay as they are:
 Settled with the earlier slices, not reopened: any key type can be deleted; only safe details are
 shown; nothing is deleted without confirmation; the schema decides what is readable.
 
-For the developer to answer at the Herald Checkpoint:
+Answered at the Herald Checkpoint on 2026-12-24: the recommended answer to all six.
 1. **Delete only, even when just the name is damaged?** *Recommended: yes*, as for exercises and
    workouts. The cost is higher here: `Rename` can repair a name today and keep every link, while
    delete only means choosing the group again on each exercise. *Alternative:* a `Rename` in the
