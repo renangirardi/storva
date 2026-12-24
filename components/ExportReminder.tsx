@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRef, type RefObject } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
 import { useExportReminder } from "@/hooks/useExportReminder";
 import { useGuardedAction } from "@/hooks/useGuardedAction";
 import { useMountedRef } from "@/hooks/useMountedRef";
 import { saveExportReminderDismissedAt } from "@/lib/db/saveExportReminderDismissedAt";
+import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { logEvent } from "@/lib/platform/logEvent";
 import {
   actionRowStyle,
@@ -13,6 +15,32 @@ import {
   secondaryButtonStyle,
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
+
+/**
+ * `Later`. The button leaves with the box, which may or may not be gone once
+ * the save ends, so focus goes to the first heading, unless the user moved it
+ * during the save or left Home (the heading would be another screen's).
+ */
+async function putOff(
+  db: StorvaDatabase,
+  mounted: RefObject<boolean>,
+  box: RefObject<HTMLDivElement | null>,
+): Promise<void> {
+  try {
+    await saveExportReminderDismissedAt(db, new Date().toISOString());
+    const focused = document.activeElement;
+    const movedAway =
+      focused !== document.body && !box.current?.contains(focused);
+    if (mounted.current && !movedAway) {
+      document.querySelector<HTMLElement>("main h2")?.focus();
+    }
+  } catch (error) {
+    // The box and focus stay; a later tap can try again.
+    logEvent("error", "Putting off the export reminder failed", {
+      errorName: error instanceof Error ? error.name : "Error",
+    });
+  }
+}
 
 /**
  * Home's note that finished workouts haven't been backed up for a while (ADR
@@ -23,30 +51,14 @@ export default function ExportReminder() {
   const shown = useExportReminder(db, storagePersistence);
   const mounted = useMountedRef();
   const { run } = useGuardedAction();
+  const boxRef = useRef<HTMLDivElement>(null);
 
   if (!db || !shown) {
     return null;
   }
-  const database = db;
-
-  async function handleLater() {
-    try {
-      await saveExportReminderDismissedAt(database, new Date().toISOString());
-      // The button leaves with the box. Not after Home was left: the heading
-      // would then be another screen's.
-      if (mounted.current) {
-        document.querySelector<HTMLElement>("main h2")?.focus();
-      }
-    } catch (error) {
-      // The box and focus stay; a later tap can try again.
-      logEvent("error", "Putting off the export reminder failed", {
-        errorName: error instanceof Error ? error.name : "Error",
-      });
-    }
-  }
-
   return (
     <div
+      ref={boxRef}
       role="status"
       style={{
         marginTop: spacing.md,
@@ -64,7 +76,7 @@ export default function ExportReminder() {
         </Link>
         <button
           type="button"
-          onClick={() => void run(handleLater)}
+          onClick={() => void run(() => putOff(db, mounted, boxRef))}
           style={secondaryButtonStyle}
         >
           Later
