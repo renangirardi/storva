@@ -254,9 +254,17 @@ describe("HistoryList", () => {
 
     const items = within(list).getAllByRole("listitem");
     expect(items).toHaveLength(2);
-    expect(items[1].textContent).toBe(
-      "Unreadable workoutstorva can't read this finished workout, so its sets can't be shown. Nothing has been deleted.",
-    );
+    expect(within(items[1]).getByText("Unreadable workout")).toBeTruthy();
+    expect(
+      within(items[1]).getByText(
+        "storva can't read this finished workout, so its sets can't be shown. Nothing has been deleted.",
+      ),
+    ).toBeTruthy();
+    expect(
+      within(items[1]).getByRole("button", {
+        name: "Delete from history, workout that can't be read",
+      }),
+    ).toBeTruthy();
     expect(within(items[1]).queryByRole("link")).toBeNull();
   });
 

@@ -2,7 +2,11 @@ import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { colors, sizing, spacing } from "@/styles/tokens";
-import { expectNoIcon, expectRowIcon } from "@/testing/actionIcon";
+import {
+  expectLeadingActionIcon,
+  expectNoIcon,
+  expectRowIcon,
+} from "@/testing/actionIcon";
 import { withAppShell } from "@/testing/appShellContext";
 import { toRgb } from "@/testing/colors";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
@@ -117,7 +121,7 @@ describe("HistoryListItem icon (ui-icons-actions-lists criterion 4)", () => {
     ).toHaveLength(1);
   });
 
-  it("gives an undated, unlinked unreadable row no icon (edge case)", async () => {
+  it("gives an undated, unlinked unreadable row only its delete icon (edge case)", async () => {
     const db = databases.open();
     await addRawSessions(db, { id: 42, status: "finished" });
     renderList(db);
@@ -125,7 +129,13 @@ describe("HistoryListItem icon (ui-icons-actions-lists criterion 4)", () => {
     const [item] = within(await screen.findByRole("list")).getAllByRole(
       "listitem",
     );
-    expectNoIcon(item);
+    expect(item.querySelector("svg.lucide-history")).toBeNull();
+    expectLeadingActionIcon(
+      within(item).getByRole("button", {
+        name: "Delete from history, workout that can't be read",
+      }),
+      "lucide-trash-2",
+    );
   });
 
   it("shows no icon when history is empty or fails to load (edge case)", async () => {

@@ -1,10 +1,11 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
 import { markHistoryEntryDeleted } from "@/hooks/useHistoryDeletedNotice";
 import { useHistoryEntry } from "@/hooks/useHistoryEntry";
+import { useLeaveScreen } from "@/hooks/useLeaveScreen";
 import { HISTORY_MESSAGES } from "@/lib/domain/formatHistoryEntry";
 import { colors } from "@/styles/tokens";
 import DeleteHistoryEntrySection from "./DeleteHistoryEntrySection";
@@ -14,12 +15,9 @@ import UnreadableHistoryDetail from "./UnreadableHistoryDetail";
 /** `/history/entry?id=`: one past workout (workout-history scope 4-6, 9). */
 export default function HistoryEntryScreen() {
   const { db } = useAppShell();
-  const router = useRouter();
   const id = useSearchParams().get("id");
   const entry = useHistoryEntry(db, id);
-  // Set once this screen deleted the record, so the live query seeing it gone
-  // does not flash the not-found message on the way to `/history`.
-  const [leaving, setLeaving] = useState(false);
+  const { leaving, leave } = useLeaveScreen("/history");
   const [missing, setMissing] = useState(false);
 
   if (leaving) {
@@ -48,15 +46,18 @@ export default function HistoryEntryScreen() {
       {current.readable ? (
         <HistorySessionDetail session={current.session} />
       ) : (
-        <UnreadableHistoryDetail details={current.details} />
+        <UnreadableHistoryDetail
+          details={current.details}
+          unknownStatus={current.unknownStatus}
+        />
       )}
       <DeleteHistoryEntrySection
         db={db}
         id={id}
+        readable={current.readable}
         onDeleted={() => {
-          setLeaving(true);
           markHistoryEntryDeleted();
-          router.push("/history");
+          leave();
         }}
         onNotFound={() => setMissing(true)}
       />
