@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T19:40:51Z",
+  "updatedAt": "2026-12-24T19:54:29Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1365,11 +1365,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
-      "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden. Sentinel: 4455 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed in 3 of 4 full coverage runs and passed alone 3 of 3 times (owned by focus-on-unavailable-controls)."
+      "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden. Sentinel: 4455 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed in 3 of 4 full coverage runs and passed alone 3 of 3 times (owned by focus-on-unavailable-controls). Warden pass 1 (4455 passing, 0 failing, coverage exit 0, no regression): blocking 3 (codemap testing/ row misses lib/backup), should-fix 1 (ConfirmDialog details overflow on short screens, use an inner flex column limited in dvh) and 2 (validateBackup throws RangeError on about 125,000 nested invalid entries), notes 4 (stale text: the guild proposal's 'not built yet' and lib/domain/storagePersistenceState.ts:5), 5 (validateBackup.ts:47 should compare with BACKUP_SCHEMA_VERSION), 6 (data-import should cap the issue path list), 7 (large exports block the screen about 1 s), 8 (Export stays unavailable while lastExportAt is saved). The known flake is not a regression: 16 of 20 failures at the base commit and 15 of 20 at HEAD, under load."
     }
   ],
   "deploys": [
