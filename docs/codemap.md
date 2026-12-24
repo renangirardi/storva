@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-24 by Artificer (`/quest-forge unreadable-session-records`).
+> Updated 2026-12-24 by Artificer (`/quest-forge unreadable-muscle-group-records`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (99), `lib/domain/` (65),
-`lib/db/` (46), `hooks/` (43); `testing/` (31) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (102), `lib/domain/` (66),
+`lib/db/` (46), `hooks/` (44); `testing/` (31) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -116,10 +116,10 @@ Main files only. Flat folders over 20 files: `components/` (99), `lib/domain/` (
   `lib/domain/loadIncrease.ts` (12-week estimated one-rep max change per group, texts);
   `isStartedWithin`, `compareGroupsByNameThenId` exported from `lib/domain/trainingFrequency.ts`;
   `load` added to `ProgressFigures` in `hooks/useTrainingFrequency.ts`
-- `muscle-group-management` — `components/MuscleGroupsScreen.tsx` (rows, add, rename and delete
-  parts beside it), `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`,
-  `lib/db/*MuscleGroup*.ts`, `lib/db/seedDefaultMuscleGroups.ts` (run by the `version(2)` `upgrade`
-  and `populate` in `lib/db/storvaDatabase.ts`)
+- `muscle-group-management` — `components/{MuscleGroupsScreen,MuscleGroupLibrary}.tsx`,
+  `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`, `lib/db/*MuscleGroup*.ts` (seeded by
+  `seedDefaultMuscleGroups.ts`); unreadable: `lib/domain/classifyMuscleGroupRecord.ts`,
+  `components/UnreadableMuscleGroup{sSection,Item}.tsx`, `hooks/useUnreadableMuscleGroupDelete.ts`
 - (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField,ScreenNav}.tsx`
   (`ScreenNav` also on `/settings`), `lib/db/storvaDatabase.ts`, `components/Icon.tsx` (decorative
   icons by role; the only `lucide-react` import), `hooks/{useLeaveScreen,useShownIdMemory}.ts`,

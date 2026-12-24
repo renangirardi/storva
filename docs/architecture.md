@@ -171,8 +171,8 @@ input and imported files: the single source of truth for a valid record. The rea
   and when the screen is left (`workout-session` scope item 7).
 
 **`muscle_groups`** (`muscle-group-management`, Dexie `version(2)`)
-- `id`, `name` (1 to 40 characters, unique by `nameKey`), `createdAt`, `updatedAt`. Other
-  features refer to a group by `id`, never by name.
+- `id`, `name` (1 to 40 characters, unique among readable groups by `nameKey`), `createdAt`,
+  `updatedAt`. Referred to by `id`. One failing the schema is unreadable: settings can delete it.
 - **Seeded once**: eleven default groups, in the version-change transaction; seeded records
   are ordinary and never re-created (ADR 0011).
 
