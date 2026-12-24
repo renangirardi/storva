@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { BackupData } from "@/lib/backup/backupFormat";
 import { backupFileName } from "@/lib/backup/backupFileName";
 import {
@@ -14,8 +14,9 @@ import { readBackupRecords } from "@/lib/db/readBackupRecords";
 import { saveLastExportAt } from "@/lib/db/saveLastExportAt";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { downloadFile } from "@/lib/platform/downloadFile";
-import { logEvent } from "@/lib/platform/logEvent";
+import { errorName, logEvent } from "@/lib/platform/logEvent";
 import { useGuardedAction } from "./useGuardedAction";
+import { useMountedRef } from "./useMountedRef";
 
 export type ExportOutcome = "started" | "failed";
 
@@ -24,10 +25,6 @@ interface Snapshot {
   data: BackupData;
   exportedAt: string;
   appVersion: string;
-}
-
-function errorName(error: unknown): string {
-  return error instanceof Error ? error.name : "Error";
 }
 
 /** Builds, checks and offers the file, then records when it was asked for. */
@@ -66,18 +63,6 @@ async function readSnapshot(db: StorvaDatabase, appVersion: string) {
   }
   const snapshot: Snapshot = { data: prepared.data, exportedAt, appVersion };
   return { snapshot, sections: describeBackupDamage(prepared) };
-}
-
-/** True until the screen is left. */
-function useMountedRef() {
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  return mounted;
 }
 
 /**

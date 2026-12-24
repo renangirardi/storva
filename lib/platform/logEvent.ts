@@ -23,3 +23,8 @@ export function logEvent(
     console.info(line);
   }
 }
+
+/** The only part of an error that is safe to log: never its message. */
+export function errorName(error: unknown): string {
+  return error instanceof Error ? error.name : "Error";
+}
