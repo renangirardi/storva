@@ -1272,11 +1272,11 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
-      "note": "Sentinel Checkpoint: the developer accepted leaving focus lost on a blocked delete with a slow in-progress check (Brief scope item 8), and the flaky HomeUnreadableWorkouts.inProgress test with the same cause, to focus-on-unavailable-controls."
+      "note": "Sentinel Checkpoint: the developer accepted leaving focus lost on a blocked delete with a slow in-progress check (Brief scope item 8), and the flaky HomeUnreadableWorkouts.inProgress test with the same cause, to focus-on-unavailable-controls. Warden pass 1: no blocking finding, should-fix 1-4 (structure, docs, tests), notes 5-8, no regression."
     }
   ],
   "deploys": [
