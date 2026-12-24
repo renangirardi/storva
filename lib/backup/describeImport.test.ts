@@ -42,7 +42,7 @@ describe("refusalMessage", () => {
 });
 
 describe("describeImport", () => {
-  // The fixture's workout in progress started on 2 Nov 2026.
+  // The fixture's workout in progress started on 2 Dec 2026.
   it("counts both sides and warns of an old workout in progress", () => {
     const summary = describeImport(
       backupFile(),
