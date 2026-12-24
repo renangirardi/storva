@@ -13,6 +13,7 @@ import {
   secondaryButtonStyle,
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
+import ConfirmDialogDetails from "./ConfirmDialogDetails";
 import Icon, { type IconName } from "./Icon";
 
 export interface ConfirmDialogProps {
@@ -41,13 +42,6 @@ const dialogStyle: CSSProperties = {
   color: colors.text,
   border: `1px solid ${colors.borderStrong}`,
   borderRadius: radius.sheet,
-};
-
-// Long details scroll here, so the buttons stay on screen.
-const detailsStyle: CSSProperties = {
-  maxHeight: "50vh",
-  overflowY: "auto",
-  marginBottom: spacing.md,
 };
 
 /**
@@ -98,10 +92,7 @@ export default function ConfirmDialog({
         {message}
       </p>
       {details && (
-        // Focusable, so the keyboard can scroll it.
-        <div id={detailsId} tabIndex={0} style={detailsStyle}>
-          {details}
-        </div>
+        <ConfirmDialogDetails id={detailsId}>{details}</ConfirmDialogDetails>
       )}
       <div style={{ display: "flex", flexWrap: "wrap", gap: spacing.sm }}>
         <button

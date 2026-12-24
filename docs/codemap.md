@@ -14,10 +14,10 @@
 | `hooks/` | Bridges `lib` to React | `lib/{backup,db,domain,platform}/` |
 | `components/` | Renders the UI | `hooks/`, `lib/{backup,db,domain,platform}/`, `styles/` |
 | `app/` | Defines the static routes | `components/`, `styles/`, `lib/platform/` (`sw.ts`) |
-| `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
+| `testing/` | Fixtures | `components/`, `hooks/`, `lib/{backup,db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (105), `lib/domain/` (66),
+Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` (66),
 `lib/db/` (48), `hooks/` (46); `testing/` (35) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
@@ -25,7 +25,7 @@ Main files only. Flat folders over 20 files: `components/` (105), `lib/domain/` 
   `lib/db/{openStorvaDatabase,classifyDatabaseOpenError,saveStoragePersistence}.ts`
 - `data-export` — `components/{BackupSection,BackupDamageDialog}.tsx`, `hooks/useDataExport.ts`,
   `lib/backup/*.ts`, `lib/db/{readBackupRecords,saveLastExportAt}.ts`, `components/appVersion.ts`,
-  `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts` (`ConfirmDialog`'s open and close)
+  `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts`, `components/ConfirmDialogDetails.tsx`
 - `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
   `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
