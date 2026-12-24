@@ -1419,7 +1419,7 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -1431,7 +1431,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Third and last slice of data-export-import (split approved 2026-12-24). Baseline at commit 76af27c; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written, with the recommended answer to all seven questions."
+      "note": "Third and last slice of data-export-import (split approved 2026-12-24). Baseline at commit 76af27c; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written, with the recommended answer to all seven questions. Artificer: no regression, no existing test changed, every CI check 0; 4581 passing in one full run, then 4580 plus the known HomeUnreadableWorkouts.inProgress flake, which passed alone (8 of 8). If Home has no h2, focus after Later falls to the page body."
     }
   ],
   "deploys": [
