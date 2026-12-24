@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T18:15:27Z",
+  "updatedAt": "2026-12-24T19:36:14Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1361,7 +1361,7 @@
           "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -1369,7 +1369,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden."
+      "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden. Sentinel: 4455 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed in 3 of 4 full coverage runs and passed alone 3 of 3 times (owned by focus-on-unavailable-controls)."
     }
   ],
   "deploys": [
