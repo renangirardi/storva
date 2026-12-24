@@ -55,8 +55,10 @@ No store, index, Dexie version, file format, route or dependency changes.
 
    It also shows while a workout is in progress, and together with the storage warning.
 4. **`Later`** stores `{ key: "exportReminderDismissedAt", value: <ISO Z time of the tap> }` in
-   `meta`. The box goes away, and focus moves to the first `h2` on Home. If saving fails, the box
-   and focus stay, one `error` is logged with the error name, and `Later` can be tapped again.
+   `meta`. The box goes away, and focus moves to the first `h2` on Home, unless the user has moved
+   it elsewhere while the save was pending (developer, Warden Checkpoint, 2026-12-24). If saving
+   fails, the box and focus stay, one `error` is logged with the error name, and `Later` can be
+   tapped again.
 5. **Staying current.** The box follows the database live, also for changes made in another window,
    and is checked again when the app returns to the foreground.
    - The current time is taken after the data is read, so an export or a `Later` just saved is
