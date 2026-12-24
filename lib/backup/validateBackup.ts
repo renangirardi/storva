@@ -1,0 +1,74 @@
+import { z } from "zod";
+import { exerciseSchema } from "@/lib/domain/exercise";
+import { muscleGroupSchema } from "@/lib/domain/muscleGroup";
+import { workoutSchema } from "@/lib/domain/workout";
+import { workoutSessionSchema } from "@/lib/domain/workoutSession";
+import {
+  BACKUP_FORMAT,
+  BACKUP_SCHEMA_VERSION,
+  type BackupFile,
+} from "./backupFormat";
+
+export type BackupValidation =
+  | { status: "valid"; backup: BackupFile }
+  | {
+      status: "not-a-backup" | "newer-version" | "damaged";
+      /** Schema paths such as `data.exercises.0.name`; never stored values. */
+      issuePaths: string[];
+    };
+
+/** An array of records with no `id` twice. */
+function recordList<T extends { id: string }>(record: z.ZodType<T>) {
+  return z.array(record).superRefine((records, context) => {
+    const seen = new Set<string>();
+    records.forEach((item, index) => {
+      if (seen.has(item?.id)) {
+        context.addIssue({ code: "custom", path: [index, "id"] });
+      }
+      seen.add(item?.id);
+    });
+  });
+}
+
+const backupFileSchema = z.object({
+  format: z.literal(BACKUP_FORMAT),
+  schemaVersion: z.literal(BACKUP_SCHEMA_VERSION),
+  exportedAt: z.iso.datetime(),
+  appVersion: z.string(),
+  data: z.object({
+    exercises: recordList(exerciseSchema),
+    workouts: recordList(workoutSchema),
+    workoutSessions: recordList(workoutSessionSchema),
+    muscleGroups: recordList(muscleGroupSchema),
+  }),
+});
+
+function isNewerVersion(version: unknown): boolean {
+  return Number.isInteger(version) && (version as number) > 1;
+}
+
+/**
+ * Checks any parsed JSON value against the backup format, every record against
+ * its full domain schema (data-export scope item 2). Never throws. Names used
+ * twice and links to missing records are valid, as in the live database.
+ */
+export function validateBackup(value: unknown): BackupValidation {
+  const envelope = (value ?? {}) as {
+    format?: unknown;
+    schemaVersion?: unknown;
+  };
+  if (envelope.format !== BACKUP_FORMAT) {
+    return { status: "not-a-backup", issuePaths: ["format"] };
+  }
+  if (isNewerVersion(envelope.schemaVersion)) {
+    return { status: "newer-version", issuePaths: ["schemaVersion"] };
+  }
+  const parsed = backupFileSchema.safeParse(value);
+  if (parsed.success) {
+    return { status: "valid", backup: parsed.data };
+  }
+  const paths = parsed.error.issues.map((issue) =>
+    issue.path.map(String).join("."),
+  );
+  return { status: "damaged", issuePaths: [...new Set(paths)] };
+}
