@@ -155,11 +155,10 @@ describe("ExportReminder stays current (criterion 5)", () => {
     setNow();
     const { box } = await renderShown();
     laterButton().focus();
+    vi.mocked(readExportReminderRecords).mockClear();
 
     await act(() => addFinished(otherWindow(), NOW).then(() => undefined));
-    await waitFor(() =>
-      expect(readExportReminderRecords).toHaveBeenCalledTimes(2),
-    );
+    await waitFor(() => expect(readExportReminderRecords).toHaveBeenCalled());
     await reminderRead(readExportReminderRecords);
 
     expect(screen.getByRole("status")).toBe(box);

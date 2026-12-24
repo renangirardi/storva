@@ -80,6 +80,8 @@ describe("Home export reminder: the box (criterion 3)", () => {
 
     const box = await findReminderBox();
     const ok = await screen.findByRole("button", { name: "OK" });
+    // `Start a workout` shows a status of its own while it loads.
+    await waitFor(() => expect(screen.getAllByRole("status")).toHaveLength(2));
 
     expect(box.textContent).toBe(`${REMINDER_TEXT}Go to BackupLater`);
     const links = within(box).getAllByRole("link");
@@ -91,7 +93,6 @@ describe("Home export reminder: the box (criterion 3)", () => {
     expect(box.querySelector("svg")).toBeNull();
     expect(screen.getAllByText(REMINDER_TEXT)).toHaveLength(1);
     expect(follows(box, ok.closest("[role='status']")!)).toBe(true);
-    expect(screen.getAllByRole("status")).toHaveLength(2);
   });
 
   it("shows under the unchanged storage warning when storage is not persistent", async () => {

@@ -5,7 +5,8 @@ import { localTime } from "@/testing/sessionFixtures";
 import { readExportReminderRecords } from "./readExportReminderRecords";
 import type { StorvaDatabase } from "./storvaDatabase";
 
-const databases = testDatabaseFactory("storva-read-export-reminder");
+const DATABASE_NAME = "storva-read-export-reminder";
+const databases = testDatabaseFactory(DATABASE_NAME);
 
 afterEach(async () => {
   vi.restoreAllMocks();
@@ -34,6 +35,46 @@ async function addSkipped(db: StorvaDatabase) {
   const unreadable = { ...finishedOn(22), exercises: "damaged" };
   const paused = { ...finishedOn(23), status: "paused" };
   await db.workoutSessions.bulkAdd([running, unreadable, paused] as never);
+}
+
+/**
+ * Starts `change` on another connection the moment the first `meta` read is
+ * requested. IndexedDB runs it after every transaction already open, and
+ * before any opened later.
+ */
+async function writeOnFirstMetaRead(
+  change: (transaction: IDBTransaction) => void,
+) {
+  const other = await new Promise<IDBDatabase>((resolve) => {
+    const request = indexedDB.open(DATABASE_NAME);
+    request.onsuccess = () => resolve(request.result);
+  });
+  const get = IDBObjectStore.prototype.get;
+  let written: Promise<void> | undefined;
+  vi.spyOn(IDBObjectStore.prototype, "get").mockImplementation(function (
+    this: IDBObjectStore,
+    key,
+  ) {
+    const request = get.call(this, key);
+    if (this.name === "meta" && !written) {
+      const transaction = other.transaction(
+        ["meta", "workout_sessions"],
+        "readwrite",
+      );
+      written = new Promise((resolve) => {
+        transaction.oncomplete = () => resolve();
+      });
+      change(transaction);
+    }
+    return request;
+  });
+  return {
+    async done() {
+      expect(written).toBeDefined();
+      await written;
+      other.close();
+    },
+  };
 }
 
 function watchConsole() {
@@ -89,6 +130,31 @@ describe("readExportReminderRecords (criterion 2: latest finished workout)", () 
       dismissedAt: undefined,
       latestFinishedAt: undefined,
     });
+  });
+
+  it("returns one moment's data although a write lands between its reads", async () => {
+    const db = databases.open();
+    await db.workoutSessions.add(finishedOn(20));
+    await db.meta.bulkPut([
+      { key: "lastExportAt", value: "before" },
+      { key: "exportReminderDismissedAt", value: "before" },
+    ]);
+    const write = await writeOnFirstMetaRead((transaction) => {
+      const meta = transaction.objectStore("meta");
+      meta.put({ key: "lastExportAt", value: "after" });
+      meta.put({ key: "exportReminderDismissedAt", value: "after" });
+      transaction.objectStore("workout_sessions").put(finishedOn(22));
+    });
+
+    const records = await readExportReminderRecords(db);
+    await write.done();
+
+    expect(records).toEqual({
+      lastExportAt: "before",
+      dismissedAt: "before",
+      latestFinishedAt: finishedAtOf(20),
+    });
+    expect((await readExportReminderRecords(db)).lastExportAt).toBe("after");
   });
 
   it("passes both meta values on as stored, even malformed ones", async () => {

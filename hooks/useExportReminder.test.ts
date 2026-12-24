@@ -137,17 +137,23 @@ describe("useExportReminder", () => {
     expect(result.current).toBe(false);
   });
 
-  it("stops listening to visibility once unmounted", async () => {
+  it("removes the very visibility listeners it added once unmounted", async () => {
+    const add = vi.spyOn(document, "addEventListener");
     const remove = vi.spyOn(document, "removeEventListener");
+    const listeners = (spy: typeof add | typeof remove) =>
+      spy.mock.calls
+        .filter(([type]) => type === "visibilitychange")
+        .map(([, listener]) => listener);
     const db = await openWithFinished();
     const { result, unmount } = renderReminder(db);
     await waitFor(() => expect(result.current).toBe(true));
 
     unmount();
 
-    expect(remove).toHaveBeenCalledWith(
-      "visibilitychange",
-      expect.any(Function),
-    );
+    expect(listeners(add)).not.toHaveLength(0);
+    expect(listeners(remove)).toHaveLength(listeners(add).length);
+    listeners(add).forEach((added, index) => {
+      expect(listeners(remove)[index]).toBe(added);
+    });
   });
 });
