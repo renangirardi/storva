@@ -50,6 +50,9 @@ No store, Dexie version, file format, route or dependency changes.
    - Closing the picker without a file changes nothing. The same file can be chosen again.
    - While a file is checked or imported, the button is `aria-disabled` and keeps focus, and further
      taps do nothing. Each chosen file clears the previous import message.
+   - `Export` and `Import` exclude each other (added after Warden's first pass; approved by the
+     developer, 2026-12-24). While one is working or has its dialog open, the other is
+     `aria-disabled` and taps on it do nothing, so the two dialogs never open together.
 2. **Checks**, in this order. The first that fails shows its message as `role="alert"`, and nothing
    is written. Every message ends with ` Your data hasn't changed.`
 
@@ -194,6 +197,9 @@ before.
 6. **Settings, quality and device.**
    - The import part comes after `Export` in the `Backup` section, with the text of scope item 1.
      The live region has no `status` role and comes after the export's.
+   - With damaged records on the device, tapping `Export` and choosing a file while the export still
+     reads, or the other way round, opens only the first one's dialog. The other button is
+     `aria-disabled` until the first ends, is cancelled or fails, and then works.
    - The section, each message and the open dialog pass `vitest-axe`. The button is at least
      `sizing.touchTarget` tall. The hidden file input can't be reached by keyboard or screen reader.
    - `eslint-suppressions.json` gets no new entry or higher count, and no listed file grows.
