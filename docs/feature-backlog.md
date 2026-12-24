@@ -48,6 +48,8 @@ use that name. "Proposed" defaults are Herald's, to confirm at each slice's own 
     included) and in the file, focus on `Cancel`. Success shows the imported counts. A failure ends
     with `Your data hasn't changed.` Other windows are not locked: a value typed there before the
     import can still be saved over an imported record (known limitation).
+  - From Warden on `data-export`: cap the validator's issue path list before logging or showing it
+    (500,000 invalid entries gave 11.9 MB).
 - **export-reminder** — `planned` (needs `data-export`)
   Remind on Home when a workout was finished after the last export (ADR 0007), as a pure function of
   now, `lastExportAt`, the latest finished session and `storagePersistence`, plus one component. A
