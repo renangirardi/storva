@@ -23,7 +23,8 @@ only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged r
 feature.
 
 The next two are the remaining slices of `data-export-import` (developer, 2026-12-24); `data-export`
-is done. Older Briefs still use that name. "Proposed" defaults are Herald's, to confirm at each slice's own Checkpoint.
+is done. Older Briefs still use that name. "Proposed" defaults are Herald's, to confirm at each
+slice's own Checkpoint.
 
 - **data-import** — `planned` (needs `data-export`; ideally shipped with it)
   Import a backup file from Settings, replacing all data after confirmation, in one transaction over
