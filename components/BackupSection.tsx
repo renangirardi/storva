@@ -12,11 +12,12 @@ import {
 import { spacing } from "@/styles/tokens";
 import { APP_VERSION } from "./appVersion";
 import BackupDamageDialog from "./BackupDamageDialog";
+import BackupImport from "./BackupImport";
 
 const STARTED_MESSAGE =
   "Backup download started. Check that it is in your Downloads.";
 
-/** The `/settings` section that downloads all data as one file. */
+/** The `/settings` section that saves all data to a file and restores it. */
 export default function BackupSection() {
   const { db } = useAppShell();
   const exportData = useDataExport(db, APP_VERSION);
@@ -62,6 +63,7 @@ export default function BackupSection() {
         onCancel={exportData.cancel}
         returnFocusRef={buttonRef}
       />
+      <BackupImport />
     </section>
   );
 }
