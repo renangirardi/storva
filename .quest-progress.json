@@ -1419,8 +1419,8 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
