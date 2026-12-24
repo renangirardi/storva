@@ -12,6 +12,7 @@ const loggedKeys = new Set<string>();
 const MESSAGES = {
   "in-progress": "Workout in progress can't be read",
   finished: "Finished workout can't be read",
+  "unknown-status": "Workout with an unknown status can't be read",
   exercise: "Exercise can't be read",
   workout: "Workout can't be read",
 } as const;
@@ -19,6 +20,7 @@ const MESSAGES = {
 /**
  * One `warn` per record per app run, with schema paths only (workout-session
  * scope item 9a; workout-history scope item 6 for finished records;
+ * unreadable-session-records scope item 9 for an unknown status;
  * unreadable-exercise-at-finish scope item 6, unreadable-exercise-list scope
  * item 9 and unreadable-exercise-editing scope item 10 for exercises;
  * unreadable-workout-list scope item 9, unreadable-workout-start scope item 7
@@ -36,4 +38,13 @@ export function logUnreadableRecord(
   }
   loggedKeys.add(keyId);
   logEvent("warn", MESSAGES[recordType], { issuePaths });
+}
+
+/** The same for an unreadable history record, whatever its `status`. */
+export function logUnreadableHistoryRecord(
+  key: IDBValidKey,
+  entry: { issuePaths: readonly string[]; unknownStatus?: true },
+): void {
+  const recordType = entry.unknownStatus ? "unknown-status" : "finished";
+  logUnreadableRecord(key, entry.issuePaths, recordType);
 }

@@ -15,15 +15,18 @@ import Icon from "./Icon";
 export interface DeleteHistoryEntrySectionProps extends HistoryEntryDeleteCallbacks {
   db: StorvaDatabase;
   id: string;
+  /** Whether the entry's sets are on screen, as they are by default. */
+  readable?: boolean;
 }
 
 /** `Delete from history` and its confirmation (workout-history scope 9). */
 export default function DeleteHistoryEntrySection({
   db,
   id,
+  readable = true,
   ...callbacks
 }: DeleteHistoryEntrySectionProps) {
-  const deletion = useHistoryEntryDelete(db, id, callbacks);
+  const deletion = useHistoryEntryDelete(db, id, readable, callbacks);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
 
   return (

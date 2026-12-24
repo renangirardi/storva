@@ -1,13 +1,16 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { HISTORY_MESSAGES } from "@/lib/domain/formatHistoryEntry";
+import type { Ref } from "react";
 import { spacing } from "@/styles/tokens";
 
-/** `Deleted from history.`, focused on arrival (workout-history scope 9). */
-export default function HistoryDeletedNotice() {
-  const ref = useRef<HTMLParagraphElement>(null);
-  useEffect(() => ref.current?.focus(), []);
+export interface HistoryDeletedNoticeProps {
+  message: string;
+  ref: Ref<HTMLParagraphElement>;
+}
+
+/** The line above the list after a delete (workout-history scope 9). */
+export default function HistoryDeletedNotice({
+  message,
+  ref,
+}: HistoryDeletedNoticeProps) {
   return (
     <p
       ref={ref}
@@ -15,7 +18,7 @@ export default function HistoryDeletedNotice() {
       tabIndex={-1}
       style={{ margin: 0, marginBottom: spacing.md }}
     >
-      {HISTORY_MESSAGES.deleted}
+      {message}
     </p>
   );
 }

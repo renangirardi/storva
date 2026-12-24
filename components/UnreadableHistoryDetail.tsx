@@ -2,18 +2,21 @@ import type { UnreadableSessionDetails } from "@/lib/domain/classifyInProgressRe
 import {
   HISTORY_MESSAGES,
   unreadableHistoryDetails,
+  unreadableHistoryExplanation,
 } from "@/lib/domain/formatHistoryEntry";
 import { wrapTextStyle } from "@/styles/controls";
 
 export interface UnreadableHistoryDetailProps {
   details: UnreadableSessionDetails;
+  unknownStatus?: boolean;
 }
 
 const lineStyle = { margin: 0, ...wrapTextStyle };
 
-/** The detail of an unreadable finished record (workout-history scope 6). */
+/** The detail of an unreadable history record (workout-history scope 6). */
 export default function UnreadableHistoryDetail({
   details,
+  unknownStatus,
 }: UnreadableHistoryDetailProps) {
   return (
     <>
@@ -25,7 +28,7 @@ export default function UnreadableHistoryDetail({
           {detail}
         </p>
       ))}
-      <p style={lineStyle}>{HISTORY_MESSAGES.unreadableExplanation}</p>
+      <p style={lineStyle}>{unreadableHistoryExplanation(unknownStatus)}</p>
     </>
   );
 }

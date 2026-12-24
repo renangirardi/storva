@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { deleteUnreadableWorkout } from "@/lib/db/deleteWorkout";
 import { isWorkoutInProgress } from "@/lib/db/isWorkoutInProgress";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
@@ -9,30 +9,11 @@ import {
   WORKOUT_IN_PROGRESS_DELETE_MESSAGE,
 } from "@/lib/domain/workoutDeleteBlockers";
 import { logEvent } from "@/lib/platform/logEvent";
+import { useReportUnmountWhileOpen } from "./useReportUnmountWhileOpen";
 
 /** How the record left the unreadable state, as far as the delete saw. */
 export type UnreadableWorkoutDeleteOutcome =
   "deleted" | "not-found" | "readable";
-
-/**
- * Reports an item that leaves the screen with its dialog still open (another
- * window removed or repaired the record): the dialog goes with it, so it can't
- * hand focus back itself.
- */
-function useReportUnmountWhileOpen(open: boolean, report: () => void) {
-  const latestRef = useRef({ open, report });
-  useEffect(() => {
-    latestRef.current = { open, report };
-  });
-  useEffect(
-    () => () => {
-      if (latestRef.current.open) {
-        latestRef.current.report();
-      }
-    },
-    [],
-  );
-}
 
 /**
  * The item's alert. Where `noSessionLeft` turns true (Home, after a discard),

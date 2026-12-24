@@ -1,8 +1,8 @@
 "use client";
 
 import { useAppShell } from "@/hooks/useAppShell";
-import { useHistoryDeletedNotice } from "@/hooks/useHistoryDeletedNotice";
 import { useHistoryEntries } from "@/hooks/useHistoryEntries";
+import { useHistoryLine } from "@/hooks/useHistoryLine";
 import { HISTORY_MESSAGES } from "@/lib/domain/formatHistoryEntry";
 import HistoryDeletedNotice from "./HistoryDeletedNotice";
 import HistoryEntriesPage from "./HistoryEntriesPage";
@@ -12,7 +12,7 @@ import HistoryLoading from "./HistoryLoading";
 export default function HistoryList() {
   const { db } = useAppShell();
   const entries = useHistoryEntries(db);
-  const deleted = useHistoryDeletedNotice();
+  const { line, lineRef, showLine } = useHistoryLine();
 
   let body;
   if (entries.status === "failed") {
@@ -21,14 +21,26 @@ export default function HistoryList() {
         {HISTORY_MESSAGES.loadFailed}
       </p>
     );
-  } else if (entries.status === "loading") {
+  } else if (entries.status === "loading" || !db) {
     body = <HistoryLoading />;
   } else {
-    body = <HistoryEntriesPage entries={entries.value} />;
+    body = (
+      <HistoryEntriesPage
+        db={db}
+        entries={entries.value}
+        onRowGone={(outcome) =>
+          showLine(
+            outcome === "deleted"
+              ? HISTORY_MESSAGES.deleted
+              : HISTORY_MESSAGES.notFound,
+          )
+        }
+      />
+    );
   }
   return (
     <>
-      {deleted && <HistoryDeletedNotice />}
+      {line && <HistoryDeletedNotice ref={lineRef} message={line.message} />}
       {body}
     </>
   );

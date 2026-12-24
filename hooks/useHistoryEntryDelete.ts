@@ -1,7 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { deleteHistoryEntry } from "@/lib/db/deleteHistoryEntry";
+import {
+  deleteHistoryEntry,
+  deleteUnreadableHistoryEntry,
+} from "@/lib/db/deleteHistoryEntry";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { logEvent } from "@/lib/platform/logEvent";
 
@@ -21,32 +24,59 @@ export interface HistoryEntryDeleteCallbacks {
   onNotFound: () => void;
 }
 
+/**
+ * The open dialog, remembering whether the entry was unreadable when it opened.
+ * It closes when a repair of such an entry arrives, so that the user sees the
+ * sets before deleting them (unreadable-session-records scope item 6).
+ */
+function useDeleteDialog(readable: boolean, busy: boolean) {
+  const [asked, setAsked] = useState<{ unreadable: boolean } | null>(null);
+  if (asked?.unreadable && readable && !busy) {
+    setAsked(null);
+  }
+  return {
+    confirming: asked !== null,
+    askedUnreadable: asked?.unreadable ?? false,
+    open: () => setAsked({ unreadable: !readable }),
+    close: () => setAsked(null),
+  };
+}
+
 export function useHistoryEntryDelete(
   db: StorvaDatabase,
-  id: string,
+  key: IDBValidKey,
+  readable: boolean,
   { onDeleted, onNotFound }: HistoryEntryDeleteCallbacks,
 ): HistoryEntryDelete {
-  const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const dialog = useDeleteDialog(readable, busy);
   // State updates are async; the ref stops a second tap in the same frame.
   const busyRef = useRef(false);
 
   async function confirm() {
-    if (busyRef.current) {
+    // A repair closes the dialog a moment before its buttons leave the screen.
+    if (busyRef.current || !dialog.confirming) {
       return;
     }
     busyRef.current = true;
     setBusy(true);
     try {
-      const result = await deleteHistoryEntry(db, id);
-      setConfirming(false);
-      (result.status === "deleted" ? onDeleted : onNotFound)();
+      const remove = dialog.askedUnreadable
+        ? deleteUnreadableHistoryEntry
+        : deleteHistoryEntry;
+      const { status } = await remove(db, key);
+      dialog.close();
+      if (status === "deleted") {
+        onDeleted();
+      } else if (status === "not-found") {
+        onNotFound();
+      }
     } catch (error) {
       logEvent("error", "Deleting a history entry failed", {
         errorName: error instanceof Error ? error.name : "Error",
       });
-      setConfirming(false);
+      dialog.close();
       setFailed(true);
     } finally {
       busyRef.current = false;
@@ -55,14 +85,14 @@ export function useHistoryEntryDelete(
   }
 
   return {
-    confirming,
+    confirming: dialog.confirming,
     busy,
     failed,
     ask: () => {
       setFailed(false);
-      setConfirming(true);
+      dialog.open();
     },
-    cancel: () => setConfirming(false),
+    cancel: dialog.close,
     confirm,
   };
 }

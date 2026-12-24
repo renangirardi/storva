@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T01:57:32Z",
+  "updatedAt": "2026-12-24T14:48:11Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1278,6 +1278,37 @@
       },
       "note": "Sentinel Checkpoint: the developer accepted leaving focus lost on a blocked delete with a slow in-progress check (Brief scope item 8), and the flaky HomeUnreadableWorkouts.inProgress test with the same cause, to focus-on-unavailable-controls. Warden pass 1: no blocking finding, should-fix 1-4 (structure, docs, tests), notes 5-8, no regression. Warden Checkpoint: the developer chose to fix 1-4, 7 and 8 in one pass without the intermediate Checkpoints, because no production behaviour changes; 5 and 6 accepted as is. If Warden is then clean, the feature is completed and the PR opened. Fix pass: 1-4, 7 and 8 fixed, Warden pass 2 clean (4084 passing, 0 regressions). Completed under the developer's advance approval. Pre-ship, manual: native dialog focus, two real windows and Android.",
       "completedAt": "2026-12-24T01:57:32Z"
+    },
+    {
+      "slug": "unreadable-session-records",
+      "brief": "docs/features/unreadable-session-records.md",
+      "status": "done",
+      "forgedAt": "2026-12-24T02:55:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T02:50:20Z",
+        "passing": 4084,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing. Warden pass 1: no production defect; blocking 1 (new test HistoryEntryScreen.repair flaky when files run together), should-fix 2 (two untested guards in HistoryRowDelete) and 3 (codemap testing/ count 30 -> 31), notes 4-6 suggested to accept. Warden Checkpoint: the developer chose to fix 1-3 and accept 4-6 as is, on the recommendation of one pass without the intermediate Checkpoints because no production behaviour changes, then completion and the PR if Warden is clean. Finding 3 (one number) was fixed by the orchestrator; no Artificer work. Warden pass 2 clean (4210 passing plus the known HomeUnreadableWorkouts.inProgress flake, shown to fail the same way at 44eb452; 0 regressions). Completed under the developer's advance approval. Pre-ship, manual: two real windows with a repair, Android and a screen reader.",
+      "completedAt": "2026-12-24T14:48:11Z"
     }
   ],
   "deploys": [

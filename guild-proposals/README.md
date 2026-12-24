@@ -38,3 +38,9 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-23
 - [Prove the view is still stale](2026-12-23-prove-the-view-is-still-stale.md)
   — Testing/QA — storva, 2026-12-23
+- [Every stored record has one screen](2026-12-24-every-stored-record-has-one-screen.md)
+  — Data — storva, 2026-12-24
+- [Confirm only while still asked](2026-12-24-ignore-confirm-after-dialog-closes.md)
+  — UX/Frontend — storva, 2026-12-24
+- [Test inputs outside the test DOM](2026-12-24-test-beyond-the-test-dom.md)
+  — Testing/QA — storva, 2026-12-24

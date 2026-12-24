@@ -6,6 +6,7 @@ import { recordKeyId } from "./recordKeyId";
 import {
   finishedSessionSchema,
   SESSION_FINISHED,
+  SESSION_IN_PROGRESS,
   type FinishedSession,
 } from "./workoutSession";
 
@@ -18,11 +19,22 @@ export type HistoryEntry =
       details: UnreadableSessionDetails;
       /** Schema paths such as `exercises.0.sets`; never stored values. */
       issuePaths: string[];
+      /** Set when `status` is not `"finished"`: it may not have been. */
+      unknownStatus?: true;
     };
 
 /**
- * The history contract: a record is history once its `status` is
- * `"finished"`. Only that field is read here.
+ * The history contract: every record is history unless its `status` is
+ * `"in-progress"`, which belongs to Home and `/session`
+ * (unreadable-session-records scope item 1).
+ */
+export function isHistoryRecord(record: object): boolean {
+  return !("status" in record && record.status === SESSION_IN_PROGRESS);
+}
+
+/**
+ * Tells which explanation and log message an unreadable history record gets.
+ * Only `status` is read here.
  */
 export function isFinishedRecord(record: object): boolean {
   return "status" in record && record.status === SESSION_FINISHED;
@@ -51,6 +63,7 @@ export function classifyHistoryRecord(
         parsed.error.issues.map((issue) => issue.path.map(String).join(".")),
       ),
     ],
+    ...(!isFinishedRecord(record) && { unknownStatus: true }),
   };
 }
 
