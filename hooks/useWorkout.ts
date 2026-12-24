@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import { getWorkout } from "@/lib/db/getWorkout";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
-import type { Workout } from "@/lib/domain/workout";
+import type { ClassifiedWorkout } from "@/lib/domain/classifyWorkoutRecord";
 import { useLiveQuery, type LiveQueryState } from "./useLiveQuery";
 
 /**
@@ -13,7 +13,7 @@ import { useLiveQuery, type LiveQueryState } from "./useLiveQuery";
 export function useWorkout(
   db: StorvaDatabase | null,
   id: string | null,
-): LiveQueryState<Workout | undefined> {
+): LiveQueryState<ClassifiedWorkout | undefined> {
   const querier = useCallback(
     () => (db && id ? getWorkout(db, id) : Promise.resolve(undefined)),
     [db, id],

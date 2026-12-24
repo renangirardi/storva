@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { setWorkoutArchived } from "@/lib/db/setWorkoutArchived";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
+import type { UnreadableWorkout } from "@/lib/domain/classifyWorkoutRecord";
 import { isWorkoutArchived, type Workout } from "@/lib/domain/workout";
 import { logEvent } from "@/lib/platform/logEvent";
 import { alertBoxStyle, archiveButtonStyle } from "@/styles/controls";
@@ -14,6 +15,8 @@ interface ArchiveWorkoutProps {
   workout: Pick<Workout, "id" | "archivedAt">;
   /** Called when the workout was already deleted in another window. */
   onNotFound: () => void;
+  /** Called when the stored record turned out to be unreadable. */
+  onUnreadable: (found: UnreadableWorkout) => void;
 }
 
 export const ARCHIVED_NOTE =
@@ -26,6 +29,7 @@ function useArchiveAction(
   db: StorvaDatabase,
   workout: ArchiveWorkoutProps["workout"],
   onNotFound: () => void,
+  onUnreadable: ArchiveWorkoutProps["onUnreadable"],
 ) {
   const archived = isWorkoutArchived(workout);
   const [message, setMessage] = useState<string | null>(null);
@@ -48,6 +52,8 @@ function useArchiveAction(
       );
       if (result.status === "not-found") {
         onNotFound();
+      } else if (result.status === "unreadable") {
+        onUnreadable(result.workout);
       }
     } catch (error) {
       logEvent("error", "Archiving a workout failed", {
@@ -81,11 +87,13 @@ export function useArchiveWorkout({
   db,
   workout,
   onNotFound,
+  onUnreadable,
 }: ArchiveWorkoutProps) {
   const { archived, message, toggle } = useArchiveAction(
     db,
     workout,
     onNotFound,
+    onUnreadable,
   );
   const button = (
     <button

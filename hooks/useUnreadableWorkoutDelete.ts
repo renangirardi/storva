@@ -10,6 +10,10 @@ import {
 } from "@/lib/domain/workoutDeleteBlockers";
 import { logEvent } from "@/lib/platform/logEvent";
 
+/** How the record left the unreadable state, as far as the delete saw. */
+export type UnreadableWorkoutDeleteOutcome =
+  "deleted" | "not-found" | "readable";
+
 /**
  * Reports an item that leaves the screen with its dialog still open (another
  * window removed or repaired the record): the dialog goes with it, so it can't
@@ -80,13 +84,14 @@ function useGuardedRun(onFailure: () => void) {
 
 /**
  * The delete flow of one unreadable workout: in-progress check, confirmation,
- * delete. `onGone` is called when the record is leaving the unreadable state;
+ * delete. `onGone` is called when the record is leaving the unreadable state,
+ * with no outcome when the item just left the screen with its dialog open;
  * `noSessionLeft` says there is known to be no session in progress at all.
  */
 export function useUnreadableWorkoutDelete(
   db: StorvaDatabase,
   key: IDBValidKey,
-  onGone: () => void,
+  onGone: (outcome?: UnreadableWorkoutDeleteOutcome) => void,
   noSessionLeft = false,
 ) {
   const [message, setMessage] = useDeleteMessage(noSessionLeft);
@@ -117,7 +122,7 @@ export function useUnreadableWorkoutDelete(
         return;
       }
       // Gone or readable again also means the item is no longer unreadable.
-      onGone();
+      onGone(result.status);
     });
 
   const cancel = () => setConfirming(false);

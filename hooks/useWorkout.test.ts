@@ -31,7 +31,10 @@ describe("useWorkout", () => {
     await db.workouts.add(legs);
     const { result } = renderHook(() => useWorkout(db, legs.id));
     await waitFor(() =>
-      expect(result.current).toEqual({ status: "ready", value: legs }),
+      expect(result.current).toEqual({
+        status: "ready",
+        value: { readable: true, workout: legs },
+      }),
     );
 
     await db.workouts.delete(legs.id);

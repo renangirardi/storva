@@ -50,14 +50,13 @@ not a new one. "proposed" means the developer has not decided yet.
    `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at b0ddb7a. The rule
    is now also in the stack profile, `device-storage.md`.
    Backlog entry: `database-close-handling` (`planned`).
-2. `lib/db/getWorkout.ts` returns stored records unchecked, so a bad one can break a screen.
-   Resolved 2026-12-23: finish (`unreadable-exercise-at-finish`), `listExercises.ts`
+2. One entry remains: stored `workout_sessions` records that fail their schema (unknown `status`,
+   non-string key), `unreadable-session-records`, before `data-export-import` (checks imports
+   only). Resolved 2026-12-23: finish (`unreadable-exercise-at-finish`), `listExercises.ts`
    (`unreadable-exercise-list`), `getExercise.ts` (`unreadable-exercise-editing`), workout screens,
    saves and Start for exercises (`unreadable-exercise-in-workouts`), and `listWorkouts.ts`
-   (`unreadable-workout-list`), and Home and Start for workouts (`unreadable-workout-start`). Two
-   entries remain, before `data-export-import` (checks imports only): `unreadable-workout-editing`
-   (edit route, name checks, save and archive) and `unreadable-session-records` (also: unknown
-   `status`, non-string key).
+   (`unreadable-workout-list`), Home and Start for workouts (`unreadable-workout-start`), and
+   `getWorkout.ts`, name checks, save and archive (`unreadable-workout-editing`).
 3. `lib/domain/buildWorkoutSession.ts` sets `createdAt` and `updatedAt` (77-78), with
    the time from `components/StartWorkoutSection.tsx` (64), not the injected clock.
    The `workout-session` Brief says the hooks set them. Decision: low priority.

@@ -29,7 +29,7 @@ export type WorkoutFormResult =
   { ok: true; input: WorkoutInput } | { ok: false; errors: WorkoutFormErrors };
 
 export interface WorkoutFormContext {
-  /** Every stored workout, for the uniqueness check. */
+  /** Every readable workout, for the uniqueness check. */
   existingWorkouts: readonly Pick<Workout, "id" | "name">[];
   /** Ids of every readable exercise right now. */
   exerciseIds: ReadonlySet<string>;

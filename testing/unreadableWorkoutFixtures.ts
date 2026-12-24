@@ -1,5 +1,7 @@
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
+import type { Workout } from "@/lib/domain/workout";
 import { fixtureId, loadExercise } from "./exerciseFixtures";
+import { putRawRecord } from "./rawIndexedDb";
 import {
   addRawExercises,
   withNullMeasurement,
@@ -20,11 +22,16 @@ export async function seedUnreadablePushDay(db: StorvaDatabase) {
   return { bench, squat, record, pushDay };
 }
 
-/** A valid workout with its `items` removed, stored under its own fresh id. */
-export function withoutItems(name: unknown, id: unknown = fixtureId()) {
-  const record: Record<string, unknown> = { ...storedWorkout("x", []) };
+/** `workout` with its `items` removed. */
+export function noItems(workout: Workout): Record<string, unknown> {
+  const record: Record<string, unknown> = { ...workout };
   delete record.items;
-  return { ...record, id, name } as never;
+  return record;
+}
+
+/** The same for a new workout, stored under its own fresh id. */
+export function withoutItems(name: unknown, id: unknown = fixtureId()) {
+  return { ...noItems(storedWorkout("x", [])), id, name } as never;
 }
 
 /**
@@ -42,4 +49,28 @@ export async function seedDamagedLibrary(db: StorvaDatabase) {
   const legs = storedWorkout("Legs", [squat.id]);
   await db.workouts.add(legs);
   return { squat, legs, pushDayId, unnamedId };
+}
+
+/** The unreadable-workout-editing Brief's fixture: `Push day` and `Legs`. */
+export async function seedPlan(db: StorvaDatabase) {
+  const bench = loadExercise("Bench press");
+  const squat = loadExercise("Squat");
+  await db.exercises.bulkAdd([bench, squat]);
+  const pushDay = storedWorkout("Push day", [bench.id, squat.id]);
+  const legs = storedWorkout("Legs", [squat.id]);
+  await db.workouts.bulkAdd([pushDay, legs]);
+  return { bench, squat, pushDay, legs };
+}
+
+/** Another window's write, with its change notification. */
+export async function writeElsewhere(
+  db: StorvaDatabase,
+  record: object,
+): Promise<void> {
+  await db.table("workouts").put(record);
+}
+
+/** A write this window has not heard of yet: live reads stay stale. */
+export function writeUnseen(db: StorvaDatabase, record: object) {
+  return putRawRecord(db.name, "workouts", record as Record<string, unknown>);
 }

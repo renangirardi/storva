@@ -40,18 +40,15 @@ async function saveNew(name: string) {
 }
 
 describe("saving with unreadable workouts stored", () => {
-  it("says the save failed when a stored name is not text", async () => {
+  it("saves although a stored name is not text", async () => {
     const db = databases.open();
     await seedDamagedLibrary(db);
     render(withAppShell(<NewWorkoutScreen />, { db }));
 
     await saveNew("Pull day");
 
-    expect((await screen.findByRole("alert")).textContent).toBe(
-      "Couldn't save the workout. Try again.",
-    );
-    expect(await db.workouts.count()).toBe(3);
-    expect(routerPush).not.toHaveBeenCalled();
+    await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/workouts"));
+    expect(await db.workouts.count()).toBe(4);
   });
 
   it("saves Legs with its name unchanged", async () => {
@@ -73,7 +70,7 @@ describe("saving with unreadable workouts stored", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("still refuses the name of an unreadable workout", async () => {
+  it("saves under the name of an unreadable workout", async () => {
     const db = databases.open();
     const { unnamedId } = await seedDamagedLibrary(db);
     await db.workouts.delete(unnamedId);
@@ -81,7 +78,7 @@ describe("saving with unreadable workouts stored", () => {
 
     await saveNew("Push day");
 
-    await screen.findByText("A workout with this name already exists.");
-    expect(await db.workouts.count()).toBe(2);
+    await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/workouts"));
+    expect(await db.workouts.count()).toBe(3);
   });
 });

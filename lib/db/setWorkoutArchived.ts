@@ -1,15 +1,19 @@
+import type { UnreadableWorkout } from "@/lib/domain/classifyWorkoutRecord";
 import { isWorkoutArchived } from "@/lib/domain/workout";
+import { checkStoredWorkout } from "./listWorkouts";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type SetWorkoutArchivedResult =
   | { status: "archived" }
   | { status: "unarchived" }
   | { status: "unchanged" }
-  | { status: "not-found" };
+  | { status: "not-found" }
+  | { status: "unreadable"; workout: UnreadableWorkout };
 
 /**
  * Archives (`archivedAt` = `now`) or unarchives (the field is removed) one
- * workout, in one transaction on `workouts`. Already in the requested state
+ * workout, in one transaction on `workouts`. A stored record that can't be read
+ * is refused first (`unreadable`). Already in the requested state
  * writes nothing, so `updatedAt` stays. It never reads or writes
  * `workoutSessions`: archiving is a list filter, not a lock.
  */
@@ -23,6 +27,11 @@ export async function setWorkoutArchived(
     const current = await db.workouts.get(id);
     if (!current) {
       return { status: "not-found" } as const;
+    }
+    const stored = checkStoredWorkout(current);
+    if (!stored.readable) {
+      const { key, name } = stored;
+      return { status: "unreadable", workout: { key, name } } as const;
     }
     if (isWorkoutArchived(current) === archived) {
       return { status: "unchanged" } as const;
