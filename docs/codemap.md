@@ -1,14 +1,14 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-24 by Artificer (`/quest-forge data-export`).
+> Updated 2026-12-24 by Artificer (`/quest-forge data-import`).
 
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `lib/domain/` | Holds the record schemas with their pure rules | — |
 | `lib/platform/` | Wraps browser APIs: storage, SW, log, audio, wake lock, scroll | `lib/domain/` |
-| `lib/db/` | Accesses the on-device database | `lib/domain/`, `lib/platform/` |
+| `lib/db/` | Accesses the on-device database | `lib/{backup,domain,platform}/` |
 | `lib/backup/` | Defines the backup file: format, building, checking, name | `lib/domain/` |
 | `styles/` | Defines the visual styles, from tokens to shared controls | — |
 | `hooks/` | Bridges `lib` to React | `lib/{backup,db,domain,platform}/` |
@@ -17,8 +17,8 @@
 | `testing/` | Fixtures | `components/`, `hooks/`, `lib/{backup,db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` (66),
-`lib/db/` (48), `hooks/` (46); `testing/` (35) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` (66),
+`lib/db/` (51), `hooks/` (48); `testing/` (35) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -26,6 +26,8 @@ Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` 
 - `data-export` — `components/{BackupSection,BackupDamageDialog}.tsx`, `hooks/useDataExport.ts`,
   `lib/backup/*.ts`, `lib/db/{readBackupRecords,saveLastExportAt}.ts`, `components/appVersion.ts`,
   `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts`, `components/ConfirmDialogDetails.tsx`
+- `data-import` — `components/BackupImport{,Button,Dialog}.tsx`, `hooks/useDataImport.ts`,
+  `lib/db/{readDeviceData,replaceAllData,dataTables}.ts`, `lib/platform/readFileText.ts`
 - `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
   `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
@@ -61,10 +63,9 @@ Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` 
   `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
   `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
 - `ui-palette-refresh` — `styles/tokens.ts` (warm palette, `borderStrong`, one accent per area)
-- `ui-icons-navigation` — `components/Icon.tsx`, `components/ScreenNav.tsx` (both shared), Home's
-  nav in `app/page.tsx`; `iconNavLinkStyle` in `styles/controls.ts`
-- `ui-icons-actions-lists` — `Icon` on action buttons and on rows (`iconNameLineStyle`) of
-  `components/{ExerciseList,WorkoutRows,HistoryListItem}.tsx`
+- `ui-icons-navigation`, `-actions-lists` — `components/{Icon,ScreenNav}.tsx` (both shared), Home's
+  nav in `app/page.tsx`, `iconNavLinkStyle`; `Icon` on action buttons and on rows
+  (`iconNameLineStyle`) of `components/{ExerciseList,WorkoutRows,HistoryListItem}.tsx`
 - `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used by
   `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
   `components/SessionDurationField.tsx`, `hooks/useOnDemandFields.ts`,
@@ -99,8 +100,7 @@ Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` 
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules, slice,
   paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a pager link),
-  `components/HistoryPager.tsx`, `components/HistoryLoading.tsx` (also the `Suspense` fallback in
-  `app/history/page.tsx`); `components/HistoryList.tsx` now only picks the state
+  `components/{HistoryPager,HistoryLoading}.tsx` (also `app/history/page.tsx`'s `Suspense` fallback)
 - `rest-timer-countdown`, `rest-timer-bar-compact`, `rest-timer-drop-exercise-name` —
   `components/{RestTimerBar,RestTimerButton}.tsx` (fixed bottom bar, rendered by
   `components/SessionEditorView.tsx`), `hooks/useRestTimer.ts` (state `idle`, `running`, `over`),
@@ -122,7 +122,8 @@ Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` 
   `components/UnreadableMuscleGroup{sSection,Item}.tsx`, `hooks/useUnreadableMuscleGroupDelete.ts`
 - (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField,ScreenNav}.tsx`
   (`ScreenNav` also on `/settings`), `lib/db/storvaDatabase.ts`, `components/Icon.tsx` (decorative
-  icons by role; the only `lucide-react` import), `hooks/{useLeaveScreen,useShownIdMemory}.ts`,
+  icons by role; the only `lucide-react` import),
+  `hooks/{useLeaveScreen,useShownIdMemory,useMountedRef}.ts`,
   `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`
 
 ## Entry points
@@ -135,9 +136,8 @@ Main files only. Flat folders over 20 files: `components/` (106), `lib/domain/` 
 - `app/session/page.tsx` — `/session`, the workout in progress
 - `app/settings/page.tsx` — `/settings`, muscle groups link, backup, storage status
 - `app/settings/muscle-groups/page.tsx` — `/settings/muscle-groups`, add, rename, delete groups
-- `app/not-found.tsx` — any unknown path
 - `app/manifest.ts` — `/manifest.webmanifest`: standalone display, icons, colors from tokens
-- `app/api/health/route.ts` — `/api/health`, for the uptime monitor
+- `app/api/health/route.ts` — `/api/health`, for monitoring; `app/not-found.tsx` — unknown paths
 - `app/sw.ts` — service worker source, built by `serwist.config.mjs` into `public/sw.js`
 
 ## External boundaries
