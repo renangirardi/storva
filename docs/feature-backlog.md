@@ -18,13 +18,9 @@ Each entry: one to two sentences, tagged with a status.
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
 All slices of `malformed-record-handling` are done (`unreadable-exercise-*`, `unreadable-workout-*`
-and `unreadable-session-records`). Repair means delete only, except for a damaged `muscleGroupIds`
+and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. Repair means delete only, except for a damaged `muscleGroupIds`
 or `archivedAt`; editing a damaged record is a later feature.
 
-- **unreadable-muscle-group-records** — `in-progress`
-  Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Comes before
-  `data-export-import`, whose checks don't cover stored records (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data

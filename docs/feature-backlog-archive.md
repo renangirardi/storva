@@ -85,3 +85,6 @@
 - **unreadable-session-records** — `done`
   History lists a session with an unknown status as `Unreadable workout`, and every unreadable
   workout there can be deleted, whatever its key. `/progress` counts them as skipped.
+- **unreadable-muscle-group-records** — `done`
+  `/settings/muscle-groups` lists a damaged group as `Unreadable muscle group` with Delete. It no
+  longer breaks other screens or blocks adding and renaming, and `/progress` says it was left out.

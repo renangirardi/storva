@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T17:06:30Z",
+  "updatedAt": "2026-12-24T17:13:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1313,7 +1313,7 @@
     {
       "slug": "unreadable-muscle-group-records",
       "brief": "docs/features/unreadable-muscle-group-records.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T15:10:33Z",
       "baseline": {
         "recordedAt": "2026-12-24T15:05:26Z",
@@ -1334,25 +1334,12 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         }
       },
-      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing. The 3 accepted it.fails are not in the count. Warden pass 1: no blocking finding, no production defect. Warden Checkpoint: the developer chose to fix 1-2 and accept 3 (the quick-taps test doesn't isolate the tap guard) and 4 (fixture wait limit close to the test limit) as they are, in one pass without the intermediate Checkpoints because only tests change, then completion and the PR if Warden is clean. No Artificer work in the fix pass.",
-      "fixFindings": [
-        {
-          "file": "components/MuscleGroupLibrary.tsx, components/UnreadableMuscleGroupItem.tsx, hooks/useUnreadableMuscleGroupDelete.ts",
-          "rule": "Test types by layer (guilds/stack/test.md, Which files need a test)",
-          "guild": "testing-qa",
-          "summary": "No same-named test file."
-        },
-        {
-          "file": "components/UnreadableMuscleGroupsSection.tsx",
-          "rule": "What makes a test good enough",
-          "guild": "testing-qa",
-          "summary": "No test protects the type-safe React key (5 and \"5\")."
-        }
-      ]
+      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing. The 3 accepted it.fails are not in the count. Warden pass 1: no blocking finding, no production defect. Warden Checkpoint: the developer chose to fix 1-2 and accept 3 (the quick-taps test doesn't isolate the tap guard) and 4 (fixture wait limit close to the test limit) as they are, in one pass without the intermediate Checkpoints because only tests change, then completion and the PR if Warden is clean. No Artificer work in the fix pass. Warden pass 2 clean (4312 passing; the known HomeUnreadableWorkouts.inProgress flake failed under load and passed alone; 0 regressions). Completed under the developer's advance approval. Pre-ship, manual: two real windows, Android and a screen reader.",
+      "completedAt": "2026-12-24T17:13:00Z"
     }
   ],
   "deploys": [
