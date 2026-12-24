@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T21:18:27Z",
+  "updatedAt": "2026-12-24T21:25:31Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1389,7 +1389,7 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
@@ -1400,7 +1400,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Second slice of data-export-import (split approved 2026-12-24). Baseline at commit ca2ed9b; the 3 accepted it.fails are not in the count. Recommended: ship together with data-export. Artificer: 4484 passing, 0 failing, no regression, every CI check 0, no existing test changed. In landscape the confirmation's warning lines need a scroll inside the dialog; shown to the developer at the Checkpoint."
+      "note": "Second slice of data-export-import (split approved 2026-12-24). Baseline at commit ca2ed9b; the 3 accepted it.fails are not in the count. Recommended: ship together with data-export. Artificer: 4484 passing, 0 failing, no regression, every CI check 0, no existing test changed. In landscape the confirmation's warning lines need a scroll inside the dialog; shown to the developer, who approved it as it is."
     }
   ],
   "deploys": [
