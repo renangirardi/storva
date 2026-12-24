@@ -85,8 +85,8 @@ entry points and each feature's main files are in `docs/codemap.md`. Outside the
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
 codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
-**Not built yet:** export/import on `settings/`; recent sessions and the backup reminder on
-Home; `/lib/backup` (export envelope, import parsing and validation, format migrations).
+**Not built yet:** import on `settings/`; recent sessions and the backup reminder on Home; import
+parsing and format migrations in `/lib/backup`.
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (one component per file, PascalCase). They stay thin: they call `/lib` and
@@ -177,7 +177,7 @@ input and imported files: the single source of truth for a valid record. The rea
   are ordinary and never re-created (ADR 0011).
 
 **`meta`** (device-local key-value): last persistence result, undismissed session expiry notice;
-not built yet: `lastExportAt`, reminder dismissal. **Not exported, and not overwritten by import.**
+`lastExportAt`; not built yet: reminder dismissal. **Not exported, and not overwritten by import.**
 
 **Finishing a workout** is **one Dexie transaction** across `workout_sessions` and
 `exercises`: mark the session `finished`; compute the new defaults with the pure
@@ -190,7 +190,7 @@ Full decision: ADR 0007. On every start the app calls `navigator.storage.persist
 and Home a banner. An export reminder (not built yet; proposed: after **14 days**, or **3 days**
 if not persisted) appears on Home when finished sessions are newer than the last export.
 
-**[REVISIT: data-export-import]** Thresholds, wording and disabling the reminder are that
+**[REVISIT: export-reminder]** Thresholds, wording and disabling the reminder are that
 Brief's. Commitment: `meta` holds `lastExportAt` and the persistence state; the reminder is a
 pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
 
@@ -198,16 +198,15 @@ pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
 criterion 5 fails though the warning works as designed: a product decision, not architecture.
 
 ### 4.5 Export / import format and versioning
-Not built yet (`data-export-import`); full decision: ADR 0008. A JSON envelope
-(`format: "storva-export"`, `schemaVersion`, `exportedAt`, `appVersion`, `data`) whose
+Export built (`data-export`), import not yet (`data-import`); full decision: ADR 0008. A JSON
+envelope (`format: "storva-export"`, `schemaVersion`, `exportedAt`, `appVersion`, `data`) whose
 `schemaVersion` is independent of the Dexie version, with forward-only export migrations in
-`/lib/backup`. Import is pure `/lib` code up to one transaction that replaces `exercises`,
-`workouts`, `workout_sessions` and `muscle_groups` (an empty list stays empty; defaults are
-never seeded by an import) after confirmation; any failure leaves the data untouched, and
-`meta` is never touched. Timestamps are ISO 8601 strings everywhere (DB and export).
+`/lib/backup`. An export includes a session in progress. Import is pure `/lib` code up to one
+transaction that replaces `exercises`, `workouts`, `workout_sessions` and `muscle_groups` (an empty
+list stays empty; defaults are never seeded by an import) after confirmation; any failure leaves
+the data untouched, and `meta` is never touched. Timestamps are ISO 8601 strings everywhere.
 
-**[REVISIT: data-export-import]** Whether an *in-progress* session is exported (default: yes)
-and the exact size limit are that Brief's.
+**[REVISIT: data-import]** The exact size limit of an imported file is that Brief's.
 
 ## 5. Browser capabilities (rest timer)
 Built (rest-timer-*); ADR 0009. The countdown stores `endsAt` and computes `endsAt - now` in
@@ -277,7 +276,7 @@ Monitoring Guild's "Metrics" exception. They are not the D1-D3 of `workout-sessi
 limitations". Deviations deferred to later work are in `docs/feature-backlog.md`, "tooling" ones
 in `docs/conformance.md`.
 
-**Additions no Guild covers:** `/lib/backup` (not built yet) and the `connect-src 'self'` CSP.
+**Additions no Guild covers:** `/lib/backup` and the `connect-src 'self'` CSP.
 
 ## 10. Decisions that may need revisiting (extensibility risks)
 
@@ -286,7 +285,7 @@ in `docs/conformance.md`.
 - **Measurement as a two-variant union (4.3)**: **exercise-management**. Mixed measurements or
   reps-only fit as a new variant; a *combined* kind also needs a migration (ADR 0010).
 - **Timer not persisted across reload (5)**: kept in v1; an additive optional field later.
-- **In-progress session exported; reminder 14/3 days (4.4, 4.5)**: **data-export-import**.
+- **Import size limit (4.5)**: **data-import**. **Reminder 14/3 days (4.4)**: **export-reminder**.
 - **History as embedded sets with an `exerciseIds` index (4.3)**: held for **workout-history**;
   heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.
 - **No Vercel Analytics (D4)**: any later need for usage metrics needs an offline-safe,
