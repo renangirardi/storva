@@ -6,7 +6,7 @@ import { shouldShowPersistenceWarning } from "@/lib/domain/shouldShowPersistence
 import { colors, radius, sizing, spacing } from "@/styles/tokens";
 
 export interface PersistenceWarningProps {
-  /** Home links to Settings; Settings itself shows the text alone. */
+  /** Home links to Settings' Backup section; Settings shows the text alone. */
   linkToSettings?: boolean;
 }
 
@@ -38,7 +38,7 @@ export default function PersistenceWarning({
       </p>
       {linkToSettings && (
         <Link
-          href="/settings"
+          href="/settings#backup"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -47,7 +47,7 @@ export default function PersistenceWarning({
             fontWeight: 600,
           }}
         >
-          Open Settings
+          Go to Backup
         </Link>
       )}
     </div>

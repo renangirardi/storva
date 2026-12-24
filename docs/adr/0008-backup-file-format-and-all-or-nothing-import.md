@@ -5,8 +5,8 @@ Accepted
 
 Decided by Loremaster at `/quest-embark` in `docs/architecture.md`, section 4.5; the
 developer approved it at the Loremaster Checkpoint. Moved here when that file was cut to 300
-lines (`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). Not built yet:
-`data-export-import`.
+lines (`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). The export is built
+(`data-export`); the import is not (`data-import`). See "Amendment" below.
 
 Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
 at /quest-embark).
@@ -51,6 +51,19 @@ in its indexes. A failed import must never leave half-replaced data.
 - Easier: an import either fully applies or leaves the existing data as it was.
 - Harder: a change to an exported record shape may need a Dexie upgrade, an export-format
   migration, or both, each with its own test.
-- Left to the `data-export-import` Brief: whether an *in-progress* session is included in the
-  export (current default: yes, since it is a record in `workout_sessions`) and the exact size
-  limit.
+- Left to the `data-export` and `data-import` Briefs: whether an *in-progress* session is included
+  in the export (current default: yes, since it is a record in `workout_sessions`) and the exact
+  size limit.
+
+## Amendment (2026-12-24, `data-export`)
+Approved by the developer with that Feature Brief (`docs/features/data-export.md`), at the Herald
+Checkpoint. It adds to the decision above, which was written before `muscle_groups` existed:
+
+- `data` has a fourth required array, `muscleGroups`: `data: { exercises, workouts,
+  workoutSessions, muscleGroups }`.
+- The export reads, and the import replaces, **four** stores: `exercises`, `workouts`,
+  `workout_sessions` and `muscle_groups`.
+- A session in progress is exported.
+- The date in the file name is device-local; `exportedAt` in the file is UTC.
+
+The size limit of an imported file is still left to the `data-import` Brief.

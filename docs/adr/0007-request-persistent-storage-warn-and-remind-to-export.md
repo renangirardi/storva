@@ -7,7 +7,7 @@ Decided by Loremaster at `/quest-embark` in `docs/architecture.md`, section 4.4,
 Brief's Open question 2 asked; the developer approved it at the Loremaster Checkpoint. Moved
 here when that file was cut to 300 lines (`/quest-adopt` upgrade to Guilds 0.1.35,
 2026-12-03). The request and the warning are built (`pwa-offline-shell`); the export reminder
-belongs to `data-export-import`.
+belongs to `export-reminder`.
 
 Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
 at /quest-embark).
@@ -40,7 +40,7 @@ Chrome grants persistence to the installed PWA.
 ## Consequences
 - Easier: a later grant is picked up with no user action, and Home and Settings show when the
   data is at risk.
-- Left to the `data-export-import` Brief: the exact thresholds, the wording, and whether the
+- Left to the `export-reminder` Brief: the exact thresholds, the wording, and whether the
   reminder can be disabled entirely. These are product details.
 - If Chrome does not grant persistence on the developer's device, the warning is the designed
   behaviour, but criterion 5 itself would fail. That is a product decision to raise at the

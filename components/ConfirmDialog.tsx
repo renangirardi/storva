@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useId, useRef, type RefObject } from "react";
+import {
+  useId,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import { useModalDialog } from "@/hooks/useModalDialog";
 import {
   dangerButtonStyle,
   primaryButtonStyle,
   secondaryButtonStyle,
 } from "@/styles/controls";
 import { colors, radius, spacing } from "@/styles/tokens";
+import ConfirmDialogDetails from "./ConfirmDialogDetails";
 import Icon, { type IconName } from "./Icon";
 
 export interface ConfirmDialogProps {
@@ -23,7 +30,19 @@ export interface ConfirmDialogProps {
   confirmTone?: "danger" | "primary";
   /** A decorative icon before `confirmLabel`; no icon when omitted. */
   confirmIcon?: IconName;
+  /** Shown between message and buttons, and read as the description. */
+  details?: ReactNode;
 }
+
+const dialogStyle: CSSProperties = {
+  maxWidth: `calc(100vw - ${2 * spacing.md}px)`,
+  padding: spacing.md,
+  boxSizing: "border-box",
+  backgroundColor: colors.surface,
+  color: colors.text,
+  border: `1px solid ${colors.borderStrong}`,
+  borderRadius: radius.sheet,
+};
 
 /**
  * A modal confirmation on the native `<dialog>`: `showModal()` makes the rest
@@ -40,43 +59,20 @@ export default function ConfirmDialog({
   returnFocusRef,
   confirmTone = "danger",
   confirmIcon,
+  details,
 }: ConfirmDialogProps) {
   const messageId = useId();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  // Read in the `close` handler: tells a close the parent asked for apart
-  // from one the browser did on its own.
-  const openRef = useRef(open);
-
-  useEffect(() => {
-    openRef.current = open;
-    const dialog = dialogRef.current;
-    if (!dialog) {
-      return;
-    }
-    // jsdom has no showModal/close; the attribute keeps the dialog testable.
-    const supportsModal = typeof dialog.showModal === "function";
-    if (open && !dialog.open) {
-      if (supportsModal) {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
-      cancelRef.current?.focus();
-    } else if (!open && dialog.open) {
-      if (supportsModal) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute("open");
-        returnFocusRef?.current?.focus();
-      }
-    }
-  }, [open, returnFocusRef]);
+  const detailsId = useId();
+  const { dialogRef, cancelRef, openRef } = useModalDialog(
+    open,
+    returnFocusRef,
+  );
 
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby={messageId}
+      aria-describedby={details ? detailsId : undefined}
       onCancel={(event) => {
         // Escape: the parent's state decides when the dialog closes.
         event.preventDefault();
@@ -90,19 +86,14 @@ export default function ConfirmDialog({
           onCancel();
         }
       }}
-      style={{
-        maxWidth: `calc(100vw - ${2 * spacing.md}px)`,
-        padding: spacing.md,
-        boxSizing: "border-box",
-        backgroundColor: colors.surface,
-        color: colors.text,
-        border: `1px solid ${colors.borderStrong}`,
-        borderRadius: radius.sheet,
-      }}
+      style={dialogStyle}
     >
       <p id={messageId} style={{ margin: 0, marginBottom: spacing.md }}>
         {message}
       </p>
+      {details && (
+        <ConfirmDialogDetails id={detailsId}>{details}</ConfirmDialogDetails>
+      )}
       <div style={{ display: "flex", flexWrap: "wrap", gap: spacing.sm }}>
         <button
           type="button"

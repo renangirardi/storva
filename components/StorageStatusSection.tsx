@@ -1,12 +1,12 @@
 "use client";
 
 import { useAppShell } from "@/hooks/useAppShell";
-import { formatAppVersion } from "@/lib/domain/formatAppVersion";
 import {
   persistenceStatus,
   type PersistenceStatus,
 } from "@/lib/domain/persistenceStatus";
 import { colors, spacing, typography } from "@/styles/tokens";
+import { APP_VERSION } from "./appVersion";
 import PersistenceWarning from "./PersistenceWarning";
 
 const PERSISTENCE_LABELS: Record<PersistenceStatus, string> = {
@@ -16,12 +16,6 @@ const PERSISTENCE_LABELS: Record<PersistenceStatus, string> = {
 };
 
 const [headingFontSize, headingLineHeight] = typography.scale.xl;
-
-// Inlined at build time by next.config.ts.
-const APP_VERSION = formatAppVersion(
-  process.env.NEXT_PUBLIC_APP_VERSION,
-  process.env.NEXT_PUBLIC_COMMIT_SHA,
-);
 
 export default function StorageStatusSection() {
   const { offlineReady, storagePersistence } = useAppShell();

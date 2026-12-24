@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * The persistence check result stored in `meta` under `storagePersistence`.
- * `data-export-import` reads this value for its reminder threshold, so its
+ * `export-reminder` reads this value for its reminder threshold, so its
  * shape is a contract between the two features.
  */
 export const storagePersistenceStateSchema = z.object({

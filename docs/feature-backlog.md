@@ -22,12 +22,39 @@ and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. 
 only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is a later
 feature.
 
-- **data-export-import** — `planned`
-  Export all app data to a JSON file, and import such a file back
-  (replacing all existing data, after confirmation), so the data
-  survives a wipe or a move to a new device. Stored timestamps are UTC
-  `Z` only: an import converts offset timestamps to `Z` or rejects the
-  file (from `workout-history`, Sentinel D1).
+The next two are the remaining slices of `data-export-import` (developer, 2026-12-24); `data-export`
+is done. Older Briefs still use that name. "Proposed" defaults are Herald's, to confirm at each
+slice's own Checkpoint.
+
+- **data-import** — `planned` (needs `data-export`; ideally shipped with it)
+  Import a backup file from Settings, replacing all data after confirmation, in one transaction over
+  the four stores; refuse a damaged file or one from a newer version. Completes Quest Brief
+  criterion 4. Reuses the validator and the `ConfirmDialog` content of `data-export`.
+  - Required: stored timestamps are UTC `Z` only, so an import converts offset timestamps to `Z` or
+    rejects the file (from `workout-history`, Sentinel D1). Proposed: reject.
+  - Required: `meta`, with `lastExportAt`, is untouched. `createdAt` and `updatedAt` are kept: the
+    hooks fill them only when absent, so clear and then add, never update.
+  - Proposed, files: 50 MB limit, checked before reading. Any damaged record or an `id` twice in a
+    store refuses the whole file, naming the record type. Repeated names and links to missing
+    records are accepted. Unknown fields are not imported, and the confirmation says so. An empty
+    backup is accepted with a clear warning; default muscle groups are not re-created.
+  - Proposed, sessions in progress: one on the device doesn't block, but the confirmation says it
+    will be lost. Those in the file are restored, and the usual expiry may end an old one, which the
+    confirmation says. Several are accepted.
+  - Proposed, screen: the confirmation shows the backup's date and the record counts now (unreadable
+    included) and in the file, focus on `Cancel`. Success shows the imported counts. A failure ends
+    with `Your data hasn't changed.` Other windows are not locked: a value typed there before the
+    import can still be saved over an imported record (known limitation).
+  - From Warden on `data-export`: cap the validator's issue path list before logging or showing it
+    (500,000 invalid entries gave 11.9 MB).
+- **export-reminder** — `planned` (needs `data-export`)
+  Remind on Home when a workout was finished after the last export (ADR 0007), as a pure function of
+  now, `lastExportAt`, the latest finished session and `storagePersistence`, plus one component. A
+  malformed `lastExportAt` counts as never exported.
+  - Proposed: after 14 days, or 3 when storage is not persistent; with no export ever, as soon as
+    one workout is finished, so also right after an import on a new phone. The text is `You have
+    workouts that aren't in a backup.`, with a link to the Backup section and a `Later` button that
+    hides it for 3 days. It can't be turned off. Edits to exercises or workouts don't trigger it.
 - **database-close-handling** — `planned`
   Detect when the browser closes the database, for example when site data
   is cleared, so screens stop waiting on "Loading..." and say what to do.

@@ -44,3 +44,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — storva, 2026-12-24
 - [Test inputs outside the test DOM](2026-12-24-test-beyond-the-test-dom.md)
   — Testing/QA — storva, 2026-12-24
+- [An export checks its own file](2026-12-24-export-checks-its-own-file.md)
+  — Data — storva, 2026-12-24
