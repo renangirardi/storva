@@ -1,6 +1,6 @@
 # Feature Brief: unreadable-session-records
 
-> Status: draft, waiting for the Herald Checkpoint.
+> Status: approved at the Herald Checkpoint on 2026-12-24, with all six recommended answers.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **unreadable-session-records**, the last slice of `malformed-record-handling`.
@@ -211,7 +211,8 @@ IndexedDB, past the schemas; the app itself never writes one.
      styles come from `styles/`. `eslint-suppressions.json` gets no new entry or higher count.
 
 ### Changes to existing tests
-**Waiting for the developer's authorisation (question 1).** Line numbers as of 44eb452.
+**Authorised by the developer at the Herald Checkpoint on 2026-12-24.** Line numbers as of
+44eb452.
 - **`lib/db/listHistoryEntries.test.ts` 114-118**, `leaves out a record whose status is neither
   in-progress nor finished (edge case: status neither value)`: the record is now listed (criterion
   1). It asserts one unreadable entry with the key `odd`, and the title says so.
@@ -265,7 +266,7 @@ and the session. If another test fails, Artificer reports it instead of changing
 Settled with the earlier slices, not reopened: repair means delete only; any key type can be
 deleted; only safe details are shown; nothing is deleted without a confirmation.
 
-For the Herald Checkpoint:
+Answered at the Herald Checkpoint on 2026-12-24: the recommended answer to all six.
 1. **Approve the changes to the three existing tests listed above?** *Recommended: yes.* Each
    asserts what this entry asks to change. *Alternative:* none that keeps the feature.
 2. **Where is Delete for an unreadable workout that has a detail page?** *Recommended:* only on that
