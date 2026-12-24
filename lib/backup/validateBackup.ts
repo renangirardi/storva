@@ -44,7 +44,9 @@ const backupFileSchema = z.object({
 });
 
 function isNewerVersion(version: unknown): boolean {
-  return Number.isInteger(version) && (version as number) > 1;
+  return (
+    Number.isInteger(version) && (version as number) > BACKUP_SCHEMA_VERSION
+  );
 }
 
 /**
@@ -63,7 +65,14 @@ export function validateBackup(value: unknown): BackupValidation {
   if (isNewerVersion(envelope.schemaVersion)) {
     return { status: "newer-version", issuePaths: ["schemaVersion"] };
   }
-  const parsed = backupFileSchema.safeParse(value);
+  let parsed: ReturnType<typeof backupFileSchema.safeParse>;
+  try {
+    parsed = backupFileSchema.safeParse(value);
+  } catch {
+    // Zod overflows the stack collecting very many nested issues. No paths
+    // then: the error could carry anything.
+    return { status: "damaged", issuePaths: [] };
+  }
   if (parsed.success) {
     return { status: "valid", backup: parsed.data };
   }
