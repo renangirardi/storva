@@ -82,3 +82,6 @@
 - **unreadable-workout-editing** — `done`
   The edit route shows an unreadable state with Delete, and saving or archiving refuses a damaged
   workout. Creating and renaming no longer fail or clash because of a damaged record's name.
+- **unreadable-session-records** — `done`
+  History lists a session with an unknown status as `Unreadable workout`, and every unreadable
+  workout there can be deleted, whatever its key. `/progress` counts them as skipped.

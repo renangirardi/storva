@@ -17,20 +17,14 @@ Each entry: one to two sentences, tagged with a status.
 
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
-The next entry is the last slice of `malformed-record-handling`, split at its `/quest-forge` size
-check (2026-12-05). The exercise slices (`unreadable-exercise-*`) and the workout slices
-(`unreadable-workout-*`) are done. It comes before `data-export-import`: checking imports does not
-cover stored records. Repair means delete only in this iteration, except for a damaged
-`muscleGroupIds` or `archivedAt`; editing a damaged record is a later feature.
+All slices of `malformed-record-handling` are done (`unreadable-exercise-*`, `unreadable-workout-*`
+and `unreadable-session-records`). Repair means delete only, except for a damaged `muscleGroupIds`
+or `archivedAt`; editing a damaged record is a later feature.
 
-- **unreadable-session-records** — `in-progress`
-  A `workout_sessions` record whose `status` is neither `in-progress` nor
-  `finished` shows in history as `Unreadable workout` with Delete, and an
-  unreadable record with a non-string key gets a Delete action too.
 - **unreadable-muscle-group-records** — `planned`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
-  the screens that list groups or block adding and renaming. Not a slice of the one above, but
-  also before `data-export-import` (`docs/conformance.md`, row 37).
+  the screens that list groups or block adding and renaming. Comes before
+  `data-export-import`, whose checks don't cover stored records (`docs/conformance.md`, row 37).
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
   (replacing all existing data, after confirmation), so the data
