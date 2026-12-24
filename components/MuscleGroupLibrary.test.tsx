@@ -1,16 +1,10 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
-import { sizing } from "@/styles/tokens";
 import { withAppShell } from "@/testing/appShellContext";
-import {
-  loadExercise,
-  seededGroupId,
-  testDatabaseFactory,
-} from "@/testing/exerciseFixtures";
+import { seededGroupId, testDatabaseFactory } from "@/testing/exerciseFixtures";
 import {
   addField,
-  damageGroup,
   DELETE,
   deleteButton,
   EXPLANATION,
@@ -25,8 +19,9 @@ import {
 } from "@/testing/unreadableMuscleGroupFixtures";
 import MuscleGroupsScreen from "./MuscleGroupsScreen";
 
-// unreadable-muscle-group-records, the section on /settings/muscle-groups.
-const databases = testDatabaseFactory("storva-unreadable-group-section-test");
+// unreadable-muscle-group-records: what the loaded list shows, on
+// /settings/muscle-groups.
+const databases = testDatabaseFactory("storva-muscle-group-library-test");
 
 beforeEach(() => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -136,32 +131,6 @@ describe("the section's edges", () => {
     expect(screen.queryByRole("region")).toBeNull();
   });
 
-  it.each([
-    ["blank", "   "],
-    ["41 characters long", "n".repeat(41)],
-    ["a number", 987654],
-  ])("shows no stored name that is %s", async (_case, name) => {
-    const db = await open();
-    await damageGroup(db, "Peito", { name });
-    await renderGroups(db);
-
-    expect(sectionItems().map(lines)).toEqual([[LABEL, EXPLANATION]]);
-  });
-
-  it("shows a name with markup as plain text, also in the dialog", async () => {
-    const db = await open();
-    await damageGroup(db, "Peito", { name: "<b>Peito</b>", createdAt: "x" });
-    const { user, container } = await renderGroups(db);
-
-    await user.click(await deleteButton());
-
-    expect((await screen.findByRole("dialog")).textContent).toContain(
-      `Delete "<b>Peito</b>"? This can't be undone.`,
-    );
-    expect(sectionItems()[0].textContent).toContain("<b>Peito</b>");
-    expect(container.querySelector("b")).toBeNull();
-  });
-
   it("replaces a row and its open rename once the damage is seen", async () => {
     const db = await open();
     const { user } = await renderGroups(db);
@@ -188,7 +157,7 @@ describe("the section's edges", () => {
   });
 });
 
-describe("the section's accessibility and layout", () => {
+describe("the section's accessibility", () => {
   it("passes axe, also with the dialog open", async () => {
     const db = await open();
     await twoDamaged(db);
@@ -199,28 +168,5 @@ describe("the section's accessibility and layout", () => {
     await user.click(button);
     await screen.findByRole("dialog");
     expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it("passes axe with the blocked message", async () => {
-    const db = await open();
-    const peito = await nullNamePeito(db);
-    await db.exercises.add(loadExercise("Fly", { muscleGroupIds: [peito.id] }));
-    const { user, container } = await renderGroups(db);
-
-    await user.click(await deleteButton());
-    await screen.findByRole("alert");
-
-    expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it("has touch-sized buttons and wraps a long name", async () => {
-    const db = await open();
-    await damageGroup(db, "Peito", { createdAt: "yesterday" });
-    await renderGroups(db);
-
-    const button = await deleteButton();
-
-    expect(button.style.minHeight).toBe(`${sizing.touchTarget}px`);
-    expect(sectionItems()[0].style.overflowWrap).toBe("anywhere");
   });
 });

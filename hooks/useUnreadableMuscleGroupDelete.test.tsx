@@ -25,7 +25,10 @@ import {
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
 // unreadable-muscle-group-records criterion 4: blocked, changed or failed.
-const databases = testDatabaseFactory("storva-unreadable-group-blocked-test");
+// The hook's flow, driven through the screens that use it.
+const databases = testDatabaseFactory(
+  "storva-use-unreadable-group-delete-test",
+);
 const BLOCKED =
   "This muscle group is used by these exercises: Bench press, Push-up. " +
   "Remove it from them first.";
