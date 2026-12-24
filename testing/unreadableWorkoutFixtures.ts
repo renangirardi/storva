@@ -22,11 +22,16 @@ export async function seedUnreadablePushDay(db: StorvaDatabase) {
   return { bench, squat, record, pushDay };
 }
 
-/** A valid workout with its `items` removed, stored under its own fresh id. */
-export function withoutItems(name: unknown, id: unknown = fixtureId()) {
-  const record: Record<string, unknown> = { ...storedWorkout("x", []) };
+/** `workout` with its `items` removed. */
+export function noItems(workout: Workout): Record<string, unknown> {
+  const record: Record<string, unknown> = { ...workout };
   delete record.items;
-  return { ...record, id, name } as never;
+  return record;
+}
+
+/** The same for a new workout, stored under its own fresh id. */
+export function withoutItems(name: unknown, id: unknown = fixtureId()) {
+  return { ...noItems(storedWorkout("x", [])), id, name } as never;
 }
 
 /**
@@ -55,13 +60,6 @@ export async function seedPlan(db: StorvaDatabase) {
   const legs = storedWorkout("Legs", [squat.id]);
   await db.workouts.bulkAdd([pushDay, legs]);
   return { bench, squat, pushDay, legs };
-}
-
-/** `workout` with its `items` removed. */
-export function noItems(workout: Workout): Record<string, unknown> {
-  const record: Record<string, unknown> = { ...workout };
-  delete record.items;
-  return record;
 }
 
 /** Another window's write, with its change notification. */

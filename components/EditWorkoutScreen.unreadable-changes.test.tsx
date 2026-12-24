@@ -7,7 +7,7 @@ import {
 } from "@/testing/editWorkoutUnreadableHarness";
 import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation, routerPush } from "@/testing/nextNavigation";
-import { spyOnStore } from "@/testing/rawIndexedDb";
+import { deleteRawRecord, spyOnStore } from "@/testing/rawIndexedDb";
 import { damageExercise } from "@/testing/unreadableExerciseFixtures";
 import {
   noItems,
@@ -224,25 +224,40 @@ describe("Save when the damage has not reached this window yet", () => {
   });
 });
 
-describe("a record stored again after Workout not found.", () => {
-  async function saveAfterUnseenDelete() {
+describe("after a write that found the workout gone", () => {
+  // Deleted without this window hearing of it: only the write can tell.
+  async function writeAfterUnseenDelete(button: string) {
     const view = await editPushDay();
-    await view.db.workouts.delete(view.pushDay.id);
-    await screen.findByRole("alert");
+    await deleteRawRecord(view.db.name, "workouts", view.pushDay.id);
+    expect(screen.queryByText("Workout not found.")).toBeNull();
+    await view.user.click(screen.getByRole("button", { name: button }));
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Workout not found.",
+    );
     return view;
   }
 
-  it("shows the unreadable state when it comes back damaged", async () => {
-    const view = await saveAfterUnseenDelete();
+  it.each(["Save", "Archive workout"])(
+    "%s says so, then follows the record stored again damaged and repaired",
+    async (button) => {
+      const view = await writeAfterUnseenDelete(button);
 
-    await damageElsewhere(view);
+      await damageElsewhere(view);
 
-    expect(await unreadableWorkoutState()).toBeTruthy();
-    expect(screen.queryByText("Workout not found.")).toBeNull();
-  });
+      expect(await unreadableWorkoutState()).toBeTruthy();
+      expect(screen.queryByText("Workout not found.")).toBeNull();
+
+      await writeElsewhere(view.db, view.pushDay);
+
+      await screen.findByRole("textbox", { name: "Name" });
+      expect(workoutNameField().value).toBe("Push day");
+      expect(screen.queryByText("Workout not found.")).toBeNull();
+      expect(routerPush).not.toHaveBeenCalled();
+    },
+  );
 
   it("does not carry the message over to another id", async () => {
-    const view = await saveAfterUnseenDelete();
+    const view = await writeAfterUnseenDelete("Save");
 
     view.goTo(`id=${view.legs.id}`);
 
