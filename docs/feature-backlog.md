@@ -26,7 +26,7 @@ The next two are the remaining slices of `data-export-import` (developer, 2026-1
 is done. Older Briefs still use that name. "Proposed" defaults are Herald's, to confirm at each
 slice's own Checkpoint.
 
-- **data-import** — `planned` (needs `data-export`; ideally shipped with it)
+- **data-import** — `in-progress` (needs `data-export`; ideally shipped with it)
   Import a backup file from Settings, replacing all data after confirmation, in one transaction over
   the four stores; refuse a damaged file or one from a newer version. Completes Quest Brief
   criterion 4. Reuses the validator and the `ConfirmDialog` content of `data-export`.
@@ -36,8 +36,8 @@ slice's own Checkpoint.
     hooks fill them only when absent, so clear and then add, never update.
   - Proposed, files: 50 MB limit, checked before reading. Any damaged record or an `id` twice in a
     store refuses the whole file, naming the record type. Repeated names and links to missing
-    records are accepted. Unknown fields are not imported, and the confirmation says so. An empty
-    backup is accepted with a clear warning; default muscle groups are not re-created.
+    records are accepted. Unknown fields are not imported, without a message (Brief, question 6). An
+    empty backup is accepted with a clear warning; default muscle groups are not re-created.
   - Proposed, sessions in progress: one on the device doesn't block, but the confirmation says it
     will be lost. Those in the file are restored, and the usual expiry may end an old one, which the
     confirmation says. Several are accepted.

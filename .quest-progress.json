@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T20:36:12Z",
+  "updatedAt": "2026-12-24T20:58:50Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1371,6 +1371,36 @@
       },
       "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden. Sentinel: 4455 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed in 3 of 4 full coverage runs and passed alone 3 of 3 times (owned by focus-on-unavailable-controls). Warden pass 1 (4455 passing, 0 failing, coverage exit 0, no regression): blocking 3 (codemap testing/ row misses lib/backup), should-fix 1 (ConfirmDialog details overflow on short screens, use an inner flex column limited in dvh) and 2 (validateBackup throws RangeError on about 125,000 nested invalid entries), notes 4 (stale text: the guild proposal's 'not built yet' and lib/domain/storagePersistenceState.ts:5), 5 (validateBackup.ts:47 should compare with BACKUP_SCHEMA_VERSION), 6 (data-import should cap the issue path list), 7 (large exports block the screen about 1 s), 8 (Export stays unavailable while lastExportAt is saved). The known flake is not a regression: 16 of 20 failures at the base commit and 15 of 20 at HEAD, under load. Warden Checkpoint: the developer chose to fix 1-5 in one pass without the intermediate Checkpoints and to accept 6-8 as they are, then completion and the PR if Warden is clean. Warden pass 2 clean (4462 passing, 0 regressions). Completed under the developer's advance approval. Pre-ship, manual: the export in the installed app in airplane mode on Android, and a screen reader. Recommended and approved in the Brief: ship together with data-import.",
       "completedAt": "2026-12-24T20:36:12Z"
+    },
+    {
+      "slug": "data-import",
+      "brief": "docs/features/data-import.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-24T20:51:04Z",
+      "baseline": {
+        "recordedAt": "2026-12-24T20:54:32Z",
+        "passing": 4462,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "Second slice of data-export-import (split approved 2026-12-24). Baseline at commit ca2ed9b; the 3 accepted it.fails are not in the count. Recommended: ship together with data-export."
     }
   ],
   "deploys": [
