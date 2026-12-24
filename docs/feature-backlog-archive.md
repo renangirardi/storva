@@ -79,3 +79,6 @@
 - **unreadable-workout-start** — `done`
   Home shows unreadable workouts with Delete and correct empty states. Start checks the workout
   again in its transaction and refuses an unreadable one.
+- **unreadable-workout-editing** — `done`
+  The edit route shows an unreadable state with Delete, and saving or archiving refuses a damaged
+  workout. Creating and renaming no longer fail or clash because of a damaged record's name.
