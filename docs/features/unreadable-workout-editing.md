@@ -100,7 +100,8 @@ owns `archivedAt`. This feature changes neither.
 - **`unreadable-session-records`** owns `workout_sessions` records with an unknown `status`.
 - **`unreadable-muscle-group-records`** owns damaged `muscle_groups` records.
 - **`data-export-import`** owns refusing damaged records on import.
-- **`focus-on-unavailable-controls`** owns focus on a button that becomes `disabled`.
+- **`focus-on-unavailable-controls`** owns focus on a button that becomes `disabled`, including a
+  blocked delete whose in-progress check is slow (accepted at the Sentinel Checkpoint).
 - `/workouts`, Home and `Start` (`unreadable-workout-list`, `unreadable-workout-start`), and how the
   form shows an unreadable exercise (`unreadable-exercise-in-workouts`): nothing changes there.
 - Repairing a damaged workout, viewing its raw data, keeping changes made before the record was

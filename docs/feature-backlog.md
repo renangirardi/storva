@@ -56,6 +56,8 @@ a later feature.
 - **focus-on-unavailable-controls** — `planned`
   Keep focus when `Save` or a Delete button becomes unavailable while
   focused, with a Brief first because existing tests assert `disabled`.
+  Includes an unreadable workout's Delete that is blocked after a slow in-progress check, and the
+  flaky `HomeUnreadableWorkouts.inProgress.test.tsx`, which has the same cause.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
