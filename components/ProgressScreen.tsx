@@ -9,6 +9,7 @@ import {
   formatFrequency,
   notCountedMessage,
   PROGRESS_MESSAGES,
+  unreadableGroupsMessage,
   unreadableMessage,
 } from "@/lib/domain/trainingFrequency";
 import { sectionTitleStyle } from "@/styles/controls";
@@ -46,6 +47,11 @@ function ProgressBody({ figures }: { figures: ProgressFigures }) {
         <p style={noteStyle}>{notCountedMessage(figures.notCounted)}</p>
       )}
       {figures.load.groupsExist && <ProgressLoadSection load={figures.load} />}
+      {figures.unreadableGroups > 0 && (
+        <p style={noteStyle}>
+          {unreadableGroupsMessage(figures.unreadableGroups)}
+        </p>
+      )}
       {unreadable}
     </>
   );

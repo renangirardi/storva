@@ -141,6 +141,10 @@ export function notCountedMessage(count: number): string {
   return `Exercises not counted toward any muscle group: ${count} (no muscle groups, or deleted).`;
 }
 
+export function unreadableGroupsMessage(count: number): string {
+  return `Unreadable muscle groups left out: ${count}.`;
+}
+
 export function unreadableMessage(count: number): string {
   return `Unreadable workout records skipped: ${count}.`;
 }

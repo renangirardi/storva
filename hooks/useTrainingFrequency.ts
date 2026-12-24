@@ -17,6 +17,8 @@ export interface ProgressFigures extends TrainingFrequency {
   /** Readable finished sessions exist, in the window or not. */
   hasFinished: boolean;
   unreadable: number;
+  /** Muscle groups that can't be read, linked to an exercise or not. */
+  unreadableGroups: number;
   /** Load increase over the last 12 weeks (progress-load-increase). */
   load: LoadIncrease;
 }
@@ -40,6 +42,7 @@ export function useTrainingFrequency(
       load: computeLoadIncrease({ ...records, now: at }),
       hasFinished: records.sessions.length > 0,
       unreadable: records.unreadable,
+      unreadableGroups: records.unreadableGroups,
     };
   }, [db, now]);
   return useLiveQuery(db ? querier : null);

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { renameMuscleGroup } from "@/lib/db/renameMuscleGroup";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
+import { UNREADABLE_MUSCLE_GROUP_TEXT } from "@/lib/domain/classifyMuscleGroupRecord";
 import {
   MUSCLE_GROUP_MESSAGES,
   type MuscleGroup,
@@ -37,6 +38,9 @@ export function useMuscleGroupRename(
         } else if (result.status === "not-found") {
           setError(undefined);
           setAlert(MUSCLE_GROUP_MESSAGES.gone);
+        } else if (result.status === "unreadable") {
+          setError(undefined);
+          setAlert(UNREADABLE_MUSCLE_GROUP_TEXT.explanation);
         } else {
           onSaved();
         }

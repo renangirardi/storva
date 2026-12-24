@@ -34,7 +34,7 @@ not a new one. "proposed" means the developer has not decided yet.
 | 32 | Testing, "Running the suite" (no console output) | note 32 | Warden | tooling |
 | 33 | Product, "Feature size: one Artificer pass" (slice) | note 33 | Warden | done |
 | 34 | AI/Agents, `features[]` and baseline (paused forge) | note 34 | Warden | done |
-| 37 | Data, "Records that fail their schema on read" | note 37 | Loremaster | backlog |
+| 37 | Data, "Records that fail their schema on read" | note 37 | Loremaster | done |
 | 38 | Stack profile, "Pure folders: globals too" | note 38 | Loremaster | done |
 | 39 | Testing, "Which files need a test" | note 39 | Artificer | backlog |
 | 40 | Testing, "File organization" (`/lib`) | note 40 | Artificer | backlog |
@@ -104,16 +104,15 @@ not a new one. "proposed" means the developer has not decided yet.
     Checkpoint for an upgrade (developer, 2026-12-05), its `features[]` entry removed and the
     draft kept. On resume, the baseline and a new `features[]` entry were recorded and the Brief
     reissued in place. Guild proposal logged.
-37. An old rule, broken by a store added since 0.1.40. `listMuscleGroups.ts` (9) and
-    `readTrainingFrequencyInputs.ts` (47) return `muscle_groups` records unchecked;
-    `muscleGroupSchema` is not used on read. If one record has no text `name`, `isNameTaken`
-    throws (`normalizeName.ts`, 7), so every add and every changed rename fails with a generic
-    message (`createMuscleGroup.ts`, 29; `renameMuscleGroup.ts`, 33). An object as `name` would
-    break the whole screen when rendered. Found by reading the code, not reproduced. The
-    `muscle-group-management` Brief leaves this to the "sibling slices" of
-    `unreadable-exercise-records`, but none of the four covers this store. Decided 2026-12-22: a new
-    backlog entry, `unreadable-muscle-group-records`, before `data-export-import`, like the
-    others. Why: it changes source, and only DevTools or a faulty import can cause it today.
+37. Done 2026-12-24 (`unreadable-muscle-group-records`): each reader checks each record against
+    `muscleGroupSchema`. As found, by reading the code: `listMuscleGroups.ts` (9) and
+    `readTrainingFrequencyInputs.ts` (47), a store added since 0.1.40, returned `muscle_groups`
+    records unchecked. One with no text `name` made `isNameTaken` throw (`normalizeName.ts`, 7),
+    so every add and changed rename failed with a generic message (`createMuscleGroup.ts`, 29;
+    `renameMuscleGroup.ts`, 33), and an object as `name` would break the whole screen. The
+    `muscle-group-management` Brief left this to the "sibling slices" of
+    `unreadable-exercise-records`, none of which covers this store. Decided 2026-12-22: its own
+    backlog entry, before `data-export-import`; only DevTools or a faulty import could cause it.
 38. New in `guilds/stack/lint-config.md` since 0.1.40. Decided and done 2026-12-22:
     `eslint.config.mjs` bans the `process` global and imports in non-test `lib/` files. Checked
     with probe files; no violation in the code.

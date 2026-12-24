@@ -5,8 +5,8 @@ import { logEvent } from "@/lib/platform/logEvent";
 // every reader (Home, /session, Start, the expiry check, history, the exercise
 // list, the edit screen, the exercise save and name checks, the muscle group
 // check, the workout save check, the finish, the workout list, the workout edit
-// screen, save, archive and name checks, and the exercise delete check) shares
-// it.
+// screen, save, archive and name checks, the exercise delete check, and every
+// muscle group reader) shares it.
 const loggedKeys = new Set<string>();
 
 const MESSAGES = {
@@ -15,6 +15,7 @@ const MESSAGES = {
   "unknown-status": "Workout with an unknown status can't be read",
   exercise: "Exercise can't be read",
   workout: "Workout can't be read",
+  "muscle-group": "Muscle group can't be read",
 } as const;
 
 /**
@@ -25,7 +26,7 @@ const MESSAGES = {
  * item 9 and unreadable-exercise-editing scope item 10 for exercises;
  * unreadable-workout-list scope item 9, unreadable-workout-start scope item 7
  * and unreadable-workout-editing scope item 9 for workouts, listed, edited or
- * refused).
+ * refused; unreadable-muscle-group-records scope item 9 for muscle groups).
  */
 export function logUnreadableRecord(
   key: IDBValidKey,

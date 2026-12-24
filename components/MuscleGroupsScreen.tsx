@@ -1,66 +1,31 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useMuscleGroupList } from "@/hooks/useMuscleGroupList";
-import { colors, spacing } from "@/styles/tokens";
-import MuscleGroupAddForm from "./MuscleGroupAddForm";
-import MuscleGroupRow from "./MuscleGroupRow";
+import { useMuscleGroupLibrary } from "@/hooks/useMuscleGroupList";
+import { colors } from "@/styles/tokens";
+import MuscleGroupLibrary from "./MuscleGroupLibrary";
 
-const listStyle = {
-  display: "flex",
-  flexDirection: "column",
-  gap: spacing.sm,
-  margin: 0,
-  padding: 0,
-  listStyle: "none",
-} as const;
-
-/** `/settings/muscle-groups`: add form, then the live list. */
+/** `/settings/muscle-groups`: the groups once read. Updates live. */
 export default function MuscleGroupsScreen() {
   const { db } = useAppShell();
-  const groups = useMuscleGroupList(db);
-  const [renamingId, setRenamingId] = useState<string | null>(null);
-  const addFieldRef = useRef<HTMLInputElement | null>(null);
+  const library = useMuscleGroupLibrary(db);
 
   if (!db) {
     return null;
   }
-  if (groups.status === "failed") {
+  if (library.status === "failed") {
     return (
       <p role="alert" style={{ margin: 0 }}>
         {"Couldn't load your muscle groups. Reload storva to try again."}
       </p>
     );
   }
-  if (groups.status === "loading") {
+  if (library.status === "loading") {
     return (
       <p role="status" style={{ margin: 0, color: colors.textMuted }}>
         Loading...
       </p>
     );
   }
-
-  return (
-    <>
-      <MuscleGroupAddForm db={db} inputRef={addFieldRef} />
-      {groups.value.length === 0 ? (
-        <p style={{ margin: 0 }}>No muscle groups yet.</p>
-      ) : (
-        <ul style={listStyle}>
-          {groups.value.map((group) => (
-            <MuscleGroupRow
-              key={group.id}
-              db={db}
-              group={group}
-              renaming={renamingId === group.id}
-              onStartRename={() => setRenamingId(group.id)}
-              onStopRename={() => setRenamingId(null)}
-              afterDeleteFocusRef={addFieldRef}
-            />
-          ))}
-        </ul>
-      )}
-    </>
-  );
+  return <MuscleGroupLibrary db={db} library={library.value} />;
 }

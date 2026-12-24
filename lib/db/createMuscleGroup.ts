@@ -3,6 +3,7 @@ import {
   muscleGroupInputSchema,
   type MuscleGroup,
 } from "@/lib/domain/muscleGroup";
+import { listMuscleGroups } from "./listMuscleGroups";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export type CreateMuscleGroupResult =
@@ -16,7 +17,8 @@ export interface CreateMuscleGroupOptions {
 /**
  * Validates the name with the domain schema (throwing a `ZodError` if it is
  * invalid) and adds the group. The uniqueness check and the write share one
- * transaction, so a second window's group cannot be missed.
+ * transaction, so a second window's group cannot be missed. Unreadable groups
+ * reserve no name.
  */
 export async function createMuscleGroup(
   db: StorvaDatabase,
@@ -26,7 +28,7 @@ export async function createMuscleGroup(
   const valid = muscleGroupInputSchema.parse({ id: generateId(), name });
 
   return db.transaction("rw", db.muscleGroups, async () => {
-    if (isNameTaken(await db.muscleGroups.toArray(), valid.name)) {
+    if (isNameTaken(await listMuscleGroups(db), valid.name)) {
       return { status: "duplicate-name" } as const;
     }
     const id = await db.muscleGroups.add(valid);
