@@ -1317,7 +1317,7 @@
       "forgedAt": "2026-12-24T15:10:33Z",
       "baseline": {
         "recordedAt": "2026-12-24T15:05:26Z",
-        "passing": 4214,
+        "passing": 4211,
         "failing": []
       },
       "steps": {
@@ -1338,7 +1338,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing."
+      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing. The 3 accepted it.fails are not in the count."
     }
   ],
   "deploys": [
