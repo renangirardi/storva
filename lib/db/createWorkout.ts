@@ -20,8 +20,8 @@ export interface CreateWorkoutOptions {
 
 /**
  * Validates `input` with the domain schema (throwing a `ZodError` if it is
- * invalid) and adds the workout. Name uniqueness (among the workouts that can be
- * read), the check of every exercise and the write share one transaction, so
+ * invalid) and adds the workout. Name uniqueness (among the workouts that can
+ * be read), the check of every exercise and the write share one transaction, so
  * neither a second window's workout nor an exercise deleted or damaged
  * meanwhile can be missed.
  */

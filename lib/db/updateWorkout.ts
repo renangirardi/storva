@@ -38,8 +38,8 @@ function isSameItems(
  * invalid) and replaces the workout's name and items. `id` and `createdAt`
  * never change. A stored record that can't be read is refused first
  * (`unreadable`) and left as it is. A save with nothing changed writes nothing,
- * so `updatedAt` stays put. Only `workouts` is written: a running session works from its
- * own copy of the exercise list.
+ * so `updatedAt` stays put. Only `workouts` is written: a running session works
+ * from its own copy of the exercise list.
  */
 export async function updateWorkout(
   db: StorvaDatabase,

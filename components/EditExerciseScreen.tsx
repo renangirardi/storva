@@ -2,8 +2,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useExerciseEdit, useLeaveScreen } from "@/hooks/useExerciseEdit";
+import { useExerciseEdit } from "@/hooks/useExerciseEdit";
 import { useExerciseList } from "@/hooks/useExerciseList";
+import { useLeaveScreen } from "@/hooks/useLeaveScreen";
 import type { ExerciseSaveInput } from "@/lib/domain/exercise";
 import { exerciseToFormValues } from "@/lib/domain/validateExerciseForm";
 import DeleteExerciseSection from "./DeleteExerciseSection";

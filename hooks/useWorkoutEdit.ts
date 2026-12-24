@@ -6,7 +6,7 @@ import { updateWorkout } from "@/lib/db/updateWorkout";
 import type { UnreadableWorkout } from "@/lib/domain/classifyWorkoutRecord";
 import type { WorkoutSaveOutcome } from "@/lib/domain/validateWorkoutForm";
 import type { WorkoutInput } from "@/lib/domain/workout";
-import { useShownIdMemory } from "./useExerciseEdit";
+import { useShownIdMemory } from "./useShownIdMemory";
 import { useWorkout } from "./useWorkout";
 import { useWorkoutFormData } from "./useWorkoutFormData";
 

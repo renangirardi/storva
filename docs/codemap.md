@@ -17,7 +17,7 @@
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (97), `lib/domain/` (65),
-`lib/db/` (46), `hooks/` (38); `testing/` (29) holds shared test helpers, listed only when notable.
+`lib/db/` (46), `hooks/` (40); `testing/` (30) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -37,7 +37,7 @@ Main files only. Flat folders over 20 files: `components/` (97), `lib/domain/` (
   `lib/db/{create,update,delete,get,list}Workout*.ts`, `lib/db/checkWorkoutExercises.ts`;
   `/workouts`: `components/{WorkoutLibrary,WorkoutRows,ArchivedWorkouts}.tsx`; unreadable:
   `components/{UnreadableWorkout{sSection,Item},HomeUnreadableWorkouts,EditUnreadableWorkout}.tsx`
-  (first one on Home), `hooks/useUnreadableWorkoutDelete.ts`
+  (`HomeUnreadableWorkouts` on Home), `hooks/useUnreadableWorkoutDelete.ts`
 - `workout-archive` — `components/useArchiveWorkout.tsx` (archive state, button and alert),
   `components/WorkoutActionsSection.tsx` (edit screen: archived note, alerts and the shared
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
@@ -120,9 +120,9 @@ Main files only. Flat folders over 20 files: `components/` (97), `lib/domain/` (
   parts beside it), `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`,
   `lib/db/*MuscleGroup*.ts`, `lib/db/seedDefaultMuscleGroups.ts` (run by the `version(2)` `upgrade`
   and `populate` in `lib/db/storvaDatabase.ts`)
-- (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField}.tsx`,
-  `components/ScreenNav.tsx` (also on `/settings`), `lib/db/storvaDatabase.ts`,
-  `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
+- (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField,ScreenNav}.tsx`
+  (`ScreenNav` also on `/settings`), `lib/db/storvaDatabase.ts`, `components/Icon.tsx` (decorative
+  icons by role; the only `lucide-react` import), `hooks/{useLeaveScreen,useShownIdMemory}.ts`,
   `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`
 
 ## Entry points

@@ -1268,15 +1268,53 @@
           "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Sentinel Checkpoint: the developer accepted leaving focus lost on a blocked delete with a slow in-progress check (Brief scope item 8), and the flaky HomeUnreadableWorkouts.inProgress test with the same cause, to focus-on-unavailable-controls. Warden pass 1: no blocking finding, should-fix 1-4 (structure, docs, tests), notes 5-8, no regression."
+      "note": "Sentinel Checkpoint: the developer accepted leaving focus lost on a blocked delete with a slow in-progress check (Brief scope item 8), and the flaky HomeUnreadableWorkouts.inProgress test with the same cause, to focus-on-unavailable-controls. Warden pass 1: no blocking finding, should-fix 1-4 (structure, docs, tests), notes 5-8, no regression. Warden Checkpoint: the developer chose to fix 1-4, 7 and 8 in one pass without the intermediate Checkpoints, because no production behaviour changes; 5 and 6 accepted as is. If Warden is then clean, the feature is completed and the PR opened.",
+      "fixFindings": [
+        {
+          "file": "hooks/useExerciseEdit.ts",
+          "rule": "Naming conventions",
+          "guild": "code-style",
+          "summary": "1: move useLeaveScreen and useShownIdMemory unchanged to files of their own and list them as shared in the codemap. Artificer."
+        },
+        {
+          "file": "docs/codemap.md",
+          "rule": "Codemap",
+          "guild": "architecture",
+          "summary": "2: name HomeUnreadableWorkouts as the one on Home; correct the testing/ and hooks/ file counts. Artificer."
+        },
+        {
+          "file": "docs/conformance.md",
+          "rule": "Documentation accuracy",
+          "guild": "documentation",
+          "summary": "3: note 2 still opens with getWorkout returning unchecked records. Artificer."
+        },
+        {
+          "file": "components/EditWorkoutScreen.unreadable-changes.test.tsx",
+          "rule": "Edge cases",
+          "guild": "testing-qa",
+          "summary": "4: reach Workout not found. through a refused Save and Archive, then damage and repair. Sentinel."
+        },
+        {
+          "file": "lib/db/updateWorkout.ts, lib/db/createWorkout.ts",
+          "rule": "Comments",
+          "guild": "code-style",
+          "summary": "7: rewrap the comment lines over 80 characters. Artificer."
+        },
+        {
+          "file": "lib/db/updateWorkout.damaged-record.test.ts, testing/unreadableWorkoutFixtures.ts",
+          "rule": "Test naming",
+          "guild": "testing-qa",
+          "summary": "8: rename the test file for what it covers; merge noItems and withoutItems. Sentinel."
+        }
+      ]
     }
   ],
   "deploys": [

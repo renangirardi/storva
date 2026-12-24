@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useAppShell } from "@/hooks/useAppShell";
-import { useLeaveScreen } from "@/hooks/useExerciseEdit";
+import { useLeaveScreen } from "@/hooks/useLeaveScreen";
 import { useWorkoutEdit } from "@/hooks/useWorkoutEdit";
 import { useWorkoutInProgress } from "@/hooks/useWorkoutInProgress";
 import { workoutToFormValues } from "@/lib/domain/validateWorkoutForm";
