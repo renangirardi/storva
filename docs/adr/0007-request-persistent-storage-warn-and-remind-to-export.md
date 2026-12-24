@@ -46,7 +46,7 @@ Chrome grants persistence to the installed PWA.
   behaviour, but criterion 5 itself would fail. That is a product decision to raise at the
   `pwa-offline-shell` Checkpoint, not an architecture change.
 
-## Amendment, 2026-12-24 (`export-reminder`)
+## Amendment (2026-12-24, `export-reminder`)
 Approved by the developer at the Herald Checkpoint (`docs/features/export-reminder.md`). It
 settles what the Decision proposed or left to that Brief.
 
