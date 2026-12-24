@@ -42,3 +42,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data — storva, 2026-12-24
 - [Confirm only while still asked](2026-12-24-ignore-confirm-after-dialog-closes.md)
   — UX/Frontend — storva, 2026-12-24
+- [Test inputs outside the test DOM](2026-12-24-test-beyond-the-test-dom.md)
+  — Testing/QA — storva, 2026-12-24
