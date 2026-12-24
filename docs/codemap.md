@@ -63,8 +63,8 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
   `components/SessionExerciseList.tsx`, `components/SessionExerciseProgress.tsx`,
   `lib/db/createDraftAttempts.ts` (joins draft writes for `createSessionEditor.ts`)
 - `ui-palette-refresh` — `styles/tokens.ts` (warm palette, `borderStrong`, one accent per area)
-- `ui-icons-navigation`, `-actions-lists` — `components/{Icon,ScreenNav}.tsx` (both shared), Home's
-  nav in `app/page.tsx`, `iconNavLinkStyle`; `Icon` on action buttons and on rows
+- `ui-icons-navigation`, `ui-icons-actions-lists` — `components/{Icon,ScreenNav}.tsx` (both
+  shared), Home's nav in `app/page.tsx`, `iconNavLinkStyle`; `Icon` on action buttons and on rows
   (`iconNameLineStyle`) of `components/{ExerciseList,WorkoutRows,HistoryListItem}.tsx`
 - `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used by
   `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
@@ -100,7 +100,7 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules, slice,
   paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a pager link),
-  `components/{HistoryPager,HistoryLoading}.tsx` (also `app/history/page.tsx`'s `Suspense` fallback)
+  `components/{HistoryPager,HistoryLoading}.tsx` (latter: also the page's `Suspense` fallback)
 - `rest-timer-countdown`, `rest-timer-bar-compact`, `rest-timer-drop-exercise-name` —
   `components/{RestTimerBar,RestTimerButton}.tsx` (fixed bottom bar, rendered by
   `components/SessionEditorView.tsx`), `hooks/useRestTimer.ts` (state `idle`, `running`, `over`),
