@@ -95,3 +95,6 @@
   The Backup section imports a backup file: it checks the file, asks with the counts now and in the
   file, then replaces all data in one transaction or changes nothing. Export and import exclude each
   other. Completes Quest Brief criterion 4.
+- **export-reminder** — `done`
+  Home reminds when a workout was finished after the last export and that export is 14 days old (3
+  when storage is not persistent), or when there was never one. `Later` puts it off for 3 days.

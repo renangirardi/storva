@@ -22,12 +22,9 @@ and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. 
 only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is a later
 feature.
 
-The next one is the last slice of `data-export-import` (developer, 2026-12-24); `data-export` and
-`data-import` are done. Older Briefs still use that name.
+All three slices of `data-export-import` are done (`data-export`, `data-import`, `export-reminder`).
+Older Briefs still use that name.
 
-- **export-reminder** — `in-progress` (needs `data-export`)
-  Remind on Home when finished workouts haven't been backed up for a while (ADR 0007), with a link
-  to the Backup section and a `Later` button. Details: `docs/features/export-reminder.md`.
 - **database-close-handling** — `planned`
   Detect when the browser closes the database, for example when site data
   is cleared, so screens stop waiting on "Loading..." and say what to do.
