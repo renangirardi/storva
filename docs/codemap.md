@@ -72,7 +72,7 @@ Main files only. Flat folders over 20 files: `components/` (105), `lib/domain/` 
   `components/SessionEditorView.tsx`); `formatSetValue` from `lib/domain/formatHistoryEntry.ts`;
   `iconButtonStyle` in `styles/controls.ts`
 - `session-set-row-icons` — `components/SessionSetDone.tsx` (`Done` icon checkbox, on the value line
-  of `components/SessionSetValues.tsx`); `iconToggleStyle`, `iconToggleColor` in `styles/controls.ts`
+  of `components/SessionSetValues.tsx`); `iconToggleStyle`, `iconToggleColor` (styles)
 - `session-progress-bar` — `components/SessionProgressBar.tsx` (sticky band, rendered first by
   `components/SessionEditorView.tsx`, which also sets `scroll-padding-top` on the document root
   while shown), `lib/domain/sessionSetProgress.ts`
@@ -143,7 +143,7 @@ Main files only. Flat folders over 20 files: `components/` (105), `lib/domain/` 
 ## External boundaries
 - `lib/db/storvaDatabase.ts` — IndexedDB schema (Dexie), opened by `openStorvaDatabase.ts`
 - `hooks/useLiveQuery.ts`, `hooks/useSessionActivity.ts` — Dexie live queries
-- `lib/platform/checkStoragePersistence.ts` — `navigator.storage`; `downloadFile.ts`, a file download
+- `lib/platform/checkStoragePersistence.ts` — `navigator.storage`; `downloadFile.ts`: download
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API
 - `lib/platform/{screenWakeLock,restBeeper}.ts` — `navigator.wakeLock`; Web Audio
 - `app/sw.ts` — Cache API and same-origin fetches

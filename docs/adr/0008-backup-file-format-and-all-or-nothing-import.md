@@ -51,9 +51,9 @@ in its indexes. A failed import must never leave half-replaced data.
 - Easier: an import either fully applies or leaves the existing data as it was.
 - Harder: a change to an exported record shape may need a Dexie upgrade, an export-format
   migration, or both, each with its own test.
-- Left to the `data-export` and `data-import` Briefs: whether an *in-progress* session is included in the
-  export (current default: yes, since it is a record in `workout_sessions`) and the exact size
-  limit.
+- Left to the `data-export` and `data-import` Briefs: whether an *in-progress* session is included
+  in the export (current default: yes, since it is a record in `workout_sessions`) and the exact
+  size limit.
 
 ## Amendment (2026-12-24, `data-export`)
 Approved by the developer with that Feature Brief (`docs/features/data-export.md`), at the Herald
