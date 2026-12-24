@@ -111,10 +111,14 @@ describe("listHistoryEntries edge cases (workout-history)", () => {
     expect(console.warn).toHaveBeenCalledTimes(1);
   });
 
-  it("leaves out a record whose status is neither in-progress nor finished (edge case: status neither value)", async () => {
+  it("lists a record whose status is neither in-progress nor finished as unreadable (edge case: status neither value)", async () => {
     const db = databases.open();
     await addRawSessions(db, { id: "odd", status: "abandoned" });
-    expect(await listHistoryEntries(db)).toEqual([]);
+
+    const entries = await listHistoryEntries(db);
+
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({ readable: false, key: "odd" });
   });
 
   it("writes nothing to any table while listing (criterion 19)", async () => {

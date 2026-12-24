@@ -1,12 +1,12 @@
 import {
   classifyHistoryRecord,
-  isFinishedRecord,
+  isHistoryRecord,
 } from "@/lib/domain/historyEntry";
 import type { MuscleGroup } from "@/lib/domain/muscleGroup";
 import { sortByName } from "@/lib/domain/sortByName";
 import type { StoredExerciseLinks } from "@/lib/domain/trainingFrequency";
 import type { FinishedSession } from "@/lib/domain/workoutSession";
-import { logUnreadableRecord } from "./logUnreadableRecord";
+import { logUnreadableHistoryRecord } from "./logUnreadableRecord";
 import type { StorvaDatabase } from "./storvaDatabase";
 
 export interface TrainingFrequencyRecords {
@@ -20,7 +20,7 @@ export interface TrainingFrequencyRecords {
 
 /**
  * Everything the progress figures need, in one read transaction
- * (progress-dashboard scope item 2). Finished records are read as history
+ * (progress-dashboard scope item 2). History records are read as history
  * reads them. A database error rejects; it is never reported as unreadable.
  */
 export function readTrainingFrequencyInputs(
@@ -33,7 +33,7 @@ export function readTrainingFrequencyInputs(
       const sessions: FinishedSession[] = [];
       let unreadable = 0;
       await db.workoutSessions
-        .filter(isFinishedRecord)
+        .filter(isHistoryRecord)
         .each((record, { primaryKey }) => {
           const entry = classifyHistoryRecord(primaryKey, record);
           if (entry.readable) {
@@ -41,7 +41,7 @@ export function readTrainingFrequencyInputs(
             return;
           }
           unreadable += 1;
-          logUnreadableRecord(primaryKey, entry.issuePaths, "finished");
+          logUnreadableHistoryRecord(primaryKey, entry);
         });
       const exercises = await db.exercises.toArray();
       const groups = sortByName(await db.muscleGroups.toArray());

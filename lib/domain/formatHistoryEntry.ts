@@ -20,6 +20,8 @@ export const HISTORY_MESSAGES = {
   unreadable: "Unreadable workout",
   unreadableExplanation:
     "storva can't read this finished workout, so its sets can't be shown. Nothing has been deleted.",
+  unknownStatusExplanation:
+    "storva can't tell if this workout was finished, so its sets can't be shown. Nothing has been deleted.",
   expiredNoDuration: "Finished automatically, so no duration.",
   noSetsDone: "No sets done.",
   deleteConfirmation:
@@ -128,6 +130,35 @@ export function unreadableHistoryLinkName(
     HISTORY_MESSAGES.unreadable,
     ...unreadableHistoryDetails(details),
   ].join(", ");
+}
+
+export function unreadableHistoryExplanation(unknownStatus?: boolean): string {
+  return unknownStatus
+    ? HISTORY_MESSAGES.unknownStatusExplanation
+    : HISTORY_MESSAGES.unreadableExplanation;
+}
+
+/**
+ * Whether the detail page's address can carry this key: text, not empty, and
+ * with no half of a surrogate pair, which `encodeURIComponent` refuses. Any
+ * other entry is deleted from its row (unreadable-session-records scope 3).
+ */
+export function isAddressableKey(key: IDBValidKey): key is string {
+  return typeof key === "string" && key !== "" && !/\p{Surrogate}/u.test(key);
+}
+
+/** `position` is 1-based; it tells several row delete buttons apart. */
+export function historyRowDeleteLabel(position: number, total: number): string {
+  const label = "Delete from history, workout that can't be read";
+  return total > 1 ? `${label}, ${position} of ${total}` : label;
+}
+
+export function historyRowDeleteConfirmation(
+  details: UnreadableSessionDetails,
+): string {
+  const shown = unreadableHistoryDetails(details).join(", ");
+  const subject = shown === "" ? "" : ` (${shown})`;
+  return `Delete the unreadable workout${subject} from your history? Its sets will be lost and can't be recovered. Exercise defaults stay as they are.`;
 }
 
 /** The detail page's link for a history entry's key. */
