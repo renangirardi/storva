@@ -80,7 +80,8 @@ async function writeElsewhere(record: Record<string, unknown>) {
 
 async function expectKeptAndShown(db: StorvaDatabase) {
   await waitFor(() => expect(sets().length).toBeGreaterThan(0));
-  expect(screen.queryByRole("dialog")).toBeNull();
+  // The dialog closes in an effect, after the render that shows the sets.
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   await waitFor(() => expect(document.activeElement).toBe(trigger()));
   expect(await db.workoutSessions.count()).toBe(1);
   expect(routerPush).not.toHaveBeenCalled();

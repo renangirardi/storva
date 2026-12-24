@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { StorvaDatabase } from "@/lib/db/storvaDatabase";
@@ -81,7 +81,7 @@ describe("after a row delete (criterion 5)", () => {
 
     await user.tab();
     expect(document.activeElement).not.toBe(line);
-    await user.click(button(ROW_DELETE));
+    await user.click(await screen.findByRole("button", { name: ROW_DELETE }));
     await user.click(inDialog("Delete"));
 
     expect(await screen.findByText(EMPTY_TEXT)).toBeTruthy();
@@ -150,7 +150,7 @@ describe("after a row delete (criterion 5)", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toBe(DELETE_FAILED_TEXT);
     expect(alert.closest("li")).toBeTruthy();
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() =>
       expect(document.activeElement).toBe(button(ROW_DELETE)),
     );
@@ -198,7 +198,92 @@ describe("after a row delete (criterion 5)", () => {
         "That page doesn't exist, so page 1, the last one, is shown.",
       ),
     ).toBeTruthy();
-    expect(document.activeElement?.textContent).toBe(DELETED_TEXT);
+    await waitFor(() =>
+      expect(document.activeElement?.textContent).toBe(DELETED_TEXT),
+    );
     expect(screen.getAllByRole("listitem")).toHaveLength(20);
+  });
+});
+
+/** Holds back the result of the next writes, which still commit. */
+function holdWriteResults(db: StorvaDatabase) {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const transaction = db.transaction.bind(db) as (
+    ...args: unknown[]
+  ) => Promise<unknown>;
+  vi.spyOn(db, "transaction").mockImplementation(((...args: unknown[]) => {
+    const result = transaction(...args);
+    return args[0] === "rw"
+      ? result.then(async (value) => {
+          await held;
+          return value;
+        })
+      : result;
+  }) as never);
+  return () => release();
+}
+
+describe("a row that leaves before its own delete resolves (criterion 5)", () => {
+  it("shows no line until the result, then says it was deleted", async () => {
+    const { db, user } = await renderWith(...two());
+    const release = holdWriteResults(db);
+    await user.click(button(first()));
+
+    await user.click(inDialog("Delete"));
+    await screen.findByRole("button", { name: ROW_DELETE });
+    // Lets whatever the row's removal set off run.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+
+    expect(screen.queryByRole("status")).toBeNull();
+    release();
+    await focusedLine(DELETED_TEXT);
+  });
+});
+
+describe("after a row delete with a native modal dialog (criterion 5)", () => {
+  const closeEvent = vi.fn();
+
+  // Like a browser, `close()` fires its `close` event later, as its own task.
+  beforeEach(() => {
+    closeEvent.mockClear();
+    Object.assign(HTMLDialogElement.prototype, {
+      showModal(this: HTMLDialogElement) {
+        this.setAttribute("open", "");
+      },
+      close(this: HTMLDialogElement) {
+        this.removeAttribute("open");
+        setTimeout(() => {
+          this.dispatchEvent(new Event("close"));
+          closeEvent();
+        });
+      },
+    });
+  });
+
+  afterEach(() => {
+    const prototype = HTMLDialogElement.prototype as Partial<
+      Pick<HTMLDialogElement, "showModal" | "close">
+    >;
+    delete prototype.showModal;
+    delete prototype.close;
+  });
+
+  it("keeps focus on the line once the dialog's close event fires", async () => {
+    const { db, user } = await renderWith(...two());
+    await user.click(button(first()));
+    // Unseen, so the row and its button are still there when the dialog closes.
+    await writeSessionUnseen(
+      db,
+      legDayZeroReps({ id: 42, status: "in-progress" }),
+    );
+
+    await user.click(inDialog("Delete"));
+    await waitFor(() => expect(closeEvent).toHaveBeenCalled());
+
+    expect(button(first())).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole("status"));
   });
 });
