@@ -1,6 +1,6 @@
 # Feature Brief: data-export
 
-> Status: draft, waiting for the Herald Checkpoint.
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-24.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`, **data-export**.
 First of three slices of the former `data-export-import`; the developer approved the split, starting
@@ -245,12 +245,13 @@ If another test fails, Artificer reports it instead of changing it.
 
 ## Open questions / assumptions
 Decided by the developer on 2026-12-24: "Split into three" (translated), starting with the export,
-and question 1. Everything else below is Herald's proposal, to confirm at this Checkpoint.
+and question 1. The recommended answers below were all approved at the Herald Checkpoint the same
+day.
 
 1. **What should happen when some records are damaged? Resolved:** the developer chose "Warn and
    export without them" (translated): list them, then offer `Export without them` or `Cancel`. Set
-   aside: blocking the export until they are deleted, and putting them in the file. Still a
-   proposal: a bad `muscleGroupIds` or `archivedAt` alone costs only that field.
+   aside: blocking the export until they are deleted, and putting them in the file. A
+   bad `muscleGroupIds` or `archivedAt` alone costs only that field.
 2. **Data changes while the dialog is open: export what was read before it?** *Recommended: yes*, so
    the list and the file always match. *Alternative:* read again and ask again if the list changed.
 3. **Export a workout in progress?** *Recommended: yes*, so nothing is missing. *Alternative:* leave
