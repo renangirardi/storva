@@ -6,8 +6,8 @@ Accepted
 Decided by Loremaster at `/quest-embark` in `docs/architecture.md`, section 4.4, as the
 Brief's Open question 2 asked; the developer approved it at the Loremaster Checkpoint. Moved
 here when that file was cut to 300 lines (`/quest-adopt` upgrade to Guilds 0.1.35,
-2026-12-03). The request and the warning are built (`pwa-offline-shell`); the export reminder
-belongs to `export-reminder`.
+2026-12-03). The request and the warning are built (`pwa-offline-shell`), and so is the export
+reminder (`export-reminder`), as amended below.
 
 Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
 at /quest-embark).
@@ -45,3 +45,21 @@ Chrome grants persistence to the installed PWA.
 - If Chrome does not grant persistence on the developer's device, the warning is the designed
   behaviour, but criterion 5 itself would fail. That is a product decision to raise at the
   `pwa-offline-shell` Checkpoint, not an architecture change.
+
+## Amendment, 2026-12-24 (`export-reminder`)
+Approved by the developer at the Herald Checkpoint (`docs/features/export-reminder.md`). It
+settles what the Decision proposed or left to that Brief.
+
+- **Thresholds:** as proposed, 14 days when storage is persisted and 3 days when it is not. Days
+  are 24 hours, not calendar days.
+- **No export ever:** no wait. The reminder shows from the first finished workout, also right
+  after an import on a new phone.
+- **`Later`** hides it for 3 days. Its time, `meta.exportReminderDismissedAt`, is one more input
+  of the pure function.
+- **No way to turn it off.**
+- **Times in the future:** a last export or `Later` time after now counts as never, as does a
+  missing or malformed one.
+- **Latest finished session:** the readable finished session with the latest `startedAt`, so that
+  the existing index serves the read; its `finishedAt` is compared.
+- **Link:** it goes to Settings' Backup section (`/settings#backup`) and does not start an export.
+- **Storage state not yet known** in this launch: no reminder.

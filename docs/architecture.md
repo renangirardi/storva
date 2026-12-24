@@ -85,8 +85,8 @@ entry points and each feature's main files are in `docs/codemap.md`. Outside the
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
 codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
-**Not built yet:** recent sessions and the backup reminder on Home; format migrations in
-`/lib/backup` (the first one comes with format version 2).
+**Not built yet:** recent sessions on Home; format migrations in `/lib/backup` (the first one
+comes with format version 2).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (one component per file, PascalCase). They stay thin: they call `/lib` and
@@ -177,7 +177,7 @@ input and imported files: the single source of truth for a valid record. The rea
   are ordinary and never re-created (ADR 0011).
 
 **`meta`** (device-local key-value): last persistence result, undismissed session expiry notice;
-`lastExportAt`; not built yet: reminder dismissal. **Not exported, and not overwritten by import.**
+`lastExportAt`; `exportReminderDismissedAt`. **Not exported, and not overwritten by import.**
 
 **Finishing a workout** is **one Dexie transaction** across `workout_sessions` and
 `exercises`: mark the session `finished`; compute the new defaults with the pure
@@ -187,12 +187,10 @@ once per session); write them (rest only to repair; an exercise that can't be re
 ### 4.4 Persistent storage (`navigator.storage.persist()`)
 Full decision: ADR 0007. On every start the app calls `navigator.storage.persisted()`, then
 `persist()` if needed. If storage is not persisted, Settings shows a non-dismissible warning
-and Home a banner. An export reminder (not built yet; proposed: after **14 days**, or **3 days**
-if not persisted) appears on Home when finished sessions are newer than the last export.
-
-**[REVISIT: export-reminder]** Thresholds, wording and disabling the reminder are that
-Brief's. Commitment: `meta` holds `lastExportAt` and the persistence state; the reminder is a
-pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
+and Home a banner. Home's export reminder shows when a workout was finished after the last export
+(or at all, with no export) and that export is at least **14 days** old (**3** if not persisted).
+`Later` puts it off for 3 days; it can't be turned off. The rule is a pure `/lib` function of
+(now, lastExportAt, `Later` time, latest finished session, persisted).
 
 **[REVISIT: pwa-offline-shell]** If Chrome does not grant persistence to the installed PWA,
 criterion 5 fails though the warning works as designed: a product decision, not architecture.
@@ -284,7 +282,6 @@ in `docs/conformance.md`.
 - **Measurement as a two-variant union (4.3)**: **exercise-management**. Mixed measurements or
   reps-only fit as a new variant; a *combined* kind also needs a migration (ADR 0010).
 - **Timer not persisted across reload (5)**: kept in v1; an additive optional field later.
-- **Reminder 14/3 days (4.4)**: **export-reminder**.
 - **History as embedded sets with an `exerciseIds` index (4.3)**: held for **workout-history**;
   heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.
 - **No Vercel Analytics (D4)**: any later need for usage metrics needs an offline-safe,
@@ -295,5 +292,6 @@ Resolved: update UX and Serwist build (`pwa-offline-shell`); set count per worko
 occurrence of an exercise per workout (`workout-management`); deleting a referenced exercise is
 blocked (`exercise-management`, `workout-management`); default write-back, and one session in
 progress with resume, discard and expiry (`workout-session`); the import size limit, 50 MB
-(`data-import`). A `/quest-forge` that hits a tension above uses the Checkpoint, like any
-architecture deviation; it never works around this silently.
+(`data-import`); the reminder's 14 and 3 days (`export-reminder`). A `/quest-forge` that hits a
+tension above uses the Checkpoint, like any architecture deviation; it never works around this
+silently.

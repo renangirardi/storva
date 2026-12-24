@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-24 by Artificer (`/quest-forge data-import`).
+> Updated 2026-12-24 by Artificer (`/quest-forge export-reminder`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -17,8 +17,8 @@
 | `testing/` | Fixtures | `components/`, `hooks/`, `lib/{backup,db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` (66),
-`lib/db/` (51), `hooks/` (49); `testing/` (37) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (110), `lib/domain/` (67),
+`lib/db/` (53), `hooks/` (50); `testing/` (37) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -28,6 +28,8 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
   `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts`, `components/ConfirmDialogDetails.tsx`
 - `data-import` — `components/BackupImport{,Button,Dialog}.tsx`, `lib/platform/readFileText.ts`,
   `hooks/use{DataImport,ExportImportLock}.ts`, `lib/db/{readDeviceData,replaceAllData,dataTables}`
+- `export-reminder` — `components/ExportReminder.tsx` (Home), `hooks/useExportReminder.ts`,
+  `lib/domain/shouldShowExportReminder.ts`, `lib/db/*ExportReminder*.ts`
 - `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
   `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
@@ -49,7 +51,7 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
   Archive/Delete action row, slotted into `DeleteWorkoutSection`),
   `components/NoStartableWorkouts.tsx` (Home, none to start), `lib/db/setWorkoutArchived.ts`,
   `isWorkoutArchived` and `archivedAt` in `lib/domain/workout.ts`; archive icons; filters in
-  `components/{StartWorkoutSection,WorkoutLibrary}.tsx`; `archiveButtonStyle`, `actionRowStyle`
+  `components/{StartWorkoutSection,WorkoutLibrary}.tsx`
 - `workout-session` — `components/HomeSessionSection.tsx`, `components/StartWorkoutSection.tsx`,
   `components/SessionScreen.tsx`, `components/SessionEditorView.tsx`,
   `components/SessionEditorActions.tsx` (Finish, discard, dialog), `hooks/useFinishFlow.ts`,
@@ -83,8 +85,7 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
 - `workout-form-item-actions-icons` — `components/WorkoutItemActions.tsx` (icon-only `Move up`,
   `Move down`, `Remove` buttons, used by `components/WorkoutItemRow.tsx`)
 - `session-rest-read-only` — read-only `Rest <n>s` (`formatSessionRest` in
-  `lib/domain/formatRestSeconds.ts`) on the line of `components/SessionExerciseProgress.tsx`;
-  replaces `session-edit-rest-on-demand`; `storeRestSec`, `secondLoad*` in `testing/sessionFixtures`
+  `lib/domain/formatRestSeconds.ts`) on the line of `components/SessionExerciseProgress.tsx`
 - `session-scroll-to-next-exercise` — `hooks/useScrollToNextExercise.ts`,
   `lib/domain/sessionScrollTarget.ts`, `lib/platform/preferredScrollBehavior.ts`;
   `lib/db/editWorkoutSession.ts` `storeSessionEdit` reports what `act` stored
@@ -128,7 +129,7 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
 
 ## Entry points
 - `app/layout.tsx` — root layout; mounts `components/AppShell.tsx` around every route
-- `app/page.tsx` — `/`, home: start or resume a workout, storage warning
+- `app/page.tsx` — `/`, home: start or resume a workout, storage warning, export reminder
 - `app/exercises/page.tsx` — `/exercises`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/workouts/page.tsx` — `/workouts`; also `new/page.tsx`, `edit/page.tsx` (`?id=`)
 - `app/history/page.tsx` — `/history`, finished workouts (`?page=`); `entry/page.tsx` (`?id=`)
@@ -144,7 +145,6 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
 - `lib/db/storvaDatabase.ts` — IndexedDB schema (Dexie), opened by `openStorvaDatabase.ts`
 - `hooks/useLiveQuery.ts`, `hooks/useSessionActivity.ts` — Dexie live queries
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`; `downloadFile.ts`: download
-- `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API
+- `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API; `app/sw.ts`: Cache API, fetches
 - `lib/platform/{screenWakeLock,restBeeper}.ts` — `navigator.wakeLock`; Web Audio
-- `app/sw.ts` — Cache API and same-origin fetches
 - `components/Icon.tsx` — `lucide-react` icons, named imports only (the package's only importer)
