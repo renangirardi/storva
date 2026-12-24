@@ -22,13 +22,9 @@ and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. 
 only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is a later
 feature.
 
-The next three are the slices of `data-export-import` (developer, 2026-12-24). Older Briefs still
-use that name. "Proposed" defaults are Herald's, to confirm at each slice's own Checkpoint.
+The next two are the remaining slices of `data-export-import` (developer, 2026-12-24); `data-export`
+is done. Older Briefs still use that name. "Proposed" defaults are Herald's, to confirm at each slice's own Checkpoint.
 
-- **data-export** — `in-progress`
-  Export all app data to a JSON file from Settings, never leaving out a damaged record without
-  saying so. Owns the file format, its validator and `meta.lastExportAt`
-  (`docs/features/data-export.md`).
 - **data-import** — `planned` (needs `data-export`; ideally shipped with it)
   Import a backup file from Settings, replacing all data after confirmation, in one transaction over
   the four stores; refuse a damaged file or one from a newer version. Completes Quest Brief

@@ -88,3 +88,6 @@
 - **unreadable-muscle-group-records** — `done`
   `/settings/muscle-groups` lists a damaged group as `Unreadable muscle group` with Delete. It no
   longer breaks other screens or blocks adding and renaming, and `/progress` says it was left out.
+- **data-export** — `done`
+  Settings has a Backup section that downloads all data as one JSON file, checked with the
+  validator `data-import` will use. Damaged records are listed before anything is left out.

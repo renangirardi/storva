@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T20:32:55Z",
+  "updatedAt": "2026-12-24T20:36:12Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1344,7 +1344,7 @@
     {
       "slug": "data-export",
       "brief": "docs/features/data-export.md",
-      "status": "in-progress",
+      "status": "done",
       "forgedAt": "2026-12-24T17:55:00Z",
       "baseline": {
         "recordedAt": "2026-12-24T17:32:51Z",
@@ -1365,18 +1365,12 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         }
       },
-      "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden. Sentinel: 4455 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed in 3 of 4 full coverage runs and passed alone 3 of 3 times (owned by focus-on-unavailable-controls). Warden pass 1 (4455 passing, 0 failing, coverage exit 0, no regression): blocking 3 (codemap testing/ row misses lib/backup), should-fix 1 (ConfirmDialog details overflow on short screens, use an inner flex column limited in dvh) and 2 (validateBackup throws RangeError on about 125,000 nested invalid entries), notes 4 (stale text: the guild proposal's 'not built yet' and lib/domain/storagePersistenceState.ts:5), 5 (validateBackup.ts:47 should compare with BACKUP_SCHEMA_VERSION), 6 (data-import should cap the issue path list), 7 (large exports block the screen about 1 s), 8 (Export stays unavailable while lastExportAt is saved). The known flake is not a regression: 16 of 20 failures at the base commit and 15 of 20 at HEAD, under load. Warden Checkpoint: the developer chose to fix 1-5 in one pass without the intermediate Checkpoints and to accept 6-8 as they are, then completion and the PR if Warden is clean.",
-      "fixFindings": [
-        "1 (should-fix): ConfirmDialog overflows on short screens when it has details (740x340, 667x375, 844x390, 320x568, 740x280). Wrap the content in an inner flex column limited to the viewport height (dvh) minus the dialog's margin, padding and border; details get minHeight 0 and overflowY auto. Dialogs without details stay as they are.",
-        "2 (should-fix): validateBackup throws RangeError with about 125,000 nested invalid entries. Catch around the schema check and return damaged with no paths; Sentinel adds the test.",
-        "3 (blocking): docs/codemap.md testing/ row must list lib/{backup,db,domain,platform}/.",
-        "4 (note): stale text in guild-proposals/2026-12-24-export-checks-its-own-file.md ('not built yet') and lib/domain/storagePersistenceState.ts:5 (old slug; the reader is export-reminder).",
-        "5 (note): validateBackup.ts:47 compares with a literal 1 instead of BACKUP_SCHEMA_VERSION."
-      ]
+      "note": "First slice of data-export-import, split into data-export, data-import and export-reminder; the developer approved the split and chose to warn about damaged records and export without them (2026-12-24). Baseline: the 3 accepted it.fails are not in the count. Artificer Checkpoint: approved with the landscape dialog finding (long list, short screen: the buttons are cut off until scrolled, against Brief scope item 5) handed to Warden. Sentinel: 4455 passing counting the known HomeUnreadableWorkouts.inProgress flake, which failed in 3 of 4 full coverage runs and passed alone 3 of 3 times (owned by focus-on-unavailable-controls). Warden pass 1 (4455 passing, 0 failing, coverage exit 0, no regression): blocking 3 (codemap testing/ row misses lib/backup), should-fix 1 (ConfirmDialog details overflow on short screens, use an inner flex column limited in dvh) and 2 (validateBackup throws RangeError on about 125,000 nested invalid entries), notes 4 (stale text: the guild proposal's 'not built yet' and lib/domain/storagePersistenceState.ts:5), 5 (validateBackup.ts:47 should compare with BACKUP_SCHEMA_VERSION), 6 (data-import should cap the issue path list), 7 (large exports block the screen about 1 s), 8 (Export stays unavailable while lastExportAt is saved). The known flake is not a regression: 16 of 20 failures at the base commit and 15 of 20 at HEAD, under load. Warden Checkpoint: the developer chose to fix 1-5 in one pass without the intermediate Checkpoints and to accept 6-8 as they are, then completion and the PR if Warden is clean. Warden pass 2 clean (4462 passing, 0 regressions). Completed under the developer's advance approval. Pre-ship, manual: the export in the installed app in airplane mode on Android, and a screen reader. Recommended and approved in the Brief: ship together with data-import.",
+      "completedAt": "2026-12-24T20:36:12Z"
     }
   ],
   "deploys": [
