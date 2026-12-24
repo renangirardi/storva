@@ -86,8 +86,12 @@ describe("importing a backup (data-import)", () => {
         "Couldn't import the backup.",
       );
       expect(await storedData(db)).toEqual(before);
-      expect(error.mock.calls).toEqual([
-        [expect.stringContaining('"errorName":"QuotaExceededError"')],
+      // React's own `act` warnings also reach `console.error`.
+      const logged = error.mock.calls
+        .map(([line]) => String(line))
+        .filter((line) => line.startsWith("{"));
+      expect(logged).toEqual([
+        expect.stringContaining('"errorName":"QuotaExceededError"'),
       ]);
       expect(document.activeElement).toBe(importButton());
     },
