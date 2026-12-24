@@ -6,6 +6,7 @@ import { workoutSessionSchema } from "@/lib/domain/workoutSession";
 import {
   BACKUP_FORMAT,
   BACKUP_SCHEMA_VERSION,
+  storeOfIssuePath,
   type BackupFile,
 } from "./backupFormat";
 
@@ -16,6 +17,22 @@ export type BackupValidation =
       /** Schema paths such as `data.exercises.0.name`; never stored values. */
       issuePaths: string[];
     };
+
+const PATHS_PER_GROUP = 5;
+
+/**
+ * At most five paths for each record list and five for everything else, so
+ * one badly damaged list never hides that another is damaged too.
+ */
+function limitPaths(paths: readonly string[]): string[] {
+  const taken = new Map<string | undefined, number>();
+  return paths.filter((path) => {
+    const group = storeOfIssuePath(path);
+    const count = taken.get(group) ?? 0;
+    taken.set(group, count + 1);
+    return count < PATHS_PER_GROUP;
+  });
+}
 
 /** An array of records with no `id` twice. */
 function recordList<T extends { id: string }>(record: z.ZodType<T>) {
@@ -79,5 +96,5 @@ export function validateBackup(value: unknown): BackupValidation {
   const paths = parsed.error.issues.map((issue) =>
     issue.path.map(String).join("."),
   );
-  return { status: "damaged", issuePaths: [...new Set(paths)] };
+  return { status: "damaged", issuePaths: limitPaths([...new Set(paths)]) };
 }

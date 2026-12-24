@@ -1,6 +1,6 @@
 import { compareNames } from "@/lib/domain/compareNames";
 import { formatSessionDateTime } from "@/lib/domain/formatSessionDate";
-import type { BackupData } from "./backupFormat";
+import { BACKUP_STORE_TITLES } from "./backupFormat";
 import type { LeftOutRecord, PreparedBackup } from "./prepareBackupData";
 
 /** One heading of the damaged-data dialog with its lines. */
@@ -8,14 +8,6 @@ export interface BackupDamageSection {
   heading: string;
   lines: string[];
 }
-
-// The order the dialog lists them in (data-export scope item 5).
-const STORE_TITLES: readonly [store: keyof BackupData, title: string][] = [
-  ["exercises", "Exercises"],
-  ["workouts", "Workouts"],
-  ["workoutSessions", "Training sessions"],
-  ["muscleGroups", "Muscle groups"],
-];
 
 function startTime({ startedAt }: LeftOutRecord): number {
   return startedAt === undefined ? -Infinity : Date.parse(startedAt);
@@ -65,7 +57,7 @@ export function describeBackupDamage({
   withoutMuscleGroups,
   withoutArchivedAt,
 }: PreparedBackup): BackupDamageSection[] {
-  const left = STORE_TITLES.flatMap(([store, title]) => {
+  const left = BACKUP_STORE_TITLES.flatMap(([store, title]) => {
     const records = leftOut.filter((record) => record.store === store);
     return records.length > 0 ? [leftOutLine(title, records)] : [];
   });

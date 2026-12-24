@@ -24,3 +24,23 @@ export interface BackupFile {
   appVersion: string;
   data: BackupData;
 }
+
+/** The data lists with their names in the UI, in the order they are shown. */
+export const BACKUP_STORE_TITLES: readonly [
+  store: keyof BackupData,
+  title: string,
+][] = [
+  ["exercises", "Exercises"],
+  ["workouts", "Workouts"],
+  ["workoutSessions", "Training sessions"],
+  ["muscleGroups", "Muscle groups"],
+];
+
+/** The list a schema path such as `data.workouts.0.name` points into. */
+export function storeOfIssuePath(path: string): keyof BackupData | undefined {
+  const [root, store] = path.split(".");
+  if (root !== "data") {
+    return undefined;
+  }
+  return BACKUP_STORE_TITLES.find(([name]) => name === store)?.[0];
+}
