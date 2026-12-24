@@ -38,6 +38,20 @@ describe("prepareBackupData", () => {
     expect(prepared.withoutArchivedAt).toEqual([]);
   });
 
+  it("keeps a workout's link to an exercise that is left out", () => {
+    const broken = { ...bench, measurement: null };
+
+    const prepared = prepareBackupData({
+      ...EMPTY,
+      exercises: [broken],
+      workouts: [pushDay],
+    });
+
+    expect(prepared.leftOut).toHaveLength(1);
+    expect(prepared.data.workouts).toEqual([pushDay]);
+    expect(pushDay.items.map((item) => item.exerciseId)).toContain(bench.id);
+  });
+
   it("drops fields the schema does not know, also nested ones JSON cannot hold", () => {
     const record = {
       ...pushDay,
