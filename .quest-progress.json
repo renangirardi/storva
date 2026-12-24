@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T14:18:28Z",
+  "updatedAt": "2026-12-24T14:25:37Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1299,15 +1299,20 @@
           "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing. Warden pass 1: no production defect; blocking 1 (new test HistoryEntryScreen.repair flaky when files run together), should-fix 2 (two untested guards in HistoryRowDelete) and 3 (codemap testing/ count 30 -> 31), notes 4-6 suggested to accept."
+      "note": "Baseline: HomeUnreadableWorkouts.inProgress.test.tsx (known flaky, owned by focus-on-unavailable-controls) failed in the full run and passed alone, so it counts as passing. Warden pass 1: no production defect; blocking 1 (new test HistoryEntryScreen.repair flaky when files run together), should-fix 2 (two untested guards in HistoryRowDelete) and 3 (codemap testing/ count 30 -> 31), notes 4-6 suggested to accept. Warden Checkpoint: the developer chose to fix 1-3 and accept 4-6 as is, on the recommendation of one pass without the intermediate Checkpoints because no production behaviour changes, then completion and the PR if Warden is clean. Finding 3 (one number) was fixed by the orchestrator; no Artificer work.",
+      "fixFindings": [
+        "1 (blocking): HistoryEntryScreen.repair.test.tsx expectKeptAndShown must wait for the dialog to close",
+        "2 (should-fix): tests for HistoryRowDelete's !deletion.busy guard and its returnFocusRef when gone",
+        "3 (should-fix): docs/codemap.md, testing/ has 31 files, not 30"
+      ]
     }
   ],
   "deploys": [
