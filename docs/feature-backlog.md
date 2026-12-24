@@ -22,31 +22,10 @@ and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. 
 only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is a later
 feature.
 
-The next two are the remaining slices of `data-export-import` (developer, 2026-12-24); `data-export`
-is done. Older Briefs still use that name. "Proposed" defaults are Herald's, to confirm at each
-slice's own Checkpoint.
+The next one is the last slice of `data-export-import` (developer, 2026-12-24); `data-export` and
+`data-import` are done. Older Briefs still use that name. "Proposed" defaults are Herald's, to
+confirm at the slice's own Checkpoint.
 
-- **data-import** — `planned` (needs `data-export`; ideally shipped with it)
-  Import a backup file from Settings, replacing all data after confirmation, in one transaction over
-  the four stores; refuse a damaged file or one from a newer version. Completes Quest Brief
-  criterion 4. Reuses the validator and the `ConfirmDialog` content of `data-export`.
-  - Required: stored timestamps are UTC `Z` only, so an import converts offset timestamps to `Z` or
-    rejects the file (from `workout-history`, Sentinel D1). Proposed: reject.
-  - Required: `meta`, with `lastExportAt`, is untouched. `createdAt` and `updatedAt` are kept: the
-    hooks fill them only when absent, so clear and then add, never update.
-  - Proposed, files: 50 MB limit, checked before reading. Any damaged record or an `id` twice in a
-    store refuses the whole file, naming the record type. Repeated names and links to missing
-    records are accepted. Unknown fields are not imported, and the confirmation says so. An empty
-    backup is accepted with a clear warning; default muscle groups are not re-created.
-  - Proposed, sessions in progress: one on the device doesn't block, but the confirmation says it
-    will be lost. Those in the file are restored, and the usual expiry may end an old one, which the
-    confirmation says. Several are accepted.
-  - Proposed, screen: the confirmation shows the backup's date and the record counts now (unreadable
-    included) and in the file, focus on `Cancel`. Success shows the imported counts. A failure ends
-    with `Your data hasn't changed.` Other windows are not locked: a value typed there before the
-    import can still be saved over an imported record (known limitation).
-  - From Warden on `data-export`: cap the validator's issue path list before logging or showing it
-    (500,000 invalid entries gave 11.9 MB).
 - **export-reminder** — `planned` (needs `data-export`)
   Remind on Home when a workout was finished after the last export (ADR 0007), as a pure function of
   now, `lastExportAt`, the latest finished session and `storagePersistence`, plus one component. A

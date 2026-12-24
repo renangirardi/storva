@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
 import { useDataExport } from "@/hooks/useDataExport";
+import { useExportImportLock } from "@/hooks/useExportImportLock";
 import {
   alertBoxStyle,
   secondaryButtonStyle,
@@ -12,16 +13,18 @@ import {
 import { spacing } from "@/styles/tokens";
 import { APP_VERSION } from "./appVersion";
 import BackupDamageDialog from "./BackupDamageDialog";
+import BackupImport from "./BackupImport";
 
 const STARTED_MESSAGE =
   "Backup download started. Check that it is in your Downloads.";
 
-/** The `/settings` section that downloads all data as one file. */
+/** The `/settings` section that saves all data to a file and restores it. */
 export default function BackupSection() {
   const { db } = useAppShell();
-  const exportData = useDataExport(db, APP_VERSION);
+  const lock = useExportImportLock();
+  const exportData = useDataExport(db, APP_VERSION, lock.exporting);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const unavailable = !db || exportData.busy;
+  const unavailable = !db || exportData.busy || lock.exporting.blocked;
 
   return (
     <section
@@ -62,6 +65,7 @@ export default function BackupSection() {
         onCancel={exportData.cancel}
         returnFocusRef={buttonRef}
       />
+      <BackupImport lock={lock.importing} />
     </section>
   );
 }

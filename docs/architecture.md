@@ -85,8 +85,8 @@ entry points and each feature's main files are in `docs/codemap.md`. Outside the
 holds icons (incl. maskable) and static assets; `/docs` holds the Brief, backlog, this file, the
 codemap, conformance, Feature Briefs (`features/`), `accessibility.md` and ADRs (`adr/`).
 
-**Not built yet:** import on `settings/`; recent sessions and the backup reminder on Home; import
-parsing and format migrations in `/lib/backup`.
+**Not built yet:** recent sessions and the backup reminder on Home; format migrations in
+`/lib/backup` (the first one comes with format version 2).
 
 - **`/hooks`.** Hooks import React, so the Architecture Guild forbids them in `/lib`; they are
   not components either (one component per file, PascalCase). They stay thin: they call `/lib` and
@@ -198,15 +198,14 @@ pure `/lib` function of (now, lastExportAt, latest finished session, persisted).
 criterion 5 fails though the warning works as designed: a product decision, not architecture.
 
 ### 4.5 Export / import format and versioning
-Export built (`data-export`), import not yet (`data-import`); full decision: ADR 0008. A JSON
-envelope (`format: "storva-export"`, `schemaVersion`, `exportedAt`, `appVersion`, `data`) whose
+Built (`data-export`, `data-import`); full decision: ADR 0008. A JSON envelope
+(`format: "storva-export"`, `schemaVersion`, `exportedAt`, `appVersion`, `data`) whose
 `schemaVersion` is independent of the Dexie version, with forward-only export migrations in
 `/lib/backup`. An export includes a session in progress. Import is pure `/lib` code up to one
 transaction that replaces `exercises`, `workouts`, `workout_sessions` and `muscle_groups` (an empty
-list stays empty; defaults are never seeded by an import) after confirmation; any failure leaves
-the data untouched, and `meta` is never touched. Timestamps are ISO 8601 strings everywhere.
-
-**[REVISIT: data-import]** The exact size limit of an imported file is that Brief's.
+list stays empty; defaults are never seeded by an import) after confirmation; any failure leaves the
+data untouched, and `meta` is never touched. A file over 50 MB is refused unread. Timestamps are ISO
+8601 strings everywhere.
 
 ## 5. Browser capabilities (rest timer)
 Built (rest-timer-*); ADR 0009. The countdown stores `endsAt` and computes `endsAt - now` in
@@ -285,7 +284,7 @@ in `docs/conformance.md`.
 - **Measurement as a two-variant union (4.3)**: **exercise-management**. Mixed measurements or
   reps-only fit as a new variant; a *combined* kind also needs a migration (ADR 0010).
 - **Timer not persisted across reload (5)**: kept in v1; an additive optional field later.
-- **Import size limit (4.5)**: **data-import**. **Reminder 14/3 days (4.4)**: **export-reminder**.
+- **Reminder 14/3 days (4.4)**: **export-reminder**.
 - **History as embedded sets with an `exerciseIds` index (4.3)**: held for **workout-history**;
   heavy analytics (out-of-v1 charts) might want a per-set store derived from it, shape unchanged.
 - **No Vercel Analytics (D4)**: any later need for usage metrics needs an offline-safe,
@@ -295,5 +294,6 @@ in `docs/conformance.md`.
 Resolved: update UX and Serwist build (`pwa-offline-shell`); set count per workout item and one
 occurrence of an exercise per workout (`workout-management`); deleting a referenced exercise is
 blocked (`exercise-management`, `workout-management`); default write-back, and one session in
-progress with resume, discard and expiry (`workout-session`). A `/quest-forge` that hits a tension
-above uses the Checkpoint, like any architecture deviation; it never works around this silently.
+progress with resume, discard and expiry (`workout-session`); the import size limit, 50 MB
+(`data-import`). A `/quest-forge` that hits a tension above uses the Checkpoint, like any
+architecture deviation; it never works around this silently.

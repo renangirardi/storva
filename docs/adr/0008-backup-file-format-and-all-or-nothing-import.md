@@ -6,7 +6,7 @@ Accepted
 Decided by Loremaster at `/quest-embark` in `docs/architecture.md`, section 4.5; the
 developer approved it at the Loremaster Checkpoint. Moved here when that file was cut to 300
 lines (`/quest-adopt` upgrade to Guilds 0.1.35, 2026-12-03). The export is built
-(`data-export`); the import is not (`data-import`). See "Amendment" below.
+(`data-export`), and so is the import (`data-import`). See the amendments below.
 
 Confirmed by the developer at /quest-adopt, Loremaster Checkpoint, 2026-12-03 (moved; first approved
 at /quest-embark).
@@ -67,3 +67,14 @@ Checkpoint. It adds to the decision above, which was written before `muscle_grou
 - The date in the file name is device-local; `exportedAt` in the file is UTC.
 
 The size limit of an imported file is still left to the `data-import` Brief.
+
+## Amendment (2026-12-24, `data-import`)
+Approved by the developer with `docs/features/data-import.md`. It settles what was left open:
+- **Size limit:** 50 MB (52,428,800 bytes). A bigger file is refused without being read.
+- **A file may contain** repeated names and links to missing records, as the live database may, but
+  no offset timestamps (only `Z` is written) or `id` twice in one store. One damaged record refuses
+  the whole file. Unknown fields are dropped.
+- **As built:** no migration step until format version 2. After the confirmation, one `rw`
+  transaction over the four data stores clears them and adds the records it described, without
+  reading the file again, keeping `id`, `createdAt` and `updatedAt`. `meta` is not part of it.
+  Other windows are not locked or reloaded; within one, export and import exclude each other.
