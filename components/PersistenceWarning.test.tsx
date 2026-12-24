@@ -54,8 +54,8 @@ describe("PersistenceWarning", () => {
     );
 
     expect(
-      screen.getByRole("link", { name: "Open Settings" }).getAttribute("href"),
-    ).toBe("/settings");
+      screen.getByRole("link", { name: "Go to Backup" }).getAttribute("href"),
+    ).toBe("/settings#backup");
   });
 
   it("shows the text alone without a link by default", async () => {

@@ -212,9 +212,9 @@ describe("HomePage", () => {
 
         const banner = screen.getByRole("status");
         expect(banner.textContent).toContain(PERSISTENCE_WARNING_TEXT);
-        expect(banner.querySelector("a[href='/settings']")?.textContent).toBe(
-          "Open Settings",
-        );
+        expect(
+          banner.querySelector("a[href='/settings#backup']")?.textContent,
+        ).toBe("Go to Backup");
       },
     );
 

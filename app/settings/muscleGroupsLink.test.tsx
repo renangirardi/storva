@@ -12,7 +12,11 @@ describe("SettingsPage muscle groups section", () => {
     const headings = screen
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
-    expect(headings).toEqual(["Muscle groups", "Storage and offline"]);
+    expect(headings).toEqual([
+      "Muscle groups",
+      "Backup",
+      "Storage and offline",
+    ]);
     const link = screen.getByRole("link", { name: "Manage muscle groups" });
     expect(link.getAttribute("href")).toBe("/settings/muscle-groups");
     expect(link.style.minHeight).toBe(`${sizing.touchTarget}px`);
