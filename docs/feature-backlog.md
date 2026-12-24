@@ -21,7 +21,7 @@ All slices of `malformed-record-handling` are done (`unreadable-exercise-*`, `un
 and `unreadable-session-records`). Repair means delete only, except for a damaged `muscleGroupIds`
 or `archivedAt`; editing a damaged record is a later feature.
 
-- **unreadable-muscle-group-records** — `planned`
+- **unreadable-muscle-group-records** — `in-progress`
   Check `muscle_groups` records on read, so one with a missing or non-text `name` can't break
   the screens that list groups or block adding and renaming. Comes before
   `data-export-import`, whose checks don't cover stored records (`docs/conformance.md`, row 37).
