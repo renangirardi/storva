@@ -18,7 +18,7 @@
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` (66),
-`lib/db/` (51), `hooks/` (49); `testing/` (36) holds shared test helpers, listed only when notable.
+`lib/db/` (51), `hooks/` (49); `testing/` (37) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
