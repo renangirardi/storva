@@ -1,6 +1,6 @@
 # Feature Brief: data-import
 
-> Status: draft, waiting for the developer at the Herald Checkpoint, 2026-12-24.
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-24.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`, **data-import**.
 Second of three slices of the former `data-export-import`; the developer approved the split on
@@ -239,7 +239,7 @@ If another test fails, Artificer reports it instead of changing it.
 - **The database isn't ready** (only in tests): `Import` is `aria-disabled`.
 
 ## Open questions / assumptions
-Every recommended answer is already written into this Brief. Most important first.
+The developer approved every recommended answer (2026-12-24). Most important first.
 
 1. **Refuse the whole file if any record is damaged?** *Recommended: yes*, naming the type. storva
    checks its own exports, so this means the file was changed or cut. *Alternative:* import the good
