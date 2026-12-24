@@ -178,6 +178,38 @@ describe("validateBackup refuses (data-export criterion 2)", () => {
     });
   });
 
+  // Enough nested issues for Zod to overflow the stack while collecting them
+  // (Warden finding 2); many invalid records do not reproduce it.
+  const tooMany = () => Array(200_000).fill(1);
+
+  it.each<[string, () => object]>([
+    [
+      "an exercise's muscleGroupIds",
+      () => ({ exercises: [{ muscleGroupIds: tooMany() }] }),
+    ],
+    [
+      "a finished session's exerciseIds",
+      () => {
+        const [finished] = backupData().workoutSessions;
+        return {
+          workoutSessions: [{ ...finished, exerciseIds: tooMany() }],
+        };
+      },
+    ],
+  ])(
+    "says a file too deeply invalid to check is damaged, without paths: %s",
+    (_, change) => {
+      const file = backupFile();
+
+      const result = validateBackup({
+        ...file,
+        data: { ...file.data, ...change() },
+      });
+
+      expect(result).toEqual({ status: "damaged", issuePaths: [] });
+    },
+  );
+
   it("reports schema paths only, never a stored value", () => {
     const file = changed((value) => {
       set(data(value).exercises[0], {
