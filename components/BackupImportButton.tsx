@@ -7,6 +7,8 @@ import {
 export interface BackupImportButtonProps {
   buttonRef: RefObject<HTMLButtonElement | null>;
   unavailable: boolean;
+  /** Asked at the tap, which can come before `unavailable` is redrawn. */
+  isTaken: () => boolean;
   onChoose: (file: File) => void;
 }
 
@@ -14,6 +16,7 @@ export interface BackupImportButtonProps {
 export default function BackupImportButton({
   buttonRef,
   unavailable,
+  isTaken,
   onChoose,
 }: BackupImportButtonProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -33,7 +36,7 @@ export default function BackupImportButton({
         ref={buttonRef}
         type="button"
         onClick={() => {
-          if (!unavailable) inputRef.current?.click();
+          if (!unavailable && !isTaken()) inputRef.current?.click();
         }}
         aria-disabled={unavailable}
         style={{

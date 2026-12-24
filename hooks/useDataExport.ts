@@ -15,6 +15,7 @@ import { saveLastExportAt } from "@/lib/db/saveLastExportAt";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { downloadFile } from "@/lib/platform/downloadFile";
 import { errorName, logEvent } from "@/lib/platform/logEvent";
+import { UNSHARED } from "./useExportImportLock";
 import { useGuardedAction } from "./useGuardedAction";
 import { useMountedRef } from "./useMountedRef";
 
@@ -65,17 +66,10 @@ async function readSnapshot(db: StorvaDatabase, appVersion: string) {
   return { snapshot, sections: describeBackupDamage(prepared) };
 }
 
-/**
- * The export flow: read, ask first when records are damaged, download. Damaged
- * records are never changed.
- */
-export function useDataExport(db: StorvaDatabase | null, appVersion: string) {
+/** Runs one step of the export at a time and reports how it ended. */
+function useExportAttempt(onSettled: () => void) {
   const { busy, run } = useGuardedAction();
   const [outcome, setOutcome] = useState<ExportOutcome | null>(null);
-  const [damage, setDamage] = useState<BackupDamageSection[] | null>(null);
-  // Set while the dialog is open; a ref so a double tap can't use it twice.
-  const pending = useRef<Snapshot | null>(null);
-  const mounted = useMountedRef();
 
   const attempt = (action: () => Promise<void>) =>
     run(async () => {
@@ -88,10 +82,31 @@ export function useDataExport(db: StorvaDatabase | null, appVersion: string) {
         });
         setOutcome("failed");
       }
-    });
+    }).finally(onSettled);
+
+  return { busy, outcome, setOutcome, attempt };
+}
+
+/**
+ * The export flow: read, ask first when records are damaged, download. Damaged
+ * records are never changed.
+ */
+export function useDataExport(
+  db: StorvaDatabase | null,
+  appVersion: string,
+  lock = UNSHARED,
+) {
+  const [damage, setDamage] = useState<BackupDamageSection[] | null>(null);
+  // Set while the dialog is open; a ref so a double tap can't use it twice.
+  const pending = useRef<Snapshot | null>(null);
+  const { busy, outcome, setOutcome, attempt } = useExportAttempt(() => {
+    // An open dialog keeps the lock until it is answered.
+    if (!pending.current) lock.free();
+  });
+  const mounted = useMountedRef();
 
   const start = () => {
-    if (!db || pending.current) return;
+    if (!db || pending.current || !lock.take()) return;
     void attempt(async () => {
       const { snapshot, sections } = await readSnapshot(db, appVersion);
       // Leaving the screen before the download starts cancels it.
@@ -114,10 +129,14 @@ export function useDataExport(db: StorvaDatabase | null, appVersion: string) {
 
   const confirm = () => {
     const snapshot = close();
-    if (db && snapshot) {
-      void attempt(() => deliver(db, snapshot, setOutcome));
-    }
+    if (!snapshot) return;
+    if (!db) return lock.free();
+    void attempt(() => deliver(db, snapshot, setOutcome));
   };
 
-  return { busy, outcome, damage, start, confirm, cancel: close };
+  const cancel = () => {
+    if (close()) lock.free();
+  };
+
+  return { busy, outcome, damage, start, confirm, cancel };
 }

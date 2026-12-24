@@ -3,15 +3,16 @@
 import { useRef } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
 import { useDataImport } from "@/hooks/useDataImport";
+import type { ImportLock } from "@/hooks/useExportImportLock";
 import { alertBoxStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import BackupImportButton from "./BackupImportButton";
 import BackupImportDialog from "./BackupImportDialog";
 
 /** The import part of the Backup section: replaces all data with a file. */
-export default function BackupImport() {
+export default function BackupImport({ lock }: { lock: ImportLock }) {
   const { db } = useAppShell();
-  const importData = useDataImport(db);
+  const importData = useDataImport(db, lock);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { message } = importData;
 
@@ -23,7 +24,8 @@ export default function BackupImport() {
       </p>
       <BackupImportButton
         buttonRef={buttonRef}
-        unavailable={!db || importData.busy}
+        unavailable={!db || importData.busy || lock.blocked}
+        isTaken={lock.isTaken}
         onChoose={importData.choose}
       />
       <p aria-live="polite" style={{ margin: 0, marginTop: spacing.xs }}>

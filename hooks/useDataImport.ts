@@ -16,6 +16,7 @@ import { replaceAllData } from "@/lib/db/replaceAllData";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { errorName, logEvent } from "@/lib/platform/logEvent";
 import { readFileText } from "@/lib/platform/readFileText";
+import { UNSHARED } from "./useExportImportLock";
 import { useGuardedAction } from "./useGuardedAction";
 import { useMountedRef } from "./useMountedRef";
 
@@ -57,11 +58,23 @@ function failure(error: unknown): ImportMessage {
   return { tone: "alert", text: IMPORT_FAILED_MESSAGE };
 }
 
+async function replaceWith(
+  db: StorvaDatabase,
+  data: BackupData,
+): Promise<ImportMessage> {
+  try {
+    await replaceAllData(db, data);
+    return { tone: "success", text: importedMessage(data) };
+  } catch (error) {
+    return failure(error);
+  }
+}
+
 /**
  * The import flow: check the chosen file, ask, then replace everything with
  * the content the confirmation described.
  */
-export function useDataImport(db: StorvaDatabase | null) {
+export function useDataImport(db: StorvaDatabase | null, lock = UNSHARED) {
   const { busy, run } = useGuardedAction();
   const [message, setMessage] = useState<ImportMessage | null>(null);
   const [summary, setSummary] = useState<ImportSummary | null>(null);
@@ -70,7 +83,7 @@ export function useDataImport(db: StorvaDatabase | null) {
   const mounted = useMountedRef();
 
   const choose = (file: File) => {
-    if (!db || pending.current) return;
+    if (!db || pending.current || !lock.take()) return;
     void run(async () => {
       setMessage(null);
       try {
@@ -87,6 +100,9 @@ export function useDataImport(db: StorvaDatabase | null) {
       } catch (error) {
         setMessage(failure(error));
       }
+    }).finally(() => {
+      // An open dialog keeps the lock until it is answered.
+      if (!pending.current) lock.free();
     });
   };
 
@@ -99,16 +115,15 @@ export function useDataImport(db: StorvaDatabase | null) {
 
   const confirm = () => {
     const data = close();
-    if (!db || !data) return;
+    if (!data) return;
     void run(async () => {
-      try {
-        await replaceAllData(db, data);
-        setMessage({ tone: "success", text: importedMessage(data) });
-      } catch (error) {
-        setMessage(failure(error));
-      }
-    });
+      if (db) setMessage(await replaceWith(db, data));
+    }).finally(lock.free);
   };
 
-  return { busy, message, summary, choose, confirm, cancel: close };
+  const cancel = () => {
+    if (close()) lock.free();
+  };
+
+  return { busy, message, summary, choose, confirm, cancel };
 }

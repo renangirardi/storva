@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useAppShell } from "@/hooks/useAppShell";
 import { useDataExport } from "@/hooks/useDataExport";
+import { useExportImportLock } from "@/hooks/useExportImportLock";
 import {
   alertBoxStyle,
   secondaryButtonStyle,
@@ -20,9 +21,10 @@ const STARTED_MESSAGE =
 /** The `/settings` section that saves all data to a file and restores it. */
 export default function BackupSection() {
   const { db } = useAppShell();
-  const exportData = useDataExport(db, APP_VERSION);
+  const lock = useExportImportLock();
+  const exportData = useDataExport(db, APP_VERSION, lock.exporting);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const unavailable = !db || exportData.busy;
+  const unavailable = !db || exportData.busy || lock.exporting.blocked;
 
   return (
     <section
@@ -63,7 +65,7 @@ export default function BackupSection() {
         onCancel={exportData.cancel}
         returnFocusRef={buttonRef}
       />
-      <BackupImport />
+      <BackupImport lock={lock.importing} />
     </section>
   );
 }

@@ -77,4 +77,5 @@ Approved by the developer with `docs/features/data-import.md`. It settles what w
 - **As built:** no migration step until format version 2. After the confirmation, one `rw`
   transaction over the four data stores clears them and adds the records it described, without
   reading the file again, keeping `id`, `createdAt` and `updatedAt`. `meta` is not part of it.
-  Other open windows are not locked or reloaded.
+  Other open windows are not locked or reloaded. In one window, export and import exclude each
+  other (`hooks/useExportImportLock.ts`).

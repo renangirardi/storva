@@ -18,7 +18,7 @@
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` (66),
-`lib/db/` (51), `hooks/` (48); `testing/` (36) holds shared test helpers, listed only when notable.
+`lib/db/` (51), `hooks/` (49); `testing/` (36) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -26,8 +26,8 @@ Main files only. Flat folders over 20 files: `components/` (109), `lib/domain/` 
 - `data-export` — `components/{BackupSection,BackupDamageDialog}.tsx`, `hooks/useDataExport.ts`,
   `lib/backup/*.ts`, `lib/db/{readBackupRecords,saveLastExportAt}.ts`, `components/appVersion.ts`,
   `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts`, `components/ConfirmDialogDetails.tsx`
-- `data-import` — `components/BackupImport{,Button,Dialog}.tsx`, `hooks/useDataImport.ts`,
-  `lib/db/{readDeviceData,replaceAllData,dataTables}.ts`, `lib/platform/readFileText.ts`
+- `data-import` — `components/BackupImport{,Button,Dialog}.tsx`, `lib/platform/readFileText.ts`,
+  `hooks/use{DataImport,ExportImportLock}.ts`, `lib/db/{readDeviceData,replaceAllData,dataTables}`
 - `exercise-management` — `components/{ExerciseList,ExerciseForm,ExerciseListItem}.tsx`,
   `components/{NewExerciseScreen,EditExerciseScreen,DeleteExerciseSection}.tsx`,
   `lib/domain/{exercise,validateExerciseForm,exerciseDeleteBlockers}.ts`,
