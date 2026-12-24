@@ -18,8 +18,9 @@ Each entry: one to two sentences, tagged with a status.
 Resolved (`done`) entries are in `docs/feature-backlog-archive.md`.
 
 All slices of `malformed-record-handling` are done (`unreadable-exercise-*`, `unreadable-workout-*`
-and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. Repair means delete only, except for a damaged `muscleGroupIds`
-or `archivedAt`; editing a damaged record is a later feature.
+and `unreadable-session-records`), and so is `unreadable-muscle-group-records`. Repair means delete
+only, except for a damaged `muscleGroupIds` or `archivedAt`; editing a damaged record is a later
+feature.
 
 - **data-export-import** — `planned`
   Export all app data to a JSON file, and import such a file back
