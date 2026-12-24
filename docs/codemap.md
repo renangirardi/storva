@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-23 by Artificer (`/quest-forge unreadable-workout-editing`).
+> Updated 2026-12-24 by Artificer (`/quest-forge unreadable-session-records`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -16,8 +16,8 @@
 | `testing/` | Test fixtures | `components/`, `hooks/`, `lib/{db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (97), `lib/domain/` (65),
-`lib/db/` (46), `hooks/` (40); `testing/` (30) holds shared test helpers, listed only when notable.
+Main files only. Flat folders over 20 files: `components/` (99), `lib/domain/` (65),
+`lib/db/` (46), `hooks/` (43); `testing/` (30) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -90,12 +90,12 @@ Main files only. Flat folders over 20 files: `components/` (97), `lib/domain/` (
   `components/{StartWorkoutSection,WorkoutRows}.tsx`
 - `workouts-exercise-badges` — `components/WorkoutExerciseBadges.tsx` (`/workouts` row badges, used
   by `components/WorkoutRows.tsx`); `badgeStyle`, `missingBadgeStyle` in `styles/controls.ts`
-- `workout-history` — `components/{HistoryList,HistoryListItem,HistoryEntryScreen}.tsx`,
-  `components/{HistorySessionDetail,HistoryExerciseSection,HistoryDeletedNotice}.tsx`,
+- `workout-history` — `components/{HistoryList,HistoryEntryRows,HistoryListItem}.tsx`,
+  `components/History{EntryScreen,SessionDetail,ExerciseSection,DeletedNotice,RowDelete}.tsx`,
   `components/{DeleteHistoryEntrySection,UnreadableHistoryItem,UnreadableHistoryDetail}.tsx`,
-  `hooks/{useHistoryEntries,useHistoryEntry,useHistoryEntryDelete,useHistoryDeletedNotice}.ts`,
-  `lib/domain/{historyEntry,formatHistoryEntry}.ts`, `lib/db/{list,get,delete}HistoryEntr*.ts`;
-  reads finished `workout_sessions` via `finishedSessionSchema` (`lib/domain/workoutSession.ts`);
+  `hooks/useHistory{Entries,Entry,EntryDelete,DeletedNotice,Line,ListFocus}.ts`,
+  `hooks/useReportUnmountWhileOpen.ts` (also for unreadable workouts), every session record not
+  in progress: `lib/domain/{historyEntry,formatHistoryEntry}.ts`, `lib/db/*HistoryEntr*.ts`;
   `components/WorkoutSavedLinks.tsx` adds `View in history` to `workout-session`'s summary
 - `history-pagination` — `lib/domain/historyPages.ts` (page size 20, `page` parameter rules, slice,
   paths), `components/HistoryEntriesPage.tsx` (reads `?page=`, notice, focus after a pager link),
