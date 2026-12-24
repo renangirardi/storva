@@ -91,3 +91,7 @@
 - **data-export** — `done`
   Settings has a Backup section that downloads all data as one JSON file, checked with the
   validator `data-import` will use. Damaged records are listed before anything is left out.
+- **data-import** — `done`
+  The Backup section imports a backup file: it checks the file, asks with the counts now and in the
+  file, then replaces all data in one transaction or changes nothing. Export and import exclude each
+  other. Completes Quest Brief criterion 4.
