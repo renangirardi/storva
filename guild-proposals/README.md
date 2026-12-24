@@ -38,3 +38,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-23
 - [Prove the view is still stale](2026-12-23-prove-the-view-is-still-stale.md)
   — Testing/QA — storva, 2026-12-23
+- [Every stored record has one screen](2026-12-24-every-stored-record-has-one-screen.md)
+  — Data — storva, 2026-12-24

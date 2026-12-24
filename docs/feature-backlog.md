@@ -23,7 +23,7 @@ check (2026-12-05). The exercise slices (`unreadable-exercise-*`) and the workou
 cover stored records. Repair means delete only in this iteration, except for a damaged
 `muscleGroupIds` or `archivedAt`; editing a damaged record is a later feature.
 
-- **unreadable-session-records** — `planned`
+- **unreadable-session-records** — `in-progress`
   A `workout_sessions` record whose `status` is neither `in-progress` nor
   `finished` shows in history as `Unreadable workout` with Delete, and an
   unreadable record with a non-string key gets a Delete action too.
