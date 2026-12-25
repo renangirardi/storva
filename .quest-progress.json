@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T02:11:46Z",
+  "updatedAt": "2026-12-25T02:14:34Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1595,10 +1595,10 @@
       "steps": {
         "quartermaster": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "scribe": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         }
       },
@@ -1619,7 +1619,7 @@
         "data-import",
         "export-reminder"
       ],
-      "note": "Scope approved 2026-12-25 at main 61ad663. The developer chose to ship without the manual Android checks (data-import Brief, criterion 6 a-d; screen reader), which stay pending. Quartermaster: suite 4649 passed/3 expected-fail/0 failing, /lib lines 99.54%; CI run 51694267637 success; staged audit run 51697327627 success (score at least 90, exact value not read); no Dexie change. The developer promoted it in the Vercel dashboard (no Vercel login in the session); the staged /api/health was left for the developer to check first and was not reported back. Production served 30f8606 at 02:09Z and 61ad663 at 02:11Z (deployedAt is approximate), read from App version on /settings; /api/health ok and the main routes 200 after promotion. A first promotion, of the ship record branch (cef7c48, GitHub deployment 8834508846), did not change the live site. Runtime logs not checked. No incident."
+      "note": "Scope approved 2026-12-25 at main 61ad663. The developer chose to ship without the manual Android checks (data-import Brief, criterion 6 a-d; screen reader), which stay pending. Quartermaster: suite 4649 passed/3 expected-fail/0 failing, /lib lines 99.54%; CI run 51694267637 success; staged audit run 51697327627 success (score at least 90, exact value not read); no Dexie change. The developer promoted it in the Vercel dashboard (no Vercel login in the session); the staged /api/health was left for the developer to check first and was not reported back. Production served 30f8606 at 02:09Z and 61ad663 at 02:11Z (deployedAt is approximate), read from App version on /settings; /api/health ok and the main routes 200 after promotion. A first promotion, of the ship record branch (cef7c48, GitHub deployment 8834508846), did not change the live site. Runtime logs not checked. No incident. Quartermaster Checkpoint approved. Scribe updated README.md (backup, export reminder, damaged records) and docs/accessibility.md (score row, 8 PENDING rows); guildhall check clean. The data-export airplane-mode check on Android (criterion 6) is pending too."
     }
   ],
   "upgrades": [
