@@ -92,7 +92,7 @@ describe("ConfirmedDiscardButton", () => {
 
     await waitFor(() => expect(onDiscarded).toHaveBeenCalledTimes(1));
     expect(discard).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("closes without reporting when there was nothing left to discard", async () => {
@@ -145,7 +145,7 @@ describe("ConfirmedDiscardButton", () => {
       await user.click(confirmButton());
 
       expect((await screen.findByRole("alert")).textContent).toBe(FAILED);
-      expect(screen.queryByRole("dialog")).toBeNull();
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
       expect(onDiscarded).not.toHaveBeenCalled();
       expect(consoleError).toHaveBeenCalledTimes(1);
       expect(JSON.parse(String(consoleError.mock.calls[0][0]))).toMatchObject({
@@ -174,7 +174,7 @@ describe("ConfirmedDiscardButton", () => {
     await user.click(confirmButton());
 
     await waitFor(() => expect(onDiscarded).toHaveBeenCalledTimes(1));
-    expect(screen.queryByText(FAILED)).toBeNull();
+    await waitFor(() => expect(screen.queryByText(FAILED)).toBeNull());
   });
 
   it("stays open on Escape while busy", async () => {

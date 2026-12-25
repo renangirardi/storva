@@ -69,6 +69,21 @@ export async function reminderRead(read: unknown) {
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 }
 
+/**
+ * Call before rendering. The returned wait ends once the reminder listens for a
+ * return to the foreground; a return before that is lost.
+ */
+export function watchForReturnListener() {
+  const listen = vi.spyOn(document, "addEventListener");
+  return () =>
+    waitFor(() =>
+      expect(listen).toHaveBeenCalledWith(
+        "visibilitychange",
+        expect.any(Function),
+      ),
+    );
+}
+
 /** The app comes back to the foreground (or goes to the background). */
 export function changeVisibility(state: "visible" | "hidden" = "visible") {
   vi.spyOn(document, "visibilityState", "get").mockReturnValue(state);

@@ -63,7 +63,7 @@ describe("MuscleGroupsScreen delete block (exercise-muscle-groups, criterion 5)"
     await screen.findByText(`Delete "Peito"? This can't be undone.`);
     await db.exercises.add(loadExercise("Fly", { muscleGroupIds: [peito] }));
 
-    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await user.click(await screen.findByRole("button", { name: "Delete" }));
 
     expect((await screen.findByRole("alert")).textContent).toBe(
       "This muscle group is used by these exercises: Fly. Remove it from them first.",

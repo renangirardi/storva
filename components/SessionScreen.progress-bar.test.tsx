@@ -238,7 +238,9 @@ describe("SessionScreen progress bar", () => {
 
     it("is 32px while the session view is mounted and empty again after unmount", async () => {
       const { unmount } = await renderScreen();
-      expect(document.documentElement.style.scrollPaddingTop).toBe("32px");
+      await waitFor(() =>
+        expect(document.documentElement.style.scrollPaddingTop).toBe("32px"),
+      );
 
       unmount();
 

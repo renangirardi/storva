@@ -12,6 +12,7 @@ import {
   SCROLL_DATABASE,
   SESSIONS_STORE,
   settle,
+  settleOn,
   spyOnScroll,
   startScrollTest,
 } from "@/testing/sessionScrollScreen";
@@ -198,7 +199,9 @@ describe("SessionScreen does not move on (session-scroll-to-next-exercise)", () 
       await waitFor(async () =>
         expect((await stored()).exercises[0].done).toBe(false),
       );
-      await settle();
+      await screen.findByRole(role, { name: nameAfter });
+      // The checkbox keeps its name; only the highlight shows the change.
+      await settleOn("Bench press");
       expect(scrollIntoView).not.toHaveBeenCalled();
       expect(scrollTo).not.toHaveBeenCalled();
       expect(document.activeElement).toBe(control(role, nameAfter));
@@ -345,6 +348,10 @@ describe("SessionScreen does not move on (session-scroll-to-next-exercise)", () 
     );
     await settle();
     expect((await stored()).exercises[0].done).toBe(false);
+    // The screen can be behind both saves. Bench press is current before them
+    // too, so wait for the unchecked set, which only the second save leaves.
+    await waitFor(() => expect(first.checked).toBe(false));
+    await settleOn("Bench press");
     expect(isCurrent("Bench press")).toBe(true);
     expect(scrollIntoView).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(first);

@@ -17,6 +17,7 @@ import {
   setSearchParams,
 } from "@/testing/nextNavigation";
 import { deleteRawRecord, putRawRecord } from "@/testing/rawIndexedDb";
+import { waitForGone } from "@/testing/waits";
 import EditExerciseScreen from "./EditExerciseScreen";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -292,7 +293,7 @@ describe("EditExerciseScreen", () => {
       await user.click(screen.getByRole("button", { name: "Delete" }));
 
       await waitFor(() => expect(routerPush).toHaveBeenCalledTimes(1));
-      expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+      await waitForGone(() => screen.queryByRole("button", { name: "Delete" }));
       expect(screen.queryByRole("dialog")).toBeNull();
     });
   });

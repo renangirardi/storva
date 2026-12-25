@@ -183,3 +183,10 @@ export async function seededGroupId(
   }
   return group.id;
 }
+
+/** What Dexie rejects with when storage is full. */
+export function quotaError(): Error {
+  return Object.assign(new Error("Quota exceeded"), {
+    name: "QuotaExceededError",
+  });
+}

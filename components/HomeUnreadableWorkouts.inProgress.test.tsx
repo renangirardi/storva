@@ -1,4 +1,10 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  configure,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startWorkoutSession } from "@/lib/db/startWorkoutSession";
@@ -28,6 +34,11 @@ import { storedWorkout } from "@/testing/workoutFixtures";
 import WorkoutList from "./WorkoutList";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
+
+// Under heavy load Home takes over 1 s to show what these tests wait for. The
+// test limit rises too, so that a wait that runs out is the one reported.
+configure({ asyncUtilTimeout: 4000 });
+vi.setConfig({ testTimeout: 10_000 });
 
 // Feature: unreadable-workout-start, criterion 3 with a session in progress,
 // and scope item 4's focus after a discard with the section on screen.

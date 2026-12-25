@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T14:04:40Z",
+  "updatedAt": "2026-12-25T17:23:38Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1495,6 +1495,37 @@
       },
       "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint: the developer approved the Brief as written, with the recommended answers to questions 1-5. Artificer: 4757 passing, 0 failing, no regression, every local CI check 0. Beyond the Brief: clearing site data removes the service worker, whose controllerchange made the updater reload at once, so createServiceWorkerUpdater.ts now reloads only for a new controller (one test added, seen failing first). Verified in Chromium on /, /history and /session. Artificer Checkpoint approved, updater fix included. Sentinel: 4799 passing, 0 failing, 42 new tests, 28 of the 55 in the four files fail on the old code. One 3-shard run had 2 failures in untouched files (EditExerciseScreen.unreadable-delete, EditWorkoutScreen.unreadable-log), which passed alone and in the full run. Observation: an abort in the middle of the populate seeding gives an unhandled BulkError in vitest (existing code). Sentinel Checkpoint approved. Warden pass 1 (4799 passing, no regression, every local CI check 0): nothing blocking; should-fix 1-3 and notes 4, 5 and 8 are documentation only; notes 6, 7 and 9 need no change. BackupSection.lock.test.tsx is flaky under load on the base commit too. Warden Checkpoint: the developer chose to have the orchestrator fix 1-5 and 8 (documentation only) directly, without a new cycle, then completion and the PR. Pre-ship, manual: criterion 6 in Chrome on Android with TalkBack.",
       "completedAt": "2026-12-25T14:04:40Z"
+    },
+    {
+      "slug": "load-sensitive-tests",
+      "brief": "docs/features/load-sensitive-tests.md",
+      "status": "done",
+      "forgedAt": "2026-12-25T14:58:57Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T14:58:57Z",
+        "passing": 4799,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Baseline at commit c224a82, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written. Evidence and the uncommitted probe are in the project files, load-sensitive-tests/. Herald Checkpoint: the developer approved the Brief with the recommended defaults, and question 5's alternative (backlog entries for the suspicions a and b). Artificer (38af851): 4799 passing, 0 failing, every local CI check 0. Under both probe forms only MuscleGroupsScreen.test.tsx > removes the group and focuses the New muscle group field (281) still fails: the live query removes the row before React renders `deleted`, so focus is lost; an app race, not a test order problem. Two extra tests fixed (scroll-guards queued uncheck, ExportReminder.live foreground return). Artificer Checkpoint approved: the developer accepted MuscleGroupsScreen 281 by name as still failing under the probe only, with a backlog entry for the app race (muscle-group-delete-focus). Sentinel: 4799 passing, 0 failing, in 3 full runs (2 with coverage, lib 99.55% lines); every local CI check 0. Natural load 30/30 for each of the three files. clearInterval mutation: the four interval tests fail. Fixed 3 commits (scroll-guards could check too early; two unreadable-delete tests), so 4 of the 5 extra tests are used. Criterion 1 not fully met: under the wide probe two more tests failed once each (SessionScreen.saving 919, StartWorkoutSection.unreadableStart 179), over the limit of five, not edited. Sentinel Checkpoint approved: the developer allowed a sixth extra test; the orchestrator fixed both (SessionScreen.saving, StartWorkoutSection.unreadableStart), 51 of 51 runs of the two tests under the wide probe. Brief Scope item 7 records written. Warden pass 1 (4799 passing, no regression, every local CI check 0): nothing blocking. Should-fix 1: three no-scroll tests in scroll-guards (150-225) can check too early and the settle() comment in sessionScrollScreen.tsx is outdated; should-fix 2: conformance note 43 incomplete; notes 3 and 6 are comment or documentation; notes 4 (hygiene edits quotaError, nameField, DISCARD_FAILED listed), 5 and 7 need no change. Afterwards the full suite ran once more under the wide probe: only MuscleGroupsScreen 281 failed. Warden Checkpoint: the developer chose to have the orchestrator fix the texts (2, 3, 6 and the settle() comment) directly, without a new cycle, and to log the three scroll tests as no-scroll-tests-check-too-early.",
+      "completedAt": "2026-12-25T17:23:38Z"
     }
   ],
   "deploys": [

@@ -107,11 +107,13 @@ const storedSession = async () =>
 
 /**
  * The browser aborts the open transaction, then closes the connection, on the
- * first call of one `IDBObjectStore` method of `storeName`.
+ * first call of one `IDBObjectStore` method of `storeName`; with `key`, on
+ * the first that writes the record of that key.
  */
 function closeDuring(
   method: "add" | "getAll" | "delete" | "put",
   storeName: string,
+  key?: string,
 ) {
   const original = IDBObjectStore.prototype[method] as (
     ...args: unknown[]
@@ -122,7 +124,9 @@ function closeDuring(
     ...args: unknown[]
   ) {
     const request = original.apply(this, args);
-    if (this.name === storeName && hit.count === 0) {
+    const written = (args[0] as { key?: unknown } | undefined)?.key;
+    const wanted = key === undefined || written === key;
+    if (this.name === storeName && wanted && hit.count === 0) {
       hit.count += 1;
       const transaction = this.transaction;
       const connection = transaction.db;
@@ -335,7 +339,8 @@ describe("criterion 5: during other work", () => {
   it("keeps the downloaded file when the close comes while the export date is saved", async () => {
     const { user } = await readyToExport();
     const before = await lastExportAt();
-    const hit = closeDuring("put", "meta");
+    // The storage check saved at launch writes to `meta` too.
+    const hit = closeDuring("put", "meta", LAST_EXPORT_KEY);
 
     await user.click(exportButton());
     await blocked();

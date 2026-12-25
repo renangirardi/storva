@@ -176,7 +176,7 @@ describe("Start of a workout damaged after it was listed (criterion 4)", () => {
     await user.click(button("Start, Push day 2"));
 
     await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/session"));
-    expect(screen.queryByText(REFUSED)).toBeNull();
+    await waitFor(() => expect(screen.queryByText(REFUSED)).toBeNull());
   });
 
   it("makes one attempt on a double tap", async () => {

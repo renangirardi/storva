@@ -32,16 +32,23 @@ Older Briefs still use that name.
   Keep focus on `/exercises` when another window deletes or repairs an unreadable exercise while
   its delete dialog is open, as `/workouts` does (`unreadable-workout-list`, Warden note 10; found
   by reading the code, not reproduced).
-- **home-loading-wait-in-tests** — `planned` (low priority)
-  `HomeUnreadableWorkouts.inProgress.test.tsx` can still time out under very heavy load, about one
-  run in 18 with 16 CPU loaders on 4 cores: `findByRole` gives up after 1 s while Home is loading
-  (Sentinel, `focus-on-unavailable-controls`; also seen before that feature). Not in the
-  four CI failures read.
-- **load-sensitive-tests** — `planned`
-  Wait for the dialog to close or for focus after `findByRole("alert")`, as `HomeUnreadableWorkouts`
-  now does: the dialog closes in an effect that can run later under load, and an empty `act` does
-  not flush it. About 25 assertions share the pattern. Also study `BackupSection.lock.test.tsx`
-  and `EditWorkoutScreen.unreadable-log.test.tsx`, which fail now and then under load.
+- **no-scroll-tests-check-too-early** — `planned` (low priority)
+  Three "no scroll" tests in `SessionScreen.scroll-guards.test.tsx` (150-225) can pass before a late
+  scroll runs: use `settleOn` or a visible signal plus `flushEffects` (Warden,
+  `load-sensitive-tests`).
+- **unreadable-log-test-failure** — `planned` (low priority)
+  `EditWorkoutScreen.unreadable-log.test.tsx` failed once in a sharded run: seen once, not
+  reproduced in 37 runs under load, cause unknown. Read the message if it fails again.
+- **rest-over-at-exercise-change** — `planned` (low priority)
+  Keep "Rest over" when the rest ends in the instant after the current exercise changes: today it
+  may be cleared at once (`useRestTimer.ts`, 78-106; read in the code, not reproduced).
+- **pager-focus-before-effects** — `planned` (low priority)
+  Keep the focus move of a history pager tap made before the list's first effects run
+  (`useHistoryListFocus.ts`, 31-36; read in the code, not reproduced).
+- **muscle-group-delete-focus** — `planned` (low priority)
+  Move focus to `New muscle group` after a delete even when the live query removes the row before
+  React renders `deleted` (`MuscleGroupRow.tsx`, `useMuscleGroupDelete.ts`): focus is lost.
+  Reproduced only with React delayed by the probe of `load-sensitive-tests`.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
@@ -59,10 +66,6 @@ Older Briefs still use that name.
   Replace the local colour helpers in `UpdateBanner.test.tsx` and
   `ConfirmDialog.test.tsx` with `testing/colors.ts` (Warden F3,
   `ui-palette-refresh`). Helper moves only; no assertion changes.
-- **effect-flush-other-tests** — `planned` (low priority)
-  Check and flush effects in `ConfirmedDiscardButton.test.tsx`, `MuscleGroupsScreen.test.tsx`
-  and `HomeSessionSection.test.tsx`, which may share the race of `intermittent-effect-tests`
-  (its Feature Brief, question 3). No failure seen yet; no assertion changes.
 - **matching-test-files** — `planned` (low priority)
   Give the 12 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).

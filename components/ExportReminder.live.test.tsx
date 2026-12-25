@@ -18,6 +18,7 @@ import {
   reminderBox,
   reminderRead,
   setNow,
+  watchForReturnListener,
 } from "@/testing/exportReminderScreen";
 import { seedPushDaySession } from "@/testing/sessionFixtures";
 import ExportReminder from "./ExportReminder";
@@ -126,8 +127,11 @@ describe("ExportReminder stays current (criterion 5)", () => {
     const db = databases.open();
     await saveLastExportAt(db, daysFromNow(-13).toISOString());
     await addFinished(db, daysFromNow(-1));
+    const listening = watchForReturnListener();
     renderReminder(db);
     await reminderRead(readExportReminderRecords);
+    // Without the reminder's listener, the return to the foreground is lost.
+    await listening();
     expect(reminderBox()).toBeNull();
 
     vi.setSystemTime(daysFromNow(2));

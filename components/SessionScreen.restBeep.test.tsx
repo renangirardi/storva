@@ -1,5 +1,4 @@
 import {
-  act,
   fireEvent,
   render,
   screen,
@@ -26,6 +25,7 @@ import {
   stopButton,
   tearDownBeepScreen,
 } from "@/testing/restBeepScreen";
+import { flushEffects } from "@/testing/waits";
 import SessionScreen from "./SessionScreen";
 
 // rest-timer-beep, criteria 2 and 3, against a real database.
@@ -171,7 +171,7 @@ describe("beeps once at zero in the foreground (criterion 3)", () => {
     );
     // The bar leaves the DOM before React runs its passive cleanups (the
     // interval's clearInterval); flush them so no tick can fire in between.
-    await act(async () => {});
+    flushEffects();
 
     advance(120_000);
     expect(oscillators()).toHaveLength(0);

@@ -264,8 +264,10 @@ describe("no writes, and the run ends with the screen (criteria 4 and 5)", () =>
 
     const content = screen.getByRole("heading", { level: 1 }).parentElement;
     expect(content?.style.paddingBottom).toBe(REST_TIMER_RESERVED_SPACE);
-    expect(document.documentElement.style.scrollPaddingBottom).toBe(
-      REST_TIMER_RESERVED_SPACE,
+    await waitFor(() =>
+      expect(document.documentElement.style.scrollPaddingBottom).toBe(
+        REST_TIMER_RESERVED_SPACE,
+      ),
     );
   });
 });

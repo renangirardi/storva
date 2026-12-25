@@ -17,6 +17,7 @@ import {
   writeElsewhere,
   writeUnseen,
 } from "@/testing/unreadableWorkoutFixtures";
+import { waitForGone } from "@/testing/waits";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -115,7 +116,8 @@ describe("Delete from the unreadable state", () => {
     await view.user.click(confirmButton());
 
     await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/workouts"));
-    await act(async () => {});
+    // The screen leaves after the push; an empty `act` does not wait for it.
+    await waitForGone(() => screen.queryByRole("button"));
     expect(routerPush).toHaveBeenCalledTimes(1);
     expect(await view.db.workouts.toArray()).toEqual([view.legs]);
     expect(seen.notFound).toBe(false);
@@ -177,8 +179,7 @@ describe("Delete from the unreadable state", () => {
 
     expect((await screen.findByRole("alert")).textContent).toBe(IN_PROGRESS);
     // The dialog hands focus back in an effect, after the alert is on screen.
-    await act(async () => {});
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.activeElement).toBe(view.button());
     expect(await view.stored()).toEqual(view.record);
     expect(routerPush).not.toHaveBeenCalled();
@@ -217,9 +218,8 @@ describe("Delete from the unreadable state", () => {
     expect((await screen.findByRole("alert")).textContent).toBe(
       "Couldn't delete the workout. Try again.",
     );
-    await act(async () => {});
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(store.failures).toBe(1);
-    expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(view.button());
     expect(routerPush).not.toHaveBeenCalled();
     vi.restoreAllMocks();

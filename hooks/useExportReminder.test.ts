@@ -12,6 +12,7 @@ import {
   PERSISTED,
   reminderRead,
   setNow,
+  watchForReturnListener,
 } from "@/testing/exportReminderScreen";
 import { useExportReminder } from "./useExportReminder";
 
@@ -94,8 +95,11 @@ describe("useExportReminder", () => {
       key: "lastExportAt",
       value: daysFromNow(-13).toISOString(),
     });
+    const listening = watchForReturnListener();
     const { result } = renderReminder(db);
     await reminderRead(readExportReminderRecords);
+    // Without the hook's listener, the return to the foreground is lost.
+    await listening();
     expect(result.current).toBe(false);
 
     vi.setSystemTime(daysFromNow(2));
