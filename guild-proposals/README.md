@@ -56,3 +56,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-25
 - [A bar that can wrap is measured](2026-12-25-measure-a-bar-that-can-wrap.md)
   — UX/Frontend — storva, 2026-12-25
+- [Force a timing window a test run skips](2026-12-25-force-the-race-the-test-dom-skips.md)
+  — Testing/QA — storva, 2026-12-25
