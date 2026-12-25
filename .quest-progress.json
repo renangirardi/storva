@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-24T23:53:31Z",
+  "updatedAt": "2026-12-25T01:02:06Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1588,6 +1588,38 @@
         "lighthouse-on-staged-deployment"
       ],
       "note": "Scope approved 2026-12-21: PR #40 merged as 30f8606; staged deployment storva-oao91azs5-renan-7e40.vercel.app; production alias on 095165f (docs-only after d6733c2). Quartermaster: suite 3431 passed/3 expected-fail/0 failing, coverage lines 99.22%; CI run 50860973279 success; dispatched staged audit run 50863232618 success, accessibility 100; staged URL behind Deployment Protection, existing bypass secret worked; deployment_status run 50861032622 skipped for the staged deployment; /, /api/health, manifest, sw.js 200 via vercel curl; promoted dpl_4HPv8sM886vcpENvjrez5JkFznpx, storva-jet.vercel.app serves 30f8606, health ok after promotion. No incident. docs/accessibility.md score row added (uncommitted). Flaky: DeleteExerciseSection re-check test failed once on bd15f26 CI. Scribe updated README.md (Deployment: staged production deployment, audited before promotion), moved the done entry to docs/feature-backlog-archive.md; orchestrator added the deployment_status environment (Production, GitHub deployment 8734407263) to the docs/accessibility.md row for Brief criterion 6b; guildhall check clean. Scribe Checkpoint approved."
+    },
+    {
+      "deployedAt": null,
+      "checkpoint": "approved",
+      "steps": {
+        "quartermaster": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "scribe": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "commit": null,
+      "featuresIncluded": [
+        "intermittent-effect-tests",
+        "secondary-button-border-longhands",
+        "unreadable-exercise-at-finish",
+        "unreadable-exercise-list",
+        "unreadable-exercise-editing",
+        "unreadable-exercise-in-workouts",
+        "unreadable-workout-list",
+        "unreadable-workout-start",
+        "unreadable-workout-editing",
+        "unreadable-session-records",
+        "unreadable-muscle-group-records",
+        "data-export",
+        "data-import",
+        "export-reminder"
+      ],
+      "note": "Scope approved 2026-12-25 at main 61ad663. The developer chose to ship without the manual Android checks (data-import Brief, criterion 6 a-d; screen reader), which stay pending. Quartermaster: suite 4649 passed/3 expected-fail/0 failing, /lib lines 99.54%; CI run 51694267637 success; staged audit run 51697327627 success (score at least 90, exact value not read); no Dexie change. Not promoted yet: no Vercel login in the session, staged /api/health unverified."
     }
   ],
   "upgrades": [
