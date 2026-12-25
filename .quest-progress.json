@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T11:34:26Z",
+  "updatedAt": "2026-12-25T11:43:33Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1450,8 +1450,8 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
-          "checkpoint": "pending"
+          "status": "done",
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
@@ -1464,10 +1464,30 @@
       },
       "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers. Artificer Checkpoint approved: 4649 passing, no regression, every CI check 0; Save button extracted to components/SaveButton.tsx. Sentinel: 4743 passing, 0 failing, 94 new tests, 93 of which fail on the old code. Criterion 5, HomeUnreadableWorkouts.inProgress under 8 `yes` CPU loaders on 4 cores: old code 9/20, new code 20/20; under 16 loaders: old 1/19, new 17/18, the one failure being a findByRole timeout while Home loads, already seen on the old code (backlog home-loading-wait-in-tests). Sentinel Checkpoint approved. Warden pass 1 (4743 passing, 0 failing, no regression, every local CI check 0): nothing blocking; should-fix 1 (the ask guard in useHistoryEntryDelete.ts matters when the browser closes a busy dialog, and no test covers it) and 2 (conformance note 18 still describes the problem as open); notes 3 (two outdated test comments, ExerciseForm.test.tsx:329 and WorkoutForm.test.tsx:1159) and 4 (ConfirmDialog leaves the busy guard on onConfirm to its callers). Warden Checkpoint: the developer chose to fix 1-4 in one pass without the intermediate Checkpoints, then completion and the PR if Warden is clean.",
       "fixFindings": [
-        "1 (should-fix): components/ConfirmDialog.busy.test.tsx - test, for both history callers, that after the browser closes the busy dialog itself (a close event) focus is on the opener, it is aria-disabled, and a click does not reopen the dialog; it must fail without the guard in hooks/useHistoryEntryDelete.ts ask",
-        "2 (should-fix): docs/conformance.md note 18 - start with Done 2026-12-25 and how it was resolved; drop the last sentence",
-        "3 (note): components/ExerciseForm.test.tsx:329 and components/WorkoutForm.test.tsx:1159 - reword the outdated comments",
-        "4 (note): components/ConfirmDialog.tsx:103 - ignore the confirm button while busy in the component too; keep the callers' refs"
+        {
+          "file": "components/ConfirmDialog.busy.test.tsx",
+          "rule": "Controls that become unavailable while focused",
+          "guild": "UX/Frontend",
+          "summary": "1: test, for both history callers, that after the browser closes the busy dialog itself, focus is on the opener, it is aria-disabled and a click does not reopen the dialog; must fail without the guard in hooks/useHistoryEntryDelete.ts ask"
+        },
+        {
+          "file": "docs/conformance.md",
+          "rule": "convention for done rows",
+          "guild": "Documentation",
+          "summary": "2: note 18 still describes the problem as open"
+        },
+        {
+          "file": "components/ExerciseForm.test.tsx",
+          "rule": "Comments and dead code",
+          "guild": "Code Style",
+          "summary": "3: outdated comment, also in components/WorkoutForm.test.tsx"
+        },
+        {
+          "file": "components/ConfirmDialog.tsx",
+          "rule": "Controls that become unavailable while focused",
+          "guild": "UX/Frontend",
+          "summary": "4: ignore the confirm button while busy in the component too; keep the callers' refs"
+        }
       ]
     }
   ],

@@ -83,11 +83,12 @@ not a new one. "proposed" means the developer has not decided yet.
     check the palette and where one token is used, not literals. A search of `app`,
     `components` and `styles/` at 57806f7 found no hex colour and no size over `1px` outside
     `styles/tokens.ts`. To do: add a check that finds hardcoded values that should be tokens.
-18. Native `disabled` on the focused button, and a failed write does not move focus (lines at
-    b35a19a): `ExerciseForm` (235), `WorkoutForm` (352), `DeleteExerciseSection` (109),
-    `DeleteWorkoutSection` (120), `DeleteHistoryEntrySection` (40), `MuscleGroupAddForm` (47) and
-    `MuscleGroupRenameForm` (59, 66). Found by reading the code; not seen in a browser. Existing
-    tests assert `disabled`, so the fix needs a Brief line first.
+18. Done 2026-12-25 (`focus-on-unavailable-controls`): `aria-disabled` and a guard; the look
+    stays unchanged while busy, as the developer confirmed. As found: native `disabled` on the
+    focused button, and a failed write does not move focus (lines at b35a19a): `ExerciseForm`
+    (235), `WorkoutForm` (352), `DeleteExerciseSection` (109), `DeleteWorkoutSection` (120),
+    `DeleteHistoryEntrySection` (40), `MuscleGroupAddForm` (47) and `MuscleGroupRenameForm`
+    (59, 66). Found by reading the code; not seen in a browser.
 19. Up to about 50 places in 31 test files (b35a19a) replace a Dexie method, not the platform API
     (`spyOnStore` in `testing/rawIndexedDb.ts` does the latter). `AppShell.test.tsx` never calls
     `resetNavigation()`. Low priority: change them when a feature touches those tests.

@@ -1156,8 +1156,8 @@ describe("WorkoutForm focus, limits and edge cases", () => {
     renderForm({ initialValues: withItems(BENCH), onSave });
     const form = button("Save").closest("form")!;
 
-    // Submit events sent straight to the form are not stopped by the
-    // disabled button, so the second one reaches the handler mid-save.
+    // Both submits land before React re-renders; only the handler's ref stops
+    // the second one.
     fireEvent.submit(form);
     fireEvent.submit(form);
 
