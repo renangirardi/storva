@@ -143,7 +143,10 @@ export function finishButton(): HTMLElement {
   return screen.getByRole("button", { name: "Finish workout" });
 }
 
-/** Lets pending saves and effects run, so a scroll that would run has. */
+/**
+ * Lets pending saves run. An effect can still be pending under load: to assert
+ * that nothing scrolled, use `settleOn`.
+ */
 export async function settle(): Promise<void> {
   for (let round = 0; round < 5; round += 1) {
     await new Promise((resolve) => setTimeout(resolve, 0));
