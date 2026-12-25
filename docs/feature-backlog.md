@@ -47,6 +47,10 @@ Older Briefs still use that name.
 - **pager-focus-before-effects** — `planned` (low priority)
   Keep the focus move of a history pager tap made before the list's first effects run
   (`useHistoryListFocus.ts`, 31-36; read in the code, not reproduced).
+- **muscle-group-delete-focus** — `planned` (low priority)
+  Move focus to `New muscle group` after a delete even when the live query removes the row before
+  React renders `deleted` (`MuscleGroupRow.tsx`, `useMuscleGroupDelete.ts`): focus is lost.
+  Reproduced only with React delayed by the probe of `load-sensitive-tests`.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
