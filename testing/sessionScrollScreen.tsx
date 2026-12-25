@@ -16,6 +16,7 @@ import {
   withEntry,
 } from "./sessionFixtures";
 import { storedWorkout } from "./workoutFixtures";
+import { flushEffects } from "./waits";
 
 // The session screen with real saves, for session-scroll-to-next-exercise.
 // Push day is Bench press (3 load sets) then Running (2 duration sets); the
@@ -147,4 +148,14 @@ export async function settle(): Promise<void> {
   for (let round = 0; round < 5; round += 1) {
     await new Promise((resolve) => setTimeout(resolve, 0));
   }
+}
+
+/**
+ * For asserting that nothing scrolled: waits until `name` is current, then lets
+ * the work and the effects still pending run. A scroll comes from an effect.
+ */
+export async function settleOn(name: string): Promise<void> {
+  await expectCurrent(name);
+  await settle();
+  flushEffects();
 }
