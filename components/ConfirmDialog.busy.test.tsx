@@ -35,7 +35,8 @@ vi.mock("@/lib/db/deleteHistoryEntry", { spy: true });
 vi.mock("@/lib/db/deleteMuscleGroup", { spy: true });
 
 // focus-on-unavailable-controls, criterion 4: the dialog while busy, through
-// its real callers, which own the guard on the confirm button.
+// its real callers. The dialog ignores confirm while busy; the callers' refs
+// stop a second call made before the next render.
 // axe takes seconds when the whole suite shares the machine.
 vi.setConfig({ testTimeout: 20000 });
 
@@ -48,17 +49,23 @@ afterEach(async () => {
   await databases.dispose();
 });
 
-/** The dialog open, the confirm button pressed and the action held. */
-async function held({ render: renderCaller, confirmLabel }: DialogCaller) {
+/** The dialog open, focus on `Cancel` and the action held from now on. */
+async function opened({ render: renderCaller, confirmLabel }: DialogCaller) {
   const caller = await renderCaller(databases.open());
   await caller.user.click(caller.opener());
   await waitFor(() => expect(document.activeElement).toBe(inDialog("Cancel")));
   const { fail } = await caller.hold();
   const confirm = () => inDialog(confirmLabel);
   const cancel = () => inDialog("Cancel");
-  await caller.user.click(confirm());
-  await twoFrames();
   return { ...caller, confirm, cancel, fail };
+}
+
+/** The dialog open, the confirm button pressed and the action held. */
+async function held(dialogCaller: DialogCaller) {
+  const caller = await opened(dialogCaller);
+  await caller.user.click(caller.confirm());
+  await twoFrames();
+  return caller;
 }
 
 describe.each([...RECORD_CALLERS, ...OTHER_CALLERS])(
@@ -69,6 +76,20 @@ describe.each([...RECORD_CALLERS, ...OTHER_CALLERS])(
 
       expectBusyWithFocus(confirm());
       expectUnavailable(cancel());
+    });
+
+    it("runs the action once for two presses on confirm before React renders", async () => {
+      const { confirm, action } = await opened(caller);
+      const button = confirm();
+
+      // One `act`, so nothing renders between the two native clicks.
+      await act(async () => {
+        button.click();
+        expectAvailable(button);
+        button.click();
+      });
+
+      expect(action).toHaveBeenCalledTimes(1);
     });
 
     it("does not run the action again for a click, Enter or Space on confirm", async () => {

@@ -321,13 +321,13 @@ describe("ExerciseForm", () => {
       expect(saveButton().getAttribute("aria-disabled")).toBe("true");
     });
 
-    it("ignores a second submit that reaches the form before the disabled Save takes effect", () => {
+    it("ignores a second submit sent straight to the form while Save is aria-disabled", () => {
       const onSave = vi.fn(() => new Promise<ExerciseSaveOutcome>(() => {}));
       renderForm({ initialValues: validLoadFormValues(), onSave });
       const form = saveButton().closest("form")!;
 
-      // Both submits land before React re-renders; only the handler's ref stops
-      // the second one.
+      // Save is already aria-disabled, but that does not stop a submit sent
+      // straight to the form; only the handler's ref does.
       fireEvent.submit(form);
       fireEvent.submit(form);
 
