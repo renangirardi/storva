@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T11:50:09Z",
+  "updatedAt": "2026-12-25T12:03:32Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1454,39 +1454,33 @@
           "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "done",
-          "checkpoint": "approved"
+          "status": "pending",
+          "checkpoint": "pending"
         },
         "warden": {
           "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers. Artificer Checkpoint approved: 4649 passing, no regression, every CI check 0; Save button extracted to components/SaveButton.tsx. Sentinel: 4743 passing, 0 failing, 94 new tests, 93 of which fail on the old code. Criterion 5, HomeUnreadableWorkouts.inProgress under 8 `yes` CPU loaders on 4 cores: old code 9/20, new code 20/20; under 16 loaders: old 1/19, new 17/18, the one failure being a findByRole timeout while Home loads, already seen on the old code (backlog home-loading-wait-in-tests). Sentinel Checkpoint approved. Warden pass 1 (4743 passing, 0 failing, no regression, every local CI check 0): nothing blocking; should-fix 1 (the ask guard in useHistoryEntryDelete.ts matters when the browser closes a busy dialog, and no test covers it) and 2 (conformance note 18 still describes the problem as open); notes 3 (two outdated test comments, ExerciseForm.test.tsx:329 and WorkoutForm.test.tsx:1159) and 4 (ConfirmDialog leaves the busy guard on onConfirm to its callers). Warden Checkpoint: the developer chose to fix 1-4 in one pass without the intermediate Checkpoints, then completion and the PR if Warden is clean.",
+      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers. Artificer Checkpoint approved: 4649 passing, no regression, every CI check 0; Save button extracted to components/SaveButton.tsx. Sentinel: 4743 passing, 0 failing, 94 new tests, 93 of which fail on the old code. Criterion 5, HomeUnreadableWorkouts.inProgress under 8 `yes` CPU loaders on 4 cores: old code 9/20, new code 20/20; under 16 loaders: old 1/19, new 17/18, the one failure being a findByRole timeout while Home loads, already seen on the old code (backlog home-loading-wait-in-tests). Sentinel Checkpoint approved. Warden pass 1 (4743 passing, 0 failing, no regression, every local CI check 0): nothing blocking; should-fix 1 (the ask guard in useHistoryEntryDelete.ts matters when the browser closes a busy dialog, and no test covers it) and 2 (conformance note 18 still describes the problem as open); notes 3 (two outdated test comments, ExerciseForm.test.tsx:329 and WorkoutForm.test.tsx:1159) and 4 (ConfirmDialog leaves the busy guard on onConfirm to its callers). Warden Checkpoint: the developer chose to fix 1-4 in one pass without the intermediate Checkpoints, then completion and the PR if Warden is clean. Warden pass 2: findings 1, 2 and 4 fixed, no production defect, no regression; new A (should-fix) and B, C (notes), tests and comments only, fixed in the same pass the developer approved.",
       "fixFindings": [
-        {
-          "file": "components/ConfirmDialog.busy.test.tsx",
-          "rule": "Controls that become unavailable while focused",
-          "guild": "UX/Frontend",
-          "summary": "1: test, for both history callers, that after the browser closes the busy dialog itself, focus is on the opener, it is aria-disabled and a click does not reopen the dialog; must fail without the guard in hooks/useHistoryEntryDelete.ts ask"
-        },
-        {
-          "file": "docs/conformance.md",
-          "rule": "convention for done rows",
-          "guild": "Documentation",
-          "summary": "2: note 18 still describes the problem as open"
-        },
         {
           "file": "components/ExerciseForm.test.tsx",
           "rule": "Comments and dead code",
           "guild": "Code Style",
-          "summary": "3: outdated comment, also in components/WorkoutForm.test.tsx"
+          "summary": "A: the reworded comment is false (Save is already aria-disabled at the second submit), also in components/WorkoutForm.test.tsx, with the two test titles"
         },
         {
-          "file": "components/ConfirmDialog.tsx",
-          "rule": "Controls that become unavailable while focused",
-          "guild": "UX/Frontend",
-          "summary": "4: ignore the confirm button while busy in the component too; keep the callers' refs"
+          "file": "components/ConfirmDialog.busy.test.tsx",
+          "rule": "Comments and dead code",
+          "guild": "Code Style",
+          "summary": "B: header comment says only the callers guard the confirm button"
+        },
+        {
+          "file": "components/ConfirmDialog.busy.test.tsx",
+          "rule": "What makes a test good enough",
+          "guild": "Testing/QA",
+          "summary": "C: the dialog guard hides a missing caller ref from the tests; press confirm twice before a render, for every caller"
         }
       ]
     }
