@@ -110,3 +110,6 @@
   focus.
 - **home-loading-wait-in-tests** — `done`
   Delivered in `load-sensitive-tests`: `HomeUnreadableWorkouts.inProgress.test.tsx` waits up to 4 s.
+- **load-sensitive-tests** — `done`
+  36 tests that could check the screen before React had finished now wait for it, and
+  `BackupSection.lock.test.tsx` waits for the export to end, so CI stops failing now and then.

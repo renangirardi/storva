@@ -32,10 +32,10 @@ Older Briefs still use that name.
   Keep focus on `/exercises` when another window deletes or repairs an unreadable exercise while
   its delete dialog is open, as `/workouts` does (`unreadable-workout-list`, Warden note 10; found
   by reading the code, not reproduced).
-- **load-sensitive-tests** — `in-progress`
-  Make the 30 tests that assert before React has finished wait for the settled screen, and fix
-  `BackupSection.lock.test.tsx`, so that CI stops failing now and then. Includes
-  `effect-flush-other-tests` and `home-loading-wait-in-tests`.
+- **no-scroll-tests-check-too-early** — `planned` (low priority)
+  Three "no scroll" tests in `SessionScreen.scroll-guards.test.tsx` (150-225) can pass before a late
+  scroll runs: use `settleOn` or a visible signal plus `flushEffects` (Warden,
+  `load-sensitive-tests`).
 - **unreadable-log-test-failure** — `planned` (low priority)
   `EditWorkoutScreen.unreadable-log.test.tsx` failed once in a sharded run: seen once, not
   reproduced in 37 runs under load, cause unknown. Read the message if it fails again.

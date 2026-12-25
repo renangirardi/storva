@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-25 by Artificer (`/quest-forge database-close-handling`).
+> Updated 2026-12-25 by Artificer (`/quest-forge load-sensitive-tests`).
 
 ## Modules
 | Path | Responsibility | Depends on |
