@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T12:10:50Z",
+  "updatedAt": "2026-12-25T12:55:37Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1464,6 +1464,36 @@
       },
       "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers. Artificer Checkpoint approved: 4649 passing, no regression, every CI check 0; Save button extracted to components/SaveButton.tsx. Sentinel: 4743 passing, 0 failing, 94 new tests, 93 of which fail on the old code. Criterion 5, HomeUnreadableWorkouts.inProgress under 8 `yes` CPU loaders on 4 cores: old code 9/20, new code 20/20; under 16 loaders: old 1/19, new 17/18, the one failure being a findByRole timeout while Home loads, already seen on the old code (backlog home-loading-wait-in-tests). Sentinel Checkpoint approved. Warden pass 1 (4743 passing, 0 failing, no regression, every local CI check 0): nothing blocking; should-fix 1 (the ask guard in useHistoryEntryDelete.ts matters when the browser closes a busy dialog, and no test covers it) and 2 (conformance note 18 still describes the problem as open); notes 3 (two outdated test comments, ExerciseForm.test.tsx:329 and WorkoutForm.test.tsx:1159) and 4 (ConfirmDialog leaves the busy guard on onConfirm to its callers). Warden Checkpoint: the developer chose to fix 1-4 in one pass without the intermediate Checkpoints, then completion and the PR if Warden is clean. Warden pass 2: findings 1, 2 and 4 fixed, no production defect, no regression; new A (should-fix) and B, C (notes), tests and comments only, fixed in the same pass the developer approved. Warden pass 3 clean (4756 passing, 0 failing, no regression). Completed under the developer's advance approval. Pre-ship, manual: criterion 6 with TalkBack on Android, and Tab in a busy dialog with a keyboard.",
       "completedAt": "2026-12-25T12:10:50Z"
+    },
+    {
+      "slug": "database-close-handling",
+      "brief": "docs/features/database-close-handling.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-25T12:55:37Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T12:55:37Z",
+        "passing": 4756,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint pending."
     }
   ],
   "deploys": [

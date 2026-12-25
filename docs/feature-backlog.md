@@ -25,7 +25,7 @@ feature.
 All three slices of `data-export-import` are done (`data-export`, `data-import`, `export-reminder`).
 Older Briefs still use that name.
 
-- **database-close-handling** — `planned`
+- **database-close-handling** — `in-progress`
   Detect when the browser closes the database, for example when site data
   is cleared, so screens stop waiting on "Loading..." and say what to do.
 - **session-timestamps-from-hooks** — `planned` (low priority)

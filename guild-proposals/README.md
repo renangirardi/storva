@@ -50,3 +50,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Ops/Infra — storva, 2026-12-25
 - [Busy is not a muted state](2026-12-25-busy-is-not-a-muted-state.md)
   — UX/Frontend — storva, 2026-12-25
+- [Handle the native `close` event](2026-12-25-dexie-close-event-reopens.md)
+  — Data — storva, 2026-12-25
