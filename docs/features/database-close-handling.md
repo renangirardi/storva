@@ -78,6 +78,17 @@ and `components/DatabaseBlockedMessage.tsx`. No schema, route, token or dependen
 `docs/codemap.md` are edited in place; the `PENDING` row "Blocking message" in
 `docs/accessibility.md` names this reason too.
 
+## After approval
+Added 2026-12-25; the approved text is unchanged.
+- **The service worker updater changed too**, accepted by the developer at the Artificer Checkpoint.
+  Clearing site data removes the service worker (seen in desktop Chromium), and the updater took
+  that as an update and reloaded at once, hiding the message (against scope item 3).
+  `lib/platform/createServiceWorkerUpdater.ts` now reloads only when there is a new controller.
+- **A query on a connection that is already closing** (second edge case) doesn't rely on the
+  `close` event: `lib/db/watchForBrowserClose.ts` also closes for good when opening a transaction
+  throws `InvalidStateError`.
+- Chrome on Android is still not verified (criterion 6, manual check).
+
 ## Out of scope
 - Saying that data was lost, or recovering it. storva can't tell why the database was closed.
 - A message on the empty app after `Reload` (question 3).

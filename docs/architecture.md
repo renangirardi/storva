@@ -128,7 +128,8 @@ The annex's on-device equivalents apply; the reasons for engine, names and times
   detects it before and after opening (ADR 0004), shows a blocking "newer version of storva,
   reconnect to update" message, and never crashes, writes or downgrades. Schema changes prefer
   additive steps (new optional fields or stores). **A close by the browser** (for example site
-  data cleared) also blocks, and closes the database for good: no silent reopen.
+  data cleared) also blocks and closes it for good: no silent reopen, except after a return from
+  the back/forward cache.
 - **Naming:** stores are plural `snake_case` (`exercises`, `workouts`, `workout_sessions`,
   `muscle_groups`, `meta`); fields are camelCase. IDs: `crypto.randomUUID()` (secure
   contexts only; the app is HTTPS-only).

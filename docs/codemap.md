@@ -18,9 +18,9 @@
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` (67),
-`lib/db/` (54), `hooks/` (50); `testing/` (41) holds shared test helpers, listed only when notable.
-- `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
-  `components/{BlockedScreenButton,StorageStatusSection,PersistenceWarning}.tsx`,
+`lib/db/` (54), `hooks/` (50); `testing/` (42) holds shared test helpers, listed only when notable.
+- `pwa-offline-shell`, `database-close-handling` — `components/{AppShell,UpdateBanner}.tsx`,
+  `components/{DatabaseBlocked*,BlockedScreenButton,StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
   `lib/db/{openStorvaDatabase,watchForBrowserClose,classifyDatabaseOpenError,saveStorage*}.ts`
 - `data-export` — `components/{BackupSection,BackupDamageDialog}.tsx`, `hooks/useDataExport.ts`,

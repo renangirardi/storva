@@ -102,3 +102,6 @@
   A button keeps focus while its save or delete runs (`aria-disabled` and a guard instead of
   `disabled`), also in the confirm dialog; the look doesn't change. Fixes the unstable
   `HomeUnreadableWorkouts.inProgress.test.tsx`.
+- **database-close-handling** — `done`
+  When the browser closes the database, for example when site data is cleared, a blocking screen
+  says so and offers `Reload`, instead of a silent reopen as an empty app or an endless "Loading...".
