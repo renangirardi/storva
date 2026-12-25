@@ -17,6 +17,7 @@ import {
   writeElsewhere,
   writeUnseen,
 } from "@/testing/unreadableWorkoutFixtures";
+import { waitForGone } from "@/testing/waits";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
 
@@ -115,7 +116,8 @@ describe("Delete from the unreadable state", () => {
     await view.user.click(confirmButton());
 
     await waitFor(() => expect(routerPush).toHaveBeenCalledWith("/workouts"));
-    await act(async () => {});
+    // The screen leaves after the push; an empty `act` does not wait for it.
+    await waitForGone(() => screen.queryByRole("button"));
     expect(routerPush).toHaveBeenCalledTimes(1);
     expect(await view.db.workouts.toArray()).toEqual([view.legs]);
     expect(seen.notFound).toBe(false);
