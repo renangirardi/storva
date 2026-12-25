@@ -1,6 +1,7 @@
 # Feature Brief: update-banner-focus-clearance
 
-> Status: draft, waiting for the developer at the Herald Checkpoint.
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-25, with every recommended
+> default.
 
 Written by Herald (Feature Brief Mode), 2026-12-25. Backlog entry: `docs/feature-backlog.md`,
 **update-banner-focus-clearance**. It also resolves row 45 of `docs/conformance.md`.
@@ -139,8 +140,8 @@ If an existing test fails, Artificer reports it instead of changing it.
   goes in a hook. `hooks/` doesn't import `styles/`: the component passes the 32 px in.
 
 ## Open questions / assumptions
-The developer chose this entry on 2026-12-25 and has decided nothing else. The Brief is written on
-the recommended answers below, and each can be overridden at the Checkpoint.
+The developer chose this entry on 2026-12-25 and approved the recommended answer to each question
+below at the Herald Checkpoint the same day.
 
 1. **Measured height, or the constant the Guild asks for?** *Recommended: measured.* Rule 1 wants a
    constant size and no text that grows it. This banner's height went from 82 to 238 px in the

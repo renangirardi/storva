@@ -42,7 +42,7 @@ not a new one. "proposed" means the developer has not decided yet.
 | 42 | Monitoring, "Incident response" (log window) | note 42 | Artificer | done |
 | 43 | Testing, "Effect cleanup" (stack recipe) | note 43 | Warden | done |
 | 44 | Testing, "Clock and time zones" (stack recipe) | note 44 | Warden | done |
-| 45 | UX, "Fixed and sticky bars" | note 45 | Warden | backlog |
+| 45 | UX, "Fixed and sticky bars" | note 45 | Warden | done |
 | 46 | Product, "Feature size: one Artificer pass" | note 46 | Warden | accept |
 | 47 | Documentation, stale record | note 47 | Warden | done |
 
@@ -140,9 +140,9 @@ not a new one. "proposed" means the developer has not decided yet.
     each. Rare cases may remain. The cause of the CI failures stays "likely".
 44. Done 2026-12-22, with 43: `isSessionExpired.test.ts` restores the resolved zone and never
     deletes `TZ`. Accepted by reading; not run on Windows.
-45. New since 0.1.40. `UpdateBanner.tsx` (23) is sticky at the bottom, can grow by wrapping, and
-    sets no `scroll-padding-bottom`, so it may cover the focused control. Read, not seen in a
-    browser.
+45. Done 2026-12-25 (`update-banner-focus-clearance`): the banner reserves
+    `scroll-padding-bottom` while shown. Deviation from rule 1: the height is measured, not
+    constant, because its text and buttons wrap (82 to 238 px seen), so no constant fits.
 46. Seven Briefs since 0.1.40 have 7 to 19 criteria; only `workout-form-item-actions-icons` was
     found to record the choice to stay whole. Why accept: the features are already built.
 47. Done 2026-12-22: the `home-title-refresh` Lighthouse row in `docs/accessibility.md` now

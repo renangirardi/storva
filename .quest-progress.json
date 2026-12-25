@@ -1540,10 +1540,10 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -1555,7 +1555,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit 5a5b16d, run in 3 shards; the 3 accepted it.fails are not in the count. Browser check before the Brief: reproduced, 100 of 1470 focus stops fully covered and 257 partly. Evidence and scripts are in the project files, update-banner-focus-clearance/."
+      "note": "Baseline at commit 5a5b16d, run in 3 shards; the 3 accepted it.fails are not in the count. Browser check before the Brief: reproduced, 100 of 1470 focus stops fully covered and 257 partly. Evidence and scripts are in the project files, update-banner-focus-clearance/. Herald Checkpoint: the developer approved the Brief with every recommended default (2026-12-25), including the scroll when the banner arrives. Artificer: 4799 passing, 0 failing, no regression, every local CI check 0. Browser, built feature: 1470 stops, 0 fully and 0 partly covered; arrival case clears the field and keeps focus. The two-owner case (criterion 4) has no test yet. A Guild proposal was added (measure-a-bar-that-can-wrap)."
     }
   ],
   "deploys": [

@@ -22,7 +22,8 @@ Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` 
 - `pwa-offline-shell`, `database-close-handling` — `components/{AppShell,UpdateBanner}.tsx`,
   `components/{DatabaseBlocked*,BlockedScreenButton,StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
-  `lib/db/{openStorvaDatabase,watchForBrowserClose,classifyDatabaseOpenError,saveStorage*}.ts`
+  `lib/db/{openStorvaDatabase,watchForBrowserClose,classifyDatabaseOpenError,saveStorage*}.ts`;
+  `hooks/useBottomBarClearance.ts`, `lib/platform/bottomBarClearance.ts` (also `RestTimerBar`)
 - `data-export` — `components/{BackupSection,BackupDamageDialog}.tsx`, `hooks/useDataExport.ts`,
   `lib/backup/*.ts`, `lib/db/{readBackupRecords,saveLastExportAt}.ts`, `components/appVersion.ts`,
   `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts`, `components/ConfirmDialogDetails.tsx`
@@ -69,11 +70,10 @@ Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` 
   shared), Home's nav in `app/page.tsx`, `iconNavLinkStyle`; `Icon` on action buttons and on rows
   (`iconNameLineStyle`) of `components/{ExerciseList,WorkoutRows,HistoryListItem}.tsx`
 - `session-edit-sets-on-demand` — `components/SessionSetValues.tsx` (set value and pencil, used by
-  `components/SessionSetRow.tsx`), `components/SessionLoadFields.tsx`,
-  `components/SessionDurationField.tsx`, `hooks/useOnDemandFields.ts`,
-  `lib/domain/onDemandFields.ts`, `lib/platform/revealField.ts` (`revealAndFocus`, used by
-  `components/SessionEditorView.tsx`); `formatSetValue` from `lib/domain/formatHistoryEntry.ts`;
-  `iconButtonStyle` in `styles/controls.ts`
+  `components/SessionSetRow.tsx`), `components/Session{LoadFields,DurationField}.tsx`,
+  `hooks/useOnDemandFields.ts`, `lib/domain/onDemandFields.ts`, `lib/platform/revealField.ts`
+  (`revealAndFocus`, used by `components/SessionEditorView.tsx`); `iconButtonStyle` (styles),
+  `formatSetValue` from `lib/domain/formatHistoryEntry.ts`
 - `session-set-row-icons` — `components/SessionSetDone.tsx` (`Done` icon checkbox, on the value line
   of `components/SessionSetValues.tsx`); `iconToggleStyle`, `iconToggleColor` (styles)
 - `session-progress-bar` — `components/SessionProgressBar.tsx` (sticky band, rendered first by
@@ -146,5 +146,5 @@ Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` 
 - `hooks/useLiveQuery.ts`, `hooks/useSessionActivity.ts` — Dexie live queries
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`; `downloadFile.ts`: download
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API; `app/sw.ts`: Cache API, fetches
-- `lib/platform/{screenWakeLock,restBeeper}.ts` — `navigator.wakeLock`; Web Audio
+- `lib/platform/{screenWakeLock,restBeeper,bottomBarClearance}.ts` — wake lock, audio, resize
 - `components/Icon.tsx` — `lucide-react` icons, named imports only (the package's only importer)
