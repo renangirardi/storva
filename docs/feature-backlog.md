@@ -43,7 +43,8 @@ Older Briefs still use that name.
 - **home-loading-wait-in-tests** — `planned` (low priority)
   `HomeUnreadableWorkouts.inProgress.test.tsx` can still time out under very heavy load, about one
   run in 18 with 16 CPU loaders on 4 cores: `findByRole` gives up after 1 s while Home is loading
-  (Sentinel, `focus-on-unavailable-controls`; also seen before that feature). Never seen in CI.
+  (Sentinel, `focus-on-unavailable-controls`; also seen before that feature). Not in the
+  four CI failures read.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
