@@ -37,11 +37,11 @@ Older Briefs still use that name.
   run in 18 with 16 CPU loaders on 4 cores: `findByRole` gives up after 1 s while Home is loading
   (Sentinel, `focus-on-unavailable-controls`; also seen before that feature). Not in the
   four CI failures read.
-- **load-sensitive-tests** — `planned` (low priority)
-  Make `BackupSection.lock.test.tsx`, `EditExerciseScreen.unreadable-delete.test.tsx` and
-  `EditWorkoutScreen.unreadable-log.test.tsx` stable under parallel load. The first also fails now
-  and then on the code before `database-close-handling` (4 of 24 runs under 12 CPU loaders,
-  Warden); the other two failed once in a sharded run and were not studied.
+- **load-sensitive-tests** — `planned`
+  Wait for the dialog to close or for focus after `findByRole("alert")`, as `HomeUnreadableWorkouts`
+  now does: the dialog closes in an effect that can run later under load, and an empty `act` does
+  not flush it. About 25 assertions share the pattern. Also study `BackupSection.lock.test.tsx`
+  and `EditWorkoutScreen.unreadable-log.test.tsx`, which fail now and then under load.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.

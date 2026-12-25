@@ -203,7 +203,8 @@ describe("delete from the unreadable state", () => {
       "Couldn't delete the exercise. Try again.",
     );
     expect(store.failures).toBe(1);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    // The dialog closes in an effect, which can run after the alert shows.
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(routerPush).not.toHaveBeenCalled();
     vi.restoreAllMocks();
     expect(await view.db.exercises.get(view.bench.id)).toEqual(view.record);
