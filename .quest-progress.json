@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T18:57:38Z",
+  "updatedAt": "2026-12-25T19:58:15Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1557,6 +1557,35 @@
       },
       "note": "Baseline at commit 5a5b16d, run in 3 shards; the 3 accepted it.fails are not in the count. Browser check before the Brief: reproduced, 100 of 1470 focus stops fully covered and 257 partly. Evidence and scripts are in the project files, update-banner-focus-clearance/. Herald Checkpoint: the developer approved the Brief with every recommended default (2026-12-25), including the scroll when the banner arrives. Artificer: 4799 passing, 0 failing, no regression, every local CI check 0. Browser, built feature: 1470 stops, 0 fully and 0 partly covered; arrival case clears the field and keeps focus. The two-owner case (criterion 4) has no test yet. A Guild proposal was added (measure-a-bar-that-can-wrap). Artificer Checkpoint approved. Sentinel: 57 new tests, 4856 passing, 0 failing, no regression, lib 99.55% lines, 20 of 20 source mutations caught. No defects. A second Guild proposal was added (force-the-race-the-test-dom-skips). Sentinel Checkpoint approved. Warden pass 1: nothing blocking. Should-fix 1 (behavior): a control stays partly hidden if the banner arrives while a dialog is open and the dialog then returns focus to it; reproduced on /exercises/edit and /workouts/new. Should-fix 2 (text): codemap header and counts. Note 3: comment on why the hook uses a layout effect. Note 4: built-feature browser results missing from the project files (added). Warden Checkpoint: the developer accepted should-fix 1 as is, logged as update-banner-after-dialog, and had the orchestrator fix the texts (2 and 3) directly. Focus after Later is logged as update-banner-later-focus (Brief question 4). Pending: criterion 6 by hand on the Android phone.",
       "completedAt": "2026-12-25T18:57:38Z"
+    },
+    {
+      "slug": "pre-commit-lint-format",
+      "brief": "docs/features/pre-commit-lint-format.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-25T19:54:32Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T19:54:32Z",
+        "passing": 4856,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      }
     }
   ],
   "deploys": [
