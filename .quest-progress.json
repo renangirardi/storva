@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T14:04:40Z",
+  "updatedAt": "2026-12-25T15:20:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1495,6 +1495,36 @@
       },
       "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint: the developer approved the Brief as written, with the recommended answers to questions 1-5. Artificer: 4757 passing, 0 failing, no regression, every local CI check 0. Beyond the Brief: clearing site data removes the service worker, whose controllerchange made the updater reload at once, so createServiceWorkerUpdater.ts now reloads only for a new controller (one test added, seen failing first). Verified in Chromium on /, /history and /session. Artificer Checkpoint approved, updater fix included. Sentinel: 4799 passing, 0 failing, 42 new tests, 28 of the 55 in the four files fail on the old code. One 3-shard run had 2 failures in untouched files (EditExerciseScreen.unreadable-delete, EditWorkoutScreen.unreadable-log), which passed alone and in the full run. Observation: an abort in the middle of the populate seeding gives an unhandled BulkError in vitest (existing code). Sentinel Checkpoint approved. Warden pass 1 (4799 passing, no regression, every local CI check 0): nothing blocking; should-fix 1-3 and notes 4, 5 and 8 are documentation only; notes 6, 7 and 9 need no change. BackupSection.lock.test.tsx is flaky under load on the base commit too. Warden Checkpoint: the developer chose to have the orchestrator fix 1-5 and 8 (documentation only) directly, without a new cycle, then completion and the PR. Pre-ship, manual: criterion 6 in Chrome on Android with TalkBack.",
       "completedAt": "2026-12-25T14:04:40Z"
+    },
+    {
+      "slug": "load-sensitive-tests",
+      "brief": "docs/features/load-sensitive-tests.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-25T14:58:57Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T14:58:57Z",
+        "passing": 4799,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "pending"
+        },
+        "artificer": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "sentinel": {
+          "status": "pending",
+          "checkpoint": "pending"
+        },
+        "warden": {
+          "status": "pending",
+          "checkpoint": "pending"
+        }
+      },
+      "note": "Baseline at commit c224a82, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, awaiting the Checkpoint. Evidence and the uncommitted probe are in the project files, load-sensitive-tests/."
     }
   ],
   "deploys": [

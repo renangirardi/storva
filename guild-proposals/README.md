@@ -52,3 +52,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — UX/Frontend — storva, 2026-12-25
 - [Handle the native `close` event](2026-12-25-dexie-close-event-reopens.md)
   — Data — storva, 2026-12-25
+- [An empty `act` does not flush effects](2026-12-25-empty-act-does-not-flush-effects.md)
+  — Testing/QA — storva, 2026-12-25
