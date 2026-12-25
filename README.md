@@ -35,7 +35,14 @@ As of the latest deploy, it can:
   took, and delete an entry;
 - show progress on `/progress` (linked from Home): workouts done in the last
   4 weeks, overall and per muscle group, and each group's average load
-  increase over the last 12 weeks, as text and numbers.
+  increase over the last 12 weeks, as text and numbers;
+- export the data to a JSON file from the Backup section of `/settings`
+  (damaged records are listed and left out), and import a backup, which
+  replaces everything after a confirmation;
+- remind you on Home to export finished workouts not yet backed up, with
+  `Later` to put it off;
+- show a damaged exercise, workout, history entry or muscle group as
+  unreadable and let you delete it, instead of breaking the screen.
 
 Screens use a warm palette with one accent colour per area, and icons on
 navigation, main actions and list rows. Everything is stored on the device.

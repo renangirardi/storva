@@ -46,3 +46,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Testing/QA — storva, 2026-12-24
 - [An export checks its own file](2026-12-24-export-checks-its-own-file.md)
   — Data — storva, 2026-12-24
+- [A secret scan must cover what ships](2026-12-25-secret-scan-on-merge-push-scans-nothing.md)
+  — Ops/Infra — storva, 2026-12-25
