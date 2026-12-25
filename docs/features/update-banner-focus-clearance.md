@@ -131,6 +131,9 @@ If an existing test fails, Artificer reports it instead of changing it.
 - **Little room left.** At 2x text and 256 px of viewport height, the space (270 px) is larger than
   the screen, so no control can be fully clear (seen in a trial). There is no cap: Tab must still
   move focus, and `Later` gives the screen back.
+- **Known gap: the banner arrives while a dialog is open.** On close, focus returns to the button that
+  opened the dialog, which can stay partly covered until the next scroll. Reproduced by Warden;
+  accepted by the developer and logged as `update-banner-after-dialog`.
 - **A focused control taller than the free area** is shown as far as it fits.
 - **The user scrolled the focused control off the screen:** the arriving banner doesn't bring it
   back.

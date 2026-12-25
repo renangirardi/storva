@@ -15,6 +15,8 @@ export function useBottomBarClearance<T extends Element>(
   extraPx: number,
 ): RefObject<T | null> {
   const ref = useRef<T>(null);
+  // A layout effect, so when this bar replaces another in one render its space
+  // is reserved before the other's passive cleanup runs, with no gap between.
   useLayoutEffect(() => {
     const bar = ref.current;
     if (!bar) {
