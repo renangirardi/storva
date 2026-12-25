@@ -99,7 +99,7 @@ describe("SessionEditorView icons (ui-icons-actions-lists criteria 2 and 3)", ()
 
     act(() => confirm.click());
 
-    expect(confirm.disabled).toBe(true);
+    expect(confirm.getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(confirm, "lucide-flag");
     await act(async () => answer({ status: "not-finished" }));
   });

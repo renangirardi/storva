@@ -28,7 +28,7 @@ not a new one. "proposed" means the developer has not decided yet.
 | 11 | Ops, "Regression gates" (pre-push) | note 11 | Artificer | tooling |
 | 14 | Ops, "Lighthouse on the Preview" | note 14 | Artificer | tooling |
 | 15 | UX, "Design tokens" (scan) | note 15 | Artificer | tooling |
-| 18 | UX, "Controls that become unavailable" | note 18 | Warden | backlog |
+| 18 | UX, "Controls that become unavailable" | note 18 | Warden | done |
 | 19 | Testing, "Storage failures", navigation fake | note 19 | Warden | backlog |
 | 29 | Documentation, "ADR format" (ADR 0001) | note 29 | Warden | accept |
 | 32 | Testing, "Running the suite" (no console output) | note 32 | Warden | tooling |

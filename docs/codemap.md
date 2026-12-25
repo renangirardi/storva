@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-24 by Artificer (`/quest-forge export-reminder`).
+> Updated 2026-12-25 by Artificer (`/quest-forge focus-on-unavailable-controls`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -17,7 +17,7 @@
 | `testing/` | Fixtures | `components/`, `hooks/`, `lib/{backup,db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (110), `lib/domain/` (67),
+Main files only. Flat folders over 20 files: `components/` (111), `lib/domain/` (67),
 `lib/db/` (53), `hooks/` (50); `testing/` (38) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
   `components/{StorageStatusSection,PersistenceWarning}.tsx`,
@@ -121,9 +121,9 @@ Main files only. Flat folders over 20 files: `components/` (110), `lib/domain/` 
   `hooks/useMuscleGroupList.ts`, `lib/domain/muscleGroup.ts`, `lib/db/*MuscleGroup*.ts` (seeded by
   `seedDefaultMuscleGroups.ts`); unreadable: `lib/domain/classifyMuscleGroupRecord.ts`,
   `components/UnreadableMuscleGroup{sSection,Item}.tsx`, `hooks/useUnreadableMuscleGroupDelete.ts`
-- (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField,ScreenNav}.tsx`
-  (`ScreenNav` also on `/settings`), `lib/db/storvaDatabase.ts`, `components/Icon.tsx` (decorative
-  icons by role; the only `lucide-react` import),
+- (shared) — `components/{ConfirmDialog,TextField,FieldError,MinutesSecondsField,SaveButton}.tsx`,
+  `components/ScreenNav.tsx` (also on `/settings`), `lib/db/storvaDatabase.ts`,
+  `components/Icon.tsx` (decorative icons by role; the only `lucide-react` import),
   `hooks/{useLeaveScreen,useShownIdMemory,useMountedRef}.ts`,
   `lib/domain/{normalizeName,isNameTaken,resolveWorkoutItems}.ts`
 

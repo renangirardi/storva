@@ -124,7 +124,7 @@ describe("ConfirmedDiscardButton", () => {
     });
 
     expect(discard).toHaveBeenCalledTimes(1);
-    expect(confirm.disabled).toBe(true);
+    expect(confirm.getAttribute("aria-disabled")).toBe("true");
     expect(screen.getByRole("dialog")).toBeTruthy();
     await act(async () => finish(true));
     expect(onDiscarded).toHaveBeenCalledTimes(1);
@@ -242,7 +242,7 @@ describe("ConfirmedDiscardButton icons (ui-icons-actions-lists criteria 2 and 3)
 
     await user.click(confirmButton());
 
-    expect(confirmButton().disabled).toBe(true);
+    expect(confirmButton().getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(confirmButton(), "lucide-x");
     await act(async () => finish(true));
   });

@@ -179,7 +179,7 @@ describe("damage this window has not seen (criterion 4)", () => {
 
     await user.click(button("Save"));
     await waitFor(() =>
-      expect((button("Save") as HTMLButtonElement).disabled).toBe(false),
+      expect(button("Save").getAttribute("aria-disabled")).toBeNull(),
     );
     await refused(UNREADABLE, "Remove Bench press");
 

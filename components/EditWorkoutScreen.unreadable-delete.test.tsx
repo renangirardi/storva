@@ -162,9 +162,7 @@ describe("Delete from the unreadable state", () => {
 
     expect((await screen.findByRole("alert")).textContent).toBe(IN_PROGRESS);
     expect(screen.queryByRole("dialog")).toBeNull();
-    // Focus is not asserted here: the button is disabled while the check runs,
-    // so it keeps focus only if that takes under a frame
-    // (`focus-on-unavailable-controls`).
+    expect(document.activeElement).toBe(view.button());
     expect(await view.stored()).toEqual(view.record);
     expect(await view.db.workoutSessions.count()).toBe(1);
     expect(routerPush).not.toHaveBeenCalled();

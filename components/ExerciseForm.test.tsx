@@ -305,7 +305,7 @@ describe("ExerciseForm", () => {
       await user.click(saveButton());
 
       expect(onSave).toHaveBeenCalledTimes(1);
-      expect(saveButton().disabled).toBe(true);
+      expect(saveButton().getAttribute("aria-disabled")).toBe("true");
     });
 
     it("calls onSave once for a double tap while the write is still running", async () => {
@@ -318,7 +318,7 @@ describe("ExerciseForm", () => {
       await user.dblClick(saveButton());
 
       expect(onSave).toHaveBeenCalledTimes(1);
-      expect(saveButton().disabled).toBe(true);
+      expect(saveButton().getAttribute("aria-disabled")).toBe("true");
     });
 
     it("ignores a second submit that reaches the form before the disabled Save takes effect", () => {
@@ -589,7 +589,7 @@ describe("ExerciseForm", () => {
 
       expectFieldError("Name", EXERCISE_MESSAGES.nameTaken);
       expect(document.activeElement).toBe(input("Name"));
-      expect(saveButton().disabled).toBe(false);
+      expect(saveButton().getAttribute("aria-disabled")).toBeNull();
     });
 
     it("keeps the form filled and offers a retry when the write fails", async () => {
@@ -608,7 +608,7 @@ describe("ExerciseForm", () => {
         "Couldn't save the exercise. Try again.",
       );
       expect(input("Name").value).toBe("Bench press");
-      expect(saveButton().disabled).toBe(false);
+      expect(saveButton().getAttribute("aria-disabled")).toBeNull();
     });
 
     it("logs a failed write with the error's name only", async () => {
@@ -766,7 +766,7 @@ describe("ExerciseForm save icon (ui-icons-actions-lists criterion 2)", () => {
 
     await user.click(saveButton());
 
-    expect(saveButton().disabled).toBe(true);
+    expect(saveButton().getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(saveButton(), "lucide-save");
   });
 });

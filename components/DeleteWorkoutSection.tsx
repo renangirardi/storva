@@ -116,7 +116,7 @@ export default function DeleteWorkoutSection({
           ref={deleteButtonRef}
           type="button"
           onClick={() => void handleDeleteClick()}
-          disabled={busy && !confirming}
+          aria-disabled={busy && !confirming ? true : undefined}
           style={dangerButtonStyle}
         >
           <Icon name="delete" />

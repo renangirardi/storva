@@ -7,11 +7,11 @@ import type { MuscleGroup } from "@/lib/domain/muscleGroup";
 import {
   actionRowStyle,
   alertBoxStyle,
-  primaryButtonStyle,
   secondaryButtonStyle,
 } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
 import Icon from "./Icon";
+import SaveButton from "./SaveButton";
 import TextField from "./TextField";
 
 export interface MuscleGroupRenameFormProps {
@@ -56,14 +56,11 @@ export default function MuscleGroupRenameForm({
         </p>
       )}
       <div style={actionRowStyle}>
-        <button type="submit" disabled={form.busy} style={primaryButtonStyle}>
-          <Icon name="save" />
-          Save
-        </button>
+        <SaveButton busy={form.busy} />
         <button
           type="button"
-          onClick={onClose}
-          disabled={form.busy}
+          onClick={form.busy ? undefined : onClose}
+          aria-disabled={form.busy ? true : undefined}
           style={secondaryButtonStyle}
         >
           <Icon name="discard" />

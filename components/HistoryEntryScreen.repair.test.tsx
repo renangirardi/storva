@@ -139,7 +139,7 @@ describe.each(["unknown status", "reps: 0"] as const)(
       fireEvent.click(confirm);
 
       // A delete would have disabled the dialog's buttons at once.
-      expect((confirm as HTMLButtonElement).disabled).toBe(false);
+      expect(confirm.getAttribute("aria-disabled")).toBeNull();
       await expectKeptAndShown(db);
     });
   },

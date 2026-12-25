@@ -22,7 +22,10 @@ export interface ConfirmDialogProps {
   confirmLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
-  /** Disables both buttons and Escape while the confirmed action runs. */
+  /**
+   * The confirmed action runs: both buttons are `aria-disabled`, and `Cancel`
+   * and Escape do nothing. `onConfirm` guards itself against a second call.
+   */
   busy?: boolean;
   /** Focused again whenever the dialog closes. */
   returnFocusRef?: RefObject<HTMLElement | null>;
@@ -98,7 +101,7 @@ export default function ConfirmDialog({
         <button
           type="button"
           onClick={onConfirm}
-          disabled={busy}
+          aria-disabled={busy ? true : undefined}
           style={
             confirmTone === "primary" ? primaryButtonStyle : dangerButtonStyle
           }
@@ -109,8 +112,8 @@ export default function ConfirmDialog({
         <button
           ref={cancelRef}
           type="button"
-          onClick={onCancel}
-          disabled={busy}
+          onClick={busy ? undefined : onCancel}
+          aria-disabled={busy ? true : undefined}
           style={secondaryButtonStyle}
         >
           Cancel

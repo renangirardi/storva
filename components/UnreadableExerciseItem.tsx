@@ -84,7 +84,7 @@ export default function UnreadableExerciseItem({
         type="button"
         aria-label={deleteLabel}
         onClick={() => void request()}
-        disabled={busy && !confirming}
+        aria-disabled={busy && !confirming ? true : undefined}
         style={dangerButtonStyle}
       >
         <Icon name="delete" />

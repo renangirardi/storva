@@ -677,7 +677,7 @@ describe("WorkoutForm", () => {
       "Couldn't save the workout. Try again.",
     );
     expect(rowNames()).toEqual(["1. Bench press"]);
-    expect(button("Save").disabled).toBe(false);
+    expect(button("Save").getAttribute("aria-disabled")).toBeNull();
   });
 
   it("opens an edit with the stored name and items in order", () => {
@@ -1202,7 +1202,7 @@ describe("WorkoutForm action icons (ui-icons-actions-lists criterion 2)", () => 
 
     await user.click(button("Save"));
 
-    expect(button("Save").disabled).toBe(true);
+    expect(button("Save").getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(button("Save"), "lucide-save");
   });
 

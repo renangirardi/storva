@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T09:50:47Z",
+  "updatedAt": "2026-12-25T09:58:02Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1450,7 +1450,7 @@
           "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {

@@ -44,7 +44,11 @@ export default function MuscleGroupAddForm({
           {form.failure}
         </p>
       )}
-      <button type="submit" disabled={form.busy} style={primaryButtonStyle}>
+      <button
+        type="submit"
+        aria-disabled={form.busy ? true : undefined}
+        style={primaryButtonStyle}
+      >
         <Icon name="add" />
         Add
       </button>

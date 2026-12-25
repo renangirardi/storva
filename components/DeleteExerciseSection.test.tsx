@@ -281,7 +281,7 @@ describe("DeleteExerciseSection", () => {
       "Couldn't delete the exercise. Try again.",
     );
     expect(onDeleted).not.toHaveBeenCalled();
-    expect(deleteButton().disabled).toBe(false);
+    expect(deleteButton().getAttribute("aria-disabled")).toBeNull();
   });
 
   describe("accessibility (criterion 21)", () => {
@@ -331,7 +331,7 @@ describe("DeleteExerciseSection icon while busy (ui-icons-actions-lists edge cas
 
     fireEvent.click(deleteButton());
 
-    expect(deleteButton().disabled).toBe(true);
+    expect(deleteButton().getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(deleteButton(), "lucide-trash-2");
     await screen.findByRole("dialog");
   });
