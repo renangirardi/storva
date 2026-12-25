@@ -1,6 +1,7 @@
 # Feature Brief: load-sensitive-tests
 
-> Status: draft, waiting for approval at Herald's Checkpoint (2026-12-25).
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-25, with the defaults of
+> questions 1-4 and 6-8, and backlog entries for the suspicions (a) and (b) of question 5.
 
 ## Context
 Some tests fail now and then on a busy machine, and CI goes red although storva works. No

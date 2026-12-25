@@ -41,6 +41,12 @@ Older Briefs still use that name.
   Make the 30 tests that assert before React has finished wait for the settled screen, and fix
   `BackupSection.lock.test.tsx`, so that CI stops failing now and then. The Brief proposes to
   absorb `effect-flush-other-tests` and `home-loading-wait-in-tests`.
+- **rest-over-at-exercise-change** — `planned` (low priority)
+  Keep "Rest over" when the rest ends in the instant after the current exercise changes: today it
+  may be cleared at once (`useRestTimer.ts`, 78-106; read in the code, not reproduced).
+- **pager-focus-before-effects** — `planned` (low priority)
+  Keep the focus move of a history pager tap made before the list's first effects run
+  (`useHistoryListFocus.ts`, 31-36; read in the code, not reproduced).
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
