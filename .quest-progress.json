@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T09:58:02Z",
+  "updatedAt": "2026-12-25T10:24:57Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1451,7 +1451,7 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
           "status": "pending",
@@ -1462,7 +1462,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers."
+      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers. Artificer Checkpoint approved: 4649 passing, no regression, every CI check 0; Save button extracted to components/SaveButton.tsx."
     }
   ],
   "deploys": [
