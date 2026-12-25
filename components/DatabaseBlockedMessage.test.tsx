@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { CLOSED_TEXT } from "@/testing/browserClose";
 import DatabaseBlockedMessage, {
   type DatabaseBlockReason,
 } from "./DatabaseBlockedMessage";
@@ -91,6 +92,34 @@ describe("DatabaseBlockedMessage", () => {
     });
   });
 
+  describe("closed by the browser (database-close-handling)", () => {
+    it("shows the whole message as one alert with only a Reload button", () => {
+      renderMessage({ status: "closed-by-browser" });
+
+      expect(screen.getByRole("alert").textContent).toBe(CLOSED_TEXT);
+      expect(
+        screen.getAllByRole("button").map((button) => button.textContent),
+      ).toEqual(["Reload"]);
+    });
+
+    it("reloads, and doesn't check again, when Reload is tapped", async () => {
+      const { onReload, onCheckAgain } = renderMessage({
+        status: "closed-by-browser",
+      });
+
+      await userEvent.click(screen.getByRole("button", { name: "Reload" }));
+
+      expect(onReload).toHaveBeenCalledTimes(1);
+      expect(onCheckAgain).not.toHaveBeenCalled();
+    });
+
+    it("leaves focus where it was", () => {
+      renderMessage({ status: "closed-by-browser" });
+
+      expect(document.activeElement).toBe(document.body);
+    });
+  });
+
   it("keeps the app name as the page heading", () => {
     renderMessage({ status: "newer-version" });
 
@@ -120,6 +149,7 @@ describe("DatabaseBlockedMessage", () => {
     { status: "newer-version" },
     { status: "failed", errorName: "QuotaExceededError" },
     { status: "updated-elsewhere" },
+    { status: "closed-by-browser" },
   ])("has no detectable accessibility violations ($status)", async (reason) => {
     const { container } = renderMessage(reason);
 

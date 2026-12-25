@@ -14,11 +14,6 @@
       "count": 1
     }
   },
-  "components/DatabaseBlockedMessage.tsx": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "components/DeleteExerciseSection.tsx": {
     "max-lines-per-function": {
       "count": 1

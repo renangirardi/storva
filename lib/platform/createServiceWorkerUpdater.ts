@@ -53,12 +53,11 @@ function createInertUpdater(): ServiceWorkerUpdater {
 /**
  * Thin adapter over the Service Worker API for the update prompt.
  *
- * The only reload path is a controller change that replaces an existing
- * controller (or follows `activateUpdate` in this window). A waiting worker
- * only activates on its own once every storva window is closed, so a
- * replacement while this window is open means someone tapped `Reload` here
- * or in another window. The very first worker also fires `controllerchange`
- * (because of `clientsClaim`); that one must not reload the page.
+ * The only reload path is a controller change that replaces an existing one
+ * (or follows `activateUpdate` here): someone tapped `Reload` in some window,
+ * as a waiting worker activates on its own only once all are closed. The first
+ * worker (`clientsClaim`) and the removal of the controller, when site data is
+ * cleared, also fire `controllerchange` and must not reload the page.
  */
 export function createServiceWorkerUpdater(
   container: ServiceWorkerContainerLike | undefined,
@@ -117,7 +116,8 @@ export function createServiceWorkerUpdater(
   };
 
   const onControllerChange = (): void => {
-    if ((wasControlled || activationRequested) && !reloading) {
+    const replaced = wasControlled || activationRequested;
+    if (replaced && container.controller && !reloading) {
       reloading = true;
       reload();
       return;

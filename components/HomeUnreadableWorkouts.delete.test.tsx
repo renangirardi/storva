@@ -170,7 +170,8 @@ describe("deleting an unreadable workout on Home (criterion 3)", () => {
       "Couldn't delete the workout. Try again.",
     );
     expect(store.failures).toBe(1);
-    expect(document.activeElement).toBe(first());
+    // The dialog closes in an effect, which can run after the alert shows.
+    await waitFor(() => expect(document.activeElement).toBe(first()));
     expect(await db.workouts.count()).toBe(3);
   });
 

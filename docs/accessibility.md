@@ -69,7 +69,7 @@ device, and the manual checks below.
 |---|---|---|---|
 | - | Wake lock notice in the rest timer bar (`rest-timer-wake-lock`): `aria-live="polite"`, one line at 320 px, no extra `status` or `alert` | - | PENDING: no manual check done yet. |
 | - | Update banner (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
-| - | Blocking message (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
+| - | Blocking message (`pwa-offline-shell`), also closed by the browser (`database-close-handling`) | - | PENDING: no manual check done yet. |
 | - | Confirmation dialog (`exercise-management`) | - | PENDING: no manual check done yet. |
 | - | Exercise picker (`workout-management`) | - | PENDING: no manual check done yet. |
 | - | Move-button reordering (`workout-management`) | - | PENDING: no manual check done yet. |

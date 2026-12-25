@@ -3,6 +3,7 @@ import {
   type DatabaseOpenFailure,
 } from "./classifyDatabaseOpenError";
 import type { StorvaDatabase } from "./storvaDatabase";
+import { watchForBrowserClose } from "./watchForBrowserClose";
 
 export type DatabaseOpenResult =
   { status: "open"; db: StorvaDatabase } | DatabaseOpenFailure;
@@ -15,6 +16,11 @@ export interface OpenStorvaDatabaseOptions {
    * this connection is already closed and will not reopen on its own.
    */
   onVersionChange?: () => void;
+  /**
+   * Called when the browser closes the open connection. By then it is closed
+   * and will not reopen on its own.
+   */
+  onClosedByBrowser?: () => void;
 }
 
 // Dexie stores `version(n)` as native IndexedDB version n * 10.
@@ -60,6 +66,7 @@ export async function openStorvaDatabase(
   {
     indexedDB = globalThis.indexedDB,
     onVersionChange,
+    onClosedByBrowser,
   }: OpenStorvaDatabaseOptions = {},
 ): Promise<DatabaseOpenResult> {
   const declaredVersion = nativeVersionOf(db);
@@ -80,12 +87,16 @@ export async function openStorvaDatabase(
       return false;
     });
 
+    const listenForClose = watchForBrowserClose(db, () =>
+      onClosedByBrowser?.(),
+    );
     await db.open();
 
     if (db.backendDB().version > declaredVersion) {
       closeForGood(db);
       return { status: "newer-version" };
     }
+    listenForClose();
     return { status: "open", db };
   } catch (error) {
     closeForGood(db);

@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-25 by Artificer (`/quest-forge focus-on-unavailable-controls`).
+> Updated 2026-12-25 by Artificer (`/quest-forge database-close-handling`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -17,12 +17,12 @@
 | `testing/` | Fixtures | `components/`, `hooks/`, `lib/{backup,db,domain,platform}/`, `styles/` |
 
 ## Features
-Main files only. Flat folders over 20 files: `components/` (111), `lib/domain/` (67),
-`lib/db/` (53), `hooks/` (50); `testing/` (41) holds shared test helpers, listed only when notable.
-- `pwa-offline-shell` — `components/{AppShell,UpdateBanner,DatabaseBlockedMessage}.tsx`,
-  `components/{StorageStatusSection,PersistenceWarning}.tsx`,
+Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` (67),
+`lib/db/` (54), `hooks/` (50); `testing/` (42) holds shared test helpers, listed only when notable.
+- `pwa-offline-shell`, `database-close-handling` — `components/{AppShell,UpdateBanner}.tsx`,
+  `components/{DatabaseBlocked*,BlockedScreenButton,StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
-  `lib/db/{openStorvaDatabase,classifyDatabaseOpenError,saveStoragePersistence}.ts`
+  `lib/db/{openStorvaDatabase,watchForBrowserClose,classifyDatabaseOpenError,saveStorage*}.ts`
 - `data-export` — `components/{BackupSection,BackupDamageDialog}.tsx`, `hooks/useDataExport.ts`,
   `lib/backup/*.ts`, `lib/db/{readBackupRecords,saveLastExportAt}.ts`, `components/appVersion.ts`,
   `lib/platform/downloadFile.ts`; `hooks/useModalDialog.ts`, `components/ConfirmDialogDetails.tsx`
@@ -142,7 +142,7 @@ Main files only. Flat folders over 20 files: `components/` (111), `lib/domain/` 
 - `app/sw.ts` — service worker source, built by `serwist.config.mjs` into `public/sw.js`
 
 ## External boundaries
-- `lib/db/storvaDatabase.ts` — IndexedDB schema (Dexie), opened by `openStorvaDatabase.ts`
+- `lib/db/storvaDatabase.ts` — Dexie schema; `openStorvaDatabase.ts`, `watchForBrowserClose.ts`
 - `hooks/useLiveQuery.ts`, `hooks/useSessionActivity.ts` — Dexie live queries
 - `lib/platform/checkStoragePersistence.ts` — `navigator.storage`; `downloadFile.ts`: download
 - `lib/platform/createServiceWorkerUpdater.ts` — Service Worker API; `app/sw.ts`: Cache API, fetches

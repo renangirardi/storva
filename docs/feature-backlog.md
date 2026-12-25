@@ -25,9 +25,6 @@ feature.
 All three slices of `data-export-import` are done (`data-export`, `data-import`, `export-reminder`).
 Older Briefs still use that name.
 
-- **database-close-handling** — `planned`
-  Detect when the browser closes the database, for example when site data
-  is cleared, so screens stop waiting on "Loading..." and say what to do.
 - **session-timestamps-from-hooks** — `planned` (low priority)
   Let the database hooks set a new session's timestamps from the injected
   clock, as ADR 0001 and the `workout-session` Brief say.
@@ -40,6 +37,11 @@ Older Briefs still use that name.
   run in 18 with 16 CPU loaders on 4 cores: `findByRole` gives up after 1 s while Home is loading
   (Sentinel, `focus-on-unavailable-controls`; also seen before that feature). Not in the
   four CI failures read.
+- **load-sensitive-tests** — `planned`
+  Wait for the dialog to close or for focus after `findByRole("alert")`, as `HomeUnreadableWorkouts`
+  now does: the dialog closes in an effect that can run later under load, and an empty `act` does
+  not flush it. About 25 assertions share the pattern. Also study `BackupSection.lock.test.tsx`
+  and `EditWorkoutScreen.unreadable-log.test.tsx`, which fail now and then under load.
 - **platform-level-failure-tests** — `planned` (low priority)
   Simulate storage failures through the platform API instead of Dexie
   methods, and reset the navigation fake in the `AppShell` tests.
