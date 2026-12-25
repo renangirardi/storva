@@ -69,7 +69,7 @@ Older Briefs still use that name.
 - **matching-test-files** — `planned` (low priority)
   Give the 12 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).
-- **update-banner-focus-clearance** — `planned`
+- **update-banner-focus-clearance** — `in-progress`
   Keep the sticky update banner from covering the focused control near the bottom edge, also when
   its text wraps. Confirm it in a browser first (`docs/conformance.md`, row 45).
 - **scroll-test-teardown-order** — `planned` (low priority)
