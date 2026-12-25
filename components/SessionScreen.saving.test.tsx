@@ -54,6 +54,7 @@ const databases = testDatabaseFactory(DATABASE_NAME);
 let otherWindow: StorvaDatabase | undefined;
 
 const SAVE_FAILED = "Couldn't save your last change. Try again.";
+const DISCARD_FAILED = "Couldn't discard the workout. Try again.";
 const NOT_SAVED = "Your last change wasn't saved.";
 const ENDED =
   "This workout was already finished or discarded in another window.";
@@ -907,12 +908,11 @@ describe("discarding with drafts (criterion 10a)", () => {
 
     await user.click(button("Discard"));
 
-    expect(
-      await screen.findByText("Couldn't discard the workout. Try again."),
-    ).toBeTruthy();
+    expect(await screen.findByText(DISCARD_FAILED)).toBeTruthy();
     expect(deletes.failures).toBe(1);
     expect(textbox(LOAD).value).toBe("abc");
     expect(routerPush).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await type(user, LOAD, "12");
     await leaveField(user);
     await waitFor(async () =>
