@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T16:52:00Z",
+  "updatedAt": "2026-12-25T17:12:00Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1517,14 +1517,14 @@
         },
         "sentinel": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "warden": {
           "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit c224a82, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written. Evidence and the uncommitted probe are in the project files, load-sensitive-tests/. Herald Checkpoint: the developer approved the Brief with the recommended defaults, and question 5's alternative (backlog entries for the suspicions a and b). Artificer (38af851): 4799 passing, 0 failing, every local CI check 0. Under both probe forms only MuscleGroupsScreen.test.tsx > removes the group and focuses the New muscle group field (281) still fails: the live query removes the row before React renders `deleted`, so focus is lost; an app race, not a test order problem. Two extra tests fixed (scroll-guards queued uncheck, ExportReminder.live foreground return). Artificer Checkpoint approved: the developer accepted MuscleGroupsScreen 281 by name as still failing under the probe only, with a backlog entry for the app race (muscle-group-delete-focus). Sentinel: 4799 passing, 0 failing, in 3 full runs (2 with coverage, lib 99.55% lines); every local CI check 0. Natural load 30/30 for each of the three files. clearInterval mutation: the four interval tests fail. Fixed 3 commits (scroll-guards could check too early; two unreadable-delete tests), so 4 of the 5 extra tests are used. Criterion 1 not fully met: under the wide probe two more tests failed once each (SessionScreen.saving 919, StartWorkoutSection.unreadableStart 179), over the limit of five, not edited. Awaiting the Checkpoint."
+      "note": "Baseline at commit c224a82, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written. Evidence and the uncommitted probe are in the project files, load-sensitive-tests/. Herald Checkpoint: the developer approved the Brief with the recommended defaults, and question 5's alternative (backlog entries for the suspicions a and b). Artificer (38af851): 4799 passing, 0 failing, every local CI check 0. Under both probe forms only MuscleGroupsScreen.test.tsx > removes the group and focuses the New muscle group field (281) still fails: the live query removes the row before React renders `deleted`, so focus is lost; an app race, not a test order problem. Two extra tests fixed (scroll-guards queued uncheck, ExportReminder.live foreground return). Artificer Checkpoint approved: the developer accepted MuscleGroupsScreen 281 by name as still failing under the probe only, with a backlog entry for the app race (muscle-group-delete-focus). Sentinel: 4799 passing, 0 failing, in 3 full runs (2 with coverage, lib 99.55% lines); every local CI check 0. Natural load 30/30 for each of the three files. clearInterval mutation: the four interval tests fail. Fixed 3 commits (scroll-guards could check too early; two unreadable-delete tests), so 4 of the 5 extra tests are used. Criterion 1 not fully met: under the wide probe two more tests failed once each (SessionScreen.saving 919, StartWorkoutSection.unreadableStart 179), over the limit of five, not edited. Sentinel Checkpoint approved: the developer allowed a sixth extra test; the orchestrator fixed both (SessionScreen.saving, StartWorkoutSection.unreadableStart), 51 of 51 runs of the two tests under the wide probe. Brief Scope item 7 records written."
     }
   ],
   "deploys": [

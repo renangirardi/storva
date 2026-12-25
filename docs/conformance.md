@@ -133,11 +133,11 @@ not a new one. "proposed" means the developer has not decided yet.
     Why tooling: script and CI only. It would fail on rows 39 and 40 today, so it needs those
     done first, or their files listed as known.
 42. Done 2026-12-22: 1 hour on Vercel Hobby, recorded in `docs/architecture/ci-and-deploy.md`.
-43. Done 2026-12-22 (`intermittent-effect-tests`): `SessionScreen.progress-bar.test.tsx` and
-    `DeleteExerciseSection.test.tsx` flush effects first. With effects forced to run after the DOM
-    wait, each test failed 40 of 40 runs without the flush and passed 40 of 40 with it. Each file
-    then passed 100 runs, and the suite 3 with coverage. The cause of the two original failures
-    (progress bar, b35a19a; delete, CI at bd15f26) stays likely.
+43. Done 2026-12-25 (`load-sensitive-tests`). The empty `act` added on 2026-12-22 was not enough:
+    with React delayed by a probe, 30 tests failed, some with that `act`. They now wait for the
+    result. Under the probe, 1 test still fails (an app race, `muscle-group-delete-focus`); under
+    20 CPU loaders the 3 load-only files passed 30 of 30 runs each. Rare cases may remain. The
+    cause of the CI failures stays "likely".
 44. Done 2026-12-22, with 43: `isSessionExpired.test.ts` restores the resolved zone and never
     deletes `TZ`. Accepted by reading; not run on Windows.
 45. New since 0.1.40. `UpdateBanner.tsx` (23) is sticky at the bottom, can grow by wrapping, and

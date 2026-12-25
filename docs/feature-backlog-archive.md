@@ -105,3 +105,8 @@
 - **database-close-handling** — `done`
   When the browser closes the database, for example when site data is cleared, a blocking screen
   says so and offers `Reload`, instead of a silent reopen as an empty app or an endless "Loading...".
+- **effect-flush-other-tests** — `done`
+  Delivered in `load-sensitive-tests`: its three test files wait for the dialog to close or for
+  focus.
+- **home-loading-wait-in-tests** — `done`
+  Delivered in `load-sensitive-tests`: `HomeUnreadableWorkouts.inProgress.test.tsx` waits up to 4 s.

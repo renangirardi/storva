@@ -32,15 +32,13 @@ Older Briefs still use that name.
   Keep focus on `/exercises` when another window deletes or repairs an unreadable exercise while
   its delete dialog is open, as `/workouts` does (`unreadable-workout-list`, Warden note 10; found
   by reading the code, not reproduced).
-- **home-loading-wait-in-tests** — `planned` (low priority)
-  `HomeUnreadableWorkouts.inProgress.test.tsx` can still time out under very heavy load, about one
-  run in 18 with 16 CPU loaders on 4 cores: `findByRole` gives up after 1 s while Home is loading
-  (Sentinel, `focus-on-unavailable-controls`; also seen before that feature). Not in the
-  four CI failures read.
 - **load-sensitive-tests** — `in-progress`
   Make the 30 tests that assert before React has finished wait for the settled screen, and fix
-  `BackupSection.lock.test.tsx`, so that CI stops failing now and then. The Brief proposes to
-  absorb `effect-flush-other-tests` and `home-loading-wait-in-tests`.
+  `BackupSection.lock.test.tsx`, so that CI stops failing now and then. Includes
+  `effect-flush-other-tests` and `home-loading-wait-in-tests`.
+- **unreadable-log-test-failure** — `planned` (low priority)
+  `EditWorkoutScreen.unreadable-log.test.tsx` failed once in a sharded run: seen once, not
+  reproduced in 37 runs under load, cause unknown. Read the message if it fails again.
 - **rest-over-at-exercise-change** — `planned` (low priority)
   Keep "Rest over" when the rest ends in the instant after the current exercise changes: today it
   may be cleared at once (`useRestTimer.ts`, 78-106; read in the code, not reproduced).
@@ -68,10 +66,6 @@ Older Briefs still use that name.
   Replace the local colour helpers in `UpdateBanner.test.tsx` and
   `ConfirmDialog.test.tsx` with `testing/colors.ts` (Warden F3,
   `ui-palette-refresh`). Helper moves only; no assertion changes.
-- **effect-flush-other-tests** — `planned` (low priority)
-  Check and flush effects in `ConfirmedDiscardButton.test.tsx`, `MuscleGroupsScreen.test.tsx`
-  and `HomeSessionSection.test.tsx`, which may share the race of `intermittent-effect-tests`
-  (its Feature Brief, question 3). No failure seen yet; no assertion changes.
 - **matching-test-files** — `planned` (low priority)
   Give the 12 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).

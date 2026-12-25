@@ -2,6 +2,8 @@
 
 > Status: approved by the developer at the Herald Checkpoint, 2026-12-25, with the defaults of
 > questions 1-4 and 6-8, and backlog entries for the suspicions (a) and (b) of question 5.
+> Later that day the developer accepted `MuscleGroupsScreen.test.tsx` (281) as failing under the
+> probe only, and a sixth extra test (criterion 1 and "Test changes this Brief authorises").
 
 ## Context
 Some tests fail now and then on a busy machine, and CI goes red although storva works. No
