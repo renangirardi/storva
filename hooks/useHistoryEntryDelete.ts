@@ -42,6 +42,12 @@ function useDeleteDialog(readable: boolean, busy: boolean) {
   };
 }
 
+function logDeleteFailure(error: unknown) {
+  logEvent("error", "Deleting a history entry failed", {
+    errorName: error instanceof Error ? error.name : "Error",
+  });
+}
+
 export function useHistoryEntryDelete(
   db: StorvaDatabase,
   key: IDBValidKey,
@@ -73,9 +79,7 @@ export function useHistoryEntryDelete(
         onNotFound();
       }
     } catch (error) {
-      logEvent("error", "Deleting a history entry failed", {
-        errorName: error instanceof Error ? error.name : "Error",
-      });
+      logDeleteFailure(error);
       dialog.close();
       setFailed(true);
     } finally {
@@ -89,6 +93,7 @@ export function useHistoryEntryDelete(
     busy,
     failed,
     ask: () => {
+      if (busy) return;
       setFailed(false);
       dialog.open();
     },

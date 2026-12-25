@@ -67,7 +67,7 @@ describe("DeleteHistoryEntrySection icons (ui-icons-actions-lists criteria 2 and
 
     act(() => screen.getByRole("button", { name: "Delete" }).click());
 
-    expect(deleteButton().disabled).toBe(true);
+    expect(deleteButton().getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(deleteButton(), "lucide-trash-2");
     await vi.waitFor(() => expect(onDeleted).toHaveBeenCalledTimes(1));
   });

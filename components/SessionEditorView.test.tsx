@@ -296,7 +296,7 @@ describe("SessionEditorView", () => {
         () => Date,
       ];
       expect(now()).toEqual(SAME_DAY);
-      expect(confirm.disabled).toBe(true);
+      expect(confirm.getAttribute("aria-disabled")).toBe("true");
       await act(async () => answer({ status: "finished", outcomes: [] }));
       expect(onFinished).toHaveBeenCalledExactlyOnceWith("Push day", []);
     });

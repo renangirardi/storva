@@ -84,7 +84,7 @@ export default function HistoryRowDelete({
         type="button"
         aria-label={label}
         onClick={deletion.ask}
-        disabled={deletion.busy && !deletion.confirming}
+        aria-disabled={deletion.busy && !deletion.confirming ? true : undefined}
         style={dangerButtonStyle}
       >
         <Icon name="delete" />

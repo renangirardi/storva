@@ -128,9 +128,8 @@ describe("ConfirmDialog", () => {
 
     expect(screen.getByRole("dialog")).toBeTruthy();
     for (const name of ["Delete", "Cancel"]) {
-      expect(
-        screen.getByRole<HTMLButtonElement>("button", { name }).disabled,
-      ).toBe(true);
+      const button = screen.getByRole("button", { name });
+      expect(button.getAttribute("aria-disabled")).toBe("true");
     }
   });
 
@@ -335,7 +334,7 @@ describe("ConfirmDialog confirmIcon (ui-icons-actions-lists criterion 3)", () =>
     );
 
     const confirm = screen.getByRole("button", { name: "Delete" });
-    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    expect(confirm.getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(confirm, "lucide-trash-2");
   });
 

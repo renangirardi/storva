@@ -677,7 +677,7 @@ describe("WorkoutForm", () => {
       "Couldn't save the workout. Try again.",
     );
     expect(rowNames()).toEqual(["1. Bench press"]);
-    expect(button("Save").disabled).toBe(false);
+    expect(button("Save").getAttribute("aria-disabled")).toBeNull();
   });
 
   it("opens an edit with the stored name and items in order", () => {
@@ -1151,13 +1151,13 @@ describe("WorkoutForm focus, limits and edge cases", () => {
     });
   });
 
-  it("ignores a second submit that reaches the form before the disabled Save takes effect", () => {
+  it("ignores a second submit sent straight to the form while Save is aria-disabled", () => {
     const onSave = vi.fn(() => new Promise<WorkoutSaveOutcome>(() => {}));
     renderForm({ initialValues: withItems(BENCH), onSave });
     const form = button("Save").closest("form")!;
 
-    // Submit events sent straight to the form are not stopped by the
-    // disabled button, so the second one reaches the handler mid-save.
+    // Save is already aria-disabled, but that does not stop a submit sent
+    // straight to the form; only the handler's ref does.
     fireEvent.submit(form);
     fireEvent.submit(form);
 
@@ -1202,7 +1202,7 @@ describe("WorkoutForm action icons (ui-icons-actions-lists criterion 2)", () => 
 
     await user.click(button("Save"));
 
-    expect(button("Save").disabled).toBe(true);
+    expect(button("Save").getAttribute("aria-disabled")).toBe("true");
     expectLeadingActionIcon(button("Save"), "lucide-save");
   });
 

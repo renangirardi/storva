@@ -16,9 +16,8 @@ import {
 } from "@/lib/domain/validateExerciseForm";
 import { logEvent } from "@/lib/platform/logEvent";
 import type { MuscleGroup } from "@/lib/domain/muscleGroup";
-import { alertBoxStyle, primaryButtonStyle } from "@/styles/controls";
+import { alertBoxStyle } from "@/styles/controls";
 import { spacing } from "@/styles/tokens";
-import Icon from "./Icon";
 import MeasurementKindField from "./MeasurementKindField";
 import MinutesSecondsField, {
   minutesSecondsInputId,
@@ -26,6 +25,7 @@ import MinutesSecondsField, {
 import MuscleGroupPicker, {
   muscleGroupPickerFocusId,
 } from "./MuscleGroupPicker";
+import SaveButton from "./SaveButton";
 import TextField from "./TextField";
 
 /** What a save attempt came to; `saved` hands control back to the screen. */
@@ -150,8 +150,8 @@ export default function ExerciseForm({
       });
       setSaveFailed(true);
     } finally {
-      // After `saved` the screen navigates away; keeping the button disabled
-      // until then stops a second write.
+      // After `saved` the screen navigates away; keeping the ref set, and the
+      // button unavailable, until then stops a second write.
       if (outcome !== "saved") {
         savingRef.current = false;
         setSaving(false);
@@ -232,10 +232,7 @@ export default function ExerciseForm({
         </p>
       )}
 
-      <button type="submit" disabled={saving} style={primaryButtonStyle}>
-        <Icon name="save" />
-        Save
-      </button>
+      <SaveButton busy={saving} />
     </form>
   );
 }

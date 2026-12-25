@@ -35,7 +35,6 @@ import {
   alertBoxStyle,
   fieldStyle,
   hintTextStyle,
-  primaryButtonStyle,
   secondaryButtonStyle,
   unavailableButtonStyle,
   visuallyHiddenStyle,
@@ -44,6 +43,7 @@ import { spacing, typography } from "@/styles/tokens";
 import ExercisePicker from "./ExercisePicker";
 import FieldError from "./FieldError";
 import Icon from "./Icon";
+import SaveButton from "./SaveButton";
 import TextField from "./TextField";
 import WorkoutItemRow, { type WorkoutItemRowIds } from "./WorkoutItemRow";
 
@@ -224,8 +224,8 @@ export default function WorkoutForm({
       });
       setSaveFailed(true);
     } finally {
-      // After `saved` the screen navigates away; keeping the button disabled
-      // until then stops a second write.
+      // After `saved` the screen navigates away; keeping the ref set, and the
+      // button unavailable, until then stops a second write.
       if (outcome?.status !== "saved") {
         savingRef.current = false;
         setSaving(false);
@@ -341,10 +341,7 @@ export default function WorkoutForm({
           </p>
         )}
 
-        <button type="submit" disabled={saving} style={primaryButtonStyle}>
-          <Icon name="save" />
-          Save
-        </button>
+        <SaveButton busy={saving} />
       </form>
 
       {/* Outside the form: Enter in the picker's filter must not submit it. */}

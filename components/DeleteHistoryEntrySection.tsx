@@ -40,7 +40,7 @@ export default function DeleteHistoryEntrySection({
         ref={deleteButtonRef}
         type="button"
         onClick={deletion.ask}
-        disabled={deletion.busy}
+        aria-disabled={deletion.busy ? true : undefined}
         style={dangerButtonStyle}
       >
         <Icon name="delete" />

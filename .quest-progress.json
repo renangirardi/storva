@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T02:19:51Z",
+  "updatedAt": "2026-12-25T12:10:50Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1433,6 +1433,37 @@
       },
       "note": "Third and last slice of data-export-import (split approved 2026-12-24). Baseline at commit 76af27c; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written, with the recommended answer to all seven questions. Artificer: no regression, no existing test changed, every CI check 0; 4581 passing in one full run, then 4580 plus the known HomeUnreadableWorkouts.inProgress flake, which passed alone (8 of 8). If Home has no h2, focus after Later falls to the page body. Artificer Checkpoint approved. Sentinel: 4644 passing (63 new), 0 failing, /lib lines 99.54%, no regression, no existing test changed, no defect found; 15 mutations each caught. Sentinel Checkpoint approved; the developer also approved completion and the PR in advance if Warden reports no finding at all. Warden pass 1 (4644 passing, nothing blocking, no defect in production code): should-fix 1 (page.exportReminder.test.tsx:94 counts two statuses while StartWorkoutSection may still show Loading...; failed 1 of 10 runs under load), notes 2 (no test proves the single read transaction), 3 (the listener cleanup test accepts any function), 4 (focus falls to the body when Home has no h2; already recorded), 5 (a slow Later save can pull focus back from where the user moved it), 6 (ADR 0007 amendment heading differs from ADR 0008's), 7 (codemap lost 'same-origin' for app/sw.ts). Warden Checkpoint: the developer chose to fix 1, 2, 3, 5 and 6 in one pass without the intermediate Checkpoints, to accept 4 and 7 as they are, then completion and the PR if Warden is clean. Fix pass: Sentinel 4649 passing, 0 failing, every CI check and coverage 0; the fixed test passed 20 of 20 under load. Warden pass 2 clean. Completed under the developer's advance approval. Closes data-export-import. Pre-ship, manual, on the developer's Android phone: the reminder with a screen reader.",
       "completedAt": "2026-12-24T23:53:31Z"
+    },
+    {
+      "slug": "focus-on-unavailable-controls",
+      "brief": "docs/features/focus-on-unavailable-controls.md",
+      "status": "done",
+      "forgedAt": "2026-12-25T09:17:45Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T09:17:45Z",
+        "passing": 4649,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers. Artificer Checkpoint approved: 4649 passing, no regression, every CI check 0; Save button extracted to components/SaveButton.tsx. Sentinel: 4743 passing, 0 failing, 94 new tests, 93 of which fail on the old code. Criterion 5, HomeUnreadableWorkouts.inProgress under 8 `yes` CPU loaders on 4 cores: old code 9/20, new code 20/20; under 16 loaders: old 1/19, new 17/18, the one failure being a findByRole timeout while Home loads, already seen on the old code (backlog home-loading-wait-in-tests). Sentinel Checkpoint approved. Warden pass 1 (4743 passing, 0 failing, no regression, every local CI check 0): nothing blocking; should-fix 1 (the ask guard in useHistoryEntryDelete.ts matters when the browser closes a busy dialog, and no test covers it) and 2 (conformance note 18 still describes the problem as open); notes 3 (two outdated test comments, ExerciseForm.test.tsx:329 and WorkoutForm.test.tsx:1159) and 4 (ConfirmDialog leaves the busy guard on onConfirm to its callers). Warden Checkpoint: the developer chose to fix 1-4 in one pass without the intermediate Checkpoints, then completion and the PR if Warden is clean. Warden pass 2: findings 1, 2 and 4 fixed, no production defect, no regression; new A (should-fix) and B, C (notes), tests and comments only, fixed in the same pass the developer approved. Warden pass 3 clean (4756 passing, 0 failing, no regression). Completed under the developer's advance approval. Pre-ship, manual: criterion 6 with TalkBack on Android, and Tab in a busy dialog with a keyboard.",
+      "completedAt": "2026-12-25T12:10:50Z"
     }
   ],
   "deploys": [
