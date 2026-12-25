@@ -1,9 +1,11 @@
-import { colors, radius, sizing, spacing, typography } from "@/styles/tokens";
+import { colors, radius, spacing, typography } from "@/styles/tokens";
+import BlockedScreenButton from "./BlockedScreenButton";
 
 export type DatabaseBlockReason =
   | { status: "newer-version" }
   | { status: "failed"; errorName: string }
-  | { status: "updated-elsewhere" };
+  | { status: "updated-elsewhere" }
+  | { status: "closed-by-browser" };
 
 export interface DatabaseBlockedMessageProps {
   reason: DatabaseBlockReason;
@@ -19,6 +21,8 @@ const MESSAGES: Record<DatabaseBlockReason["status"], string> = {
   failed: "storva can't open its storage on this device.",
   "updated-elsewhere":
     "storva was updated in another window. Reload to continue.",
+  "closed-by-browser":
+    "The browser closed storva's storage, so your last change may not be saved. Reload to continue. If your data is missing after that, import a backup in Settings.",
 };
 
 export default function DatabaseBlockedMessage({
@@ -31,9 +35,9 @@ export default function DatabaseBlockedMessage({
   const action =
     reason.status === "newer-version"
       ? { label: "Check again", onClick: onCheckAgain }
-      : reason.status === "updated-elsewhere"
-        ? { label: "Reload", onClick: onReload }
-        : null;
+      : reason.status === "failed"
+        ? null
+        : { label: "Reload", onClick: onReload };
 
   return (
     <main>
@@ -68,25 +72,7 @@ export default function DatabaseBlockedMessage({
           </p>
         )}
       </div>
-      {action && (
-        <button
-          type="button"
-          onClick={action.onClick}
-          style={{
-            marginTop: spacing.md,
-            minHeight: sizing.touchTarget,
-            paddingInline: spacing.md,
-            border: "none",
-            borderRadius: radius.control,
-            backgroundColor: colors.primary,
-            color: colors.text,
-            font: "inherit",
-            cursor: "pointer",
-          }}
-        >
-          {action.label}
-        </button>
-      )}
+      {action && <BlockedScreenButton {...action} />}
     </main>
   );
 }

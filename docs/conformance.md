@@ -20,7 +20,7 @@ not a new one. "proposed" means the developer has not decided yet.
 
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
-| 1 | Data, "A database newer than the code" (`close`) | note 1 | Loremaster | backlog |
+| 1 | Data, "A database newer than the code" (`close`) | note 1 | Loremaster | done |
 | 2 | Data, "Records that fail their schema on read" | note 2 | Loremaster | done |
 | 3 | Data, "Modeling" (timestamps) | note 3 | Loremaster | backlog |
 | 8 | Code Style, "File size" (`max-lines`) | 14 in 14 files | Artificer | baseline |
@@ -46,10 +46,10 @@ not a new one. "proposed" means the developer has not decided yet.
 | 46 | Product, "Feature size: one Artificer pass" | note 46 | Warden | accept |
 | 47 | Documentation, stale record | note 47 | Warden | done |
 
-1. `lib/db/openStorvaDatabase.ts` handles `versionchange` (line 76) but not `close`;
-   `hooks/useDatabaseGuard.ts` has no state for it. No test either. Still so at b0ddb7a. The rule
-   is now also in the stack profile, `device-storage.md`.
-   Backlog entry: `database-close-handling` (`planned`).
+1. Done 2026-12-25 (`database-close-handling`): `lib/db/watchForBrowserClose.ts` closes the
+   database for good when the browser closes it, and `hooks/useDatabaseGuard.ts` shows the
+   blocked screen and logs the close. Before, `openStorvaDatabase.ts` handled `versionchange`
+   only, and Dexie reopened the database silently.
 2. Done 2026-12-24. Resolved 2026-12-23: finish (`unreadable-exercise-at-finish`),
    `listExercises.ts` (`unreadable-exercise-list`), `getExercise.ts`
    (`unreadable-exercise-editing`), workout screens, saves and Start for exercises

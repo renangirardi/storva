@@ -1,6 +1,6 @@
 # Feature Brief: database-close-handling
 
-> Status: draft, awaiting the developer at the Herald Checkpoint.
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-25.
 
 Written by Herald (Feature Brief Mode), 2026-12-25. Backlog entry: `docs/feature-backlog.md`,
 **database-close-handling**. It also resolves row 1 of `docs/conformance.md`.

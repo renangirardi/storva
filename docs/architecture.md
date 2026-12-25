@@ -125,10 +125,10 @@ The annex's on-device equivalents apply; the reasons for engine, names and times
   forward-only, a shipped `version(n)` block never edited, each upgrade tested from *n* to *n+1*.
   They run on the device; the CI analogue is the upgrade tests in the normal unit-test job.
 - **Rollback safety:** older code meeting a newer DB (for example after a Vercel rollback)
-  detects it itself before and after opening (ADR 0004), shows a blocking "your data was
-  written by a newer version of storva, reconnect to update" message, and never crashes,
-  writes or downgrades. Schema changes prefer additive steps (new optional fields or stores) so
-  older code keeps working where possible.
+  detects it before and after opening (ADR 0004), shows a blocking "newer version of storva,
+  reconnect to update" message, and never crashes, writes or downgrades. Schema changes prefer
+  additive steps (new optional fields or stores). **A close by the browser** (for example site
+  data cleared) also blocks, and closes the database for good: no silent reopen.
 - **Naming:** stores are plural `snake_case` (`exercises`, `workouts`, `workout_sessions`,
   `muscle_groups`, `meta`); fields are camelCase. IDs: `crypto.randomUUID()` (secure
   contexts only; the app is HTTPS-only).

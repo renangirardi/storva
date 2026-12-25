@@ -1478,10 +1478,10 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "sentinel": {
@@ -1493,7 +1493,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint pending."
+      "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint: the developer approved the Brief as written, with the recommended answers to questions 1-5. Artificer: 4757 passing, 0 failing, no regression, every local CI check 0. Beyond the Brief: clearing site data removes the service worker, whose controllerchange made the updater reload at once, so createServiceWorkerUpdater.ts now reloads only for a new controller (one test added, seen failing first). Verified in Chromium on /, /history and /session. Artificer Checkpoint pending."
     }
   ],
   "deploys": [

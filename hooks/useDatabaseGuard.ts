@@ -9,7 +9,10 @@ import { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { logEvent } from "@/lib/platform/logEvent";
 
 export type DatabaseGuardState =
-  { status: "opening" } | DatabaseOpenResult | { status: "updated-elsewhere" };
+  | { status: "opening" }
+  | DatabaseOpenResult
+  | { status: "updated-elsewhere" }
+  | { status: "closed-by-browser" };
 
 export interface DatabaseGuard {
   state: DatabaseGuardState;
@@ -31,6 +34,12 @@ export function useDatabaseGuard(): DatabaseGuard {
       onVersionChange: () => {
         if (active) {
           setState({ status: "updated-elsewhere" });
+        }
+      },
+      onClosedByBrowser: () => {
+        if (active) {
+          logEvent("error", "Database closed by the browser");
+          setState({ status: "closed-by-browser" });
         }
       },
     }).then((result) => {

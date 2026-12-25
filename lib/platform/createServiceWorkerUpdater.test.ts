@@ -189,6 +189,15 @@ describe("createServiceWorkerUpdater", () => {
       expect(reload).toHaveBeenCalledTimes(1);
     });
 
+    it("does not reload when the controller is removed, as when site data is cleared", async () => {
+      const { container, reload } = await setUp(controlledPage());
+
+      container.controller = null;
+      container.dispatchEvent(new Event("controllerchange"));
+
+      expect(reload).not.toHaveBeenCalled();
+    });
+
     it("does nothing when activateUpdate is called with no worker waiting", async () => {
       const { container, updater, reload } = await setUp(controlledPage());
 
