@@ -15,6 +15,8 @@ import {
   routerPush,
   setSearchParams,
 } from "@/testing/nextNavigation";
+import { nameField } from "@/testing/editWorkoutArchiveHarness";
+import { waitForGone } from "@/testing/waits";
 import EditWorkoutScreen from "./EditWorkoutScreen";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -45,10 +47,6 @@ async function renderScreen() {
   const view = render(withAppShell(<EditWorkoutScreen />, { db }));
   await screen.findByRole("textbox", { name: "Name" });
   return { db, bench, squat, pushDay, user, ...view };
-}
-
-function nameField(): HTMLInputElement {
-  return screen.getByRole<HTMLInputElement>("textbox", { name: "Name" });
 }
 
 describe("EditWorkoutScreen", () => {
@@ -330,7 +328,7 @@ describe("EditWorkoutScreen", () => {
     expect(await db.workouts.get(pushDay.id)).toBeUndefined();
     // DeleteWorkoutSection keeps its dialog open after a delete; the screen
     // leaving is what stops a later tap from deleting twice.
-    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    await waitForGone(() => screen.queryByRole("button", { name: "Delete" }));
     expect(routerPush).toHaveBeenCalledTimes(1);
   });
 

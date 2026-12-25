@@ -162,7 +162,7 @@ describe("MuscleGroupsScreen rename", () => {
     await user.click(screen.getByRole("button", { name: "Save" }));
 
     const button = await screen.findByRole("button", { name: "Rename Chest" });
-    expect(document.activeElement).toBe(button);
+    await waitFor(() => expect(document.activeElement).toBe(button));
     expect(await db.muscleGroups.get(before.id)).toEqual({
       ...before,
       name: "Chest",
@@ -260,7 +260,7 @@ describe("MuscleGroupsScreen delete", () => {
     expect(
       await screen.findByText(`Delete "Peito"? This can't be undone.`),
     ).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
 
     await waitFor(() =>
       expect(document.activeElement).toBe(
@@ -278,8 +278,10 @@ describe("MuscleGroupsScreen delete", () => {
 
     await waitFor(() => expect(visibleNames()).toEqual(["Costas"]));
     expect(await db.muscleGroups.count()).toBe(1);
-    expect(document.activeElement).toBe(
-      screen.getByLabelText("New muscle group"),
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        screen.getByLabelText("New muscle group"),
+      ),
     );
   });
 

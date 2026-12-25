@@ -26,6 +26,7 @@ import {
   STARTED_AT,
   withEntry,
 } from "@/testing/sessionFixtures";
+import { flushEffects } from "@/testing/waits";
 import { storedWorkout } from "@/testing/workoutFixtures";
 import type { InProgressSession } from "@/lib/domain/workoutSession";
 
@@ -83,7 +84,7 @@ describe("another window on /session (data-import criterion 5)", () => {
     expect(screen.queryByRole("group", { name: "Rest timer" })).toBeNull();
     expect(screen.queryByRole("alert")).toBeNull();
     // The timer's interval is cleared by an effect, run after the DOM change.
-    await act(async () => {});
+    flushEffects();
     passTheEnd();
     expect(oscillators()).toEqual([]);
   });
@@ -193,7 +194,7 @@ describe("another window on /session (data-import criterion 5)", () => {
     expect(
       await screen.findByRole("button", { name: "Mark exercise done, Squat" }),
     ).toBeTruthy();
-    await act(async () => {});
+    flushEffects();
     expect(startButton()).toBeTruthy();
     expect(bar().textContent).toContain("2:00");
     passTheEnd();

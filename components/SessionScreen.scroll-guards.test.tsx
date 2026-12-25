@@ -198,6 +198,7 @@ describe("SessionScreen does not move on (session-scroll-to-next-exercise)", () 
       await waitFor(async () =>
         expect((await stored()).exercises[0].done).toBe(false),
       );
+      await screen.findByRole(role, { name: nameAfter });
       await settle();
       expect(scrollIntoView).not.toHaveBeenCalled();
       expect(scrollTo).not.toHaveBeenCalled();
@@ -345,6 +346,9 @@ describe("SessionScreen does not move on (session-scroll-to-next-exercise)", () 
     );
     await settle();
     expect((await stored()).exercises[0].done).toBe(false);
+    // The screen can still show the exercise done when both saves are stored.
+    await expectCurrent("Bench press");
+    await settle();
     expect(isCurrent("Bench press")).toBe(true);
     expect(scrollIntoView).not.toHaveBeenCalled();
     expect(document.activeElement).toBe(first);

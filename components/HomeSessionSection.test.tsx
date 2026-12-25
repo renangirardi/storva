@@ -308,8 +308,10 @@ describe("focus after a discard on Home (criterion 10b)", () => {
     await screen.findByText("Couldn't discard the workout. Try again.");
 
     expect(deletes.failures).toBe(1);
-    expect(document.activeElement).toBe(
-      screen.getByRole("button", { name: "Discard workout" }),
+    await waitFor(() =>
+      expect(document.activeElement).toBe(
+        screen.getByRole("button", { name: "Discard workout" }),
+      ),
     );
   });
 

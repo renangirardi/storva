@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -17,6 +17,7 @@ import {
   FIXTURE_CREATED_AT,
   FIXTURE_MUSCLE_GROUP_ID,
   loadExercise,
+  quotaError,
   validDurationFormValues,
   validLoadFormValues,
 } from "@/testing/exerciseFixtures";
@@ -70,13 +71,6 @@ function input(name: string): HTMLInputElement {
   return screen.getByRole<HTMLInputElement>("textbox", { name });
 }
 
-/** What Dexie rejects with when storage is full. */
-function quotaError(): Error {
-  return Object.assign(new Error("Quota exceeded"), {
-    name: "QuotaExceededError",
-  });
-}
-
 function saveButton(): HTMLButtonElement {
   return screen.getByRole<HTMLButtonElement>("button", { name: "Save" });
 }
@@ -108,6 +102,9 @@ function expectFieldError(label: string, message: string): void {
     field.compareDocumentPosition(error!) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 }
+
+const waitForFieldError = (label: string, message: string) =>
+  waitFor(() => expectFieldError(label, message));
 
 describe("ExerciseForm", () => {
   describe("create form start state (criterion 7)", () => {
@@ -587,7 +584,7 @@ describe("ExerciseForm", () => {
 
       await user.click(saveButton());
 
-      expectFieldError("Name", EXERCISE_MESSAGES.nameTaken);
+      await waitForFieldError("Name", EXERCISE_MESSAGES.nameTaken);
       expect(document.activeElement).toBe(input("Name"));
       expect(saveButton().getAttribute("aria-disabled")).toBeNull();
     });
@@ -604,7 +601,7 @@ describe("ExerciseForm", () => {
 
       await user.click(saveButton());
 
-      expect(screen.getByRole("alert").textContent).toBe(
+      expect((await screen.findByRole("alert")).textContent).toBe(
         "Couldn't save the exercise. Try again.",
       );
       expect(input("Name").value).toBe("Bench press");

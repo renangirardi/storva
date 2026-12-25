@@ -1,10 +1,4 @@
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
@@ -248,8 +242,7 @@ describe("DeleteExerciseSection", () => {
         "Push day",
       );
       // The alert can show before the effect that closes the dialog has run.
-      await act(async () => {});
-      expect(screen.queryByRole("dialog")).toBeNull();
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
       expect(await db.exercises.get(bench.id)).toEqual(bench);
       expect(onDeleted).not.toHaveBeenCalled();
     });

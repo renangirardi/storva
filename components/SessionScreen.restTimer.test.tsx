@@ -17,6 +17,7 @@ import { testDatabaseFactory } from "@/testing/exerciseFixtures";
 import { resetNavigation } from "@/testing/nextNavigation";
 import { storeRestSec } from "@/testing/sessionFixtures";
 import { SAME_DAY, seedPushDaySession } from "@/testing/sessionFixtures";
+import { flushEffects } from "@/testing/waits";
 import SessionScreen from "./SessionScreen";
 
 // rest-timer-countdown, criteria 2 to 6, against a real database. Only the
@@ -197,7 +198,8 @@ describe("Stop and Rest over (criterion 4)", () => {
     await screen.findByRole("button", {
       name: "Mark exercise not done, Running",
     });
-    await act(async () => {});
+    // The timer learns that no exercise is left in an effect.
+    flushEffects();
     advance(60_000);
 
     expect(status().textContent).toBe("Rest over");
@@ -237,7 +239,7 @@ describe("the run ends with the screen (criterion 5)", () => {
     );
     // The bar leaves the DOM before React runs its passive cleanups (the
     // interval's clearInterval); flush them so no tick can fire in between.
-    await act(async () => {});
+    flushEffects();
     expect(vi.getTimerCount()).toBe(0);
   });
 
@@ -250,8 +252,10 @@ describe("the run ends with the screen (criterion 5)", () => {
     expect(bar().getAttribute("style")).toContain(
       "env(safe-area-inset-bottom)",
     );
-    expect(document.documentElement.style.scrollPaddingBottom).toBe(
-      `calc(${REST_TIMER_BAR_HEIGHT}px + env(safe-area-inset-bottom))`,
+    await waitFor(() =>
+      expect(document.documentElement.style.scrollPaddingBottom).toBe(
+        `calc(${REST_TIMER_BAR_HEIGHT}px + env(safe-area-inset-bottom))`,
+      ),
     );
     const content = screen.getByRole("heading", { level: 1 }).parentElement;
     expect(content?.getAttribute("style")).toContain(

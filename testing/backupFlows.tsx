@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { expect, vi } from "vitest";
 import type { StorvaDatabase } from "@/lib/db/storvaDatabase";
 import { backupFile, seedBackupDatabase, writeDamaged } from "./backupFixtures";
@@ -138,6 +138,13 @@ export async function expectWorks(
     await user.click(exportButton());
     if (!damaged) {
       await screen.findByText(STARTED_TEXT);
+      // The export stays busy until its date is saved.
+      await waitFor(() =>
+        expect([disabled("export"), disabled("import")]).toEqual([
+          "false",
+          "false",
+        ]),
+      );
       return;
     }
     await screen.findByRole("button", { name: "Export without them" });

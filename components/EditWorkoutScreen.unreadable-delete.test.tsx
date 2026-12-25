@@ -177,8 +177,7 @@ describe("Delete from the unreadable state", () => {
 
     expect((await screen.findByRole("alert")).textContent).toBe(IN_PROGRESS);
     // The dialog hands focus back in an effect, after the alert is on screen.
-    await act(async () => {});
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.activeElement).toBe(view.button());
     expect(await view.stored()).toEqual(view.record);
     expect(routerPush).not.toHaveBeenCalled();
@@ -217,9 +216,8 @@ describe("Delete from the unreadable state", () => {
     expect((await screen.findByRole("alert")).textContent).toBe(
       "Couldn't delete the workout. Try again.",
     );
-    await act(async () => {});
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(store.failures).toBe(1);
-    expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(view.button());
     expect(routerPush).not.toHaveBeenCalled();
     vi.restoreAllMocks();

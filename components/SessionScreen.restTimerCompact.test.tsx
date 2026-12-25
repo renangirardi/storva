@@ -128,9 +128,13 @@ describe("the bar is compact (criteria 3 and 4)", () => {
     await renderScreen();
 
     const reserved = `calc(97px + ${SAFE_AREA_BOTTOM})`;
-    expect(
-      document.documentElement.style.getPropertyValue("scroll-padding-bottom"),
-    ).toBe(reserved);
+    await waitFor(() =>
+      expect(
+        document.documentElement.style.getPropertyValue(
+          "scroll-padding-bottom",
+        ),
+      ).toBe(reserved),
+    );
     expect(start().style.minHeight).toBe(`${sizing.touchTarget}px`);
     expect(start().style.minWidth).toBe(`${sizing.touchTarget}px`);
   });

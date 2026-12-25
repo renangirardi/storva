@@ -1,4 +1,4 @@
-import { act, screen, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import type { FakeWakeLock } from "@/testing/fakeWakeLock";
@@ -100,7 +100,6 @@ describe("with a refused request", () => {
     };
     const { user } = await renderScreen();
     await user.click(startButton());
-    await flush();
-    expect(notice().textContent).toBe(NOTICE_REFUSED);
+    await waitFor(() => expect(notice().textContent).toBe(NOTICE_REFUSED));
   });
 });

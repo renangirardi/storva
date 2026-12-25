@@ -13,6 +13,7 @@ import {
   legDayZeroReps,
   ROW_DELETE,
 } from "@/testing/unreadableHistoryFixtures";
+import { flushEffects } from "@/testing/waits";
 import HistoryList from "./HistoryList";
 
 vi.mock("next/navigation", () => import("@/testing/nextNavigation"));
@@ -47,6 +48,8 @@ async function renderWith(...records: Record<string, unknown>[]) {
   await addRawSessions(db, ...records);
   const view = render(inRouter(db));
   await screen.findByRole("list");
+  // The list's first effects would otherwise use up a pager link's focus flag.
+  flushEffects();
   return { db, user: userEvent.setup(), ...view };
 }
 
