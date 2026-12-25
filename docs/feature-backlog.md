@@ -35,11 +35,6 @@ Older Briefs still use that name.
   Keep focus on `/exercises` when another window deletes or repairs an unreadable exercise while
   its delete dialog is open, as `/workouts` does (`unreadable-workout-list`, Warden note 10; found
   by reading the code, not reproduced).
-- **focus-on-unavailable-controls** — `in-progress`
-  Keep focus when `Save` or a Delete button becomes unavailable while
-  focused, with a Brief first because existing tests assert `disabled`.
-  Includes an unreadable workout's Delete that is blocked after a slow in-progress check, and the
-  flaky `HomeUnreadableWorkouts.inProgress.test.tsx`, which has the same cause.
 - **home-loading-wait-in-tests** — `planned` (low priority)
   `HomeUnreadableWorkouts.inProgress.test.tsx` can still time out under very heavy load, about one
   run in 18 with 16 CPU loaders on 4 cores: `findByRole` gives up after 1 s while Home is loading

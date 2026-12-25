@@ -98,3 +98,7 @@
 - **export-reminder** — `done`
   Home reminds when a workout was finished after the last export and that export is 14 days old (3
   when storage is not persistent), or when there was never one. `Later` puts it off for 3 days.
+- **focus-on-unavailable-controls** — `done`
+  A button keeps focus while its save or delete runs (`aria-disabled` and a guard instead of
+  `disabled`), also in the confirm dialog; the look doesn't change. Fixes the unstable
+  `HomeUnreadableWorkouts.inProgress.test.tsx`.
