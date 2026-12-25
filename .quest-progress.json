@@ -1482,10 +1482,10 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
@@ -1493,7 +1493,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint: the developer approved the Brief as written, with the recommended answers to questions 1-5. Artificer: 4757 passing, 0 failing, no regression, every local CI check 0. Beyond the Brief: clearing site data removes the service worker, whose controllerchange made the updater reload at once, so createServiceWorkerUpdater.ts now reloads only for a new controller (one test added, seen failing first). Verified in Chromium on /, /history and /session. Artificer Checkpoint pending."
+      "note": "Baseline at commit 8f361b0, run in 3 shards; the 3 accepted it.fails are not in the count. Herald: Brief written, one pass, no split; the orchestrator checked in desktop Chromium that clearing site data fires close without reloading the page. Herald Checkpoint: the developer approved the Brief as written, with the recommended answers to questions 1-5. Artificer: 4757 passing, 0 failing, no regression, every local CI check 0. Beyond the Brief: clearing site data removes the service worker, whose controllerchange made the updater reload at once, so createServiceWorkerUpdater.ts now reloads only for a new controller (one test added, seen failing first). Verified in Chromium on /, /history and /session. Artificer Checkpoint approved, updater fix included. Sentinel: 4799 passing, 0 failing, 42 new tests, 28 of the 55 in the four files fail on the old code. One 3-shard run had 2 failures in untouched files (EditExerciseScreen.unreadable-delete, EditWorkoutScreen.unreadable-log), which passed alone and in the full run. Observation: an abort in the middle of the populate seeding gives an unhandled BulkError in vitest (existing code). Sentinel Checkpoint pending."
     }
   ],
   "deploys": [
