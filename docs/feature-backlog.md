@@ -35,7 +35,7 @@ Older Briefs still use that name.
   Keep focus on `/exercises` when another window deletes or repairs an unreadable exercise while
   its delete dialog is open, as `/workouts` does (`unreadable-workout-list`, Warden note 10; found
   by reading the code, not reproduced).
-- **focus-on-unavailable-controls** — `planned`
+- **focus-on-unavailable-controls** — `in-progress`
   Keep focus when `Save` or a Delete button becomes unavailable while
   focused, with a Brief first because existing tests assert `disabled`.
   Includes an unreadable workout's Delete that is blocked after a slow in-progress check, and the

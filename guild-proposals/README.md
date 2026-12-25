@@ -48,3 +48,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data — storva, 2026-12-24
 - [A secret scan must cover what ships](2026-12-25-secret-scan-on-merge-push-scans-nothing.md)
   — Ops/Infra — storva, 2026-12-25
+- [Busy is not a muted state](2026-12-25-busy-is-not-a-muted-state.md)
+  — UX/Frontend — storva, 2026-12-25
