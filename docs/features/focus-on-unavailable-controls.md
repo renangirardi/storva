@@ -1,6 +1,6 @@
 # Feature Brief: focus-on-unavailable-controls
 
-> Status: draft, waiting for the developer at the Herald Checkpoint, 2026-12-25.
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-25.
 
 Written by Herald (Feature Brief Mode). Backlog entry: `docs/feature-backlog.md`,
 **focus-on-unavailable-controls**. It also resolves row 18 of `docs/conformance.md`.
@@ -170,9 +170,9 @@ If any other test fails, Artificer reports it instead of changing it.
   are already over the limit.
 
 ## Open questions / assumptions
-The Brief is written on the recommended answers. Only question 1 really needs the developer.
+The Brief is written on the recommended answers. The developer confirmed question 1.
 
-1. **[Developer] Keep the look unchanged while busy?** *Recommended: yes.* The Guild asks for a
+1. **Keep the look unchanged while busy?** *Confirmed by the developer, 2026-12-25: yes.* The Guild asks for a
    muted style, so this is a deviation. Its examples are lasting states, such as a stepper at its
    limit; here the state usually lasts a moment, so muting would make every save and delete flicker.
    The existing muted text on the orange button would also be only about 2:1 (estimated from the

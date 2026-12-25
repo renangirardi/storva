@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T09:17:45Z",
+  "updatedAt": "2026-12-25T09:50:47Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1447,7 +1447,7 @@
       "steps": {
         "herald": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "artificer": {
           "status": "pending",
@@ -1462,7 +1462,7 @@
           "checkpoint": "pending"
         }
       },
-      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count."
+      "note": "Baseline at commit f1fa028, run in 3 shards; the 3 accepted it.fails are not in the count. Herald Checkpoint: the developer approved the Brief as written; the look stays unchanged while busy (question 1), the other questions at their recommended answers."
     }
   ],
   "deploys": [
