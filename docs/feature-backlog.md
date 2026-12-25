@@ -69,9 +69,13 @@ Older Briefs still use that name.
 - **matching-test-files** — `planned` (low priority)
   Give the 12 components and 9 muscle group files in `lib/` without a same-named test file one
   of their own, by adding or moving tests (`docs/conformance.md`, rows 39-40).
-- **update-banner-focus-clearance** — `planned`
-  Keep the sticky update banner from covering the focused control near the bottom edge, also when
-  its text wraps. Confirm it in a browser first (`docs/conformance.md`, row 45).
+- **update-banner-after-dialog** — `planned` (low priority)
+  When the update banner arrives while a dialog is open, scroll the control that gets focus back on
+  close clear of the banner: today it can stay partly covered. Reproduced in a browser on
+  `/exercises/edit` and `/workouts/new` (Warden, `update-banner-focus-clearance`).
+- **update-banner-later-focus** — `planned` (low priority)
+  Move focus somewhere useful after `Later`: the focused button is removed with the banner and
+  nothing takes the focus (`UpdateBanner.tsx`; read in the code, not reproduced).
 - **scroll-test-teardown-order** — `planned` (low priority)
   Make `endScrollTest` in `testing/sessionScrollScreen.tsx` unmount the screen before removing
   `scrollIntoView` and disposing the DB, so a late scroll can't leak into the next test (Warden W4,

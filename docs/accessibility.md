@@ -68,7 +68,7 @@ device, and the manual checks below.
 | Date | Pattern tested | Tool | Outcome |
 |---|---|---|---|
 | - | Wake lock notice in the rest timer bar (`rest-timer-wake-lock`): `aria-live="polite"`, one line at 320 px, no extra `status` or `alert` | - | PENDING: no manual check done yet. |
-| - | Update banner (`pwa-offline-shell`) | - | PENDING: no manual check done yet. |
+| - | Update banner (`pwa-offline-shell`); on the Android phone with the banner shown on `/exercises/new` (`update-banner-focus-clearance`, criterion 6): moving through the fields with the soft keyboard's Next key, and Tab with a hardware keyboard if at hand, leaves no focused field under the banner, also with larger text and after rotating; if the banner arrives while a field is being filled in, typing goes on in that field; TalkBack still reads the banner and stays on the same control when the page scrolls | - | PENDING: no manual check done yet. |
 | - | Blocking message (`pwa-offline-shell`), also closed by the browser (`database-close-handling`) | - | PENDING: no manual check done yet. |
 | - | Confirmation dialog (`exercise-management`) | - | PENDING: no manual check done yet. |
 | - | Exercise picker (`workout-management`) | - | PENDING: no manual check done yet. |

@@ -113,3 +113,6 @@
 - **load-sensitive-tests** — `done`
   36 tests that could check the screen before React had finished now wait for it, and
   `BackupSection.lock.test.tsx` waits for the export to end, so CI stops failing now and then.
+- **update-banner-focus-clearance** — `done`
+  The update banner no longer covers the focused control: the page reserves the banner's measured
+  height, and scrolls once if the banner arrives over the control in use.

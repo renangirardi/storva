@@ -54,3 +54,7 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
   — Data — storva, 2026-12-25
 - [An empty `act` does not flush effects](2026-12-25-empty-act-does-not-flush-effects.md)
   — Testing/QA — storva, 2026-12-25
+- [A bar that can wrap is measured](2026-12-25-measure-a-bar-that-can-wrap.md)
+  — UX/Frontend — storva, 2026-12-25
+- [Force a timing window a test run skips](2026-12-25-force-the-race-the-test-dom-skips.md)
+  — Testing/QA — storva, 2026-12-25

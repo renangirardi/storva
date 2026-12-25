@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { useBottomBarClearance } from "@/hooks/useBottomBarClearance";
 import { colors, radius, sizing, spacing } from "@/styles/tokens";
 
 export interface UpdateBannerProps {
@@ -15,28 +16,30 @@ const buttonBase: CSSProperties = {
   cursor: "pointer",
 };
 
+const bannerStyle: CSSProperties = {
+  position: "sticky",
+  bottom: spacing.md,
+  marginTop: spacing.md,
+  padding: spacing.md,
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: spacing.sm,
+  backgroundColor: colors.surface,
+  // `colors.border` is under 3:1 against both `surface` and
+  // `background` (tokens.ts), and this banner floats over page content,
+  // so its edge needs a pair that clears the WCAG 1.4.11 floor.
+  border: `1px solid ${colors.borderStrong}`,
+  borderRadius: radius.surface,
+};
+
 export default function UpdateBanner({ onReload, onLater }: UpdateBannerProps) {
+  // The second `spacing.md` is a gap above the banner's own offset.
+  const banner = useBottomBarClearance<HTMLDivElement>(2 * spacing.md);
+
   return (
-    <div
-      role="status"
-      style={{
-        position: "sticky",
-        bottom: spacing.md,
-        marginTop: spacing.md,
-        padding: spacing.md,
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: spacing.sm,
-        backgroundColor: colors.surface,
-        // `colors.border` is under 3:1 against both `surface` and
-        // `background` (tokens.ts), and this banner floats over page content,
-        // so its edge needs a pair that clears the WCAG 1.4.11 floor.
-        border: `1px solid ${colors.borderStrong}`,
-        borderRadius: radius.surface,
-      }}
-    >
+    <div ref={banner} role="status" style={bannerStyle}>
       <p style={{ margin: 0 }}>A new version of storva is ready.</p>
       <div style={{ display: "flex", gap: spacing.sm }}>
         <button

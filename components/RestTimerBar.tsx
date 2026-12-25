@@ -6,6 +6,7 @@ import { useRestTimer } from "@/hooks/useRestTimer";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { formatRestClock, restIdleState } from "@/lib/domain/restTimer";
 import type { SessionExercise } from "@/lib/domain/workoutSession";
+import { reserveScrollPaddingBottom } from "@/lib/platform/bottomBarClearance";
 import {
   REST_TIMER_RESERVED_SPACE,
   restTimerBarStyle,
@@ -32,13 +33,7 @@ export interface RestTimerBarProps {
 
 /** While mounted, a focused control stops above the bar, not under it. */
 function useScrollPaddingAboveBar() {
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty("scroll-padding-bottom", REST_TIMER_RESERVED_SPACE);
-    return () => {
-      root.style.removeProperty("scroll-padding-bottom");
-    };
-  }, []);
+  useEffect(() => reserveScrollPaddingBottom(REST_TIMER_RESERVED_SPACE), []);
 }
 
 /**
