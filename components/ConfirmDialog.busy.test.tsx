@@ -12,6 +12,7 @@ import {
   HISTORY_SECTION,
   dialog,
   inDialog,
+  mount,
   type DialogCaller,
 } from "@/testing/busyDialogCallers";
 import { OTHER_CALLERS } from "@/testing/busyOtherCallers";
@@ -127,6 +128,57 @@ describe("a history delete that is held", () => {
     await fail();
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(screen.getByRole("alert").textContent).toBe(HISTORY_SECTION.failure);
+  });
+});
+
+describe.each(
+  RECORD_CALLERS.filter(({ caller }) => caller.includes("History")),
+)("$caller: a busy dialog that the browser closes itself", (caller) => {
+  it("leaves focus on the aria-disabled opener, which does not reopen it", async () => {
+    const { user, opener, action, fail } = await held(caller);
+
+    fireEvent(dialog(), new Event("close"));
+    await twoFrames();
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expectBusyWithFocus(opener());
+
+    await user.click(opener());
+    await twoFrames();
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expectBusyWithFocus(opener());
+    expect(action).toHaveBeenCalledTimes(1);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await fail();
+    await waitFor(() => expectAvailable(opener()));
+  });
+});
+
+describe("ConfirmDialog rendered busy, with no guard from a caller", () => {
+  it("calls neither callback for a click, Enter, Space or Escape", async () => {
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
+    const user = mount(
+      <ConfirmDialog
+        open
+        busy
+        message="Delete it?"
+        confirmLabel="Delete"
+        onConfirm={onConfirm}
+        onCancel={onCancel}
+      />,
+    );
+
+    for (const name of ["Delete", "Cancel"]) {
+      inDialog(name).focus();
+      await activateAgain(user, inDialog(name));
+      expectBusyWithFocus(inDialog(name));
+    }
+    pressEscape();
+
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(onCancel).not.toHaveBeenCalled();
   });
 });
 
