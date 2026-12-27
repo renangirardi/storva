@@ -116,3 +116,6 @@
 - **update-banner-focus-clearance** — `done`
   The update banner no longer covers the focused control: the page reserves the banner's measured
   height, and scrolls once if the banner arrives over the control in use.
+- **pre-commit-lint-format** — `done`
+  A pre-commit hook refuses staged files that fail ESLint or Prettier and says how to fix them, and
+  `npm run check:ci` runs every CI-blocking command that can run locally.
