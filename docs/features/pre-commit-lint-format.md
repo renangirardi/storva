@@ -1,6 +1,7 @@
 # Feature Brief: pre-commit-lint-format
 
-> Status: draft, waiting for the developer at the Herald Checkpoint.
+> Status: approved by the developer at the Herald Checkpoint, 2026-12-27, with the defaults of
+> questions 1-10.
 
 ## Context
 Lint and format errors reach CI because no local hook runs those checks, and other CI-blocking
