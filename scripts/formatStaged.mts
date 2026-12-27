@@ -23,18 +23,21 @@ function formatTogether(paths: string[]): FormatOutcome {
   return { ok: false, unformatted, crash: run.stderr };
 }
 
-// On stdin Prettier names the file "(stdin)" and echoes an ignored one, so its
-// output is not shown as it is.
+// Anchored: the code frame of a syntax error quotes the file after `[error] >`.
+const NO_PARSER = /^\[error\] No parser could be inferred/m;
+
+// With `--check` or `--list-different`, Prettier exits 0 on a syntax error in
+// stdin. So the text is formatted here and compared, decoded as Prettier reads
+// it. An ignored file comes back unchanged.
 function formatStagedText({ path, blob }: StagedFile): FormatOutcome {
-  const args = [...OPTIONS, "--stdin-filepath", path];
-  const run = runTool(PRETTIER, args, readBlob(blob));
-  if (run.ok) return { ok: true, unformatted: [], crash: "" };
-  const different = run.stdout.trim() === "(stdin)";
-  return {
-    ok: false,
-    unformatted: different ? [path] : [],
-    crash: different ? run.stderr : `${path}: ${run.stderr}`,
-  };
+  const input = readBlob(blob);
+  const run = runTool(PRETTIER, ["--stdin-filepath", path], input);
+  // Not `--ignore-unknown`: it prints nothing, like a text formatted to nothing.
+  if (!run.ok && !NO_PARSER.test(run.stderr)) {
+    return { ok: false, unformatted: [], crash: `${path}: ${run.stderr}` };
+  }
+  const ok = !run.ok || run.stdout === input.toString("utf8");
+  return { ok, unformatted: ok ? [] : [path], crash: "" };
 }
 
 export function formatStaged(files: readonly StagedFile[]): FormatOutcome {
