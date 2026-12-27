@@ -34,7 +34,9 @@ export function runTool(
   args: string[],
   input?: Buffer,
 ): ToolRun {
+  // The output is parsed, so no colors, even if `CI` or `FORCE_COLOR` is set.
   const run = spawnSync(process.execPath, [entry, ...args], {
+    env: { ...process.env, FORCE_COLOR: undefined, NO_COLOR: "1" },
     input,
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,

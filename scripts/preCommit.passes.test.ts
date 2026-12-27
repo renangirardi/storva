@@ -114,6 +114,16 @@ describe("criterion 2: the hook lets through", () => {
     await expectPartlyStagedCommit("data.bin", "\0\u0001  a", "\0\u0002");
   });
 
+  // `CI` and `FORCE_COLOR` make Prettier color the message the hook reads.
+  it("commits that binary file when the environment asks for colors", async () => {
+    vi.stubEnv("FORCE_COLOR", "1");
+    try {
+      await expectPartlyStagedCommit("data.bin", "\0\u0001  a", "\0\u0002");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("commits a partly staged, well formatted .css file", async () => {
     await expectPartlyStagedCommit(
       "good.css",
