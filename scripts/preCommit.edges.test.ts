@@ -62,7 +62,7 @@ describe("paths", () => {
 
   it("quotes a path with a space in the fix commands", async () => {
     await repo.stage({ "two words.ts": BAD_FORMAT });
-    expect(await refusal()).toContain('npx prettier --write "two words.ts"');
+    expect(await refusal()).toContain("npx prettier --write 'two words.ts'");
   });
 
   // 91 long names are more than one group; the bad file is in the last one.

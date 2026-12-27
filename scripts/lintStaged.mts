@@ -42,7 +42,7 @@ function parseResults(stdout: string): LintResult[] | null {
   }
 }
 
-function readSuppressions(): Record<string, Suppressions> {
+export function readSuppressions(): Record<string, Suppressions> {
   const file = "eslint-suppressions.json";
   if (!existsSync(file)) return {};
   return JSON.parse(readFileSync(file, "utf8"));

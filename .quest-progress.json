@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-27T12:04:13Z",
+  "updatedAt": "2026-12-27T12:18:58Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1582,11 +1582,20 @@
           "checkpoint": "approved"
         },
         "warden": {
-          "status": "done",
+          "status": "pending",
           "checkpoint": "pending"
         }
       },
-      "note": "Developer approved the Brief with the defaults of questions 1-10. Sentinel found one defect (syntax error in a partly staged CSS/JSON/YAML file passed the hook); the orchestrator sent it to Artificer before presenting the Sentinel Checkpoint, and Sentinel added 6 cases. Windows check by the developer still pending."
+      "note": "Developer approved the Brief with the defaults of questions 1-10. Sentinel found one defect (syntax error in a partly staged CSS/JSON/YAML file passed the hook); the orchestrator sent it to Artificer before presenting the Sentinel Checkpoint, and Sentinel added 6 cases. Windows check by the developer still pending. Warden pass 1 (approve, no blocking): developer chose to fix W1-W4, I3, I5 and I8 in one pass with no intermediate Checkpoints; accepted as-is I1, I2, I4, I6, I7 and the exception to criterion 2 (renaming a file that has a suppression entry is refused, as in CI). Fix pass: the Artificer and Sentinel Checkpoints were approved in advance by that one-pass decision.",
+      "fixFindings": [
+        "W1 notice when eslint-suppressions.json or the ESLint/Prettier config has unstaged changes, and document the limit",
+        "W2 codemap testing/ count",
+        "W3 name checkCi.mts and its export alike",
+        "W4 useful advice for a renamed file with a suppression",
+        "I3 document merge and amend",
+        "I5 single quotes in printed commands",
+        "I8 README: check:ci can rewrite vitest.config.mts"
+      ]
     }
   ],
   "deploys": [

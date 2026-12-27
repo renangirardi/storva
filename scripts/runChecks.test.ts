@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runChecks } from "./checkCi.mts";
+import { runChecks } from "./runChecks.mts";
 import { NOT_RUN } from "./ciCommands.mts";
 import type { CiCommand } from "./ciCommands.mts";
 

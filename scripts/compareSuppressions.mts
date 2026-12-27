@@ -7,6 +7,8 @@ export interface LintMessage {
   line?: number;
   column?: number;
   message: string;
+  /** Present when `eslint --fix` can correct it. */
+  fix?: object;
 }
 
 function countByRule(messages: readonly LintMessage[]): Map<string, number> {

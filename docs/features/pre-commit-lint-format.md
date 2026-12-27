@@ -1,7 +1,11 @@
 # Feature Brief: pre-commit-lint-format
 
 > Status: approved by the developer at the Herald Checkpoint, 2026-12-27, with the defaults of
-> questions 1-10.
+> questions 1-10. Amended the same day at the Warden Checkpoint: renaming a file that has an entry
+> in `eslint-suppressions.json` is refused, as in CI (exception to criterion 2); the hook notes,
+> without blocking, when the ESLint or Prettier config or the suppressions file is not staged; and
+> on such a rename it prints how to resolve the entry instead of `--fix` (exception to criterion
+> 1).
 
 ## Context
 Lint and format errors reach CI because no local hook runs those checks, and other CI-blocking

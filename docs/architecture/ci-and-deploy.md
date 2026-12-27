@@ -15,6 +15,10 @@ The accessibility audit before promotion stays in section 7.
 - **Pre-commit hook** (`.husky/pre-commit`, `scripts/preCommit.mts`): ESLint and Prettier on the
   staged content; it changes nothing. A partly staged file is read from the index, and the script
   applies `eslint-suppressions.json` to it, which ESLint does not do on stdin.
+  Limit: the ESLint and Prettier config, `.prettierignore` and `eslint-suppressions.json` are read
+  from the working tree; the hook prints a note, without blocking, when one of those four is not
+  staged. A conflict-free merge does not run `pre-commit`, and an amend does not re-check what
+  `HEAD` already has.
 - **`npm run check:ci`** (`scripts/runCheckCi.mts`): the commands of the `checks` matrix and the
   `build` job, listed in `scripts/ciCommands.mts`; `scripts/findCiDrift.mts` compares that list
   with `ci.yml`. The guildhall version comes from `.guildhall-lock.json`. Not run locally: branch

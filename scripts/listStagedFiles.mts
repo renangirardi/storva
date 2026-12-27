@@ -10,7 +10,7 @@ export interface StagedFile {
 
 // git names the index to read in the environment (`commit -a`, `commit <path>`),
 // which the child processes inherit.
-function git(args: string[]): Buffer {
+export function git(args: string[]): Buffer {
   return execFileSync("git", args, { maxBuffer: 256 * 1024 * 1024 });
 }
 

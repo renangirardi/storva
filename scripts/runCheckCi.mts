@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { runChecks } from "./checkCi.mts";
+import { runChecks } from "./runChecks.mts";
 import { ciCommands, readCliVersion } from "./ciCommands.mts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
