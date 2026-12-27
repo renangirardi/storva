@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source of truth.
-> Updated 2026-12-25 by Artificer (`/quest-forge update-banner-focus-clearance`).
+> Updated 2026-12-27 by Artificer (`/quest-forge pre-commit-lint-format`).
 
 ## Modules
 | Path | Responsibility | Depends on |
@@ -18,7 +18,7 @@
 
 ## Features
 Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` (67),
-`lib/db/` (54), `hooks/` (51); `testing/` (44) holds shared test helpers, listed only when notable.
+`lib/db/` (54), `hooks/` (51); `testing/` (46) holds shared test helpers, listed only when notable.
 - `pwa-offline-shell`, `database-close-handling` — `components/{AppShell,UpdateBanner}.tsx`,
   `components/{DatabaseBlocked*,BlockedScreenButton,StorageStatusSection,PersistenceWarning}.tsx`,
   `lib/domain/{shouldShowUpdateBanner,storagePersistenceState}.ts`, `hooks/useDatabaseGuard.ts`,
@@ -139,7 +139,7 @@ Main files only. Flat folders over 20 files: `components/` (112), `lib/domain/` 
 - `app/settings/muscle-groups/page.tsx` — `/settings/muscle-groups`, add, rename, delete groups
 - `app/manifest.ts` — `/manifest.webmanifest`: standalone display, icons, colors from tokens
 - `app/api/health/route.ts` — `/api/health`, for monitoring; `app/not-found.tsx` — unknown paths
-- `app/sw.ts` — service worker source, built by `serwist.config.mjs` into `public/sw.js`
+- `app/sw.ts` — service worker (`serwist.config.mjs`); `scripts/*.mts` — pre-commit, `check:ci`
 
 ## External boundaries
 - `lib/db/storvaDatabase.ts` — Dexie schema; `openStorvaDatabase.ts`, `watchForBrowserClose.ts`

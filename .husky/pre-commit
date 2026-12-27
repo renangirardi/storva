@@ -1,0 +1,2 @@
+# The staged files must pass lint and format before a commit (CI checks both).
+node scripts/preCommit.mts

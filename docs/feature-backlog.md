@@ -89,9 +89,3 @@ The next six entries are experience features requested on 2026-12-14.
 - **blocked-screen-brand-mark** — `planned` (low priority)
   Give the blocked-database screen's `storva` heading the same brand mark as Home
   (`home-title-refresh`), keeping `DatabaseBlockedMessage.tsx` within its size baseline.
-- **pre-commit-lint-format** — `planned`
-  Run `eslint` and `prettier --check` on staged files before each commit (or in `pre-push`),
-  so lint and format failures stop locally instead of in PR CI. See
-  `process-gaps/2026-12-16-no-pre-commit-lint-or-format.md`. Add an
-  `npm run check:ci` script running every CI-blocking command, which agents run before each
-  Checkpoint (Testing/QA Guild, "Reporting at the Checkpoint", Guilds 0.1.50).

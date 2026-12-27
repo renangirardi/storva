@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-25T18:57:38Z",
+  "updatedAt": "2026-12-27T12:27:55Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1557,6 +1557,36 @@
       },
       "note": "Baseline at commit 5a5b16d, run in 3 shards; the 3 accepted it.fails are not in the count. Browser check before the Brief: reproduced, 100 of 1470 focus stops fully covered and 257 partly. Evidence and scripts are in the project files, update-banner-focus-clearance/. Herald Checkpoint: the developer approved the Brief with every recommended default (2026-12-25), including the scroll when the banner arrives. Artificer: 4799 passing, 0 failing, no regression, every local CI check 0. Browser, built feature: 1470 stops, 0 fully and 0 partly covered; arrival case clears the field and keeps focus. The two-owner case (criterion 4) has no test yet. A Guild proposal was added (measure-a-bar-that-can-wrap). Artificer Checkpoint approved. Sentinel: 57 new tests, 4856 passing, 0 failing, no regression, lib 99.55% lines, 20 of 20 source mutations caught. No defects. A second Guild proposal was added (force-the-race-the-test-dom-skips). Sentinel Checkpoint approved. Warden pass 1: nothing blocking. Should-fix 1 (behavior): a control stays partly hidden if the banner arrives while a dialog is open and the dialog then returns focus to it; reproduced on /exercises/edit and /workouts/new. Should-fix 2 (text): codemap header and counts. Note 3: comment on why the hook uses a layout effect. Note 4: built-feature browser results missing from the project files (added). Warden Checkpoint: the developer accepted should-fix 1 as is, logged as update-banner-after-dialog, and had the orchestrator fix the texts (2 and 3) directly. Focus after Later is logged as update-banner-later-focus (Brief question 4). Pending: criterion 6 by hand on the Android phone.",
       "completedAt": "2026-12-25T18:57:38Z"
+    },
+    {
+      "slug": "pre-commit-lint-format",
+      "brief": "docs/features/pre-commit-lint-format.md",
+      "status": "done",
+      "forgedAt": "2026-12-25T19:54:32Z",
+      "baseline": {
+        "recordedAt": "2026-12-25T19:54:32Z",
+        "passing": 4856,
+        "failing": []
+      },
+      "steps": {
+        "herald": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "artificer": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "sentinel": {
+          "status": "done",
+          "checkpoint": "approved"
+        },
+        "warden": {
+          "status": "done",
+          "checkpoint": "approved"
+        }
+      },
+      "note": "Developer approved the Brief with the defaults of questions 1-10. Sentinel found one defect (syntax error in a partly staged CSS/JSON/YAML file passed the hook); the orchestrator sent it to Artificer before presenting the Sentinel Checkpoint, and Sentinel added 6 cases. Windows check by the developer still pending. Warden pass 1 (approve, no blocking): developer chose to fix W1-W4, I3, I5 and I8 in one pass with no intermediate Checkpoints; accepted as-is I1, I2, I4, I6, I7 and the exception to criterion 2 (renaming a file that has a suppression entry is refused, as in CI). Fix pass: the Artificer and Sentinel Checkpoints were approved in advance by that one-pass decision. Warden pass 2: approve, no warnings; its Checkpoint was covered by the same one-pass decision."
     }
   ],
   "deploys": [

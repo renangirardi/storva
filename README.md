@@ -77,8 +77,13 @@ Then open http://localhost:3000. No environment variables are required (see
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest, single run |
 | `npm run test:coverage` | Vitest with coverage (line threshold on `/lib`, which only goes up) |
+| `npm run check:ci` | The commands CI blocks on, all run, with each exit status (over 4 minutes) |
 
-A pre-push hook runs the full suite (about 3 minutes).
+A pre-commit hook runs ESLint and `prettier --check` on the staged files, and a
+pre-push hook runs the full suite (about 3 minutes). `check:ci` saves each
+command's output outside the repository and prints the path; do not run it while
+`npm run dev` is running, as both may write to `.next/`. It can also rewrite
+`vitest.config.mts` when coverage passes a whole point.
 
 On Windows, the suite fails if Node sees the project on a lowercase drive letter
 (every file: "vitest is imported directly"). `node -p "process.cwd()"` shows

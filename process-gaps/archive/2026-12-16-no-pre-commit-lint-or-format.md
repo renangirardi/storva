@@ -30,3 +30,5 @@
 - **Status**: reviewed 2026-12-16; backlog entry `pre-commit-lint-format`.
   2026-12-20: the agent-side rule is now Guild (guildhall 0.1.50, Testing/QA "Reporting at
   the Checkpoint"); the repo hook and a `check:ci` script are still this backlog entry.
+  2026-12-27: resolved by `pre-commit-lint-format`: `.husky/pre-commit` runs ESLint and
+  `prettier --check` on staged files, and `npm run check:ci` runs CI's commands.
