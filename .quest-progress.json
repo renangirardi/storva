@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-27T11:15:28Z",
+  "updatedAt": "2026-12-27T11:41:20Z",
   "foundation": {
     "status": "done",
     "completedAt": "2026-11-30T00:00:00Z",
@@ -1575,17 +1575,18 @@
         },
         "artificer": {
           "status": "done",
-          "checkpoint": "pending"
+          "checkpoint": "approved"
         },
         "sentinel": {
-          "status": "pending",
+          "status": "done",
           "checkpoint": "pending"
         },
         "warden": {
           "status": "pending",
           "checkpoint": "pending"
         }
-      }
+      },
+      "note": "Developer approved the Brief with the defaults of questions 1-10. Sentinel found one defect (syntax error in a partly staged CSS/JSON/YAML file passed the hook); the orchestrator sent it to Artificer before presenting the Sentinel Checkpoint, and Sentinel added 6 cases. Windows check by the developer still pending."
     }
   ],
   "deploys": [
